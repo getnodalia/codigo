@@ -274,6 +274,54 @@ pub fn strip_snippet(snippet: &str) -> String {
     out
 }
 
+/// The most code actions a server's answer keeps.
+const MAX_ACTIONS: usize = 100;
+const MAX_TITLE: usize = 200;
+
+/// One thing a server offers to do at a place: a quick fix or a refactoring that is a set of text
+/// edits. Actions that only run a server-side command are left out: nothing here can run them,
+/// and offering them would be a button that does nothing.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CodeAction {
+    pub title: String,
+    /// `quickfix`, `refactor.extract`, `source.organizeImports`... when the server says.
+    pub kind: Option<String>,
+    /// The server's pick for the diagnostic at hand.
+    pub preferred: bool,
+    pub edits: Vec<FileEdits>,
+}
+
+/// The answer to `textDocument/codeAction`: `(Command | CodeAction)[]`. Disabled actions, commands
+/// and actions with no edit are skipped; preferred ones come first.
+pub fn parse_code_actions(value: &Value) -> Vec<CodeAction> {
+    let mut out: Vec<CodeAction> = value
+        .as_array()
+        .map(|a| {
+            a.iter()
+                .filter_map(|v| {
+                    if v.get("disabled").is_some() {
+                        return None;
+                    }
+                    let title: String = v.get("title")?.as_str()?.chars().take(MAX_TITLE).collect();
+                    let edits = v.get("edit").map(parse_workspace_edit)?;
+                    if title.trim().is_empty() || edits.is_empty() {
+                        return None;
+                    }
+                    Some(CodeAction {
+                        title,
+                        kind: v.get("kind").and_then(Value::as_str).map(str::to_owned),
+                        preferred: v.get("isPreferred").and_then(Value::as_bool) == Some(true),
+                        edits,
+                    })
+                })
+                .take(MAX_ACTIONS)
+                .collect()
+        })
+        .unwrap_or_default();
+    out.sort_by_key(|a| !a.preferred);
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -368,5 +416,36 @@ mod tests {
         assert_eq!(got.len(), 1);
         assert_eq!(got[0].edits.len(), 2);
         assert!(parse_workspace_edit(&json!(3)).is_empty());
+    }
+    #[test]
+    fn code_actions_keep_edits_and_drop_commands_and_disabled() {
+        let edit = json!({"changes": {"file:///a.rs": [{"range": range(1), "newText": "x"}]}});
+        let v = json!([
+            {"title": "Add import", "kind": "quickfix", "edit": edit.clone()},
+            {"title": "Use this", "isPreferred": true, "edit": edit.clone()},
+            {"title": "Run a command", "command": {"title": "x", "command": "do"}},
+            {"title": "Off", "disabled": {"reason": "no"}, "edit": edit.clone()},
+            {"title": "Empty", "edit": {"changes": {}}},
+            {"title": "  ", "edit": edit.clone()},
+            {"command": "bare", "title": "Command", "arguments": []},
+            "junk", 5
+        ]);
+        let got = parse_code_actions(&v);
+        let titles: Vec<_> = got.iter().map(|a| a.title.as_str()).collect();
+        assert_eq!(titles, ["Use this", "Add import"], "preferred first");
+        assert_eq!(got[1].kind.as_deref(), Some("quickfix"));
+        assert!(got[0].preferred && !got[1].preferred);
+        assert_eq!(got[0].edits[0].uri, "file:///a.rs");
+        assert!(parse_code_actions(&Value::Null).is_empty());
+        assert!(parse_code_actions(&json!({"title": "x"})).is_empty());
+    }
+
+    #[test]
+    fn a_flood_of_code_actions_is_capped() {
+        let edit = json!({"changes": {"file:///a.rs": [{"range": range(1), "newText": "x"}]}});
+        let many: Vec<Value> = (0..500)
+            .map(|n| json!({"title": format!("a{n}"), "edit": edit.clone()}))
+            .collect();
+        assert_eq!(parse_code_actions(&Value::Array(many)).len(), MAX_ACTIONS);
     }
 }

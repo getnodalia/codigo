@@ -7,8 +7,8 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
 use codigo_engine::{
-    char_in_line, edits_for, Answer, CompletionItem, DocId, FileChange, Place, Query, QueryError,
-    QueryKind,
+    char_in_line, edits_for, Answer, CodeAction, CompletionItem, DocId, FileChange, Place, Query,
+    QueryError, QueryKind,
 };
 use codigo_text::{Edit, Indent};
 use egui::{
@@ -75,7 +75,14 @@ pub fn ask(app: &mut App, kind: QueryKind, quiet: bool) {
         anchor -= 1;
     }
     let (doc, revision) = (tab.doc.id(), buffer.revision());
-    let result = app.lsp.query(&tab.doc, head, kind);
+    let result = if kind == QueryKind::CodeAction {
+        // A selection asks about all of it; a caret, about its own place.
+        let selection = buffer.primary();
+        app.lsp
+            .code_actions(&tab.doc, selection.start(), selection.end())
+    } else {
+        app.lsp.query(&tab.doc, head, kind)
+    };
     match result {
         Ok(query) => {
             app.query = Some(InFlight {
@@ -133,6 +140,19 @@ pub fn poll(app: &mut App) {
             }
             let word = word_at(app, flight.anchor);
             app.overlay = Overlay::References(references_view(app, word, places));
+        }
+        Ok(Answer::Actions(actions)) => {
+            if !fresh {
+                app.toast(tr(
+                    "The text changed while the server was working. Try again.",
+                ));
+                return;
+            }
+            if actions.is_empty() {
+                app.toast(tr("No quick fixes here."));
+                return;
+            }
+            app.overlay = Overlay::Actions(ActionsView { actions });
         }
         Ok(Answer::Edits(changes)) => {
             if !fresh {
@@ -517,6 +537,77 @@ pub fn references_overlay(
         return (Overlay::None, true);
     }
     (Overlay::References(view), false)
+}
+
+/// The quick fixes and refactorings a server offered, in the order it gave them.
+pub struct ActionsView {
+    actions: Vec<CodeAction>,
+}
+
+pub fn actions_overlay(
+    ctx: &egui::Context,
+    app: &mut App,
+    look: &Look,
+    view: ActionsView,
+) -> Shown {
+    let p = look.palette;
+    let mut closed = false;
+    let mut pick: Option<usize> = None;
+    let dismissed = modal(ctx, look, "actions", 560.0, true, |ui| {
+        closed = heading(ui, look, tr("Quick fix"), "actions");
+        ScrollArea::vertical().max_height(360.0).show(ui, |ui| {
+            for (n, action) in view.actions.iter().enumerate() {
+                let response = ui
+                    .vertical(|ui| {
+                        ui.set_min_width(ui.available_width());
+                        let title = if action.preferred {
+                            RichText::new(&action.title).strong()
+                        } else {
+                            RichText::new(&action.title)
+                        };
+                        ui.label(
+                            title
+                                .font(FontId::proportional(14.0))
+                                .color(color(p.text_primary)),
+                        );
+                        if let Some(kind) = &action.kind {
+                            ui.label(
+                                RichText::new(kind)
+                                    .font(FontId::proportional(11.0))
+                                    .color(color(p.text_secondary)),
+                            );
+                        }
+                    })
+                    .response
+                    .interact(egui::Sense::click());
+                if response.hovered() {
+                    ui.painter().rect_filled(
+                        response.rect.expand(2.0),
+                        CornerRadius::same(6),
+                        color(p.accent_default).gamma_multiply(0.12),
+                    );
+                }
+                if response.clicked() {
+                    pick = Some(n);
+                }
+                ui.add_space(4.0);
+            }
+        });
+        // Enter takes the first, the one the server prefers when it says so.
+        if ui.input(|i| i.key_pressed(Key::Enter)) {
+            pick = Some(view.actions.iter().position(|a| a.preferred).unwrap_or(0));
+        }
+    });
+    if closed || dismissed {
+        return (Overlay::None, true);
+    }
+    if let Some(action) = pick.and_then(|n| view.actions.get(n)) {
+        let changes = action.changes.clone();
+        apply_changes(app, changes, false);
+        app.focus_editor = true;
+        return (Overlay::None, true);
+    }
+    (Overlay::Actions(view), false)
 }
 
 /// The items still matching what has been typed since the word began.

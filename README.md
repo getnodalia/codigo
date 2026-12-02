@@ -60,8 +60,8 @@ line icons in Código's green, and the suite's own window controls on Linux.
 - **Syntax highlighting for 15 languages** through tree-sitter, from Rust, Python and TypeScript to
   Go, C++, HTML and YAML. Other files open as plain text.
 - **Language servers.** With one installed, Código underlines errors as you type, lists them in the
-  Problems panel and offers hover, completion, go to definition, find references, rename symbol and
-  format document. It never installs a server for you.
+  Problems panel and offers hover, completion, go to definition, find references, rename symbol,
+  format document and quick fixes. It never installs a server for you.
 - **A terminal and a run console.** `F5` runs the project, chosen from what the folder contains
   (Cargo, npm, Go, Python, Gradle, CMake, Make and more), and a `path:line:column` in the output is
   a link.
