@@ -31,9 +31,7 @@ pub struct InFlight {
     query: Query,
     doc: DocId,
     revision: u64,
-    /// The exact caret position sent with the request.
-    position: usize,
-    /// For completion: where the word being completed starts.
+    /// The word start for completion or the exact request position for signature help.
     anchor: usize,
     /// A request the person did not ask for (typing) reports nothing when it fails.
     quiet: bool,
@@ -79,7 +77,10 @@ pub fn ask(app: &mut App, kind: QueryKind, quiet: bool) {
     }
     let head = buffer.primary().head;
     let mut anchor = head;
-    while anchor > 0 && buffer.slice(anchor - 1..anchor).chars().all(is_word) {
+    while kind != QueryKind::Signature
+        && anchor > 0
+        && buffer.slice(anchor - 1..anchor).chars().all(is_word)
+    {
         anchor -= 1;
     }
     let (doc, revision) = (tab.doc.id(), buffer.revision());
@@ -97,7 +98,6 @@ pub fn ask(app: &mut App, kind: QueryKind, quiet: bool) {
                 query,
                 doc,
                 revision,
-                position: head,
                 anchor,
                 quiet,
             });
@@ -196,12 +196,12 @@ pub fn poll(app: &mut App) {
             let Some(tab) = app
                 .tabs
                 .get(app.active)
-                .filter(|tab| fresh && tab.doc.buffer().primary().head == flight.position)
+                .filter(|tab| fresh && tab.doc.buffer().primary().head == flight.anchor)
             else {
                 return;
             };
             if let Some(help) = help {
-                let line = tab.doc.buffer().line_col(flight.position).0;
+                let line = tab.doc.buffer().line_col(flight.anchor).0;
                 app.popup = Popup::Signature {
                     help,
                     doc: flight.doc,
