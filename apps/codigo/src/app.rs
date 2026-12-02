@@ -1310,6 +1310,7 @@ impl App {
             FormatDocument => crate::lsp_ui::format_document(self),
             QuickFix => crate::lsp_ui::ask(self, codigo_engine::QueryKind::CodeAction, false),
             ShowHover => crate::lsp_ui::ask(self, codigo_engine::QueryKind::Hover, false),
+            ShowSignature => crate::lsp_ui::ask(self, codigo_engine::QueryKind::Signature, false),
             TriggerCompletion => {
                 crate::lsp_ui::ask(self, codigo_engine::QueryKind::Completion, false)
             }

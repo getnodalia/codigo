@@ -127,6 +127,7 @@ pub fn tree() -> Vec<(&'static str, Vec<Entry>)> {
                 some(GoToDefinition),
                 some(FindReferences),
                 some(ShowHover),
+                some(ShowSignature),
                 None,
                 some(NextTab),
                 some(PreviousTab),
