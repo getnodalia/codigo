@@ -80,6 +80,114 @@ pub fn parse_hover(value: &Value) -> Option<String> {
     Some(joined.chars().take(MAX_HOVER_CHARS).collect())
 }
 
+/// The longest signature label or documentation kept.
+const MAX_SIGNATURE_CHARS: usize = 2_000;
+/// More parameters than this is not a signature, it is a hostile reply.
+const MAX_PARAMETERS: usize = 200;
+
+/// A function's signature as a server describes it for the call being typed.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SignatureHelp {
+    pub label: String,
+    /// The char range in `label` of each parameter the server located.
+    pub parameters: Vec<Option<(usize, usize)>>,
+    /// The parameter the caret is on.
+    pub active: Option<usize>,
+    pub documentation: Option<String>,
+}
+
+impl SignatureHelp {
+    /// The char range of the active parameter in the label.
+    pub fn active_range(&self) -> Option<(usize, usize)> {
+        self.parameters.get(self.active?).copied().flatten()
+    }
+}
+
+/// Read a `textDocument/signatureHelp` reply: the signature the server says is active, with the
+/// parameter under the caret. `None` when there is no signature.
+pub fn parse_signature_help(value: &Value) -> Option<SignatureHelp> {
+    let signatures = value.get("signatures")?.as_array()?;
+    let index = value
+        .get("activeSignature")
+        .and_then(Value::as_u64)
+        .and_then(|n| usize::try_from(n).ok())
+        .unwrap_or(0);
+    let signature = signatures.get(index).or_else(|| signatures.first())?;
+    let label: Vec<char> = signature
+        .get("label")?
+        .as_str()?
+        .chars()
+        .take(MAX_SIGNATURE_CHARS)
+        .collect();
+    if label.is_empty() {
+        return None;
+    }
+    // Protocol offsets are UTF-16. Clamp them to the visible prefix.
+    let utf16_to_char_index = |units: u64| -> usize {
+        let mut seen = 0u64;
+        for (i, c) in label.iter().enumerate() {
+            if seen >= units {
+                return i;
+            }
+            seen += c.len_utf16() as u64;
+        }
+        label.len()
+    };
+    let parameters: Vec<Option<(usize, usize)>> = signature
+        .get("parameters")
+        .and_then(Value::as_array)
+        .map(|list| {
+            list.iter()
+                .take(MAX_PARAMETERS)
+                .map(|p| match p.get("label")? {
+                    Value::String(text) => {
+                        let needle: Vec<char> =
+                            text.chars().take(MAX_SIGNATURE_CHARS + 1).collect();
+                        if needle.is_empty() {
+                            return None;
+                        }
+                        label
+                            .windows(needle.len())
+                            .position(|w| w == needle.as_slice())
+                            .map(|at| (at, at + needle.len()))
+                    }
+                    Value::Array(pair) => {
+                        let a = utf16_to_char_index(pair.first()?.as_u64()?);
+                        let b = utf16_to_char_index(pair.get(1)?.as_u64()?);
+                        (a < b).then_some((a, b))
+                    }
+                    _ => None,
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let active = signature
+        .get("activeParameter")
+        .or_else(|| value.get("activeParameter"))
+        .and_then(Value::as_u64)
+        .and_then(|n| usize::try_from(n).ok())
+        .filter(|n| *n < parameters.len());
+    let documentation = signature.get("documentation").and_then(|d| match d {
+        Value::String(s) => Some(s.as_str()),
+        Value::Object(o) => o.get("value").and_then(Value::as_str),
+        _ => None,
+    });
+    let documentation = documentation
+        .map(|d| {
+            d.trim()
+                .chars()
+                .take(MAX_SIGNATURE_CHARS)
+                .collect::<String>()
+        })
+        .filter(|d| !d.is_empty());
+    Some(SignatureHelp {
+        label: label.into_iter().collect(),
+        parameters,
+        active,
+        documentation,
+    })
+}
+
 /// One replacement a server asks for: the range, and the text that takes its place.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct TextEdit {
@@ -447,5 +555,59 @@ mod tests {
             .map(|n| json!({"title": format!("a{n}"), "edit": edit.clone()}))
             .collect();
         assert_eq!(parse_code_actions(&Value::Array(many)).len(), MAX_ACTIONS);
+    }
+
+    #[test]
+    fn signature_help_locates_the_active_parameter_in_both_label_forms() {
+        let by_text = json!({"signatures":[{"label":"add(a: i32, b: i32)",
+            "parameters":[{"label":"a: i32"},{"label":"b: i32"}],"activeParameter":1}]});
+        let h = parse_signature_help(&by_text).expect("signature");
+        assert_eq!(h.label, "add(a: i32, b: i32)");
+        assert_eq!(h.active_range(), Some((12, 18)));
+        let by_offsets = json!({"activeSignature":1,"signatures":[
+            {"label":"ignored()"},
+            {"label":"f(é, y)","parameters":[{"label":[2,3]},{"label":[5,6]}],"activeParameter":0,
+             "documentation":{"kind":"markdown","value":" Adds. "}}]});
+        let h = parse_signature_help(&by_offsets).expect("signature");
+        assert_eq!(h.label, "f(é, y)");
+        assert_eq!(h.active_range(), Some((2, 3)));
+        assert_eq!(h.documentation.as_deref(), Some("Adds."));
+    }
+
+    #[test]
+    fn signature_help_locates_parameters_within_the_visible_label() {
+        let reply = json!({
+            "signatures": [{
+                "label": format!("{}extra", "x".repeat(MAX_SIGNATURE_CHARS)),
+                "parameters": [
+                    {"label": "extra"},
+                    {"label": [MAX_SIGNATURE_CHARS - 1, MAX_SIGNATURE_CHARS + 5]}
+                ],
+                "activeParameter": 1
+            }]
+        });
+        let help = parse_signature_help(&reply).expect("signature");
+        assert_eq!(help.label.len(), MAX_SIGNATURE_CHARS);
+        assert_eq!(help.parameters[0], None);
+        assert_eq!(
+            help.active_range(),
+            Some((MAX_SIGNATURE_CHARS - 1, MAX_SIGNATURE_CHARS))
+        );
+    }
+
+    #[test]
+    fn signature_help_survives_hostile_replies() {
+        assert!(parse_signature_help(&json!(null)).is_none());
+        assert!(parse_signature_help(&json!({"signatures":[]})).is_none());
+        assert!(parse_signature_help(&json!({"signatures":[{"label":""}]})).is_none());
+        let wild = json!({"activeSignature":99,"signatures":[{"label":"f(x)",
+            "parameters":[{"label":[9,2]},{"label":[0,9999]},{"label":""},{"label":7}],
+            "activeParameter":4000000000u64}]});
+        let h = parse_signature_help(&wild).expect("falls back to the first signature");
+        assert_eq!(h.active, None);
+        assert_eq!(h.parameters[0], None);
+        assert_eq!(h.parameters[1], Some((0, 4)));
+        assert_eq!(h.parameters[2], None);
+        assert_eq!(h.parameters[3], None);
     }
 }

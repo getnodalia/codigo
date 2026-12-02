@@ -227,7 +227,7 @@ impl Client {
         )
     }
 
-    /// `textDocument/definition`, `hover` or `completion` at a position.
+    /// `textDocument/definition`, `hover`, `completion` or `signatureHelp` at a position.
     pub fn at_position(&self, method: &str, uri: &str, position: Position) -> Pending {
         self.request(
             method,
@@ -312,6 +312,10 @@ fn client_capabilities() -> Value {
             "synchronization": {"didSave": true, "dynamicRegistration": false},
             "publishDiagnostics": {"relatedInformation": false},
             "hover": {"contentFormat": ["markdown", "plaintext"]},
+            "signatureHelp": {"signatureInformation": {
+                "documentationFormat": ["markdown", "plaintext"],
+                "parameterInformation": {"labelOffsetSupport": true},
+                "activeParameterSupport": true}},
             "completion": {"completionItem": {"snippetSupport": false, "documentationFormat": ["markdown", "plaintext"]}},
             "definition": {"linkSupport": false},
             "references": {},

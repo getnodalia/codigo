@@ -421,6 +421,7 @@ commands! {
     GoToLine => ("go.line", "Go to line…", Go, ctrl(Key::G)),
     GoToDefinition => ("go.definition", "Go to definition", Go, plain(Key::F12)),
     FindReferences => ("go.references", "Find all references", Go, shift(Key::F12)),
+    ShowSignature => ("go.signature", "Show parameter hints", Go, ctrl_shift(Key::Comma)),
     ShowHover => ("go.hover", "Show information about the symbol", Go, ctrl_shift(Key::Space)),
     NextTab => ("go.nextTab", "Next tab", Go, Some(Shortcut::new(true, false, false, Key::PageDown))),
     PreviousTab => ("go.previousTab", "Previous tab", Go, Some(Shortcut::new(true, false, false, Key::PageUp))),

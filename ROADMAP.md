@@ -16,8 +16,8 @@ restore, language server diagnostics, hover, completion, go to definition, refer
    `codigo-lsp` crate (protocol client, off-thread transport, server registry) and the engine's
    `Hub` run: diagnostics show as underlines, tooltips and status bar counts, and hover, completion,
    go to definition, references, rename, formatting and quick fixes (`Ctrl+.`: the server's fixes
-   and refactorings for the caret or selection, applied as reviewable edits) work. Still to do:
-   signature help, semantic tokens and inlay hints.
+   and refactorings for the caret or selection, applied as reviewable edits) work. parameter hints while typing a call (`(` and `,`, or `Ctrl+Shift+,`) show the active
+   parameter. Still to do: semantic tokens and inlay hints.
 2. **Run console and integrated terminal.** The pty-backed terminal panel (`codigo-term`) with
    tabs, and a run console for run, build, test and check with clickable errors, exist. Still to
    do: tasks defined per project, problem matchers for more output formats, split terminals,

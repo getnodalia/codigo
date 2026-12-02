@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 
 use codigo_engine::{
     char_in_line, edits_for, Answer, CodeAction, CompletionItem, DocId, FileChange, Place, Query,
-    QueryError, QueryKind,
+    QueryError, QueryKind, SignatureHelp,
 };
 use codigo_text::{Edit, Indent};
 use egui::{
@@ -31,7 +31,7 @@ pub struct InFlight {
     query: Query,
     doc: DocId,
     revision: u64,
-    /// For completion: where the word being completed starts.
+    /// The word start for completion or the exact request position for signature help.
     anchor: usize,
     /// A request the person did not ask for (typing) reports nothing when it fails.
     quiet: bool,
@@ -54,6 +54,12 @@ pub enum Popup {
         state: (u64, usize),
     },
     Completion(Completion),
+    /// The parameters of the call being typed, kept while the caret stays on the line it began.
+    Signature {
+        help: SignatureHelp,
+        doc: DocId,
+        line: usize,
+    },
 }
 
 fn is_word(c: char) -> bool {
@@ -71,7 +77,10 @@ pub fn ask(app: &mut App, kind: QueryKind, quiet: bool) {
     }
     let head = buffer.primary().head;
     let mut anchor = head;
-    while anchor > 0 && buffer.slice(anchor - 1..anchor).chars().all(is_word) {
+    while kind != QueryKind::Signature
+        && anchor > 0
+        && buffer.slice(anchor - 1..anchor).chars().all(is_word)
+    {
         anchor -= 1;
     }
     let (doc, revision) = (tab.doc.id(), buffer.revision());
@@ -183,6 +192,30 @@ pub fn poll(app: &mut App) {
                 }
             }
         },
+        Ok(Answer::Signature(help)) => {
+            let Some(tab) = app
+                .tabs
+                .get(app.active)
+                .filter(|tab| fresh && tab.doc.buffer().primary().head == flight.anchor)
+            else {
+                return;
+            };
+            if let Some(help) = help {
+                let line = tab.doc.buffer().line_col(flight.anchor).0;
+                app.popup = Popup::Signature {
+                    help,
+                    doc: flight.doc,
+                    line,
+                };
+            } else {
+                if matches!(app.popup, Popup::Signature { .. }) {
+                    app.popup = Popup::None;
+                }
+                if !flight.quiet {
+                    app.toast(tr("No parameter hints here."));
+                }
+            }
+        }
         Ok(Answer::Completion(items)) if fresh && !items.is_empty() => {
             app.popup = Popup::Completion(Completion {
                 items,
@@ -659,6 +692,16 @@ pub fn update(app: &mut App, typed: bool) {
                 app.popup = Popup::None;
             }
         }
+        Popup::Signature { doc, line, .. } => {
+            let now = app
+                .tabs
+                .get(app.active)
+                .filter(|t| t.doc.id() == *doc)
+                .map(|t| t.doc.buffer().line_col(t.doc.buffer().primary().head).0);
+            if now != Some(*line) {
+                app.popup = Popup::None;
+            }
+        }
         Popup::Completion(_) => {
             let keep = match &app.popup {
                 Popup::Completion(c) => prefix_of(app, c)
@@ -688,6 +731,15 @@ pub fn update(app: &mut App, typed: bool) {
         return;
     }
     let before = b.slice(head - 1..head);
+    // A call being typed: show its parameters on `(` and `,`, and put them away on `)`.
+    if before == "(" || before == "," {
+        ask(app, QueryKind::Signature, true);
+        return;
+    }
+    if before == ")" && matches!(app.popup, Popup::Signature { .. }) {
+        app.popup = Popup::None;
+        return;
+    }
     let word_len = {
         let mut n = 0;
         while n < head && b.slice(head - 1 - n..head - n).chars().all(is_word) && n < 3 {
@@ -703,7 +755,7 @@ pub fn update(app: &mut App, typed: bool) {
 /// Keys that belong to an open completion list. Call before the editor sees the keyboard.
 pub fn keys(app: &mut App, ctx: &egui::Context) {
     let Popup::Completion(c) = &app.popup else {
-        if matches!(app.popup, Popup::Hover { .. })
+        if matches!(app.popup, Popup::Hover { .. } | Popup::Signature { .. })
             && ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape))
         {
             app.popup = Popup::None;
@@ -809,6 +861,65 @@ pub fn show(ctx: &egui::Context, app: &mut App, look: &Look) {
                                         .color(color(p.text_primary)),
                                 );
                             });
+                    });
+                });
+        }
+        Popup::Signature { help, .. } => {
+            let chars: Vec<char> = help.label.chars().collect();
+            let (from, to) = help
+                .active_range()
+                .map(|(a, b)| (a.min(chars.len()), b.min(chars.len())))
+                .unwrap_or((0, 0));
+            let part = |a: usize, b: usize| chars[a..b].iter().collect::<String>();
+            let font = FontId::monospace(12.5);
+            let mut job = egui::text::LayoutJob::default();
+            for (text, active) in [
+                (part(0, from), false),
+                (part(from, to), true),
+                (part(to, chars.len()), false),
+            ] {
+                if text.is_empty() {
+                    continue;
+                }
+                job.append(
+                    &text,
+                    0.0,
+                    egui::TextFormat {
+                        font_id: font.clone(),
+                        color: if active {
+                            color(p.accent_default)
+                        } else {
+                            color(p.text_primary)
+                        },
+                        underline: if active {
+                            Stroke::new(1.5, color(p.accent_default))
+                        } else {
+                            Stroke::NONE
+                        },
+                        ..Default::default()
+                    },
+                );
+            }
+            let documentation: Option<String> = help
+                .documentation
+                .as_ref()
+                .map(|d| d.lines().take(3).collect::<Vec<_>>().join("\n"));
+            egui::Area::new(egui::Id::unique("codigo-signature"))
+                .order(Order::Foreground)
+                .fixed_pos(pos2(caret.left(), (caret.top() - 8.0).max(0.0)))
+                .pivot(Align2::LEFT_BOTTOM)
+                .show(ctx, |ui| {
+                    frame.show(ui, |ui| {
+                        ui.set_max_width(640.0);
+                        ui.label(job);
+                        if let Some(text) = documentation {
+                            ui.add_space(4.0);
+                            ui.label(
+                                RichText::new(text)
+                                    .font(FontId::proportional(12.0))
+                                    .color(color(p.text_secondary)),
+                            );
+                        }
                     });
                 });
         }
