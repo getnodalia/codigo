@@ -899,6 +899,7 @@ fn workspace(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
         opening_page(ui, app, look);
         return;
     }
+    breadcrumbs(ui, app, look);
     let conflict = app.active_doc().is_some_and(|d| d.conflict);
     if conflict {
         banner(
@@ -1087,6 +1088,80 @@ fn banner(ui: &mut Ui, look: &Look, text: &str, add: impl FnOnce(&mut Ui)) {
                 trailing(ui, add);
             });
         });
+}
+
+/// Height of the path bar under the tabs.
+const CRUMB_H: f32 = 24.0;
+
+/// The folders of `relative` as path-bar parts: only the last few when it is deep, led by `…`.
+fn crumb_parts(relative: &std::path::Path) -> Vec<String> {
+    let mut parts: Vec<String> = relative
+        .components()
+        .filter_map(|c| match c {
+            std::path::Component::Normal(n) => Some(n.to_string_lossy().into_owned()),
+            _ => None,
+        })
+        .collect();
+    const KEEP: usize = 6;
+    let cut = parts.len().saturating_sub(KEEP);
+    if cut > 0 {
+        parts.drain(..cut);
+        parts.insert(0, "…".to_owned());
+    }
+    parts
+}
+
+/// The path of the file in view, folder by folder from the project's root, so you always know
+/// where you are. The last part is the file itself and reads stronger.
+fn breadcrumbs(ui: &mut Ui, app: &App, look: &Look) {
+    let Some(tab) = app.tabs.get(app.active) else {
+        return;
+    };
+    let Some(path) = tab.doc.path() else {
+        return;
+    };
+    let p = &look.palette;
+    let relative = app
+        .project
+        .as_ref()
+        .and_then(|project| path.strip_prefix(&project.root).ok())
+        .unwrap_or(path);
+    let parts = crumb_parts(relative);
+    let (strip, _) = ui.allocate_exact_size(vec2(ui.available_width(), CRUMB_H), Sense::hover());
+    let painter = ui.painter_at(strip);
+    painter.rect_filled(strip, 0.0, color(p.surface_window));
+    let font = egui::FontId::proportional(12.0);
+    let mut x = strip.left() + 14.0;
+    let last = parts.len().saturating_sub(1);
+    for (i, part) in parts.iter().enumerate() {
+        let tone = if i == last {
+            color(p.text_primary)
+        } else {
+            color(p.text_tertiary)
+        };
+        let galley = painter.layout_no_wrap(part.clone(), font.clone(), tone);
+        if x + galley.size().x > strip.right() - 8.0 {
+            break;
+        }
+        let width = galley.size().x;
+        painter.galley(
+            pos2(x, strip.center().y - galley.size().y / 2.0),
+            galley,
+            tone,
+        );
+        x += width;
+        if i != last {
+            if let Some(icon) = nodalia_theme::icons::get("chevron-right") {
+                nodalia_theme::icons::paint(
+                    &painter,
+                    Rect::from_center_size(pos2(x + 9.0, strip.center().y), vec2(10.0, 10.0)),
+                    icon,
+                    nodalia_theme::icons::Style::bold(color(p.text_tertiary)),
+                );
+            }
+            x += 18.0;
+        }
+    }
 }
 
 fn tab_strip(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
@@ -1643,5 +1718,33 @@ fn toasts(ui: &mut Ui, app: &App, look: &Look) {
         );
         painter.galley(rect.min + vec2(14.0, 9.0), galley, color(p.text_primary));
         y = rect.top() - 8.0;
+    }
+}
+
+#[cfg(test)]
+mod crumb_tests {
+    use super::crumb_parts;
+    use std::path::Path;
+
+    #[test]
+    fn a_shallow_path_is_shown_whole() {
+        assert_eq!(
+            crumb_parts(Path::new("src/ui/mod.rs")),
+            ["src", "ui", "mod.rs"]
+        );
+    }
+
+    #[test]
+    fn a_deep_path_keeps_the_last_folders_behind_an_ellipsis() {
+        let parts = crumb_parts(Path::new("a/b/c/d/e/f/g/h.rs"));
+        assert_eq!(parts.first().map(String::as_str), Some("…"));
+        assert_eq!(parts.last().map(String::as_str), Some("h.rs"));
+        assert_eq!(parts.len(), 7);
+    }
+
+    #[test]
+    fn roots_and_dots_are_not_parts() {
+        assert_eq!(crumb_parts(Path::new("/./x/y.rs")), ["x", "y.rs"]);
+        assert!(crumb_parts(Path::new("")).is_empty());
     }
 }
