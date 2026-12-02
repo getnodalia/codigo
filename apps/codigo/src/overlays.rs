@@ -58,12 +58,30 @@ pub enum Overlay {
     Rename(crate::lsp_ui::RenameSetup),
     References(crate::lsp_ui::RefsView),
     Actions(crate::lsp_ui::ActionsView),
+    Symbols(SymbolsView),
     Conflicts(crate::conflict_ui::ConflictView),
     /// A path to type, when no file chooser can open.
     Path(crate::dialogs::PathPrompt),
 }
 
+/// The outline of the open file, to jump to one of its parts.
+pub struct SymbolsView {
+    picker: Picker,
+    path: std::path::PathBuf,
+    symbols: Vec<codigo_engine::Symbol>,
+}
+
 impl Overlay {
+    pub fn symbols(path: std::path::PathBuf, symbols: Vec<codigo_engine::Symbol>) -> Overlay {
+        Overlay::Symbols(SymbolsView {
+            picker: Picker {
+                first: true,
+                ..Picker::default()
+            },
+            path,
+            symbols,
+        })
+    }
     pub fn palette() -> Overlay {
         Overlay::Palette(Picker {
             first: true,
@@ -288,6 +306,7 @@ pub fn show(ctx: &egui::Context, app: &mut App, look: &Look) {
         Overlay::Rename(s) => crate::lsp_ui::rename_overlay(ctx, app, look, s),
         Overlay::References(v) => crate::lsp_ui::references_overlay(ctx, app, look, v),
         Overlay::Actions(v) => crate::lsp_ui::actions_overlay(ctx, app, look, v),
+        Overlay::Symbols(v) => symbols_overlay(ctx, app, look, v),
         Overlay::Conflicts(v) => crate::conflict_ui::overlay(ctx, app, look, v),
         Overlay::Path(p) => crate::dialogs::overlay(ctx, app, look, p),
     };
@@ -410,6 +429,95 @@ fn quick_open(ctx: &egui::Context, app: &mut App, look: &Look, mut picker: Picke
         }
     }
     (Overlay::QuickOpen(picker), false)
+}
+
+/// What a language server's symbol kind number is called, in the person's language.
+fn symbol_kind(kind: u32) -> &'static str {
+    match kind {
+        2 => tr("module"),
+        3 => tr("namespace"),
+        5 => tr("class"),
+        6 => tr("method"),
+        7 => tr("property"),
+        8 => tr("field"),
+        9 => tr("constructor"),
+        10 => tr("enum"),
+        11 => tr("interface"),
+        12 => tr("function"),
+        13 => tr("variable"),
+        14 => tr("constant"),
+        22 => tr("enum member"),
+        23 => tr("struct"),
+        24 => tr("event"),
+        26 => tr("type parameter"),
+        _ => "",
+    }
+}
+
+fn symbols_overlay(
+    ctx: &egui::Context,
+    app: &mut App,
+    look: &Look,
+    mut view: SymbolsView,
+) -> Shown {
+    let picker = &mut view.picker;
+    let stamp = picker.query.clone();
+    if picker.ranked_for.as_deref() != Some(stamp.as_str()) {
+        picker.ranked = rank(&picker.query, &view.symbols, |s| s.name.as_str(), 300);
+        picker.ranked_for = Some(stamp);
+    }
+    let items: Vec<Item> = picker
+        .ranked
+        .iter()
+        .filter_map(|r| {
+            let symbol = view.symbols.get(r.index)?;
+            // Nested symbols are indented while nothing is typed; a search shows a flat list.
+            let indent = if picker.query.is_empty() {
+                "  ".repeat(symbol.depth.min(6))
+            } else {
+                String::new()
+            };
+            let shift = indent.chars().count();
+            let mut hint = symbol_kind(symbol.kind).to_owned();
+            if let Some(detail) = &symbol.detail {
+                let detail: String = detail.chars().take(40).collect();
+                if hint.is_empty() {
+                    hint = detail;
+                } else {
+                    hint = format!("{hint} · {detail}");
+                }
+            }
+            Some(Item {
+                label: format!("{indent}{}", symbol.name),
+                hint,
+                positions: r.positions.iter().map(|p| p + shift).collect(),
+            })
+        })
+        .collect();
+    let mut chosen = None;
+    let closed = modal(ctx, look, "symbols", 620.0, true, |ui| {
+        chosen = picker_ui(
+            ui,
+            look,
+            picker,
+            tr("Go to symbol in file…"),
+            &items,
+            tr("No symbol matches."),
+        );
+    });
+    if closed {
+        return (Overlay::None, true);
+    }
+    let target = chosen
+        .and_then(|i| picker.ranked.get(i))
+        .and_then(|r| view.symbols.get(r.index))
+        .map(|s| (s.line, s.character));
+    if let Some((line, character)) = target {
+        crate::lsp_ui::jump(app, &view.path, line as usize, character);
+        app.focus_editor = true;
+        return (Overlay::None, true);
+    }
+    (Overlay::Symbols(view), false)
 }
 
 fn go_to_line(ctx: &egui::Context, app: &mut App, look: &Look, mut text: String) -> Shown {

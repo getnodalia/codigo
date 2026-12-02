@@ -430,6 +430,86 @@ pub fn parse_code_actions(value: &Value) -> Vec<CodeAction> {
     out
 }
 
+/// The most symbols read from one reply, and the deepest nesting kept.
+const MAX_SYMBOLS: usize = 5_000;
+const MAX_SYMBOL_DEPTH: usize = 32;
+
+/// One entry of a file's outline: a function, a type, a field…, in the order the file has them.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Symbol {
+    pub name: String,
+    /// What the server says about it (a signature, a type), when it says anything.
+    pub detail: Option<String>,
+    /// The protocol's `SymbolKind` number (12 is a function, 5 a class…).
+    pub kind: u32,
+    /// How many symbols contain this one.
+    pub depth: usize,
+    /// Where the name is: a line and a UTF-16 column.
+    pub line: u32,
+    pub character: u32,
+}
+
+/// Read a `textDocument/documentSymbol` reply: `DocumentSymbol[]` (a tree) or
+/// `SymbolInformation[]` (a flat list that may name a container). Either way the result is a
+/// flat list in file order with each symbol's depth.
+pub fn parse_document_symbols(value: &Value) -> Vec<Symbol> {
+    let mut out = Vec::new();
+    if let Some(list) = value.as_array() {
+        for item in list {
+            read_symbol(item, 0, &mut out);
+            if out.len() >= MAX_SYMBOLS {
+                break;
+            }
+        }
+    }
+    out
+}
+
+fn read_symbol(item: &Value, depth: usize, out: &mut Vec<Symbol>) {
+    if out.len() >= MAX_SYMBOLS {
+        return;
+    }
+    let Some(name) = item
+        .get("name")
+        .and_then(Value::as_str)
+        .filter(|n| !n.is_empty())
+    else {
+        return;
+    };
+    // A DocumentSymbol has `selectionRange` (the name) and `range` (the whole body); a
+    // SymbolInformation has `location.range`.
+    let range = item
+        .get("selectionRange")
+        .or_else(|| item.get("range"))
+        .or_else(|| item.get("location").and_then(|l| l.get("range")))
+        .and_then(parse_range);
+    let Some(range) = range else { return };
+    out.push(Symbol {
+        name: name.chars().take(MAX_TEXT).collect(),
+        detail: item
+            .get("detail")
+            .or_else(|| item.get("containerName"))
+            .and_then(Value::as_str)
+            .filter(|d| !d.is_empty())
+            .map(|d| d.chars().take(MAX_TEXT).collect()),
+        kind: item
+            .get("kind")
+            .and_then(Value::as_u64)
+            .and_then(|k| u32::try_from(k).ok())
+            .unwrap_or(0),
+        depth,
+        line: range.start.line,
+        character: range.start.character,
+    });
+    if depth < MAX_SYMBOL_DEPTH {
+        if let Some(children) = item.get("children").and_then(Value::as_array) {
+            for child in children {
+                read_symbol(child, depth + 1, out);
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -609,5 +689,67 @@ mod tests {
         assert_eq!(h.parameters[1], Some((0, 4)));
         assert_eq!(h.parameters[2], None);
         assert_eq!(h.parameters[3], None);
+    }
+
+    #[test]
+    fn document_symbols_flatten_a_tree_and_a_flat_list() {
+        let tree = json!([
+            {"name": "Config", "kind": 23, "range": {"start": {"line": 0, "character": 0}, "end": {"line": 9, "character": 1}},
+             "selectionRange": {"start": {"line": 0, "character": 7}, "end": {"line": 0, "character": 13}},
+             "children": [
+               {"name": "load", "detail": "fn() -> Config", "kind": 6,
+                "range": {"start": {"line": 2, "character": 4}, "end": {"line": 4, "character": 5}},
+                "selectionRange": {"start": {"line": 2, "character": 11}, "end": {"line": 2, "character": 15}}}
+             ]},
+            {"name": "main", "kind": 12,
+             "range": {"start": {"line": 11, "character": 0}, "end": {"line": 12, "character": 1}},
+             "selectionRange": {"start": {"line": 11, "character": 3}, "end": {"line": 11, "character": 7}}}
+        ]);
+        let symbols = parse_document_symbols(&tree);
+        let names: Vec<(&str, usize, u32)> = symbols
+            .iter()
+            .map(|s| (s.name.as_str(), s.depth, s.line))
+            .collect();
+        assert_eq!(names, [("Config", 0, 0), ("load", 1, 2), ("main", 0, 11)]);
+        assert_eq!(symbols[0].character, 7);
+        assert_eq!(symbols[1].detail.as_deref(), Some("fn() -> Config"));
+
+        let flat = json!([
+            {"name": "run", "kind": 12, "containerName": "app",
+             "location": {"uri": "file:///a.rs",
+                          "range": {"start": {"line": 5, "character": 1}, "end": {"line": 6, "character": 0}}}}
+        ]);
+        let symbols = parse_document_symbols(&flat);
+        assert_eq!(symbols.len(), 1);
+        assert_eq!(symbols[0].detail.as_deref(), Some("app"));
+        assert_eq!((symbols[0].line, symbols[0].character), (5, 1));
+    }
+
+    #[test]
+    fn document_symbols_survive_hostile_replies() {
+        for junk in [
+            json!(null),
+            json!(7),
+            json!("x"),
+            json!({"a": 1}),
+            json!([null, 3, {}, {"name": ""}, {"name": "x"}]),
+        ] {
+            assert!(parse_document_symbols(&junk).is_empty());
+        }
+        // A tree nested far past the limit is cut, not followed to the bottom.
+        let mut node = json!({"name": "leaf", "range": {"start": {"line": 0, "character": 0}, "end": {"line": 0, "character": 1}}});
+        for _ in 0..500 {
+            node = json!({"name": "n", "range": {"start": {"line": 0, "character": 0}, "end": {"line": 0, "character": 1}}, "children": [node]});
+        }
+        let symbols = parse_document_symbols(&json!([node]));
+        assert!(symbols.len() <= MAX_SYMBOL_DEPTH + 1);
+        // And a huge flat list is capped.
+        let many: Vec<Value> = (0..MAX_SYMBOLS + 50)
+            .map(|i| json!({"name": format!("s{i}"), "range": {"start": {"line": 1, "character": 0}, "end": {"line": 1, "character": 1}}}))
+            .collect();
+        assert_eq!(
+            parse_document_symbols(&Value::Array(many)).len(),
+            MAX_SYMBOLS
+        );
     }
 }

@@ -61,8 +61,7 @@ line icons in Código's green, and the suite's own window controls on Linux.
   Go, C++, HTML and YAML. Other files open as plain text.
 - **Language servers.** With one installed, Código underlines errors as you type, lists them in the
   Problems panel and offers hover, completion, go to definition, find references, rename symbol,
-  format document, quick fixes and
-  parameter hints. It never installs a server for you.
+  format document, quick fixes, parameter hints and an outline of the file to jump around in. It never installs a server for you.
 - **A terminal and a run console.** `F5` runs the project, chosen from what the folder contains
   (Cargo, npm, Go, Python, Gradle, CMake, Make and more), and a `path:line:column` in the output is
   a link.

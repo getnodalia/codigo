@@ -419,6 +419,7 @@ commands! {
 
     QuickOpen => ("go.quickOpen", "Go to file…", Go, ctrl(Key::P)),
     GoToLine => ("go.line", "Go to line…", Go, ctrl(Key::G)),
+    GoToSymbol => ("go.symbol", "Go to symbol in file…", Go, ctrl(Key::R)),
     GoToDefinition => ("go.definition", "Go to definition", Go, plain(Key::F12)),
     FindReferences => ("go.references", "Find all references", Go, shift(Key::F12)),
     ShowSignature => ("go.signature", "Show parameter hints", Go, ctrl_shift(Key::Comma)),
