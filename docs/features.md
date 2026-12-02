@@ -19,7 +19,7 @@ service or tool, it says so.
   opens the place. It never installs a
   server for you, and the setting can be turned off in Preferences. Hover (`Ctrl+Shift+Space`),
   completion (`Ctrl+Space`, and as you type) and go to definition (`F12`) work too, and so do
-  find references (`Shift+F12`), rename symbol (`F2`, changing every file the server names) format document (`Alt+Shift+F`) parameter hints (shown as you type `(` or `,`, or with `Ctrl+Shift+,`, with the current parameter underlined) and quick fix (`Ctrl+.`, the fixes and refactorings the server offers for the caret or the selection, applied as edits you can review and undo).
+  find references (`Shift+F12`), rename symbol (`F2`, changing every file the server names) format document (`Alt+Shift+F`) parameter hints (shown as you type `(` or `,`, or with `Ctrl+Shift+,`, with the current parameter underlined) go to symbol in file (`Ctrl+R`, the file's outline from the server, filtered as you type) and quick fix (`Ctrl+.`, the fixes and refactorings the server offers for the caret or the selection, applied as edits you can review and undo).
 - **Snippets with places to fill in.** Type a word such as `fn` or `for` and press `Tab`: the
   snippet opens with its placeholders, `Tab` and `Shift+Tab` move between them and every copy of a
   repeated one changes together. Código ships snippets for its languages and reads your own from

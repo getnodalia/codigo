@@ -285,6 +285,14 @@ impl Client {
         )
     }
 
+    /// `textDocument/documentSymbol`: the outline of the file.
+    pub fn document_symbols(&self, uri: &str) -> Pending {
+        self.request(
+            "textDocument/documentSymbol",
+            json!({"textDocument": {"uri": uri}}),
+        )
+    }
+
     /// `textDocument/formatting`: the edits that format the whole document.
     pub fn formatting(&self, uri: &str, tab_size: u32, insert_spaces: bool) -> Pending {
         self.request(
@@ -319,6 +327,7 @@ fn client_capabilities() -> Value {
             "completion": {"completionItem": {"snippetSupport": false, "documentationFormat": ["markdown", "plaintext"]}},
             "definition": {"linkSupport": false},
             "references": {},
+            "documentSymbol": {"hierarchicalDocumentSymbolSupport": true},
             "rename": {"prepareSupport": false},
             "codeAction": {"isPreferredSupport": true,
                            "codeActionLiteralSupport": {"codeActionKind": {"valueSet":

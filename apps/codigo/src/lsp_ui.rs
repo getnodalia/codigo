@@ -168,6 +168,21 @@ pub fn poll(app: &mut App) {
                 actions,
             });
         }
+        Ok(Answer::Symbols(symbols)) => {
+            let path = app
+                .tabs
+                .get(app.active)
+                .and_then(|t| t.doc.path().map(Path::to_path_buf));
+            match path {
+                Some(path) if fresh && !symbols.is_empty() => {
+                    app.overlay = Overlay::symbols(path, symbols);
+                }
+                _ if !fresh => app.toast(tr(
+                    "The text changed while the server was working. Try again.",
+                )),
+                _ => app.toast(tr("No symbols found.")),
+            }
+        }
         Ok(Answer::Edits(changes)) => {
             if !fresh {
                 app.toast(tr(
@@ -229,7 +244,7 @@ pub fn poll(app: &mut App) {
 }
 
 /// Open `path` and put the caret at a server's line and UTF-16 column.
-fn jump(app: &mut App, path: &Path, line: usize, character: u32) {
+pub(crate) fn jump(app: &mut App, path: &Path, line: usize, character: u32) {
     if !app.open_path(path, Some(line), true) {
         return;
     }

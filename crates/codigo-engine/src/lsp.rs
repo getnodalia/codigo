@@ -11,10 +11,11 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use codigo_lsp::{
-    char_to_utf16, parse_code_actions, parse_completion, parse_hover, parse_locations,
-    parse_signature_help, parse_text_edits, parse_workspace_edit, path_to_uri, server_for,
-    spawn_with, uri_to_path, utf16_to_char, CompletionItem, Diagnostic, Event, Pending, Position,
-    Range, ServerSpec, Severity, SignatureHelp, SpawnError, Spawned, TextEdit, Waker,
+    char_to_utf16, parse_code_actions, parse_completion, parse_document_symbols, parse_hover,
+    parse_locations, parse_signature_help, parse_text_edits, parse_workspace_edit, path_to_uri,
+    server_for, spawn_with, uri_to_path, utf16_to_char, CompletionItem, Diagnostic, Event, Pending,
+    Position, Range, ServerSpec, Severity, SignatureHelp, SpawnError, Spawned, Symbol, TextEdit,
+    Waker,
 };
 
 use crate::document::Document;
@@ -88,6 +89,7 @@ pub enum QueryKind {
     Format,
     CodeAction,
     Signature,
+    Symbols,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -139,6 +141,7 @@ pub struct CodeAction {
 pub enum Answer {
     Actions(Vec<CodeAction>),
     Signature(Option<SignatureHelp>),
+    Symbols(Vec<Symbol>),
     Places(Vec<Place>),
     References(Vec<Place>),
     Edits(Vec<FileChange>),
@@ -188,6 +191,7 @@ impl Query {
                 QueryKind::Hover => Answer::Hover(parse_hover(&value)),
                 QueryKind::Completion => Answer::Completion(parse_completion(&value)),
                 QueryKind::Signature => Answer::Signature(parse_signature_help(&value)),
+                QueryKind::Symbols => Answer::Symbols(parse_document_symbols(&value)),
                 QueryKind::CodeAction => Answer::Actions(
                     parse_code_actions(&value)
                         .into_iter()
@@ -663,6 +667,11 @@ impl Hub {
         )
     }
 
+    /// The outline of `doc`: its functions, types and other named parts, in file order.
+    pub fn symbols(&mut self, doc: &Document) -> Result<Query, QueryError> {
+        self.ask(doc, 0, 0, QueryKind::Symbols, "", (4, true))
+    }
+
     /// Rename the symbol at `at` to `name`.
     pub fn rename(&mut self, doc: &Document, at: usize, name: &str) -> Result<Query, QueryError> {
         self.ask(doc, at, at, QueryKind::Rename, name, (4, true))
@@ -746,6 +755,7 @@ impl Hub {
             QueryKind::Signature => {
                 client.at_position("textDocument/signatureHelp", &synced.uri, position)
             }
+            QueryKind::Symbols => client.document_symbols(&synced.uri),
             QueryKind::Completion => {
                 client.at_position("textDocument/completion", &synced.uri, position)
             }

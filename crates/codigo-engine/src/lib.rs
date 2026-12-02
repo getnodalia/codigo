@@ -27,7 +27,7 @@ pub mod theme;
 
 pub use codigo_lsp::CompletionItem;
 pub use codigo_lsp::Severity;
-pub use codigo_lsp::SignatureHelp;
+pub use codigo_lsp::{SignatureHelp, Symbol};
 pub use command::{Category, Cmd, Key, Shortcut};
 pub use document::{detect_indent, DocId, Document, OpenError, SaveError};
 pub use lsp::{
