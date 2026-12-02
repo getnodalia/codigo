@@ -408,6 +408,33 @@ mod tests {
     }
 
     #[test]
+    fn every_extension_and_file_name_a_language_claims_opens_as_that_language() {
+        let d = tempfile::tempdir().expect("tempdir");
+        let mut seen: Vec<(String, &str)> = Vec::new();
+        let mut opened = 0;
+        for lang in codigo_syntax::languages() {
+            let claims = lang
+                .extensions
+                .iter()
+                .map(|e| format!("sample.{e}"))
+                .chain(lang.filenames.iter().map(|f| (*f).to_owned()));
+            for name in claims {
+                // A name two languages claim can only go to one of them; say which clash.
+                if let Some((_, other)) = seen.iter().find(|(n, _)| *n == name) {
+                    panic!("{name} is claimed by both {other} and {}", lang.id);
+                }
+                seen.push((name.clone(), lang.id));
+                let p = write(d.path(), &name, b"hello\n");
+                let doc = Document::open(DocId(1), &p).unwrap_or_else(|e| panic!("{name}: {e:?}"));
+                assert_eq!(doc.language().id, lang.id, "{name}");
+                assert_eq!(doc.buffer().text(), "hello\n", "{name}");
+                opened += 1;
+            }
+        }
+        assert!(opened > 100, "only {opened} names were checked");
+    }
+
+    #[test]
     fn opens_detects_the_language_and_round_trips_crlf_and_bom() {
         let d = tempfile::tempdir().expect("tempdir");
         let p = write(
