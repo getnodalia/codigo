@@ -19,7 +19,8 @@ pub struct Diagnostic {
     pub severity: Severity,
     pub message: String,
     pub source: Option<String>,
-    pub code: Option<String>,
+    /// The diagnostic code keeps its protocol type when sent back in a code action request.
+    pub code: Option<Value>,
 }
 
 /// More than this per file is noise; keeping a bounded list keeps the editor fast.
@@ -52,11 +53,10 @@ fn parse_one(v: &Value) -> Option<Diagnostic> {
         .take(MAX_MESSAGE_CHARS)
         .collect();
     let source = v.get("source").and_then(Value::as_str).map(str::to_owned);
-    let code = v.get("code").and_then(|c| match c {
-        Value::String(s) => Some(s.clone()),
-        Value::Number(n) => Some(n.to_string()),
-        _ => None,
-    });
+    let code = v
+        .get("code")
+        .filter(|c| c.is_string() || c.is_i64() || c.is_u64())
+        .cloned();
     Some(Diagnostic {
         range,
         severity,
@@ -100,9 +100,9 @@ mod tests {
         assert_eq!(d.len(), 2);
         assert_eq!(d[0].message, "boom");
         assert_eq!(d[0].severity, Severity::Error);
-        assert_eq!(d[0].code.as_deref(), Some("E0308"));
+        assert_eq!(d[0].code, Some(json!("E0308")));
         assert_eq!(d[1].severity, Severity::Warning);
-        assert_eq!(d[1].code.as_deref(), Some("12"));
+        assert_eq!(d[1].code, Some(json!(12)));
     }
 
     #[test]

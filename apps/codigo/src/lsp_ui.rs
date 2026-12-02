@@ -101,6 +101,12 @@ pub fn ask(app: &mut App, kind: QueryKind, quiet: bool) {
     }
 }
 
+fn active_document_revision(app: &App) -> Option<(DocId, u64)> {
+    app.tabs
+        .get(app.active)
+        .map(|tab| (tab.doc.id(), tab.doc.buffer().revision()))
+}
+
 /// Take the answer if it arrived. Called once a frame.
 pub fn poll(app: &mut App) {
     let Some(flight) = app.query.as_ref() else {
@@ -112,11 +118,7 @@ pub fn poll(app: &mut App) {
     let Some(flight) = app.query.take() else {
         return;
     };
-    let current = app
-        .tabs
-        .get(app.active)
-        .map(|t| (t.doc.id(), t.doc.buffer().revision()));
-    let fresh = current == Some((flight.doc, flight.revision));
+    let fresh = active_document_revision(app) == Some((flight.doc, flight.revision));
     match result {
         Err(message) => {
             if !flight.quiet {
@@ -152,7 +154,10 @@ pub fn poll(app: &mut App) {
                 app.toast(tr("No quick fixes here."));
                 return;
             }
-            app.overlay = Overlay::Actions(ActionsView { actions });
+            app.overlay = Overlay::Actions(ActionsView {
+                document: (flight.doc, flight.revision),
+                actions,
+            });
         }
         Ok(Answer::Edits(changes)) => {
             if !fresh {
@@ -541,6 +546,7 @@ pub fn references_overlay(
 
 /// The quick fixes and refactorings a server offered, in the order it gave them.
 pub struct ActionsView {
+    document: (DocId, u64),
     actions: Vec<CodeAction>,
 }
 
@@ -550,6 +556,12 @@ pub fn actions_overlay(
     look: &Look,
     view: ActionsView,
 ) -> Shown {
+    if active_document_revision(app) != Some(view.document) {
+        app.toast(tr(
+            "The text changed while the server was working. Try again.",
+        ));
+        return (Overlay::None, true);
+    }
     let p = look.palette;
     let mut closed = false;
     let mut pick: Option<usize> = None;

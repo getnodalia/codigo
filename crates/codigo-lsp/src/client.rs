@@ -617,7 +617,7 @@ mod tests {
             let d = &p["context"]["diagnostics"][0];
             assert_eq!(d["severity"], 2);
             assert_eq!(d["message"], "unused");
-            assert_eq!(d["code"], "unused_variables");
+            assert_eq!(d["code"], 6133);
             assert_eq!(
                 p["context"]["only"],
                 json!(["quickfix", "refactor", "source"])
@@ -638,7 +638,7 @@ mod tests {
             severity: Severity::Warning,
             message: "unused".into(),
             source: Some("rustc".into()),
-            code: Some("unused_variables".into()),
+            code: Some(json!(6133)),
         };
         let range = Range {
             start: Position {
