@@ -1308,6 +1308,7 @@ impl App {
             RenameSymbol => crate::lsp_ui::open_rename(self),
             EditSnippets => crate::snippets_ui::open_user_file(self),
             FormatDocument => crate::lsp_ui::format_document(self),
+            QuickFix => crate::lsp_ui::ask(self, codigo_engine::QueryKind::CodeAction, false),
             ShowHover => crate::lsp_ui::ask(self, codigo_engine::QueryKind::Hover, false),
             TriggerCompletion => {
                 crate::lsp_ui::ask(self, codigo_engine::QueryKind::Completion, false)

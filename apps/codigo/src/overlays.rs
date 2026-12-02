@@ -57,6 +57,7 @@ pub enum Overlay {
     GlNewMr(crate::gitlab_ui::MrSetup),
     Rename(crate::lsp_ui::RenameSetup),
     References(crate::lsp_ui::RefsView),
+    Actions(crate::lsp_ui::ActionsView),
     Conflicts(crate::conflict_ui::ConflictView),
     /// A path to type, when no file chooser can open.
     Path(crate::dialogs::PathPrompt),
@@ -286,6 +287,7 @@ pub fn show(ctx: &egui::Context, app: &mut App, look: &Look) {
         Overlay::GlNewMr(s) => crate::gitlab_ui::mr_overlay(ctx, app, look, s),
         Overlay::Rename(s) => crate::lsp_ui::rename_overlay(ctx, app, look, s),
         Overlay::References(v) => crate::lsp_ui::references_overlay(ctx, app, look, v),
+        Overlay::Actions(v) => crate::lsp_ui::actions_overlay(ctx, app, look, v),
         Overlay::Conflicts(v) => crate::conflict_ui::overlay(ctx, app, look, v),
         Overlay::Path(p) => crate::dialogs::overlay(ctx, app, look, p),
     };
