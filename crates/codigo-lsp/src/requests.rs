@@ -113,20 +113,25 @@ pub fn parse_signature_help(value: &Value) -> Option<SignatureHelp> {
         .and_then(|n| usize::try_from(n).ok())
         .unwrap_or(0);
     let signature = signatures.get(index).or_else(|| signatures.first())?;
-    let full: Vec<char> = signature.get("label")?.as_str()?.chars().collect();
-    if full.is_empty() {
+    let label: Vec<char> = signature
+        .get("label")?
+        .as_str()?
+        .chars()
+        .take(MAX_SIGNATURE_CHARS)
+        .collect();
+    if label.is_empty() {
         return None;
     }
-    // Offsets are in UTF-16 units of the full label; keep the whole label's chars so they map.
+    // Protocol offsets are UTF-16. Clamp them to the visible prefix.
     let utf16_to_char_index = |units: u64| -> usize {
         let mut seen = 0u64;
-        for (i, c) in full.iter().enumerate() {
+        for (i, c) in label.iter().enumerate() {
             if seen >= units {
                 return i;
             }
             seen += c.len_utf16() as u64;
         }
-        full.len()
+        label.len()
     };
     let parameters: Vec<Option<(usize, usize)>> = signature
         .get("parameters")
@@ -136,11 +141,13 @@ pub fn parse_signature_help(value: &Value) -> Option<SignatureHelp> {
                 .take(MAX_PARAMETERS)
                 .map(|p| match p.get("label")? {
                     Value::String(text) => {
-                        let needle: Vec<char> = text.chars().collect();
+                        let needle: Vec<char> =
+                            text.chars().take(MAX_SIGNATURE_CHARS + 1).collect();
                         if needle.is_empty() {
                             return None;
                         }
-                        full.windows(needle.len())
+                        label
+                            .windows(needle.len())
                             .position(|w| w == needle.as_slice())
                             .map(|at| (at, at + needle.len()))
                     }
@@ -161,8 +168,8 @@ pub fn parse_signature_help(value: &Value) -> Option<SignatureHelp> {
         .and_then(|n| usize::try_from(n).ok())
         .filter(|n| *n < parameters.len());
     let documentation = signature.get("documentation").and_then(|d| match d {
-        Value::String(s) => Some(s.clone()),
-        Value::Object(o) => o.get("value").and_then(Value::as_str).map(str::to_owned),
+        Value::String(s) => Some(s.as_str()),
+        Value::Object(o) => o.get("value").and_then(Value::as_str),
         _ => None,
     });
     let documentation = documentation
@@ -174,7 +181,7 @@ pub fn parse_signature_help(value: &Value) -> Option<SignatureHelp> {
         })
         .filter(|d| !d.is_empty());
     Some(SignatureHelp {
-        label: full.into_iter().take(MAX_SIGNATURE_CHARS).collect(),
+        label: label.into_iter().collect(),
         parameters,
         active,
         documentation,
@@ -565,6 +572,27 @@ mod tests {
         assert_eq!(h.label, "f(é, y)");
         assert_eq!(h.active_range(), Some((2, 3)));
         assert_eq!(h.documentation.as_deref(), Some("Adds."));
+    }
+
+    #[test]
+    fn signature_help_locates_parameters_within_the_visible_label() {
+        let reply = json!({
+            "signatures": [{
+                "label": format!("{}extra", "x".repeat(MAX_SIGNATURE_CHARS)),
+                "parameters": [
+                    {"label": "extra"},
+                    {"label": [MAX_SIGNATURE_CHARS - 1, MAX_SIGNATURE_CHARS + 5]}
+                ],
+                "activeParameter": 1
+            }]
+        });
+        let help = parse_signature_help(&reply).expect("signature");
+        assert_eq!(help.label.len(), MAX_SIGNATURE_CHARS);
+        assert_eq!(help.parameters[0], None);
+        assert_eq!(
+            help.active_range(),
+            Some((MAX_SIGNATURE_CHARS - 1, MAX_SIGNATURE_CHARS))
+        );
     }
 
     #[test]

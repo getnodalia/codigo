@@ -31,6 +31,8 @@ pub struct InFlight {
     query: Query,
     doc: DocId,
     revision: u64,
+    /// The exact caret position sent with the request.
+    position: usize,
     /// For completion: where the word being completed starts.
     anchor: usize,
     /// A request the person did not ask for (typing) reports nothing when it fails.
@@ -95,6 +97,7 @@ pub fn ask(app: &mut App, kind: QueryKind, quiet: bool) {
                 query,
                 doc,
                 revision,
+                position: head,
                 anchor,
                 quiet,
             });
@@ -189,16 +192,22 @@ pub fn poll(app: &mut App) {
                 }
             }
         },
-        Ok(Answer::Signature(help)) => match (help, app.tabs.get(app.active)) {
-            (Some(help), Some(tab)) if fresh => {
-                let line = tab.doc.buffer().line_col(tab.doc.buffer().primary().head).0;
+        Ok(Answer::Signature(help)) => {
+            let Some(tab) = app
+                .tabs
+                .get(app.active)
+                .filter(|tab| fresh && tab.doc.buffer().primary().head == flight.position)
+            else {
+                return;
+            };
+            if let Some(help) = help {
+                let line = tab.doc.buffer().line_col(flight.position).0;
                 app.popup = Popup::Signature {
                     help,
                     doc: flight.doc,
                     line,
                 };
-            }
-            (None, _) => {
+            } else {
                 if matches!(app.popup, Popup::Signature { .. }) {
                     app.popup = Popup::None;
                 }
@@ -206,8 +215,7 @@ pub fn poll(app: &mut App) {
                     app.toast(tr("No parameter hints here."));
                 }
             }
-            _ => {}
-        },
+        }
         Ok(Answer::Completion(items)) if fresh && !items.is_empty() => {
             app.popup = Popup::Completion(Completion {
                 items,
