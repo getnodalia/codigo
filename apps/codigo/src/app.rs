@@ -1890,6 +1890,7 @@ impl eframe::App for App {
         crate::lsp_ui::keys(self, &ctx);
         crate::snippets_ui::keys(self, &ctx, editor_focus);
         crate::terminal_ui::input(self, &ctx);
+        crate::drop_files::handle(self, &ctx);
         self.shortcuts(&ctx, editor_focus);
         self.refresh_find();
 
