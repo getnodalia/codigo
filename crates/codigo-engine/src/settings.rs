@@ -126,7 +126,7 @@ impl Default for Settings {
             cursor_style: CursorStyle::Line,
             cursor_blink: true,
             rulers: Vec::new(),
-            indent_guides: false,
+            indent_guides: true,
             ui_scale: 1.0,
             terminal_shell: String::new(),
             gitlab_host: "gitlab.com".to_owned(),
