@@ -684,6 +684,7 @@ dependencies = [
  "codigo-workspace",
  "eframe",
  "egui",
+ "nodalia-global-menu",
  "nodalia-open",
  "nodalia-theme",
  "nodalia-update",
@@ -2446,6 +2447,15 @@ dependencies = [
  "cfg_aliases 0.2.2",
  "libc",
  "memoffset",
+]
+
+[[package]]
+name = "nodalia-global-menu"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=fa9f561bd22930a4f75dad023234125e4f8192ae#fa9f561bd22930a4f75dad023234125e4f8192ae"
+dependencies = [
+ "serde",
+ "zbus 5.19.0",
 ]
 
 [[package]]

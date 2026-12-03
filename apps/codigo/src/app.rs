@@ -2403,7 +2403,7 @@ impl eframe::App for App {
             for id in chosen {
                 if id == crate::menu::UPDATES {
                     self.updates.start(true);
-                } else if let Some(cmd) = Cmd::from_id(id) {
+                } else if let Some(cmd) = Cmd::from_id(&id) {
                     self.run(&ctx, cmd);
                 }
             }
