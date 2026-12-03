@@ -684,6 +684,7 @@ dependencies = [
  "codigo-workspace",
  "eframe",
  "egui",
+ "nodalia-open",
  "nodalia-theme",
  "nodalia-update",
  "png 0.17.16",
@@ -2413,6 +2414,17 @@ dependencies = [
  "cfg_aliases 0.2.2",
  "libc",
  "memoffset",
+]
+
+[[package]]
+name = "nodalia-open"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=9f6840e101ee411be1e8e2105f797dbe593b37fe#9f6840e101ee411be1e8e2105f797dbe593b37fe"
+dependencies = [
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "serde_json",
 ]
 
 [[package]]

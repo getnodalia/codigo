@@ -10,5 +10,5 @@ Icon=dev.danielmiguelt.Codigo
 Terminal=false
 Categories=Development;IDE;TextEditor;
 Keywords=code;editor;ide;programming;rust;terminal;lsp;
-MimeType=text/plain;text/x-rust;text/x-python;text/x-csrc;text/x-c++src;application/json;application/x-shellscript;text/markdown;
+MimeType=text/plain;text/markdown;text/x-rust;text/rust;text/x-python;text/x-python3;text/x-csrc;text/x-chdr;text/x-c++src;text/x-c++hdr;text/x-java;text/x-go;text/x-csharp;text/x-ruby;text/x-php;text/x-lua;text/x-sql;text/x-makefile;text/x-cmake;text/css;text/html;text/javascript;application/javascript;application/typescript;text/x-typescript;application/json;application/toml;application/yaml;application/x-yaml;application/xml;text/xml;application/x-shellscript;application/x-sh;inode/directory;
 StartupWMClass=dev.danielmiguelt.Codigo

@@ -60,7 +60,6 @@ fn main() -> ExitCode {
     // From the Finder or a launcher the program has no terminal's PATH: `cargo` and language
     // servers would not be found. Done first, before any thread exists.
     codigo_engine::login_env::adopt();
-    let mut open: Vec<std::path::PathBuf> = Vec::new();
     for arg in std::env::args().skip(1) {
         match arg.as_str() {
             "--version" | "-V" => {
@@ -73,9 +72,20 @@ fn main() -> ExitCode {
                 );
                 return ExitCode::SUCCESS;
             }
-            path => open.push(path.into()),
+            _ => {}
         }
     }
+    // A launch that only names files or folders goes to the Código already running, which opens
+    // them; macOS hands Finder's documents over as an Apple event instead of arguments. Copies run
+    // side by side with their own `CODIGO_CONFIG_DIR` are apps of their own.
+    let opener = match nodalia_open::Config::new("dev.danielmiguelt.Codigo")
+        .hand_over(std::env::var_os("CODIGO_CONFIG_DIR").is_none())
+        .start(std::env::args_os().skip(1))
+    {
+        nodalia_open::Launch::Forwarded => return ExitCode::SUCCESS,
+        nodalia_open::Launch::Run(opener) => opener,
+    };
+    let open: Vec<std::path::PathBuf> = opener.initial_files().to_vec();
     tracing_subscriber::fmt()
         .with_env_filter(
             tracing_subscriber::EnvFilter::try_from_default_env()
@@ -103,7 +113,7 @@ fn main() -> ExitCode {
     let result = eframe::run_native(
         app::NAME,
         options,
-        Box::new(move |cc| Ok(Box::new(app::App::new(cc, &open)) as Box<dyn eframe::App>)),
+        Box::new(move |cc| Ok(Box::new(app::App::new(cc, &open, opener)) as Box<dyn eframe::App>)),
     );
     match result {
         Ok(()) => ExitCode::SUCCESS,
