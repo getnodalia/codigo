@@ -733,13 +733,23 @@ fn explorer(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
                         }),
                     );
                 }
-                painter.text(
-                    pos2(x + 38.0, rect.center().y),
-                    egui::Align2::LEFT_CENTER,
+                let room = rect.right() - 8.0 - (x + 38.0) - if row.loading { 16.0 } else { 0.0 };
+                let galley = elided(
+                    painter,
                     &row.entry.name,
                     FontId::proportional(font_size::BODY),
                     ink,
+                    room,
                 );
+                let cut = galley.elided;
+                painter.galley(
+                    pos2(x + 38.0, rect.center().y - galley.size().y / 2.0),
+                    galley,
+                    ink,
+                );
+                if cut && response.hovered() {
+                    response.clone().on_hover_text(&row.entry.name);
+                }
                 if row.loading {
                     painter.text(
                         pos2(rect.right() - 12.0, rect.center().y),
@@ -758,6 +768,25 @@ fn explorer(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
                 }
             }
         });
+}
+
+/// One line of `text` that never grows past `room` points: what does not fit is replaced by `…`,
+/// so a long name stays inside its panel instead of running over the editor.
+pub fn elided(
+    painter: &egui::Painter,
+    text: &str,
+    font: FontId,
+    ink: egui::Color32,
+    room: f32,
+) -> std::sync::Arc<egui::Galley> {
+    let mut job = egui::text::LayoutJob::simple_singleline(text.to_owned(), font, ink);
+    job.wrap = egui::text::TextWrapping {
+        max_width: room.max(1.0),
+        max_rows: 1,
+        break_anywhere: true,
+        overflow_character: Some('…'),
+    };
+    painter.layout_job(job)
 }
 
 fn search_panel(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
@@ -1838,7 +1867,7 @@ mod crumb_tests {
 
 #[cfg(test)]
 mod tab_tests {
-    use super::tab_size;
+    use super::{elided, tab_size};
 
     /// The row of nine tabs and its gaps are never wider than the sidebar gives it, down to the
     /// narrowest size at which they still fit on one row.
@@ -1857,5 +1886,26 @@ mod tab_tests {
         assert_eq!(tab_size(400.0, 9, 2.0), 28.0);
         assert_eq!(tab_size(100.0, 9, 2.0), 24.0);
         assert_eq!(tab_size(100.0, 0, 2.0), 28.0);
+    }
+
+    /// A long file name is cut with `…` inside the room it is given; a short one is untouched.
+    #[test]
+    fn a_long_name_is_elided_to_its_room() {
+        let ctx = egui::Context::default();
+        let mut checked = false;
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+            let painter = ui.painter().clone();
+            let font = egui::FontId::proportional(13.0);
+            let long = "0b8b2e53-bf2b-4910-b3e0-93a2e7f1b6d4-a-very-long-folder-name";
+            let galley = elided(&painter, long, font.clone(), egui::Color32::WHITE, 120.0);
+            assert!(galley.elided, "the name does not fit");
+            assert!(galley.size().x <= 120.5, "width {}", galley.size().x);
+            assert_eq!(galley.rows.len(), 1);
+            let short = elided(&painter, "main.rs", font, egui::Color32::WHITE, 120.0);
+            assert!(!short.elided);
+            checked = true;
+        });
+        out.textures_delta.clear();
+        assert!(checked);
     }
 }
