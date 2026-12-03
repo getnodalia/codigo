@@ -1271,3 +1271,5 @@ fn shifted(offset: usize, starts: &[usize], n: usize, stays: bool) -> usize {
 
 #[cfg(test)]
 mod tests;
+mod transform;
+pub use transform::{CaseChange, LineOrder, BRACKET_SCAN_LIMIT};

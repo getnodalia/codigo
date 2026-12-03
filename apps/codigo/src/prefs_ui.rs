@@ -979,6 +979,30 @@ fn editor(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
         cx,
         ui,
         look,
+        "Code folding",
+        "Chevrons in the gutter to collapse blocks of code.",
+        |ui| switch(ui, &mut s.code_folding),
+    );
+    env.changed |= row(
+        cx,
+        ui,
+        look,
+        "Match brackets",
+        "Mark the bracket beside the cursor and the one it pairs with.",
+        |ui| switch(ui, &mut s.bracket_matching),
+    );
+    env.changed |= row(
+        cx,
+        ui,
+        look,
+        "Highlight occurrences",
+        "Shade the other places the word under the cursor appears.",
+        |ui| switch(ui, &mut s.highlight_occurrences),
+    );
+    env.changed |= row(
+        cx,
+        ui,
+        look,
         "Indent guides",
         "Thin vertical lines at each level of indentation.",
         |ui| switch(ui, &mut s.indent_guides),

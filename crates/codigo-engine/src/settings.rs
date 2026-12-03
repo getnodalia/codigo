@@ -85,6 +85,12 @@ pub struct Settings {
     pub show_whitespace: bool,
     /// The overview strip beside the editor.
     pub minimap: bool,
+    /// Chevrons in the gutter to fold blocks of code.
+    pub code_folding: bool,
+    /// Draw the bracket beside the caret and its partner.
+    pub bracket_matching: bool,
+    /// Shade the other places the word under the caret appears.
+    pub highlight_occurrences: bool,
     pub auto_close_pairs: bool,
     pub trim_trailing_whitespace_on_save: bool,
     pub insert_final_newline_on_save: bool,
@@ -135,6 +141,9 @@ impl Default for Settings {
             highlight_active_line: true,
             show_whitespace: false,
             minimap: true,
+            code_folding: true,
+            bracket_matching: true,
+            highlight_occurrences: true,
             auto_close_pairs: true,
             trim_trailing_whitespace_on_save: false,
             insert_final_newline_on_save: false,

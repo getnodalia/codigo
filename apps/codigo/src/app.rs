@@ -184,6 +184,22 @@ pub struct Project {
     pub git: Option<GitInfo>,
 }
 
+/// The places the caret jumped away from (to another file, or far down the same one), so Go back
+/// and Go forward can return to them.
+#[derive(Default)]
+pub struct Navigation {
+    back: Vec<(DocId, usize)>,
+    forward: Vec<(DocId, usize)>,
+    /// Where the caret was when last looked at.
+    at: Option<(DocId, usize)>,
+    /// A jump we made ourselves is not recorded as one.
+    jumping: bool,
+}
+
+/// How many lines away a move has to be to count as a jump worth coming back from.
+const JUMP_LINES: usize = 12;
+const NAV_LIMIT: usize = 100;
+
 pub struct App {
     pub settings: Settings,
     pub tabs: Vec<Tab>,
@@ -242,6 +258,8 @@ pub struct App {
     last_session: Instant,
     last_disk_check: Instant,
     last_edit: Option<Instant>,
+    /// Where the caret has been after a long jump, for Go back and Go forward.
+    nav: Navigation,
     ctx: egui::Context,
     ignore_close: bool,
     /// A file chooser to open at the start of the next frame.
@@ -338,6 +356,7 @@ impl App {
             last_session: Instant::now(),
             last_disk_check: Instant::now(),
             last_edit: None,
+            nav: Navigation::default(),
             ctx: cc.egui_ctx.clone(),
             ignore_close: false,
             pending_pick: None,
@@ -1224,6 +1243,24 @@ impl App {
                 }
             }
 
+            UpperCase => self.edit(|b| b.change_case(codigo_text::CaseChange::Upper)),
+            LowerCase => self.edit(|b| b.change_case(codigo_text::CaseChange::Lower)),
+            TitleCase => self.edit(|b| b.change_case(codigo_text::CaseChange::Title)),
+            SortLinesAscending => self.edit(|b| b.sort_lines(codigo_text::LineOrder::Ascending)),
+            SortLinesDescending => self.edit(|b| b.sort_lines(codigo_text::LineOrder::Descending)),
+            ReverseLines => self.edit(|b| b.sort_lines(codigo_text::LineOrder::Reverse)),
+            RemoveDuplicateLines => self.edit(|b| b.remove_duplicate_lines()),
+            TransposeCharacters => self.edit(|b| b.transpose_chars()),
+            ExpandSelection => self.expand_selection(),
+            ShrinkSelection => self.shrink_selection(),
+            GoToBracket => self.select(|b| b.go_to_matching_bracket(false)),
+            Fold => self.fold_at_caret(true),
+            Unfold => self.fold_at_caret(false),
+            FoldAll => self.fold_all(true),
+            UnfoldAll => self.fold_all(false),
+            GoBack => self.navigate_history(true),
+            GoForward => self.navigate_history(false),
+
             SelectAll => self.select(|b| b.select_all()),
             SelectLine => self.select(|b| b.select_lines()),
             SelectNextOccurrence => self.select(|b| b.select_next_occurrence()),
@@ -1388,6 +1425,176 @@ impl App {
             KeyboardShortcuts => self.overlay = Overlay::Shortcuts(String::new()),
             About => self.overlay = Overlay::About,
         }
+    }
+
+    /// Grow the selection to the smallest syntax node that contains it, or to the whole line and
+    /// then the whole file where the language has no grammar.
+    fn expand_selection(&mut self) {
+        let Some(tab) = self.tabs.get_mut(self.active) else {
+            return;
+        };
+        let sel = tab.doc.buffer().primary();
+        let (start, end) = (sel.start(), sel.end());
+        let rope = tab.doc.buffer().rope().clone();
+        tab.doc.ensure_parsed();
+        let (sb, eb) = (rope.char_to_byte(start), rope.char_to_byte(end));
+        let grown = tab
+            .doc
+            .syntax_mut()
+            .and_then(|s| s.enclosing_range(sb..eb))
+            .map(|r| (rope.byte_to_char(r.start), rope.byte_to_char(r.end)));
+        let buffer = tab.doc.buffer();
+        let next = grown.or_else(|| {
+            let line = buffer.line_of(start);
+            let (ls, le) = (buffer.line_start(line), buffer.line_end(line));
+            if (ls, le) != (start, end) && ls <= start && le >= end {
+                Some((ls, le))
+            } else {
+                let all = (0, buffer.len_chars());
+                (all != (start, end)).then_some(all)
+            }
+        });
+        if let Some((a, b)) = next {
+            tab.view.expansion.push((start, end));
+            tab.doc.navigate(|buf| {
+                buf.set_selections(codigo_text::Selections::single(
+                    codigo_text::Selection::new(a, b),
+                ));
+            });
+            tab.view.reveal = true;
+        }
+    }
+
+    /// Undo the last expansion, step by step back to where it began.
+    fn shrink_selection(&mut self) {
+        let Some(tab) = self.tabs.get_mut(self.active) else {
+            return;
+        };
+        let now = tab.doc.buffer().primary().range();
+        // Only trust the history while the selection is where an expansion left it.
+        while let Some((a, b)) = tab.view.expansion.pop() {
+            if (a, b) != (now.start, now.end) {
+                tab.doc.navigate(|buf| {
+                    buf.set_selections(codigo_text::Selections::single(
+                        codigo_text::Selection::new(a, b),
+                    ));
+                });
+                tab.view.reveal = true;
+                return;
+            }
+        }
+    }
+
+    fn fold_at_caret(&mut self, fold: bool) {
+        let Some(tab) = self.tabs.get_mut(self.active) else {
+            return;
+        };
+        tab.view.folds.sync(tab.doc.buffer());
+        let buffer = tab.doc.buffer();
+        let line = buffer.line_of(buffer.primary().head);
+        if fold {
+            if tab.view.folds.fold_at(buffer, line) {
+                let header = tab.view.folds.region_at(line).map_or(line, |r| r.start);
+                let at = buffer.line_end(header);
+                tab.doc.navigate(|b| b.set_cursor(at));
+            }
+        } else {
+            tab.view.folds.unfold_at(line);
+        }
+    }
+
+    fn fold_all(&mut self, fold: bool) {
+        let Some(tab) = self.tabs.get_mut(self.active) else {
+            return;
+        };
+        if fold {
+            tab.view.folds.sync(tab.doc.buffer());
+            tab.view.folds.fold_all(tab.doc.buffer());
+            // Keep the caret on a line that is still showing.
+            let buffer = tab.doc.buffer();
+            let line = buffer.line_of(buffer.primary().head);
+            if let Some((first, _)) = tab.view.folds.hidden_range_of(line) {
+                let at = buffer.line_end(first.saturating_sub(1));
+                tab.doc.navigate(|b| b.set_cursor(at));
+            }
+        } else {
+            tab.view.folds.unfold_all();
+        }
+    }
+
+    /// Note a long jump of the caret, once per frame, so Go back can return to where it left.
+    fn track_navigation(&mut self) {
+        let Some(tab) = self.tabs.get(self.active) else {
+            return;
+        };
+        let buffer = tab.doc.buffer();
+        let now = (tab.doc.id(), buffer.primary().head);
+        let nav = &mut self.nav;
+        if nav.jumping {
+            nav.jumping = false;
+            nav.at = Some(now);
+            return;
+        }
+        if let Some(prev) = nav.at {
+            let far = if prev.0 == now.0 {
+                let a = buffer.line_of(prev.1.min(buffer.len_chars()));
+                let b = buffer.line_of(now.1);
+                a.abs_diff(b) >= JUMP_LINES
+            } else {
+                true
+            };
+            if far {
+                nav.back.push(prev);
+                if nav.back.len() > NAV_LIMIT {
+                    nav.back.remove(0);
+                }
+                nav.forward.clear();
+            }
+        }
+        nav.at = Some(now);
+    }
+
+    fn navigate_history(&mut self, back: bool) {
+        let Some(here) = self.nav.at else {
+            return;
+        };
+        // Skip places whose file has been closed.
+        let target = loop {
+            let next = if back {
+                self.nav.back.pop()
+            } else {
+                self.nav.forward.pop()
+            };
+            match next {
+                Some((id, at)) if self.tabs.iter().any(|t| t.doc.id() == id) => break (id, at),
+                Some(_) => continue,
+                None => {
+                    self.toast(tr(if back {
+                        "Nothing to go back to."
+                    } else {
+                        "Nothing to go forward to."
+                    }));
+                    return;
+                }
+            }
+        };
+        if back {
+            self.nav.forward.push(here);
+        } else {
+            self.nav.back.push(here);
+        }
+        if let Some(i) = self.tabs.iter().position(|t| t.doc.id() == target.0) {
+            self.active = i;
+            if let Some(tab) = self.tabs.get_mut(i) {
+                tab.doc.navigate(|b| {
+                    let at = target.1.min(b.len_chars());
+                    b.set_cursor(at);
+                });
+                tab.view.reveal = true;
+            }
+            self.focus_editor = true;
+        }
+        self.nav.jumping = true;
     }
 
     fn edit(&mut self, f: impl FnOnce(&mut codigo_text::Buffer) -> Vec<codigo_text::Change>) {
@@ -1740,6 +1947,9 @@ impl App {
             whitespace: self.settings.show_whitespace,
             minimap: self.settings.minimap,
             blame: self.settings.blame,
+            folding: self.settings.code_folding,
+            bracket_matching: self.settings.bracket_matching,
+            highlight_occurrences: self.settings.highlight_occurrences,
             auto_close_pairs: self.settings.auto_close_pairs,
         }
     }
@@ -1895,6 +2105,7 @@ impl eframe::App for App {
         self.refresh_find();
 
         ui::show(ui, self);
+        self.track_navigation();
 
         #[cfg(target_os = "linux")]
         if let Some(menu) = &self.menu {
