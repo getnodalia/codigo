@@ -114,6 +114,30 @@ impl Matcher {
         }
     }
 
+    /// `text` (one line, no break) with every match replaced, and how many there were. With
+    /// `regex`, `$1`-style groups in `replacement` are expanded.
+    pub fn replace_in_line(&self, text: &str, replacement: &str, regex: bool) -> (String, usize) {
+        let mut out = String::with_capacity(text.len());
+        let mut last = 0;
+        let mut count = 0;
+        for caps in self.re.captures_iter(text) {
+            let Some(m) = caps.get(0) else { continue };
+            if m.start() == m.end() || m.start() < last {
+                continue;
+            }
+            out.push_str(text.get(last..m.start()).unwrap_or_default());
+            if regex {
+                caps.expand(replacement, &mut out);
+            } else {
+                out.push_str(replacement);
+            }
+            last = m.end();
+            count += 1;
+        }
+        out.push_str(text.get(last..).unwrap_or_default());
+        (out, count)
+    }
+
     /// The edits that replace each match.
     pub fn replace_edits(
         &self,

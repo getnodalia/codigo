@@ -55,8 +55,9 @@ line icons in Código's green, and the suite's own window controls on Linux.
 ## What it does
 
 - **A text editor built for speed.** Only the rows on screen are laid out, so a file of a million
-  lines opens and scrolls without trouble. Multiple cursors, find and replace, unlimited undo, and
-  Unicode that behaves: the file's encoding and line endings are kept when you save.
+  lines opens and scrolls without trouble. Multiple cursors, find and replace (in the project too),
+  code folding, sticky scroll, bracket matching, expand selection, a navigation history, unlimited
+  undo, and Unicode that behaves: the file's encoding and line endings are kept when you save.
 - **Syntax highlighting for 15 languages** through tree-sitter, from Rust, Python and TypeScript to
   Go, C++, HTML and YAML. Other files open as plain text.
 - **Language servers.** With one installed, Código underlines errors as you type, lists them in the
@@ -84,7 +85,8 @@ line icons in Código's green, and the suite's own window controls on Linux.
   next launch. Drop files on the window to open them, or a folder to make it the project.
 - **Yours to customise.** A large Preferences window with a search: colour themes (Dracula, One
   Dark, Monokai, Solarized, GitHub, Nord, Gruvbox, Tokyo Night, Catppuccin), every colour editable,
-  any installed code font, line height, cursor style, rulers, interface zoom and the terminal shell.
+  any installed code font, line height, cursor style, rulers, interface zoom and the terminal shell,
+  your own keyboard shortcuts in `keybindings.json`, and VS Code colour themes you can import.
 - **Nodalia Design.** Light, dark and high-contrast themes, round window controls on Linux (native
   ones on macOS and Windows), a global menu over D-Bus on Linux, a reduced-motion option and an
   in-app update check, in English and Spanish.

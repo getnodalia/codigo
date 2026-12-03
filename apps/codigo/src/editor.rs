@@ -9,7 +9,7 @@
 use codigo_engine::{Cmd, Document, Mark, Severity};
 use codigo_syntax::Span;
 use codigo_text::search::Matcher;
-use codigo_text::{Buffer, IndentRules, Motion, Pairs};
+use codigo_text::{Buffer, Folds, IndentRules, Motion, Pairs};
 use codigo_workspace::{LineChange, LineChangeKind};
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -29,6 +29,8 @@ use codigo_engine::theme::{Colors, Rgb, Slot};
 pub const WRAP_LINE_LIMIT: usize = 50_000;
 /// Space between the gutter and the first column, and after the last, in points.
 const PAD: f32 = 10.0;
+/// Width of the column of fold chevrons at the right of the gutter.
+const FOLD_W: f32 = 14.0;
 
 #[derive(Clone, Debug)]
 pub struct Options {
@@ -49,7 +51,21 @@ pub struct Options {
     pub auto_close_pairs: bool,
     pub minimap: bool,
     pub blame: bool,
+    /// Chevrons in the gutter to fold blocks of code.
+    pub folding: bool,
+    /// Draw the bracket the caret sits beside and its partner.
+    pub bracket_matching: bool,
+    /// Shade the other places the word under the caret appears.
+    pub highlight_occurrences: bool,
+    /// Keep the lines that open the blocks around the top line pinned to the top.
+    pub sticky_scroll: bool,
 }
+
+/// How many enclosing block headers stay pinned to the top of the editor.
+const STICKY_MAX: usize = 3;
+
+/// The text revision and caret a cached bracket pair or word was worked out for.
+type CaretKey = (u64, usize);
 
 /// Per-tab view state that is not part of the document.
 #[derive(Default)]
@@ -87,6 +103,18 @@ pub struct View {
     /// Row height and the height of the text area, from the last frame, for the minimap.
     row_h: f32,
     viewport_h: f32,
+    /// The blocks of the file that are folded.
+    pub folds: Folds,
+    /// A click on a pinned header asks to go to its line.
+    sticky_hit: Option<usize>,
+    /// What the selection was before each Expand selection, newest last.
+    pub expansion: Vec<(usize, usize)>,
+    /// Where the "…" chips of folded lines were drawn, to open them with a click.
+    chips: Vec<(Rect, usize)>,
+    /// The bracket pair at the caret, for the text and caret it was worked out for.
+    bracket: Option<(CaretKey, Option<(usize, usize)>)>,
+    /// The word under the caret, likewise.
+    word: Option<(CaretKey, Option<String>)>,
 }
 
 impl View {
@@ -117,6 +145,8 @@ struct Cache {
     scan_revision: Option<(u64, usize)>,
     scanned: usize,
     scan_max: usize,
+    /// The fold state the row layout was made for.
+    fold_key: u64,
 }
 
 /// How long one frame may spend looking for the widest line of a big file.
@@ -172,11 +202,13 @@ struct Metrics {
     font: FontId,
     gutter: f32,
     cols: usize,
+    /// Width of the column of fold chevrons at the right of the gutter; 0 when folding is off.
+    fold_w: f32,
 }
 
 /// Work out the row layout. Without word wrap this only finds the widest line, which on a huge
 /// file is spread over several frames; the result says whether it is finished.
-fn cache_for(doc: &Document, cache: &mut Cache, cols: usize, wrap: bool) -> bool {
+fn cache_for(doc: &Document, cache: &mut Cache, cols: usize, wrap: bool, folds: &Folds) -> bool {
     let buffer = doc.buffer();
     let tab = buffer.tab_width.max(1);
     let wrap_cols = if wrap { cols } else { 0 };
@@ -184,6 +216,7 @@ fn cache_for(doc: &Document, cache: &mut Cache, cols: usize, wrap: bool) -> bool
         && cache.revision == buffer.revision()
         && cache.tab == tab
         && cache.wrap_cols == wrap_cols
+        && cache.fold_key == folds.key()
     {
         return true;
     }
@@ -223,6 +256,20 @@ fn cache_for(doc: &Document, cache: &mut Cache, cols: usize, wrap: bool) -> bool
         cache.max_cols = max_cols;
         cache.revision = buffer.revision();
         cache.tab = tab;
+        cache.fold_key = folds.key();
+        if folds.any_hidden() {
+            // Folded lines take no row, so a row is no longer the same as a line.
+            let mut first_row = Vec::with_capacity(lines + 1);
+            let mut rows = 0u32;
+            for l in 0..lines {
+                first_row.push(rows);
+                if !folds.is_hidden(l) {
+                    rows += 1;
+                }
+            }
+            first_row.push(rows);
+            cache.first_row = first_row;
+        }
         cache.valid = true;
         return true;
     }
@@ -235,7 +282,9 @@ fn cache_for(doc: &Document, cache: &mut Cache, cols: usize, wrap: bool) -> bool
         let width = layout::width_of(text.trim_end_matches(['\n', '\r']), tab);
         max_cols = max_cols.max(width);
         first_row.push(rows);
-        let count = if width <= cols.max(2) {
+        let count = if folds.is_hidden(l) {
+            0
+        } else if width <= cols.max(2) {
             1
         } else {
             let text = text.trim_end_matches(['\n', '\r']);
@@ -248,6 +297,7 @@ fn cache_for(doc: &Document, cache: &mut Cache, cols: usize, wrap: bool) -> bool
     cache.revision = buffer.revision();
     cache.tab = tab;
     cache.wrap_cols = wrap_cols;
+    cache.fold_key = folds.key();
     cache.valid = true;
     cache.first_row = first_row;
     cache.max_cols = max_cols;
@@ -565,10 +615,12 @@ fn show_text(
         .max(1.0);
     let row_h = (opts.font_size * opts.line_height).round().max(10.0);
     let lines = doc.buffer().line_count();
+    let folding = opts.folding && lines <= codigo_text::FOLD_LINE_LIMIT;
+    let fold_w = if folding { FOLD_W } else { 0.0 };
     let gutter = if opts.line_numbers {
-        (digits(lines).max(3) as f32) * cw + PAD * 2.0 + 4.0
+        (digits(lines).max(3) as f32) * cw + PAD * 2.0 + 4.0 + fold_w
     } else {
-        PAD
+        PAD + fold_w
     };
     let avail = ui.available_width();
     let cols = (((avail - gutter - PAD - 16.0) / cw).floor().max(8.0)) as usize;
@@ -579,12 +631,42 @@ fn show_text(
         font,
         gutter,
         cols,
+        fold_w,
     };
 
     // Keyboard first, so what is drawn is the state after it.
     let before = (doc.buffer().revision(), doc.buffer().primary().head);
+    let (arrow, shift) = if focused {
+        ui.input(|i| {
+            let down = i.key_pressed(Key::ArrowDown) || i.key_pressed(Key::PageDown);
+            let up = i.key_pressed(Key::ArrowUp) || i.key_pressed(Key::PageUp);
+            (
+                if down {
+                    Some(true)
+                } else if up {
+                    Some(false)
+                } else {
+                    None
+                },
+                i.modifiers.shift,
+            )
+        })
+    } else {
+        (None, false)
+    };
     if focused {
         handle_keys(ui, doc, view, opts, &mut out);
+    }
+    if folding {
+        view.folds.sync(doc.buffer());
+        settle_folds(doc, view, arrow, shift);
+    } else {
+        if view.folds.any_hidden() {
+            view.folds.unfold_all();
+        }
+        if opts.sticky_scroll {
+            view.folds.sync(doc.buffer());
+        }
     }
 
     if doc.ensure_parsed() {
@@ -592,7 +674,7 @@ fn show_text(
         ui.ctx()
             .request_repaint_after(std::time::Duration::from_millis(16));
     }
-    if !cache_for(doc, &mut view.cache, m.cols, wrap) {
+    if !cache_for(doc, &mut view.cache, m.cols, wrap, &view.folds) {
         ui.ctx().request_repaint();
     }
     let wrap_cols = if wrap { m.cols } else { 0 };
@@ -639,8 +721,9 @@ fn show_text(
                 .max(1);
 
             // The pointer.
+            let gx = clip.left();
             pointer(
-                ui, doc, view, &response, &m, text_x, origin.y, wrap_cols, opts, &mut out,
+                ui, doc, view, &response, &m, gx, text_x, origin.y, wrap_cols, opts, &mut out,
             );
 
             diagnostic_tooltip(doc, view, &response, &m, text_x, origin.y, wrap_cols, look);
@@ -702,8 +785,40 @@ fn show_text(
                 }
             }
             let mut gutter_items: Vec<(f32, usize, bool)> = Vec::new();
+            let mut chips: Vec<(Rect, usize)> = Vec::new();
+            let mut sticky_hit: Option<usize> = None;
+            let head = buffer.primary().head;
+            let key = (buffer.revision(), head);
+            let bracket_pair = if opts.bracket_matching {
+                match view.bracket {
+                    Some((k, found)) if k == key => found,
+                    _ => {
+                        let found = buffer.matching_bracket(head);
+                        view.bracket = Some((key, found));
+                        found
+                    }
+                }
+            } else {
+                None
+            };
+            let word: Option<String> = if opts.highlight_occurrences && selections.len() == 1 {
+                match &view.word {
+                    Some((k, w)) if *k == key => w.clone(),
+                    _ => {
+                        let w = word_at_caret(buffer);
+                        view.word = Some((key, w.clone()));
+                        w
+                    }
+                }
+            } else {
+                None
+            };
+            let accent = color(p.accent_default);
 
             for line in first_line..last_line {
+                if view.folds.is_hidden(line) {
+                    continue;
+                }
                 let laid = lay_cached(&view.cache, buffer, line, wrap_cols);
                 let line_start = buffer.line_start(line);
                 let chars = laid.cells.len().saturating_sub(1);
@@ -771,6 +886,48 @@ fn show_text(
                             0.0,
                             color(p.status_warning_bg).gamma_multiply(0.7),
                         );
+                    }
+                    // The other places the word under the caret appears.
+                    if let Some(word) = &word {
+                        for (oa, ob) in occurrences(&laid.text, word, bytes) {
+                            let (sa, sb) = (oa.max(a), ob.min(b));
+                            if sa < sb {
+                                painter.rect_filled(
+                                    Rect::from_min_max(
+                                        pos2(x_of(sa), y + 1.0),
+                                        pos2(x_of(sb), y + m.row_h - 1.0),
+                                    ),
+                                    CornerRadius::same(2),
+                                    color(p.selection_bg).gamma_multiply(0.55),
+                                );
+                            }
+                        }
+                    }
+                    // The bracket at the caret and its partner.
+                    if let Some((one, two)) = bracket_pair {
+                        for at in [one, two] {
+                            if at < line_start {
+                                continue;
+                            }
+                            let c = at - line_start;
+                            if c >= a && c < b.min(chars) {
+                                let r = Rect::from_min_max(
+                                    pos2(x_of(c), y + 1.0),
+                                    pos2(x_of(c + 1), y + m.row_h - 1.0),
+                                );
+                                painter.rect_filled(
+                                    r,
+                                    CornerRadius::same(2),
+                                    accent.gamma_multiply(0.22),
+                                );
+                                painter.rect_stroke(
+                                    r,
+                                    CornerRadius::same(2),
+                                    Stroke::new(1.0, accent.gamma_multiply(0.8)),
+                                    StrokeKind::Inside,
+                                );
+                            }
+                        }
                     }
                     // Find matches.
                     for (ma, mb) in &find_hits {
@@ -845,6 +1002,27 @@ fn show_text(
                         y,
                         base_cell,
                     );
+                    // A folded block shows a chip where its hidden lines are.
+                    if ri + 1 == laid.rows.len() && view.folds.is_folded(line) {
+                        let x0 = x_of(b) + m.cw * 1.5;
+                        let chip = Rect::from_min_size(
+                            pos2(x0, y + 3.0),
+                            vec2(m.cw * 3.0 + 12.0, m.row_h - 6.0),
+                        );
+                        painter.rect_filled(
+                            chip,
+                            CornerRadius::same(4),
+                            color(p.text_tertiary).gamma_multiply(0.2),
+                        );
+                        for k in 0..3 {
+                            painter.circle_filled(
+                                pos2(chip.center().x + (k as f32 - 1.0) * 5.0, chip.center().y),
+                                1.4,
+                                color(p.text_secondary),
+                            );
+                        }
+                        chips.push((chip, line));
+                    }
                     // Blame, on the caret's line only, after its text.
                     if opts.blame && line == caret_line && ri + 1 == laid.rows.len() {
                         let entry = view
@@ -929,8 +1107,12 @@ fn show_text(
                 }
             }
 
+            view.chips = chips;
             // The gutter stays at the left edge whatever the horizontal scroll.
             let gx = clip.left();
+            let gutter_hover = ui.input(|i| i.pointer.hover_pos()).is_some_and(|at| {
+                at.x >= gx && at.x < gx + m.gutter && at.y >= clip.top() && at.y < clip.bottom()
+            });
             let gutter_rect = Rect::from_min_max(
                 pos2(gx, clip.top()),
                 pos2(gx + m.gutter - PAD * 0.4, clip.bottom()),
@@ -939,7 +1121,7 @@ fn show_text(
             if opts.line_numbers {
                 for (y, line, active) in &gutter_items {
                     painter.text(
-                        pos2(gx + m.gutter - PAD - 4.0, y + m.row_h / 2.0),
+                        pos2(gx + m.gutter - PAD - 4.0 - m.fold_w, y + m.row_h / 2.0),
                         Align2::RIGHT_CENTER,
                         (line + 1).to_string(),
                         m.font.clone(),
@@ -969,6 +1151,35 @@ fn show_text(
                     ));
                 }
             }
+            if m.fold_w > 0.0 {
+                let cx = gx + m.gutter - PAD * 0.4 - 4.0 - m.fold_w / 2.0;
+                for (y, line, _) in &gutter_items {
+                    let folded = view.folds.is_folded(*line);
+                    if view.folds.region_at(*line).is_none() || !(folded || gutter_hover) {
+                        continue;
+                    }
+                    let cy = y + m.row_h / 2.0;
+                    let ink = if folded {
+                        color(p.text_primary)
+                    } else {
+                        color(p.text_tertiary)
+                    };
+                    let points = if folded {
+                        vec![
+                            pos2(cx - 2.0, cy - 3.5),
+                            pos2(cx - 2.0, cy + 3.5),
+                            pos2(cx + 2.5, cy),
+                        ]
+                    } else {
+                        vec![
+                            pos2(cx - 3.5, cy - 2.0),
+                            pos2(cx + 3.5, cy - 2.0),
+                            pos2(cx, cy + 2.5),
+                        ]
+                    };
+                    painter.add(egui::Shape::convex_polygon(points, ink, Stroke::NONE));
+                }
+            }
             for change in &view.marks {
                 let (fg, tall) = match change.kind {
                     LineChangeKind::Added => (p.status_success_fg, true),
@@ -990,6 +1201,66 @@ fn show_text(
                     )
                 };
                 painter.rect_filled(rect, 1.0, color(fg));
+            }
+
+            // The lines that open the blocks around the top line, pinned under the top edge.
+            if opts.sticky_scroll && view.folds.regions().len() > 1 {
+                let top_row = ((clip.top() - origin.y) / m.row_h).max(0.0) as usize;
+                let top_line = line_of_row(&view.cache, lines, top_row);
+                let mut heads: Vec<usize> = view
+                    .folds
+                    .regions()
+                    .iter()
+                    .filter(|r| r.start < top_line && r.end >= top_line)
+                    .map(|r| r.start)
+                    .collect();
+                heads.sort_unstable();
+                heads.dedup();
+                let keep = heads.len().saturating_sub(STICKY_MAX);
+                let heads = heads.split_off(keep);
+                let surface = color(p.surface_panel);
+                let ink = c32(opts.colors.get(Slot::Text));
+                let numbers = c32(opts.colors.get(Slot::LineNumbers));
+                let click = response
+                    .clicked()
+                    .then(|| ui.input(|i| i.pointer.interact_pos()))
+                    .flatten();
+                for (i, line) in heads.iter().enumerate() {
+                    let top = clip.top() + i as f32 * m.row_h;
+                    let band =
+                        Rect::from_min_size(pos2(clip.left(), top), vec2(clip.width(), m.row_h));
+                    painter.rect_filled(band, 0.0, surface);
+                    let text = buffer.line_text(*line).replace('\t', "    ");
+                    painter
+                        .with_clip_rect(Rect::from_min_max(
+                            pos2(text_x, top),
+                            pos2(clip.right(), top + m.row_h),
+                        ))
+                        .text(
+                            pos2(text_x + PAD, top + m.row_h / 2.0),
+                            Align2::LEFT_CENTER,
+                            text.trim_end(),
+                            m.font.clone(),
+                            ink,
+                        );
+                    painter.text(
+                        pos2(gx + m.gutter - PAD * 1.4, top + m.row_h / 2.0),
+                        Align2::RIGHT_CENTER,
+                        (*line + 1).to_string(),
+                        m.font.clone(),
+                        numbers,
+                    );
+                    if click.is_some_and(|c| band.contains(c)) {
+                        sticky_hit = Some(*line);
+                    }
+                }
+                if !heads.is_empty() {
+                    let bottom = clip.top() + heads.len() as f32 * m.row_h;
+                    painter.line_segment(
+                        [pos2(clip.left(), bottom), pos2(clip.right(), bottom)],
+                        Stroke::new(1.0, color(p.border_subtle)),
+                    );
+                }
             }
 
             // A caret that jumped off screen (end of file, go to line) was not painted, so work
@@ -1019,7 +1290,13 @@ fn show_text(
                 ui.ctx()
                     .request_repaint_after(std::time::Duration::from_millis(550));
             }
+            view.sticky_hit = sticky_hit;
         });
+    if let Some(line) = view.sticky_hit.take() {
+        let at = doc.buffer().line_start(line);
+        doc.navigate(|b| b.set_cursor(at));
+        view.reveal = true;
+    }
     view.scroll_y = scrolled.state.clamped_offset().y;
 
     let after = (doc.buffer().revision(), doc.buffer().primary().head);
@@ -1031,6 +1308,78 @@ fn show_text(
         }
     }
     view.last_state = after;
+    out
+}
+
+/// Keep the caret out of folded lines. Moving down or up with the arrow keys steps over a fold
+/// (to the line after it, or back to the line that holds it); anything else that lands the caret
+/// in a hidden line (a search result, go to definition, a typed edit) opens the fold instead.
+fn settle_folds(doc: &mut Document, view: &mut View, arrow: Option<bool>, shift: bool) {
+    if !view.folds.any_hidden() {
+        return;
+    }
+    let buffer = doc.buffer();
+    let head = buffer.primary().head;
+    let line = buffer.line_of(head);
+    let Some((first, last)) = view.folds.hidden_range_of(line) else {
+        return;
+    };
+    let Some(down) = arrow else {
+        view.folds.reveal(line);
+        return;
+    };
+    let target = if down {
+        (last + 1).min(buffer.line_count().saturating_sub(1))
+    } else {
+        first.saturating_sub(1)
+    };
+    let col = head - buffer.line_start(line);
+    let at =
+        buffer.line_start(target) + col.min(buffer.line_end(target) - buffer.line_start(target));
+    doc.navigate(|b| {
+        if shift {
+            b.extend_to(at);
+        } else {
+            b.set_cursor(at);
+        }
+    });
+}
+
+/// The word the caret is in or touches, when it is worth highlighting where else it appears.
+fn word_at_caret(buffer: &Buffer) -> Option<String> {
+    let sel = buffer.primary();
+    if !sel.is_empty() {
+        return None;
+    }
+    let (a, b) = codigo_text::motion::word_range_at(buffer.rope(), sel.head);
+    if b <= a || b - a < 2 || b - a > 64 {
+        return None;
+    }
+    let word = buffer.slice(a..b);
+    word.chars()
+        .all(codigo_text::motion::is_word_char)
+        .then_some(word)
+}
+
+/// Where `word` appears in `text` as a whole word, as character offsets.
+fn occurrences(text: &str, word: &str, bytes: &[usize]) -> Vec<(usize, usize)> {
+    if text.len() > 20_000 || text.len() < word.len() {
+        return Vec::new();
+    }
+    let word_char = codigo_text::motion::is_word_char;
+    let mut out = Vec::new();
+    for (at, _) in text.match_indices(word) {
+        let end = at + word.len();
+        let before = text.get(..at).and_then(|t| t.chars().next_back());
+        let after = text.get(end..).and_then(|t| t.chars().next());
+        if before.is_some_and(word_char) || after.is_some_and(word_char) {
+            continue;
+        }
+        out.push((
+            bytes.partition_point(|x| *x < at),
+            bytes.partition_point(|x| *x < end),
+        ));
+    }
     out
 }
 
@@ -1237,6 +1586,7 @@ fn pointer(
     view: &mut View,
     response: &egui::Response,
     m: &Metrics,
+    gx: f32,
     text_x: f32,
     origin_y: f32,
     wrap_cols: usize,
@@ -1257,9 +1607,27 @@ fn pointer(
     if response.hovered() {
         ui.ctx().set_cursor_icon(egui::CursorIcon::Text);
     }
-    if pressed && response.hovered() && pos.x < text_x {
+    if pressed && response.hovered() {
+        if let Some(line) = view
+            .chips
+            .iter()
+            .find(|(r, _)| r.contains(pos))
+            .map(|(_, l)| *l)
+        {
+            view.folds.unfold(line);
+            return;
+        }
+    }
+    if pressed && response.hovered() && pos.x < gx + m.gutter {
         let idx = at(doc, view);
-        out.gutter_click = Some(doc.buffer().line_of(idx));
+        let line = doc.buffer().line_of(idx);
+        if m.fold_w > 0.0 && pos.x >= gx + m.gutter - PAD * 0.4 - m.fold_w - 3.0 {
+            if view.folds.region_at(line).is_some() {
+                view.folds.toggle(doc.buffer(), line);
+            }
+            return;
+        }
+        out.gutter_click = Some(line);
         return;
     }
     if pressed && response.hovered() {

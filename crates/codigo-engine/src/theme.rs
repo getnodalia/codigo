@@ -9,6 +9,10 @@ use std::collections::BTreeMap;
 
 use codigo_syntax::Scope;
 
+mod import;
+
+pub use import::{import_vscode, Imported};
+
 /// An opaque sRGB colour.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Rgb(pub u8, pub u8, pub u8);
