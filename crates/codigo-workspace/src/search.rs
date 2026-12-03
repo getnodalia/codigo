@@ -108,6 +108,118 @@ pub fn search(
     Ok(result)
 }
 
+/// What a replace over the project did.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct ReplaceSummary {
+    /// Files that were rewritten, relative to the folder.
+    pub files: Vec<PathBuf>,
+    pub replacements: usize,
+    /// Files with matches that were left alone because `skip` named them (open with unsaved
+    /// changes) or because they are not valid UTF-8 and rewriting them would damage them.
+    pub skipped: Vec<PathBuf>,
+    pub cancelled: bool,
+}
+
+/// Replace every match of the query in every file under `root`, keeping each file's line breaks.
+/// Files in `skip` (absolute paths) are not touched. Each file is written whole to a sibling
+/// file and renamed over the original, so a failure leaves the original as it was.
+pub fn replace_in_files(
+    root: &Path,
+    options: &SearchOptions,
+    replacement: &str,
+    skip: &[PathBuf],
+    cancel: &AtomicBool,
+) -> Result<ReplaceSummary, String> {
+    let matcher = Matcher::new(&options.query)?;
+    let mut files: Vec<PathBuf> = Vec::new();
+    for entry in walker(root).build() {
+        if cancel.load(Ordering::Relaxed) {
+            return Ok(ReplaceSummary {
+                cancelled: true,
+                ..ReplaceSummary::default()
+            });
+        }
+        let Ok(entry) = entry else { continue };
+        if entry.file_type().is_some_and(|t| t.is_file()) {
+            files.push(entry.into_path());
+        }
+    }
+    files.sort();
+    let mut summary = ReplaceSummary::default();
+    for path in files {
+        if cancel.load(Ordering::Relaxed) {
+            summary.cancelled = true;
+            break;
+        }
+        let Some(bytes) = read_bytes(&path, options.max_file_bytes) else {
+            continue;
+        };
+        let rel = path.strip_prefix(root).unwrap_or(&path).to_path_buf();
+        let Ok(text) = std::str::from_utf8(&bytes) else {
+            if String::from_utf8_lossy(&bytes)
+                .split('\n')
+                .any(|l| !matcher.in_text(l).is_empty())
+            {
+                summary.skipped.push(rel);
+            }
+            continue;
+        };
+        let mut out = String::with_capacity(text.len());
+        let mut count = 0;
+        for piece in text.split_inclusive('\n') {
+            let body = piece.strip_suffix('\n').unwrap_or(piece);
+            let (line, ending) = match body.strip_suffix('\r') {
+                Some(l) => (l, &piece[l.len()..]),
+                None => (body, &piece[body.len()..]),
+            };
+            let (replaced, n) = matcher.replace_in_line(line, replacement, options.query.regex);
+            count += n;
+            out.push_str(&replaced);
+            out.push_str(ending);
+        }
+        if count == 0 {
+            continue;
+        }
+        if skip.iter().any(|s| s == &path) {
+            summary.skipped.push(rel);
+            continue;
+        }
+        write_atomic(&path, out.as_bytes())
+            .map_err(|e| format!("{}: {e}", rel.to_string_lossy()))?;
+        summary.replacements += count;
+        summary.files.push(rel);
+    }
+    Ok(summary)
+}
+
+fn read_bytes(path: &Path, max: u64) -> Option<Vec<u8>> {
+    let mut file = File::open(path).ok()?;
+    if file.metadata().ok()?.len() > max {
+        return None;
+    }
+    let mut bytes = Vec::new();
+    file.by_ref().take(max + 1).read_to_end(&mut bytes).ok()?;
+    if bytes.len() as u64 > max || bytes.iter().take(8192).any(|b| *b == 0) {
+        return None;
+    }
+    Some(bytes)
+}
+
+fn write_atomic(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    let name = path
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    let tmp = path.with_file_name(format!(".{name}.codigo-tmp"));
+    std::fs::write(&tmp, bytes)?;
+    if let Ok(meta) = std::fs::metadata(path) {
+        let _ = std::fs::set_permissions(&tmp, meta.permissions());
+    }
+    std::fs::rename(&tmp, path).inspect_err(|_| {
+        let _ = std::fs::remove_file(&tmp);
+    })
+}
+
 fn preview(line: &str) -> String {
     if line.len() <= MAX_PREVIEW_BYTES {
         return line.to_string();
@@ -269,5 +381,59 @@ mod tests {
         fs::write(d.path().join("latin.txt"), b"caf\xe9 needle\n").expect("latin");
         let r = search(d.path(), &q("needle"), &AtomicBool::new(false)).expect("search");
         assert_eq!(r.hits.len(), 1);
+    }
+
+    #[test]
+    fn replacing_in_the_project_keeps_line_breaks_and_skips_what_it_should() {
+        let d = project();
+        let no = AtomicBool::new(false);
+        let mut o = q("alpha");
+        let skip = vec![d.path().join("src/b.txt")];
+        let r = replace_in_files(d.path(), &o, "omega", &skip, &no).expect("replace");
+        // `ALPHA` matches too (the query is case-insensitive): two in a.rs.
+        assert_eq!(r.replacements, 2);
+        assert_eq!(r.files, [PathBuf::from("src/a.rs")]);
+        assert_eq!(r.skipped, [PathBuf::from("src/b.txt")]);
+        let a = fs::read_to_string(d.path().join("src/a.rs")).expect("a");
+        assert_eq!(a, "fn omega() {}\r\nfn beta() {}\nlet omega = 1;\n");
+        assert_eq!(
+            fs::read_to_string(d.path().join("src/b.txt")).expect("b"),
+            "nothing here\nalpha again\n"
+        );
+        // The ignored folder and the binary file are untouched.
+        assert_eq!(
+            fs::read_to_string(d.path().join("target/out.rs")).expect("t"),
+            "alpha\n"
+        );
+        o.query.pattern = "(".into();
+        o.query.regex = true;
+        assert!(replace_in_files(d.path(), &o, "x", &[], &no).is_err());
+    }
+
+    #[test]
+    fn regex_replacement_expands_groups_and_invalid_utf8_is_left_alone() {
+        let d = tempfile::tempdir().expect("tempdir");
+        fs::write(d.path().join("a.txt"), "fn one()\nfn two()\n").expect("a");
+        fs::write(d.path().join("latin.txt"), b"caf\xe9 fn x\n").expect("latin");
+        let mut o = q(r"fn (\w+)");
+        o.query.regex = true;
+        let r = replace_in_files(d.path(), &o, "def $1", &[], &AtomicBool::new(false))
+            .expect("replace");
+        assert_eq!(
+            fs::read_to_string(d.path().join("a.txt")).expect("a"),
+            "def one()\ndef two()\n"
+        );
+        assert_eq!(r.replacements, 2);
+        assert_eq!(r.skipped, [PathBuf::from("latin.txt")]);
+        assert_eq!(
+            fs::read(d.path().join("latin.txt")).expect("l"),
+            b"caf\xe9 fn x\n"
+        );
+        // No temporary file is left behind.
+        assert!(!fs::read_dir(d.path()).expect("dir").any(|e| e
+            .expect("e")
+            .file_name()
+            .to_string_lossy()
+            .ends_with(".codigo-tmp")));
     }
 }

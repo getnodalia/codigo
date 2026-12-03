@@ -91,6 +91,8 @@ pub struct Settings {
     pub bracket_matching: bool,
     /// Shade the other places the word under the caret appears.
     pub highlight_occurrences: bool,
+    /// Keep the lines that open the blocks around the top line pinned to the top.
+    pub sticky_scroll: bool,
     pub auto_close_pairs: bool,
     pub trim_trailing_whitespace_on_save: bool,
     pub insert_final_newline_on_save: bool,
@@ -144,6 +146,7 @@ impl Default for Settings {
             code_folding: true,
             bracket_matching: true,
             highlight_occurrences: true,
+            sticky_scroll: true,
             auto_close_pairs: true,
             trim_trailing_whitespace_on_save: false,
             insert_final_newline_on_save: false,

@@ -83,6 +83,109 @@ pub enum Key {
 }
 
 impl Key {
+    pub const ALL: &'static [Key] = &[
+        Key::A,
+        Key::B,
+        Key::C,
+        Key::D,
+        Key::E,
+        Key::F,
+        Key::G,
+        Key::H,
+        Key::I,
+        Key::J,
+        Key::K,
+        Key::L,
+        Key::M,
+        Key::N,
+        Key::O,
+        Key::P,
+        Key::Q,
+        Key::R,
+        Key::S,
+        Key::T,
+        Key::U,
+        Key::V,
+        Key::W,
+        Key::X,
+        Key::Y,
+        Key::Z,
+        Key::Num0,
+        Key::Num1,
+        Key::Num2,
+        Key::Num3,
+        Key::Num4,
+        Key::Num5,
+        Key::Num6,
+        Key::Num7,
+        Key::Num8,
+        Key::Num9,
+        Key::F1,
+        Key::F2,
+        Key::F3,
+        Key::F4,
+        Key::F5,
+        Key::F6,
+        Key::F7,
+        Key::F8,
+        Key::F9,
+        Key::F10,
+        Key::F11,
+        Key::F12,
+        Key::Enter,
+        Key::Escape,
+        Key::Tab,
+        Key::Backspace,
+        Key::Delete,
+        Key::Space,
+        Key::Up,
+        Key::Down,
+        Key::Left,
+        Key::Right,
+        Key::Home,
+        Key::End,
+        Key::PageUp,
+        Key::PageDown,
+        Key::Plus,
+        Key::Minus,
+        Key::Comma,
+        Key::Period,
+        Key::Slash,
+        Key::Backslash,
+        Key::Backtick,
+        Key::OpenBracket,
+        Key::CloseBracket,
+        Key::Semicolon,
+        Key::Quote,
+    ];
+
+    /// The key that is written `label` on a keycap, ignoring case.
+    pub fn from_label(label: &str) -> Option<Key> {
+        let word = match label.to_ascii_lowercase().as_str() {
+            "left" => Some(Key::Left),
+            "right" => Some(Key::Right),
+            "up" => Some(Key::Up),
+            "down" => Some(Key::Down),
+            "escape" => Some(Key::Escape),
+            "delete" => Some(Key::Delete),
+            "return" => Some(Key::Enter),
+            "pageup" => Some(Key::PageUp),
+            "pagedown" => Some(Key::PageDown),
+            "plus" => Some(Key::Plus),
+            "minus" => Some(Key::Minus),
+            "comma" => Some(Key::Comma),
+            "period" => Some(Key::Period),
+            "backtick" => Some(Key::Backtick),
+            _ => None,
+        };
+        word.or_else(|| {
+            Key::ALL
+                .iter()
+                .copied()
+                .find(|k| k.label().eq_ignore_ascii_case(label))
+        })
+    }
+
     /// How the key is written on a keycap.
     pub fn label(self) -> &'static str {
         use Key::*;
@@ -292,7 +395,8 @@ macro_rules! commands {
             pub fn category(self) -> Category {
                 match self { $(Cmd::$variant => Category::$cat),* }
             }
-            pub fn shortcut(self) -> Option<Shortcut> {
+            /// The shortcut the command has out of the box.
+            pub fn default_shortcut(self) -> Option<Shortcut> {
                 match self { $(Cmd::$variant => $shortcut),* }
             }
         }
@@ -376,6 +480,7 @@ commands! {
     ShowDebug => ("view.debug", "Show the debugger", View, ctrl_shift(Key::D)),
     ShowProblems => ("view.problems", "Show the problems", View, ctrl_shift(Key::M)),
     ChangeLanguage => ("view.changeLanguage", "Change language mode…", View, NONE),
+    ImportTheme => ("view.importTheme", "Import a VS Code theme…", View, NONE),
     Fold => ("view.fold", "Fold", View, ctrl_shift(Key::OpenBracket)),
     Unfold => ("view.unfold", "Unfold", View, ctrl_shift(Key::CloseBracket)),
     FoldAll => ("view.foldAll", "Fold all", View, NONE),
@@ -446,10 +551,16 @@ commands! {
 
     Preferences => ("app.preferences", "Preferences", Help, ctrl(Key::Comma)),
     KeyboardShortcuts => ("app.shortcuts", "Keyboard shortcuts", Help, plain(Key::F1)),
+    EditKeybindings => ("app.editKeybindings", "Customize keyboard shortcuts…", Help, NONE),
     About => ("app.about", "About Código", Help, NONE),
 }
 
 impl Cmd {
+    /// The shortcut in force: the person's own from `keybindings.json` when they set one.
+    pub fn shortcut(self) -> Option<Shortcut> {
+        crate::keymap::lookup(self).unwrap_or_else(|| self.default_shortcut())
+    }
+
     pub fn from_id(id: &str) -> Option<Cmd> {
         Cmd::ALL.iter().copied().find(|c| c.id() == id)
     }
@@ -482,19 +593,27 @@ mod tests {
     fn a_shortcut_is_bound_once() {
         let mut seen = HashSet::new();
         for c in Cmd::ALL {
-            if let Some(s) = c.shortcut() {
+            if let Some(s) = c.default_shortcut() {
                 assert!(seen.insert(s), "{} reuses {}", c.id(), s.label(false));
-                assert_eq!(Cmd::for_shortcut(s), Some(*c));
+                assert_eq!(
+                    Cmd::ALL
+                        .iter()
+                        .copied()
+                        .find(|x| x.default_shortcut() == Some(s)),
+                    Some(*c)
+                );
             }
         }
     }
 
     #[test]
     fn shortcuts_read_like_keycaps() {
-        let p = Cmd::CommandPalette.shortcut().expect("palette has one");
+        let p = Cmd::CommandPalette
+            .default_shortcut()
+            .expect("palette has one");
         assert_eq!(p.label(false), "Ctrl+Shift+P");
         assert_eq!(p.label(true), "⇧⌘P");
-        let m = Cmd::MoveLineUp.shortcut().expect("move has one");
+        let m = Cmd::MoveLineUp.default_shortcut().expect("move has one");
         assert_eq!(m.label(false), "Alt+↑");
         assert_eq!(m.label(true), "⌥↑");
     }

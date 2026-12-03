@@ -31,6 +31,7 @@ pub fn tree() -> Vec<(&'static str, Vec<Entry>)> {
         None,
         some(Preferences),
         some(KeyboardShortcuts),
+        some(EditKeybindings),
     ]);
     app.push((tr("Check for updates…"), UPDATES));
     app.push(SEP);

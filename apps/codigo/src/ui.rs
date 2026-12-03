@@ -37,6 +37,7 @@ enum Act {
     CloseTab(usize),
     Toggle(PathBuf),
     OpenFile(PathBuf),
+    ReplaceInProject,
     OpenResult {
         path: PathBuf,
         line: usize,
@@ -204,6 +205,7 @@ fn apply(ctx: &egui::Context, app: &mut App, act: Act) {
             }
         }
         Act::ProjectSearch => app.run_project_search(),
+        Act::ReplaceInProject => app.replace_in_project(),
         Act::FindNext => app.find_step(true),
         Act::FindPrevious => app.find_step(false),
         Act::ReplaceOne => app.replace_current(),
@@ -792,7 +794,55 @@ fn search_panel(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
             });
         });
     if changed {
+        app.psearch.confirm = false;
         acts.push(Act::ProjectSearch);
+    }
+    ui.add_space(4.0);
+    cr::field_frame(look)
+        .inner_margin(Margin::symmetric(8, 2))
+        .show(ui, |ui| {
+            let r = ui.add(
+                egui::TextEdit::singleline(&mut app.psearch.replacement)
+                    .hint_text(tr("Replace with"))
+                    .frame(egui::Frame::NONE)
+                    .desired_width(ui.available_width())
+                    .align(egui::Align2::LEFT_CENTER),
+            );
+            if r.changed() {
+                app.psearch.confirm = false;
+            }
+        });
+    let hit_count = match &app.psearch.result {
+        Some(Ok(r)) => r.hits.len(),
+        _ => 0,
+    };
+    if hit_count > 0 {
+        let files = match &app.psearch.result {
+            Some(Ok(r)) => {
+                let mut seen: Vec<&std::path::Path> =
+                    r.hits.iter().map(|h| h.path.as_path()).collect();
+                seen.dedup();
+                seen.len()
+            }
+            _ => 0,
+        };
+        ui.add_space(4.0);
+        let label = if app.psearch.confirm {
+            trf(
+                "Replace {} matches in {} files? Press again",
+                &[&hit_count.to_string(), &files.to_string()],
+            )
+        } else {
+            tr("Replace all").to_owned()
+        };
+        let ready = !app.psearch.replacing;
+        if cr::secondary_button(ui, look, &label, ready).clicked() {
+            if app.psearch.confirm {
+                acts.push(Act::ReplaceInProject);
+            } else {
+                app.psearch.confirm = true;
+            }
+        }
     }
     ui.add_space(6.0);
     match &app.psearch.result {

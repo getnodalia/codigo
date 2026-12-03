@@ -57,7 +57,12 @@ pub struct Options {
     pub bracket_matching: bool,
     /// Shade the other places the word under the caret appears.
     pub highlight_occurrences: bool,
+    /// Keep the lines that open the blocks around the top line pinned to the top.
+    pub sticky_scroll: bool,
 }
+
+/// How many enclosing block headers stay pinned to the top of the editor.
+const STICKY_MAX: usize = 3;
 
 /// The text revision and caret a cached bracket pair or word was worked out for.
 type CaretKey = (u64, usize);
@@ -100,6 +105,8 @@ pub struct View {
     viewport_h: f32,
     /// The blocks of the file that are folded.
     pub folds: Folds,
+    /// A click on a pinned header asks to go to its line.
+    sticky_hit: Option<usize>,
     /// What the selection was before each Expand selection, newest last.
     pub expansion: Vec<(usize, usize)>,
     /// Where the "…" chips of folded lines were drawn, to open them with a click.
@@ -653,8 +660,13 @@ fn show_text(
     if folding {
         view.folds.sync(doc.buffer());
         settle_folds(doc, view, arrow, shift);
-    } else if view.folds.any_hidden() {
-        view.folds.unfold_all();
+    } else {
+        if view.folds.any_hidden() {
+            view.folds.unfold_all();
+        }
+        if opts.sticky_scroll {
+            view.folds.sync(doc.buffer());
+        }
     }
 
     if doc.ensure_parsed() {
@@ -774,6 +786,7 @@ fn show_text(
             }
             let mut gutter_items: Vec<(f32, usize, bool)> = Vec::new();
             let mut chips: Vec<(Rect, usize)> = Vec::new();
+            let mut sticky_hit: Option<usize> = None;
             let head = buffer.primary().head;
             let key = (buffer.revision(), head);
             let bracket_pair = if opts.bracket_matching {
@@ -1190,6 +1203,66 @@ fn show_text(
                 painter.rect_filled(rect, 1.0, color(fg));
             }
 
+            // The lines that open the blocks around the top line, pinned under the top edge.
+            if opts.sticky_scroll && view.folds.regions().len() > 1 {
+                let top_row = ((clip.top() - origin.y) / m.row_h).max(0.0) as usize;
+                let top_line = line_of_row(&view.cache, lines, top_row);
+                let mut heads: Vec<usize> = view
+                    .folds
+                    .regions()
+                    .iter()
+                    .filter(|r| r.start < top_line && r.end >= top_line)
+                    .map(|r| r.start)
+                    .collect();
+                heads.sort_unstable();
+                heads.dedup();
+                let keep = heads.len().saturating_sub(STICKY_MAX);
+                let heads = heads.split_off(keep);
+                let surface = color(p.surface_panel);
+                let ink = c32(opts.colors.get(Slot::Text));
+                let numbers = c32(opts.colors.get(Slot::LineNumbers));
+                let click = response
+                    .clicked()
+                    .then(|| ui.input(|i| i.pointer.interact_pos()))
+                    .flatten();
+                for (i, line) in heads.iter().enumerate() {
+                    let top = clip.top() + i as f32 * m.row_h;
+                    let band =
+                        Rect::from_min_size(pos2(clip.left(), top), vec2(clip.width(), m.row_h));
+                    painter.rect_filled(band, 0.0, surface);
+                    let text = buffer.line_text(*line).replace('\t', "    ");
+                    painter
+                        .with_clip_rect(Rect::from_min_max(
+                            pos2(text_x, top),
+                            pos2(clip.right(), top + m.row_h),
+                        ))
+                        .text(
+                            pos2(text_x + PAD, top + m.row_h / 2.0),
+                            Align2::LEFT_CENTER,
+                            text.trim_end(),
+                            m.font.clone(),
+                            ink,
+                        );
+                    painter.text(
+                        pos2(gx + m.gutter - PAD * 1.4, top + m.row_h / 2.0),
+                        Align2::RIGHT_CENTER,
+                        (*line + 1).to_string(),
+                        m.font.clone(),
+                        numbers,
+                    );
+                    if click.is_some_and(|c| band.contains(c)) {
+                        sticky_hit = Some(*line);
+                    }
+                }
+                if !heads.is_empty() {
+                    let bottom = clip.top() + heads.len() as f32 * m.row_h;
+                    painter.line_segment(
+                        [pos2(clip.left(), bottom), pos2(clip.right(), bottom)],
+                        Stroke::new(1.0, color(p.border_subtle)),
+                    );
+                }
+            }
+
             // A caret that jumped off screen (end of file, go to line) was not painted, so work
             // out where it would be.
             if reveal && caret_rect.is_none() {
@@ -1217,7 +1290,13 @@ fn show_text(
                 ui.ctx()
                     .request_repaint_after(std::time::Duration::from_millis(550));
             }
+            view.sticky_hit = sticky_hit;
         });
+    if let Some(line) = view.sticky_hit.take() {
+        let at = doc.buffer().line_start(line);
+        doc.navigate(|b| b.set_cursor(at));
+        view.reveal = true;
+    }
     view.scroll_y = scrolled.state.clamped_offset().y;
 
     let after = (doc.buffer().revision(), doc.buffer().primary().head);

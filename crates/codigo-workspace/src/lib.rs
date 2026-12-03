@@ -22,6 +22,6 @@ pub mod walk;
 
 pub use fuzzy::{rank, Ranked, Scorer};
 pub use git::{line_changes, status as git_status, GitInfo, LineChange, LineChangeKind, Status};
-pub use search::{search, Hit, SearchOptions, SearchResult};
+pub use search::{replace_in_files, search, Hit, ReplaceSummary, SearchOptions, SearchResult};
 pub use tree::{read_dir, Entry};
 pub use walk::list_files;

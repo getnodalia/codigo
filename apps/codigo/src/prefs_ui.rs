@@ -114,6 +114,7 @@ enum Action {
     ShowGitLab,
     UseGitlabHost,
     ResetAll,
+    ImportTheme,
 }
 
 pub fn overlay(ctx: &egui::Context, app: &mut App, look: &Look, mut st: Box<PrefsState>) -> Shown {
@@ -211,6 +212,12 @@ pub fn overlay(ctx: &egui::Context, app: &mut App, look: &Look, mut st: Box<Pref
             } else {
                 app.toast(tr("That is not a server address such as gitlab.com."));
             }
+        }
+        Some(Action::ImportTheme) => {
+            crate::dialogs::request(
+                app,
+                crate::dialogs::Request::new(crate::dialogs::Purpose::ImportTheme),
+            );
         }
         Some(Action::ResetAll) => {
             let recent = std::mem::take(&mut app.settings.recent_projects);
@@ -637,8 +644,25 @@ fn colors(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
     for slot in Slot::all().filter(|s| matches!(s, Slot::Syntax(_))) {
         env.changed |= slot_row(ui, env, cx, slot);
     }
-    section(cx, "Reset");
+    section(cx, "Import");
     let look = env.look;
+    {
+        let action = &mut env.action;
+        row(
+            cx,
+            ui,
+            look,
+            "Import a VS Code theme…",
+            "Reads a theme file (.json) and uses its colours for the editor.",
+            |ui| {
+                if cr::secondary_button(ui, look, tr("Choose a file…"), true).clicked() {
+                    *action = Some(Action::ImportTheme);
+                }
+                false
+            },
+        );
+    }
+    section(cx, "Reset");
     let any = !env.s.color_overrides.is_empty();
     let s = &mut *env.s;
     env.changed |= row(
@@ -982,6 +1006,14 @@ fn editor(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
         "Code folding",
         "Chevrons in the gutter to collapse blocks of code.",
         |ui| switch(ui, &mut s.code_folding),
+    );
+    env.changed |= row(
+        cx,
+        ui,
+        look,
+        "Sticky scroll",
+        "Keep the lines that open the blocks you are inside pinned to the top.",
+        |ui| switch(ui, &mut s.sticky_scroll),
     );
     env.changed |= row(
         cx,
