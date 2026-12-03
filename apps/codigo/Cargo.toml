@@ -31,7 +31,7 @@ eframe.workspace = true
 egui.workspace = true
 nodalia-open.workspace = true
 nodalia-theme.workspace = true
-nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "114848a2ff1a7c29c9a5432fb12e955fbe0aeef2", features = ["egui"] }
+nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00", features = ["egui"] }
 png = "0.17"
 read-fonts = "0.41"
 sys-locale = "0.3"
