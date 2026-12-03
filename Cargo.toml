@@ -84,3 +84,7 @@ opt-level = 1
 [profile.release]
 lto = "thin"
 codegen-units = 4
+
+# egui 0.37.0 with a subtler scroll rubber band (https://github.com/getnodalia/foundation, see NODALIA.md there).
+[patch.crates-io]
+egui = { git = "https://github.com/getnodalia/foundation", rev = "6d9b65cee4a63cfe734436cc30dd68a4a02102fb" }
