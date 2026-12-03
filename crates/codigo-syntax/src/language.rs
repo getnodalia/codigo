@@ -200,7 +200,7 @@ static LANGUAGES: [LanguageDef; 38] = [
         lsp: "cmake", indent: 2),
     lang!("ini", "INI", ext: ["ini", "cfg", "conf", "properties", "desktop", "service", "editorconfig"],
         files: [".gitconfig", ".editorconfig"], comment: Some(";"), None, lsp: "ini", indent: 2),
-    lang!("text", "Texto plano", ext: ["txt", "log", "text"], comment: None, None, lsp: "plaintext", indent: 4),
+    lang!("text", "Plain text", ext: ["txt", "log", "text"], comment: None, None, lsp: "plaintext", indent: 4),
 ];
 
 /// Every language, plain text last.

@@ -29,6 +29,39 @@ const MAX_VARIABLES: usize = 200;
 const MAX_SCOPES: usize = 4;
 const MAX_OUTPUT: usize = 64 * 1024;
 
+/// A breakpoint the person set: a line, and optionally what makes it stop or log instead.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Breakpoint {
+    /// The 1-based line.
+    pub line: usize,
+    /// The program stops only when this expression is true.
+    pub condition: Option<String>,
+    /// A logpoint: print this message (with `{expression}` parts) and carry on, never stopping.
+    pub log_message: Option<String>,
+}
+
+impl Breakpoint {
+    /// A plain breakpoint on a 1-based line.
+    pub fn at(line: usize) -> Breakpoint {
+        Breakpoint {
+            line,
+            ..Breakpoint::default()
+        }
+    }
+
+    /// The request body adapters expect for this breakpoint.
+    fn to_request(&self) -> Value {
+        let mut b = json!({"line": self.line});
+        if let Some(c) = self.condition.as_deref().filter(|c| !c.trim().is_empty()) {
+            b["condition"] = json!(c);
+        }
+        if let Some(m) = self.log_message.as_deref().filter(|m| !m.trim().is_empty()) {
+            b["logMessage"] = json!(m);
+        }
+        b
+    }
+}
+
 /// What to debug.
 #[derive(Clone, Debug)]
 pub struct LaunchSpec {
@@ -36,8 +69,8 @@ pub struct LaunchSpec {
     pub program: PathBuf,
     pub args: Vec<String>,
     pub cwd: PathBuf,
-    /// Breakpoints to set before the program starts: each file with its 1-based lines.
-    pub breakpoints: BTreeMap<PathBuf, Vec<usize>>,
+    /// Breakpoints to set before the program starts, by file.
+    pub breakpoints: BTreeMap<PathBuf, Vec<Breakpoint>>,
 }
 
 /// What the window asks of a running session.
@@ -48,8 +81,8 @@ pub enum Command {
     StepInto,
     StepOut,
     Pause,
-    /// Replace the breakpoints of one file (1-based lines).
-    SetBreakpoints(PathBuf, Vec<usize>),
+    /// Replace the breakpoints of one file.
+    SetBreakpoints(PathBuf, Vec<Breakpoint>),
     /// Show another frame of the stopped stack (an index into [`StopInfo::frames`]).
     SelectFrame(usize),
     /// Read the children of a variable.
@@ -348,8 +381,10 @@ impl Worker {
         });
     }
 
-    fn set_breakpoints(&mut self, client: &Client, path: &Path, lines: &[usize]) {
-        let wanted: Vec<Value> = lines.iter().map(|l| json!({"line": l})).collect();
+    fn set_breakpoints(&mut self, client: &Client, path: &Path, marks: &[Breakpoint]) {
+        let lines: Vec<usize> = marks.iter().map(|b| b.line).collect();
+        let lines = lines.as_slice();
+        let wanted: Vec<Value> = marks.iter().map(Breakpoint::to_request).collect();
         let reply = client
             .request(
                 "setBreakpoints",
@@ -449,7 +484,7 @@ impl Worker {
         let Some(path) = frame.path else { return false };
         spec.breakpoints
             .iter()
-            .any(|(p, lines)| same_file(p, &path) && lines.contains(&frame.line))
+            .any(|(p, marks)| same_file(p, &path) && marks.iter().any(|b| b.line == frame.line))
     }
 
     fn command(&mut self, client: &Client, command: Command) {
@@ -717,6 +752,27 @@ mod tests {
         assert_eq!(vars[0].type_name, "int");
         assert_eq!(vars[1].reference, 9);
         assert!(parse_variables(&Value::Null).is_empty());
+    }
+
+    #[test]
+    fn breakpoints_carry_their_condition_and_log_message_to_the_adapter() {
+        assert_eq!(Breakpoint::at(7).to_request(), json!({"line": 7}));
+        let b = Breakpoint {
+            line: 9,
+            condition: Some("i > 3".into()),
+            log_message: Some("i is {i}".into()),
+        };
+        assert_eq!(
+            b.to_request(),
+            json!({"line": 9, "condition": "i > 3", "logMessage": "i is {i}"})
+        );
+        // Blank text left in a field is not a condition.
+        let blank = Breakpoint {
+            line: 2,
+            condition: Some("  ".into()),
+            log_message: Some(String::new()),
+        };
+        assert_eq!(blank.to_request(), json!({"line": 2}));
     }
 
     #[test]

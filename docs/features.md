@@ -9,6 +9,26 @@ service or tool, it says so.
   match count, line operations (move, duplicate, delete, join, comment, indent), unlimited undo and
   Unicode that behaves: grapheme-aware movement, wide characters, and the file's encoding and line
   endings kept when you save.
+- **Encodings and line endings.** Código reads UTF-8, UTF-16 (with a byte-order mark) and
+  Windows-1252 (when the file is not valid UTF-8), and the status bar shows the encoding, the line
+  ending and the indentation of the file; click any of them to change it. *Reopen with encoding…*
+  decodes the file again (Windows-1250/1251/1252, ISO-8859-2/15, UTF-16 LE/BE, UTF-8), *Save with
+  encoding…* converts it, and a save that cannot represent a character is refused instead of
+  corrupting the file. *Convert line endings to LF/CRLF* and *Convert indentation to spaces/tabs*
+  are commands too.
+- **More ways to move.** *Go to type definition*, *Go to implementations* (`Ctrl+F12`), *Next
+  problem* (`Alt+F8`) and *Previous problem* (`Alt+Shift+F8`), *Open recent folder…*
+  (`Ctrl+Alt+R`), and *Copy the file's path* (absolute or relative to the project).
+- **Folding, sticky scroll and navigation.** Every indented block folds (a chevron in the margin, a
+  **…** that unfolds it; `Ctrl+Shift+[` and `Ctrl+Shift+]`, plus *Fold all* and *Unfold all*), and
+  the lines a long block hangs from stay pinned at the top (up to three, a click goes there). The
+  bracket under the caret and its partner are marked (`Ctrl+Shift+\` jumps between them) and so
+  are the other occurrences of the word under it; each of the four can be turned off in
+  Preferences ▸ Display. *Expand selection* and *Shrink selection* (`Alt+Shift+→` and `←`) follow
+  the syntax tree, and *Go back* and *Go forward* (`Alt+←` and `→`) return to where long jumps
+  (definitions, references, search results, other tabs) started. Edit commands change the case of
+  the selection (upper, lower, title), sort lines either way, reverse them, remove duplicates and
+  transpose two characters. Fold shortcuts have not been tried on a real Spanish keyboard.
 - **Syntax highlighting for 15 languages** through tree-sitter: Rust, Python, JavaScript,
   TypeScript, JSON, TOML, Markdown, Bash, C, C++, Go, Java, HTML, CSS and YAML. Other files open as
   plain text, and the status bar lets you pick a language by hand.
@@ -19,7 +39,7 @@ service or tool, it says so.
   opens the place. It never installs a
   server for you, and the setting can be turned off in Preferences. Hover (`Ctrl+Shift+Space`),
   completion (`Ctrl+Space`, and as you type) and go to definition (`F12`) work too, and so do
-  find references (`Shift+F12`), rename symbol (`F2`, changing every file the server names) and format document (`Alt+Shift+F`).
+  find references (`Shift+F12`), rename symbol (`F2`, changing every file the server names) format document (`Alt+Shift+F`) parameter hints (shown as you type `(` or `,`, or with `Ctrl+Shift+,`, with the current parameter underlined) go to symbol in file (`Ctrl+R`, the file's outline from the server, filtered as you type) and quick fix (`Ctrl+.`, the fixes and refactorings the server offers for the caret or the selection, applied as edits you can review and undo).
 - **Snippets with places to fill in.** Type a word such as `fn` or `for` and press `Tab`: the
   snippet opens with its placeholders, `Tab` and `Shift+Tab` move between them and every copy of a
   repeated one changes together. Código ships snippets for its languages and reads your own from
@@ -48,8 +68,9 @@ service or tool, it says so.
   expression field and the program's output. Continue (`F8`), step over (`F10`), into (`F11`),
   out (`Shift+F11`) and Stop (`Shift+F6`) are in the top bar and the Run menu. A lone file can be
   debugged too, and when the program to debug is not recognised Código asks once and remembers.
-  Código installs no debugger: when one is missing it says which to install. Conditional breakpoints and persistent
-  watches are not there yet.
+  Código installs no debugger: when one is missing it says which to install. Right-click the margin (or `Shift+F9`) to give a
+  breakpoint a condition or a log message: a marked circle stops only when the expression is true, a
+  diamond prints its message and keeps running. Persistent watches are not there yet.
 - **Git, in the window.** The Source control panel (`Ctrl+Shift+G`) shows the changes of the
   open repository, opens the diff of a file, stages and unstages, discards (with a second click to
   confirm), commits (`Ctrl+Enter` in the message box), switches and creates branches, and
@@ -123,7 +144,9 @@ service or tool, it says so.
 - **Files you can tell apart.** Every file type has its own drawn symbol in the explorer and in
   the tabs, so you find the Rust, the Python or the Dockerfile at a glance.
 - **Projects.** Open a folder to get a file explorer that respects `.gitignore` and shows git status
-  in colour, quick open by fuzzy file name (`Ctrl+P`), search across the project (`Ctrl+Shift+F`)
+  in colour, quick open by fuzzy file name (`Ctrl+P`), search across the project (`Ctrl+Shift+F`,
+  with *Replace with* and a *Replace all* that asks for a second press: files with unsaved changes
+  and non-UTF-8 files are skipped and counted, each file is written atomically, open tabs reload)
   and a command palette (`Ctrl+Shift+P`) that reaches every command.
 - **Pick up where you left off.** Tabs, the folder, the sidebar and recent folders come back at the
   next launch.
@@ -136,6 +159,10 @@ service or tool, it says so.
   change any single colour of the editor or of each kind of code; the code font (any font installed
   on the computer), its size and line height; the cursor (line, block or underline, blinking or
   not); rulers and indent guides; the interface zoom; the terminal's shell; auto save and what is
-  cleaned on save. A live preview shows each change as you make it. Not done yet: importing a
-  VS Code theme, per-language settings and a keybindings editor.
+  cleaned on save. A live preview shows each change as you make it. *Import a VS Code theme…*
+  reads a theme `.json` file (comments and trailing commas included) into the editor and syntax
+  colours. *Customize keyboard shortcuts…* (Help menu) opens `keybindings.json`: command id to
+  keys (`"edit.upperCase": "Ctrl+Alt+U"`, an empty string removes one), applied when you save, with
+  the menus and the palette showing the new keys. Not done yet: per-language settings, a shortcut
+  editor inside the interface and importing VS Code's shortcuts.
 - **Spanish and English**, following your system language or your choice in Preferences.

@@ -16,9 +16,9 @@ use std::time::Duration;
 
 use serde_json::{json, Value};
 
-use crate::diagnostics::{parse_list, Diagnostic};
+use crate::diagnostics::{parse_list, Diagnostic, Severity};
 use crate::framing::{read_message, write_message, FrameError};
-use crate::position::Position;
+use crate::position::{Position, Range};
 
 /// Called from the reader thread after the server sent something.
 pub type Waker = Arc<dyn Fn() + Send + Sync>;
@@ -227,7 +227,7 @@ impl Client {
         )
     }
 
-    /// `textDocument/definition`, `hover` or `completion` at a position.
+    /// `textDocument/definition`, `hover`, `completion` or `signatureHelp` at a position.
     pub fn at_position(&self, method: &str, uri: &str, position: Position) -> Pending {
         self.request(
             method,
@@ -249,6 +249,47 @@ impl Client {
         self.request(
             "textDocument/rename",
             json!({"textDocument": {"uri": uri}, "position": position, "newName": new_name}),
+        )
+    }
+
+    /// `textDocument/codeAction`: what the server offers to do about `range`, given the
+    /// diagnostics that overlap it.
+    pub fn code_actions(&self, uri: &str, range: Range, diagnostics: &[Diagnostic]) -> Pending {
+        let diagnostics: Vec<Value> = diagnostics
+            .iter()
+            .map(|d| {
+                let mut v = json!({
+                    "range": d.range,
+                    "severity": match d.severity {
+                        Severity::Error => 1,
+                        Severity::Warning => 2,
+                        Severity::Information => 3,
+                        Severity::Hint => 4,
+                    },
+                    "message": d.message,
+                });
+                if let Some(s) = &d.source {
+                    v["source"] = json!(s);
+                }
+                if let Some(c) = &d.code {
+                    v["code"] = json!(c);
+                }
+                v
+            })
+            .collect();
+        self.request(
+            "textDocument/codeAction",
+            json!({"textDocument": {"uri": uri}, "range": range,
+                   "context": {"diagnostics": diagnostics,
+                               "only": ["quickfix", "refactor", "source"]}}),
+        )
+    }
+
+    /// `textDocument/documentSymbol`: the outline of the file.
+    pub fn document_symbols(&self, uri: &str) -> Pending {
+        self.request(
+            "textDocument/documentSymbol",
+            json!({"textDocument": {"uri": uri}}),
         )
     }
 
@@ -279,10 +320,19 @@ fn client_capabilities() -> Value {
             "synchronization": {"didSave": true, "dynamicRegistration": false},
             "publishDiagnostics": {"relatedInformation": false},
             "hover": {"contentFormat": ["markdown", "plaintext"]},
+            "signatureHelp": {"signatureInformation": {
+                "documentationFormat": ["markdown", "plaintext"],
+                "parameterInformation": {"labelOffsetSupport": true},
+                "activeParameterSupport": true}},
             "completion": {"completionItem": {"snippetSupport": false, "documentationFormat": ["markdown", "plaintext"]}},
             "definition": {"linkSupport": false},
             "references": {},
+            "documentSymbol": {"hierarchicalDocumentSymbolSupport": true},
             "rename": {"prepareSupport": false},
+            "codeAction": {"isPreferredSupport": true,
+                           "codeActionLiteralSupport": {"codeActionKind": {"valueSet":
+                               ["quickfix", "refactor", "refactor.extract", "refactor.inline",
+                                "refactor.rewrite", "source", "source.organizeImports"]}}},
             "formatting": {}
         }
     })
@@ -563,6 +613,60 @@ mod tests {
             Err(ClientError::Server(e)) => assert_eq!(e.code, -32801),
             other => panic!("unexpected {other:?}"),
         }
+    }
+
+    #[test]
+    fn a_code_action_request_carries_the_range_and_the_diagnostics_under_it() {
+        let (client, server) = pair();
+        let mut sw = server.try_clone().expect("clone");
+        let handle = thread::spawn(move || {
+            let mut r = BR::new(server);
+            let req = read_message(&mut r).expect("req").expect("json");
+            assert_eq!(req["method"], "textDocument/codeAction");
+            let p = &req["params"];
+            assert_eq!(p["textDocument"]["uri"], "file:///proj/a.rs");
+            assert_eq!(p["range"]["start"]["line"], 1);
+            assert_eq!(p["range"]["end"]["character"], 7);
+            let d = &p["context"]["diagnostics"][0];
+            assert_eq!(d["severity"], 2);
+            assert_eq!(d["message"], "unused");
+            assert_eq!(d["code"], 6133);
+            assert_eq!(
+                p["context"]["only"],
+                json!(["quickfix", "refactor", "source"])
+            );
+            reply(&mut sw, json!({"jsonrpc":"2.0","id":req["id"],"result":[]}));
+        });
+        let diagnostic = Diagnostic {
+            range: Range {
+                start: Position {
+                    line: 1,
+                    character: 2,
+                },
+                end: Position {
+                    line: 1,
+                    character: 5,
+                },
+            },
+            severity: Severity::Warning,
+            message: "unused".into(),
+            source: Some("rustc".into()),
+            code: Some(json!(6133)),
+        };
+        let range = Range {
+            start: Position {
+                line: 1,
+                character: 3,
+            },
+            end: Position {
+                line: 1,
+                character: 7,
+            },
+        };
+        let pending = client.code_actions("file:///proj/a.rs", range, &[diagnostic]);
+        let answer = pending.wait(Duration::from_secs(5)).expect("answer");
+        assert_eq!(answer, json!([]));
+        handle.join().expect("server thread");
     }
 
     #[test]

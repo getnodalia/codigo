@@ -105,6 +105,65 @@
         <RegistryValue Root="HKCU" Key="Software\Nodalia\Codigo" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" KeyPath="yes" />
         <!-- Win+R "codigo". -->
         <RegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\codigo.exe" Value="[#CodigoExe]" Type="string" />
+        <!-- "Open with" for source files and folders. Código is offered, never made the default. -->
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe" Name="FriendlyAppName" Value="Código" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\shell\open\command" Value="&quot;[#CodigoExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".txt" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".md" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".markdown" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".rs" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".py" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".pyi" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".js" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".mjs" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".cjs" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".jsx" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".ts" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".tsx" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".json" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".jsonc" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".toml" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".yaml" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".yml" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".html" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".htm" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".css" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".scss" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".c" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".h" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".cc" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".cpp" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".cxx" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".hpp" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".hh" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".java" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".kt" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".go" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".rb" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".php" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".cs" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".swift" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".lua" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".sh" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".bash" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".zsh" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".sql" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".xml" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".svg" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".ini" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".cfg" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".conf" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".log" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".gradle" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".lock" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\codigo.exe\SupportedTypes" Name=".dockerfile" Value="" Type="string" />
+        <!-- Right-click a folder, or the empty space inside one, to open it in Código. -->
+        <RegistryValue Root="HKCU" Key="Software\Classes\Directory\shell\Codigo" Value="Open with Código" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Directory\shell\Codigo" Name="Icon" Value="&quot;[#CodigoExe]&quot;" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Directory\shell\Codigo\command" Value="&quot;[#CodigoExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Directory\Background\shell\Codigo" Value="Open with Código" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Directory\Background\shell\Codigo" Name="Icon" Value="&quot;[#CodigoExe]&quot;" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Directory\Background\shell\Codigo\command" Value="&quot;[#CodigoExe]&quot; &quot;%V&quot;" Type="string" />
         <RemoveFolder Id="RemoveInstallFolder" Directory="INSTALLFOLDER" On="uninstall" />
         <RemoveFolder Id="RemoveSuiteFolder" Directory="NodaliaSuiteFolder" On="uninstall" />
         <RemoveFolder Id="RemoveLocalProgramsFolder" Directory="LocalProgramsFolder" On="uninstall" />

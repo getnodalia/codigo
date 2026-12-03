@@ -41,6 +41,8 @@ pub enum Purpose {
     CloneParent,
     /// The folder a new Nodalia app is created in, for the New app window.
     NewAppParent,
+    /// A VS Code colour theme to read.
+    ImportTheme,
 }
 
 #[derive(Clone, Debug)]
@@ -297,6 +299,7 @@ pub fn start(app: &mut App, frame: &eframe::Frame, req: Request) {
         |handle: Option<rfd::FileHandle>| -> Paths { handle.map(|h| vec![h.path().to_path_buf()]) };
     let fut: Pin<Box<dyn Future<Output = Paths> + Send>> = match req.purpose {
         Purpose::OpenFiles => Box::pin(async move { dialog.pick_files().await.map(paths) }),
+        Purpose::ImportTheme => Box::pin(async move { one(dialog.pick_file().await) }),
         Purpose::OpenFolder | Purpose::CloneParent | Purpose::NewAppParent => {
             Box::pin(async move { one(dialog.pick_folder().await) })
         }
@@ -390,6 +393,7 @@ fn chosen(app: &mut App, purpose: Purpose, paths: Vec<PathBuf>) {
                 state.parent = first;
             }
         }
+        Purpose::ImportTheme => app.import_theme(&first),
     }
 }
 
@@ -483,7 +487,7 @@ fn accept(prompt: &PathPrompt) -> Result<PathBuf, String> {
                 Err(trf("{} is not a folder.", &[&path.display().to_string()]))
             }
         }
-        Purpose::OpenFiles => {
+        Purpose::OpenFiles | Purpose::ImportTheme => {
             if path.is_file() {
                 Ok(path)
             } else {

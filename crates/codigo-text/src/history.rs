@@ -86,6 +86,11 @@ impl History {
         self.sealed = true;
     }
 
+    /// A change that is not an edit (the line endings, say) leaves the text unsaved.
+    pub fn forget_saved(&mut self) {
+        self.saved = None;
+    }
+
     pub fn is_saved(&self) -> bool {
         self.saved == Some(self.done.len())
     }

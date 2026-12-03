@@ -20,7 +20,9 @@ use nodalia_theme::{font_size, Mode};
 use crate::app::{App, Panel};
 use crate::i18n::{tr, trf};
 use crate::overlays::{Confirm, Overlay};
-use crate::widgets::{icon, icon_button, small_icon_button, toggle_chip, trailing};
+use crate::widgets::{
+    icon, icon_button, icon_button_sized, small_icon_button, toggle_chip, trailing,
+};
 use crate::{chrome, editor, overlays};
 
 const STATUS_H: f32 = 24.0;
@@ -37,6 +39,7 @@ enum Act {
     CloseTab(usize),
     Toggle(PathBuf),
     OpenFile(PathBuf),
+    ReplaceInProject,
     OpenResult {
         path: PathBuf,
         line: usize,
@@ -204,6 +207,7 @@ fn apply(ctx: &egui::Context, app: &mut App, act: Act) {
             }
         }
         Act::ProjectSearch => app.run_project_search(),
+        Act::ReplaceInProject => app.replace_in_project(),
         Act::FindNext => app.find_step(true),
         Act::FindPrevious => app.find_step(false),
         Act::ReplaceOne => app.replace_current(),
@@ -472,32 +476,37 @@ fn sidebar(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
         .show(ui, |ui| sidebar_content(ui, app, look, acts));
 }
 
+/// The side of a sidebar tab button: 28 points when the row has room, shrinking to 24 so the
+/// whole row stays inside the sidebar island instead of running into the editor beside it.
+fn tab_size(width: f32, count: usize, gap: f32) -> f32 {
+    let n = count.max(1) as f32;
+    ((width - gap * (n - 1.0)) / n).floor().clamp(24.0, 28.0)
+}
+
 fn sidebar_content(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
     ui.spacing_mut().item_spacing = vec2(4.0, 4.0);
-    ui.horizontal(|ui| {
-        ui.spacing_mut().item_spacing.x = 2.0;
-        for (panel, glyph, label) in [
-            (Panel::Explorer, "folder", tr("Files")),
-            (Panel::Search, "search", tr("Search")),
-            (Panel::Quality, "shield-check", tr("Quality")),
-            (Panel::Problems, "warning", tr("Problems")),
-            (Panel::Git, "branch", tr("Source control")),
-            (Panel::GitHub, "brand-github", tr("GitHub")),
-            (Panel::GitLab, "brand-gitlab", tr("GitLab")),
-            (Panel::Debug, "bug", tr("Debug")),
-            (Panel::Assistant, "sparkle", tr("Assistant")),
-        ] {
-            if icon_button(ui, look, glyph, label, app.panel == panel).clicked() {
+    let panels = [
+        (Panel::Explorer, "folder", tr("Files")),
+        (Panel::Search, "search", tr("Search")),
+        (Panel::Quality, "shield-check", tr("Quality")),
+        (Panel::Problems, "warning", tr("Problems")),
+        (Panel::Git, "branch", tr("Source control")),
+        (Panel::GitHub, "brand-github", tr("GitHub")),
+        (Panel::GitLab, "brand-gitlab", tr("GitLab")),
+        (Panel::Debug, "bug", tr("Debug")),
+        (Panel::Assistant, "sparkle", tr("Assistant")),
+    ];
+    // The tabs share the sidebar's width: they shrink a little before they would run past its
+    // edge, and wrap onto a second row if the sidebar is dragged very narrow.
+    let gap = 2.0;
+    let size = tab_size(ui.available_width(), panels.len(), gap);
+    ui.horizontal_wrapped(|ui| {
+        ui.spacing_mut().item_spacing = vec2(gap, gap);
+        for (panel, glyph, label) in panels {
+            if icon_button_sized(ui, look, glyph, label, app.panel == panel, size).clicked() {
                 acts.push(Act::Panel(panel));
             }
         }
-        trailing(ui, |ui| {
-            if app.project.is_some()
-                && small_icon_button(ui, look, "refresh", tr("Refresh"), false).clicked()
-            {
-                acts.push(Act::RefreshExplorer);
-            }
-        });
     });
     if app.panel != Panel::Explorer {
         eng::panel_header(
@@ -632,6 +641,9 @@ fn explorer(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
         trailing(ui, |ui| {
             if small_icon_button(ui, look, "close", tr("Close folder"), false).clicked() {
                 acts.push(Act::CloseProject);
+            }
+            if small_icon_button(ui, look, "refresh", tr("Refresh"), false).clicked() {
+                acts.push(Act::RefreshExplorer);
             }
         });
     });
@@ -792,7 +804,55 @@ fn search_panel(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
             });
         });
     if changed {
+        app.psearch.confirm = false;
         acts.push(Act::ProjectSearch);
+    }
+    ui.add_space(4.0);
+    cr::field_frame(look)
+        .inner_margin(Margin::symmetric(8, 2))
+        .show(ui, |ui| {
+            let r = ui.add(
+                egui::TextEdit::singleline(&mut app.psearch.replacement)
+                    .hint_text(tr("Replace with"))
+                    .frame(egui::Frame::NONE)
+                    .desired_width(ui.available_width())
+                    .align(egui::Align2::LEFT_CENTER),
+            );
+            if r.changed() {
+                app.psearch.confirm = false;
+            }
+        });
+    let hit_count = match &app.psearch.result {
+        Some(Ok(r)) => r.hits.len(),
+        _ => 0,
+    };
+    if hit_count > 0 {
+        let files = match &app.psearch.result {
+            Some(Ok(r)) => {
+                let mut seen: Vec<&std::path::Path> =
+                    r.hits.iter().map(|h| h.path.as_path()).collect();
+                seen.dedup();
+                seen.len()
+            }
+            _ => 0,
+        };
+        ui.add_space(4.0);
+        let label = if app.psearch.confirm {
+            trf(
+                "Replace {} matches in {} files? Press again",
+                &[&hit_count.to_string(), &files.to_string()],
+            )
+        } else {
+            tr("Replace all").to_owned()
+        };
+        let ready = !app.psearch.replacing;
+        if cr::secondary_button(ui, look, &label, ready).clicked() {
+            if app.psearch.confirm {
+                acts.push(Act::ReplaceInProject);
+            } else {
+                app.psearch.confirm = true;
+            }
+        }
     }
     ui.add_space(6.0);
     match &app.psearch.result {
@@ -899,6 +959,7 @@ fn workspace(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
         opening_page(ui, app, look);
         return;
     }
+    breadcrumbs(ui, app, look);
     let conflict = app.active_doc().is_some_and(|d| d.conflict);
     if conflict {
         banner(
@@ -1087,6 +1148,80 @@ fn banner(ui: &mut Ui, look: &Look, text: &str, add: impl FnOnce(&mut Ui)) {
                 trailing(ui, add);
             });
         });
+}
+
+/// Height of the path bar under the tabs.
+const CRUMB_H: f32 = 24.0;
+
+/// The folders of `relative` as path-bar parts: only the last few when it is deep, led by `…`.
+fn crumb_parts(relative: &std::path::Path) -> Vec<String> {
+    let mut parts: Vec<String> = relative
+        .components()
+        .filter_map(|c| match c {
+            std::path::Component::Normal(n) => Some(n.to_string_lossy().into_owned()),
+            _ => None,
+        })
+        .collect();
+    const KEEP: usize = 6;
+    let cut = parts.len().saturating_sub(KEEP);
+    if cut > 0 {
+        parts.drain(..cut);
+        parts.insert(0, "…".to_owned());
+    }
+    parts
+}
+
+/// The path of the file in view, folder by folder from the project's root, so you always know
+/// where you are. The last part is the file itself and reads stronger.
+fn breadcrumbs(ui: &mut Ui, app: &App, look: &Look) {
+    let Some(tab) = app.tabs.get(app.active) else {
+        return;
+    };
+    let Some(path) = tab.doc.path() else {
+        return;
+    };
+    let p = &look.palette;
+    let relative = app
+        .project
+        .as_ref()
+        .and_then(|project| path.strip_prefix(&project.root).ok())
+        .unwrap_or(path);
+    let parts = crumb_parts(relative);
+    let (strip, _) = ui.allocate_exact_size(vec2(ui.available_width(), CRUMB_H), Sense::hover());
+    let painter = ui.painter_at(strip);
+    painter.rect_filled(strip, 0.0, color(p.surface_window));
+    let font = egui::FontId::proportional(12.0);
+    let mut x = strip.left() + 14.0;
+    let last = parts.len().saturating_sub(1);
+    for (i, part) in parts.iter().enumerate() {
+        let tone = if i == last {
+            color(p.text_primary)
+        } else {
+            color(p.text_tertiary)
+        };
+        let galley = painter.layout_no_wrap(part.clone(), font.clone(), tone);
+        if x + galley.size().x > strip.right() - 8.0 {
+            break;
+        }
+        let width = galley.size().x;
+        painter.galley(
+            pos2(x, strip.center().y - galley.size().y / 2.0),
+            galley,
+            tone,
+        );
+        x += width;
+        if i != last {
+            if let Some(icon) = nodalia_theme::icons::get("chevron-right") {
+                nodalia_theme::icons::paint(
+                    &painter,
+                    Rect::from_center_size(pos2(x + 9.0, strip.center().y), vec2(10.0, 10.0)),
+                    icon,
+                    nodalia_theme::icons::Style::bold(color(p.text_tertiary)),
+                );
+            }
+            x += 18.0;
+        }
+    }
 }
 
 fn tab_strip(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
@@ -1571,7 +1706,7 @@ fn status_bar(ui: &mut Ui, rect: Rect, app: &App, look: &Look, acts: &mut Vec<Ac
                 ui.add_space(6.0);
                 let language = ui
                     .add(
-                        egui::Label::new(small(doc.language().name.to_owned()))
+                        egui::Label::new(small(tr(doc.language().name).to_owned()))
                             .sense(Sense::click()),
                     )
                     .on_hover_cursor(CursorIcon::PointingHand)
@@ -1579,18 +1714,45 @@ fn status_bar(ui: &mut Ui, rect: Rect, app: &App, look: &Look, acts: &mut Vec<Ac
                 if language.clicked() {
                     acts.push(Act::Run(Cmd::ChangeLanguage));
                 }
-                ui.label(value("UTF-8".to_owned()));
-                ui.label(value(
-                    match doc.line_ending() {
-                        LineEnding::Lf => "LF",
-                        LineEnding::CrLf => "CRLF",
+                let charset = doc.buffer().charset();
+                let encoding = ui
+                    .add(
+                        egui::Label::new(value(if charset.is_utf8() && doc.buffer().bom() {
+                            "UTF-8 BOM".to_owned()
+                        } else {
+                            charset.label().to_owned()
+                        }))
+                        .sense(Sense::click()),
+                    )
+                    .on_hover_cursor(CursorIcon::PointingHand)
+                    .on_hover_text(tr("Reopen with encoding…"));
+                if encoding.clicked() {
+                    acts.push(Act::Run(Cmd::ReopenWithEncoding));
+                }
+                let (eol, to_eol) = match doc.line_ending() {
+                    LineEnding::Lf => ("LF", Cmd::ConvertToCrlf),
+                    LineEnding::CrLf => ("CRLF", Cmd::ConvertToLf),
+                };
+                let eol = ui
+                    .add(egui::Label::new(value(eol.to_owned())).sense(Sense::click()))
+                    .on_hover_cursor(CursorIcon::PointingHand)
+                    .on_hover_text(tr(to_eol.label()));
+                if eol.clicked() {
+                    acts.push(Act::Run(to_eol));
+                }
+                let (indent, to_indent) = match doc.buffer().indent {
+                    codigo_text::Indent::Tabs => (tr("Tabs").to_owned(), Cmd::IndentWithSpaces),
+                    codigo_text::Indent::Spaces(n) => {
+                        (trf("Spaces: {}", &[&n.to_string()]), Cmd::IndentWithTabs)
                     }
-                    .to_owned(),
-                ));
-                ui.label(small(match doc.buffer().indent {
-                    codigo_text::Indent::Tabs => tr("Tabs").to_owned(),
-                    codigo_text::Indent::Spaces(n) => trf("Spaces: {}", &[&n.to_string()]),
-                }));
+                };
+                let indent = ui
+                    .add(egui::Label::new(small(indent)).sense(Sense::click()))
+                    .on_hover_cursor(CursorIcon::PointingHand)
+                    .on_hover_text(tr(to_indent.label()));
+                if indent.clicked() {
+                    acts.push(Act::Run(to_indent));
+                }
                 let b = doc.buffer();
                 let (line, col) = b.line_col(b.primary().head);
                 let position = ui
@@ -1643,5 +1805,57 @@ fn toasts(ui: &mut Ui, app: &App, look: &Look) {
         );
         painter.galley(rect.min + vec2(14.0, 9.0), galley, color(p.text_primary));
         y = rect.top() - 8.0;
+    }
+}
+
+#[cfg(test)]
+mod crumb_tests {
+    use super::crumb_parts;
+    use std::path::Path;
+
+    #[test]
+    fn a_shallow_path_is_shown_whole() {
+        assert_eq!(
+            crumb_parts(Path::new("src/ui/mod.rs")),
+            ["src", "ui", "mod.rs"]
+        );
+    }
+
+    #[test]
+    fn a_deep_path_keeps_the_last_folders_behind_an_ellipsis() {
+        let parts = crumb_parts(Path::new("a/b/c/d/e/f/g/h.rs"));
+        assert_eq!(parts.first().map(String::as_str), Some("…"));
+        assert_eq!(parts.last().map(String::as_str), Some("h.rs"));
+        assert_eq!(parts.len(), 7);
+    }
+
+    #[test]
+    fn roots_and_dots_are_not_parts() {
+        assert_eq!(crumb_parts(Path::new("/./x/y.rs")), ["x", "y.rs"]);
+        assert!(crumb_parts(Path::new("")).is_empty());
+    }
+}
+
+#[cfg(test)]
+mod tab_tests {
+    use super::tab_size;
+
+    /// The row of nine tabs and its gaps are never wider than the sidebar gives it, down to the
+    /// narrowest size at which they still fit on one row.
+    #[test]
+    fn the_tab_row_never_runs_past_its_width() {
+        for width in 9 * 24 + 16..600 {
+            let width = width as f32;
+            let size = tab_size(width, 9, 2.0);
+            assert!(9.0 * size + 16.0 <= width, "{width}: {size}");
+            assert!((24.0..=28.0).contains(&size));
+        }
+    }
+
+    #[test]
+    fn a_wide_sidebar_keeps_the_usual_size_and_a_tiny_one_wraps() {
+        assert_eq!(tab_size(400.0, 9, 2.0), 28.0);
+        assert_eq!(tab_size(100.0, 9, 2.0), 24.0);
+        assert_eq!(tab_size(100.0, 0, 2.0), 28.0);
     }
 }

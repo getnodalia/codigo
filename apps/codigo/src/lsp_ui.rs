@@ -7,8 +7,8 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
 use codigo_engine::{
-    char_in_line, edits_for, Answer, CompletionItem, DocId, FileChange, Place, Query, QueryError,
-    QueryKind,
+    char_in_line, edits_for, Answer, CodeAction, CompletionItem, DocId, FileChange, Place, Query,
+    QueryError, QueryKind, SignatureHelp,
 };
 use codigo_text::{Edit, Indent};
 use egui::{
@@ -31,7 +31,7 @@ pub struct InFlight {
     query: Query,
     doc: DocId,
     revision: u64,
-    /// For completion: where the word being completed starts.
+    /// The word start for completion or the exact request position for signature help.
     anchor: usize,
     /// A request the person did not ask for (typing) reports nothing when it fails.
     quiet: bool,
@@ -54,6 +54,12 @@ pub enum Popup {
         state: (u64, usize),
     },
     Completion(Completion),
+    /// The parameters of the call being typed, kept while the caret stays on the line it began.
+    Signature {
+        help: SignatureHelp,
+        doc: DocId,
+        line: usize,
+    },
 }
 
 fn is_word(c: char) -> bool {
@@ -71,11 +77,21 @@ pub fn ask(app: &mut App, kind: QueryKind, quiet: bool) {
     }
     let head = buffer.primary().head;
     let mut anchor = head;
-    while anchor > 0 && buffer.slice(anchor - 1..anchor).chars().all(is_word) {
+    while kind != QueryKind::Signature
+        && anchor > 0
+        && buffer.slice(anchor - 1..anchor).chars().all(is_word)
+    {
         anchor -= 1;
     }
     let (doc, revision) = (tab.doc.id(), buffer.revision());
-    let result = app.lsp.query(&tab.doc, head, kind);
+    let result = if kind == QueryKind::CodeAction {
+        // A selection asks about all of it; a caret, about its own place.
+        let selection = buffer.primary();
+        app.lsp
+            .code_actions(&tab.doc, selection.start(), selection.end())
+    } else {
+        app.lsp.query(&tab.doc, head, kind)
+    };
     match result {
         Ok(query) => {
             app.query = Some(InFlight {
@@ -94,6 +110,12 @@ pub fn ask(app: &mut App, kind: QueryKind, quiet: bool) {
     }
 }
 
+fn active_document_revision(app: &App) -> Option<(DocId, u64)> {
+    app.tabs
+        .get(app.active)
+        .map(|tab| (tab.doc.id(), tab.doc.buffer().revision()))
+}
+
 /// Take the answer if it arrived. Called once a frame.
 pub fn poll(app: &mut App) {
     let Some(flight) = app.query.as_ref() else {
@@ -105,11 +127,7 @@ pub fn poll(app: &mut App) {
     let Some(flight) = app.query.take() else {
         return;
     };
-    let current = app
-        .tabs
-        .get(app.active)
-        .map(|t| (t.doc.id(), t.doc.buffer().revision()));
-    let fresh = current == Some((flight.doc, flight.revision));
+    let fresh = active_document_revision(app) == Some((flight.doc, flight.revision));
     match result {
         Err(message) => {
             if !flight.quiet {
@@ -118,9 +136,19 @@ pub fn poll(app: &mut App) {
             }
         }
         Ok(Answer::Places(places)) => {
+            let kind = flight.query.kind;
+            if places.len() > 1 && kind == QueryKind::Implementation {
+                let word = word_at(app, flight.anchor);
+                app.overlay = Overlay::References(references_view(app, word, places));
+                return;
+            }
             let Some(place) = places.into_iter().next() else {
                 if !flight.quiet {
-                    app.toast(tr("No definition found."));
+                    app.toast(match kind {
+                        QueryKind::TypeDefinition => tr("No type definition found."),
+                        QueryKind::Implementation => tr("No implementation found."),
+                        _ => tr("No definition found."),
+                    });
                 }
                 return;
             };
@@ -133,6 +161,37 @@ pub fn poll(app: &mut App) {
             }
             let word = word_at(app, flight.anchor);
             app.overlay = Overlay::References(references_view(app, word, places));
+        }
+        Ok(Answer::Actions(actions)) => {
+            if !fresh {
+                app.toast(tr(
+                    "The text changed while the server was working. Try again.",
+                ));
+                return;
+            }
+            if actions.is_empty() {
+                app.toast(tr("No quick fixes here."));
+                return;
+            }
+            app.overlay = Overlay::Actions(ActionsView {
+                document: (flight.doc, flight.revision),
+                actions,
+            });
+        }
+        Ok(Answer::Symbols(symbols)) => {
+            let path = app
+                .tabs
+                .get(app.active)
+                .and_then(|t| t.doc.path().map(Path::to_path_buf));
+            match path {
+                Some(path) if fresh && !symbols.is_empty() => {
+                    app.overlay = Overlay::symbols(path, symbols);
+                }
+                _ if !fresh => app.toast(tr(
+                    "The text changed while the server was working. Try again.",
+                )),
+                _ => app.toast(tr("No symbols found.")),
+            }
         }
         Ok(Answer::Edits(changes)) => {
             if !fresh {
@@ -158,6 +217,30 @@ pub fn poll(app: &mut App) {
                 }
             }
         },
+        Ok(Answer::Signature(help)) => {
+            let Some(tab) = app
+                .tabs
+                .get(app.active)
+                .filter(|tab| fresh && tab.doc.buffer().primary().head == flight.anchor)
+            else {
+                return;
+            };
+            if let Some(help) = help {
+                let line = tab.doc.buffer().line_col(flight.anchor).0;
+                app.popup = Popup::Signature {
+                    help,
+                    doc: flight.doc,
+                    line,
+                };
+            } else {
+                if matches!(app.popup, Popup::Signature { .. }) {
+                    app.popup = Popup::None;
+                }
+                if !flight.quiet {
+                    app.toast(tr("No parameter hints here."));
+                }
+            }
+        }
         Ok(Answer::Completion(items)) if fresh && !items.is_empty() => {
             app.popup = Popup::Completion(Completion {
                 items,
@@ -171,7 +254,7 @@ pub fn poll(app: &mut App) {
 }
 
 /// Open `path` and put the caret at a server's line and UTF-16 column.
-fn jump(app: &mut App, path: &Path, line: usize, character: u32) {
+pub(crate) fn jump(app: &mut App, path: &Path, line: usize, character: u32) {
     if !app.open_path(path, Some(line), true) {
         return;
     }
@@ -519,6 +602,84 @@ pub fn references_overlay(
     (Overlay::References(view), false)
 }
 
+/// The quick fixes and refactorings a server offered, in the order it gave them.
+pub struct ActionsView {
+    document: (DocId, u64),
+    actions: Vec<CodeAction>,
+}
+
+pub fn actions_overlay(
+    ctx: &egui::Context,
+    app: &mut App,
+    look: &Look,
+    view: ActionsView,
+) -> Shown {
+    if active_document_revision(app) != Some(view.document) {
+        app.toast(tr(
+            "The text changed while the server was working. Try again.",
+        ));
+        return (Overlay::None, true);
+    }
+    let p = look.palette;
+    let mut closed = false;
+    let mut pick: Option<usize> = None;
+    let dismissed = modal(ctx, look, "actions", 560.0, true, |ui| {
+        closed = heading(ui, look, tr("Quick fix"), "actions");
+        ScrollArea::vertical().max_height(360.0).show(ui, |ui| {
+            for (n, action) in view.actions.iter().enumerate() {
+                let response = ui
+                    .vertical(|ui| {
+                        ui.set_min_width(ui.available_width());
+                        let title = if action.preferred {
+                            RichText::new(&action.title).strong()
+                        } else {
+                            RichText::new(&action.title)
+                        };
+                        ui.label(
+                            title
+                                .font(FontId::proportional(14.0))
+                                .color(color(p.text_primary)),
+                        );
+                        if let Some(kind) = &action.kind {
+                            ui.label(
+                                RichText::new(kind)
+                                    .font(FontId::proportional(11.0))
+                                    .color(color(p.text_secondary)),
+                            );
+                        }
+                    })
+                    .response
+                    .interact(egui::Sense::click());
+                if response.hovered() {
+                    ui.painter().rect_filled(
+                        response.rect.expand(2.0),
+                        CornerRadius::same(6),
+                        color(p.accent_default).gamma_multiply(0.12),
+                    );
+                }
+                if response.clicked() {
+                    pick = Some(n);
+                }
+                ui.add_space(4.0);
+            }
+        });
+        // Enter takes the first, the one the server prefers when it says so.
+        if ui.input(|i| i.key_pressed(Key::Enter)) {
+            pick = Some(view.actions.iter().position(|a| a.preferred).unwrap_or(0));
+        }
+    });
+    if closed || dismissed {
+        return (Overlay::None, true);
+    }
+    if let Some(action) = pick.and_then(|n| view.actions.get(n)) {
+        let changes = action.changes.clone();
+        apply_changes(app, changes, false);
+        app.focus_editor = true;
+        return (Overlay::None, true);
+    }
+    (Overlay::Actions(view), false)
+}
+
 /// The items still matching what has been typed since the word began.
 pub fn visible<'a>(c: &'a Completion, prefix: &str) -> Vec<&'a CompletionItem> {
     let want = prefix.to_lowercase();
@@ -556,6 +717,16 @@ pub fn update(app: &mut App, typed: bool) {
                 app.popup = Popup::None;
             }
         }
+        Popup::Signature { doc, line, .. } => {
+            let now = app
+                .tabs
+                .get(app.active)
+                .filter(|t| t.doc.id() == *doc)
+                .map(|t| t.doc.buffer().line_col(t.doc.buffer().primary().head).0);
+            if now != Some(*line) {
+                app.popup = Popup::None;
+            }
+        }
         Popup::Completion(_) => {
             let keep = match &app.popup {
                 Popup::Completion(c) => prefix_of(app, c)
@@ -585,6 +756,15 @@ pub fn update(app: &mut App, typed: bool) {
         return;
     }
     let before = b.slice(head - 1..head);
+    // A call being typed: show its parameters on `(` and `,`, and put them away on `)`.
+    if before == "(" || before == "," {
+        ask(app, QueryKind::Signature, true);
+        return;
+    }
+    if before == ")" && matches!(app.popup, Popup::Signature { .. }) {
+        app.popup = Popup::None;
+        return;
+    }
     let word_len = {
         let mut n = 0;
         while n < head && b.slice(head - 1 - n..head - n).chars().all(is_word) && n < 3 {
@@ -600,7 +780,7 @@ pub fn update(app: &mut App, typed: bool) {
 /// Keys that belong to an open completion list. Call before the editor sees the keyboard.
 pub fn keys(app: &mut App, ctx: &egui::Context) {
     let Popup::Completion(c) = &app.popup else {
-        if matches!(app.popup, Popup::Hover { .. })
+        if matches!(app.popup, Popup::Hover { .. } | Popup::Signature { .. })
             && ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape))
         {
             app.popup = Popup::None;
@@ -709,6 +889,65 @@ pub fn show(ctx: &egui::Context, app: &mut App, look: &Look) {
                     });
                 });
         }
+        Popup::Signature { help, .. } => {
+            let chars: Vec<char> = help.label.chars().collect();
+            let (from, to) = help
+                .active_range()
+                .map(|(a, b)| (a.min(chars.len()), b.min(chars.len())))
+                .unwrap_or((0, 0));
+            let part = |a: usize, b: usize| chars[a..b].iter().collect::<String>();
+            let font = FontId::monospace(12.5);
+            let mut job = egui::text::LayoutJob::default();
+            for (text, active) in [
+                (part(0, from), false),
+                (part(from, to), true),
+                (part(to, chars.len()), false),
+            ] {
+                if text.is_empty() {
+                    continue;
+                }
+                job.append(
+                    &text,
+                    0.0,
+                    egui::TextFormat {
+                        font_id: font.clone(),
+                        color: if active {
+                            color(p.accent_default)
+                        } else {
+                            color(p.text_primary)
+                        },
+                        underline: if active {
+                            Stroke::new(1.5, color(p.accent_default))
+                        } else {
+                            Stroke::NONE
+                        },
+                        ..Default::default()
+                    },
+                );
+            }
+            let documentation: Option<String> = help
+                .documentation
+                .as_ref()
+                .map(|d| d.lines().take(3).collect::<Vec<_>>().join("\n"));
+            egui::Area::new(egui::Id::unique("codigo-signature"))
+                .order(Order::Foreground)
+                .fixed_pos(pos2(caret.left(), (caret.top() - 8.0).max(0.0)))
+                .pivot(Align2::LEFT_BOTTOM)
+                .show(ctx, |ui| {
+                    frame.show(ui, |ui| {
+                        ui.set_max_width(640.0);
+                        ui.label(job);
+                        if let Some(text) = documentation {
+                            ui.add_space(4.0);
+                            ui.label(
+                                RichText::new(text)
+                                    .font(FontId::proportional(12.0))
+                                    .color(color(p.text_secondary)),
+                            );
+                        }
+                    });
+                });
+        }
         Popup::Completion(c) => {
             let Some(prefix) = prefix_of(app, c) else {
                 return;
@@ -764,5 +1003,79 @@ pub fn show(ctx: &egui::Context, app: &mut App, look: &Look) {
                     });
                 });
         }
+    }
+}
+
+/// Move to the next (or previous) problem of the active file, wrapping round at its ends, and
+/// say what it is.
+pub fn go_to_problem(app: &mut App, forward: bool) {
+    let Some(tab) = app.tabs.get(app.active) else {
+        return;
+    };
+    let marks: Vec<_> = app
+        .lsp
+        .marks(&tab.doc)
+        .into_iter()
+        .filter(|m| m.severity != codigo_engine::Severity::Hint)
+        .collect();
+    let buffer = tab.doc.buffer();
+    let (line, col) = buffer.line_col(buffer.primary().head);
+    let Some(mark) = pick_problem(&marks, (line, col), forward) else {
+        app.toast(tr("No problems in this file."));
+        return;
+    };
+    let (mark_line, start, end) = (mark.line, mark.start, mark.end);
+    let first_line = mark.message.lines().next().unwrap_or("").to_owned();
+    app.select_range(mark_line, start, end);
+    app.toast(first_line);
+}
+
+/// The problem after `caret` (a line and a column), or before it, round the file's ends.
+fn pick_problem(
+    marks: &[codigo_engine::Mark],
+    caret: (usize, usize),
+    forward: bool,
+) -> Option<&codigo_engine::Mark> {
+    let key = |m: &codigo_engine::Mark| (m.line, m.start);
+    if forward {
+        marks
+            .iter()
+            .find(|m| key(m) > caret)
+            .or_else(|| marks.first())
+    } else {
+        marks
+            .iter()
+            .rev()
+            .find(|m| key(m) < caret)
+            .or_else(|| marks.last())
+    }
+}
+
+#[cfg(test)]
+mod problem_tests {
+    use super::*;
+    use codigo_engine::{Mark, Severity};
+
+    fn mark(line: usize, start: usize) -> Mark {
+        Mark {
+            line,
+            start,
+            end: start + 1,
+            severity: Severity::Error,
+            message: String::new(),
+            source: None,
+        }
+    }
+
+    #[test]
+    fn the_next_problem_wraps_round_and_the_previous_one_too() {
+        let marks = [mark(2, 4), mark(2, 9), mark(7, 0)];
+        let at = |c, f| pick_problem(&marks, c, f).map(|m| (m.line, m.start));
+        assert_eq!(at((0, 0), true), Some((2, 4)));
+        assert_eq!(at((2, 4), true), Some((2, 9)));
+        assert_eq!(at((7, 0), true), Some((2, 4)), "wraps to the first");
+        assert_eq!(at((2, 4), false), Some((7, 0)), "wraps to the last");
+        assert_eq!(at((7, 0), false), Some((2, 9)));
+        assert_eq!(pick_problem(&[], (0, 0), true), None);
     }
 }

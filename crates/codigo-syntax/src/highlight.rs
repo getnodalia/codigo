@@ -316,6 +316,22 @@ impl Syntax {
             .named_descendant_for_byte_range(bytes.start, bytes.end)
             .map(|n| n.kind().to_string())
     }
+
+    /// The byte range of the smallest syntax node that covers `bytes` and is larger than it, for
+    /// growing a selection one step at a time. `None` when there is no tree or nothing bigger.
+    pub fn enclosing_range(&self, bytes: Range<usize>) -> Option<Range<usize>> {
+        let tree = self.tree.as_ref()?;
+        let mut node = tree
+            .root_node()
+            .descendant_for_byte_range(bytes.start, bytes.end)?;
+        loop {
+            let range = node.start_byte()..node.end_byte();
+            if range.start <= bytes.start && range.end >= bytes.end && range != bytes {
+                return Some(range);
+            }
+            node = node.parent()?;
+        }
+    }
 }
 
 fn parse(parser: &mut Parser, rope: &Rope, old: Option<&Tree>) -> Option<Tree> {
@@ -589,6 +605,28 @@ mod tests {
         s.edit(&changes);
         s.reparse(buf.rope());
         assert_eq!(s.node_kind_at(3..8), Some("identifier".to_string()));
+    }
+
+    #[test]
+    fn a_selection_grows_to_the_enclosing_syntax_node() {
+        let text = "fn main() { let x = foo(1, 2); }\n";
+        let rope = Rope::from_str(text);
+        let mut s = Syntax::new(find("rust").expect("rust")).expect("grammar");
+        s.reparse(&rope);
+        // The `1` inside `foo(1, 2)`.
+        let at = text.find("1,").expect("present");
+        let first = s.enclosing_range(at..at).expect("the literal");
+        assert_eq!(&text[first.clone()], "1");
+        let second = s.enclosing_range(first).expect("the argument list");
+        assert_eq!(&text[second.clone()], "(1, 2)");
+        let third = s.enclosing_range(second).expect("the call");
+        assert_eq!(&text[third], "foo(1, 2)");
+        let whole = Range {
+            start: 0,
+            end: text.len(),
+        };
+        let top = s.enclosing_range(whole.clone());
+        assert!(top.is_none() || top == Some(whole));
     }
 
     fn big_rust(lines: usize) -> String {

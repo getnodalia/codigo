@@ -16,6 +16,7 @@
 
 pub mod command;
 pub mod document;
+pub mod keymap;
 pub mod login_env;
 pub mod lsp;
 pub mod paths;
@@ -27,11 +28,13 @@ pub mod theme;
 
 pub use codigo_lsp::CompletionItem;
 pub use codigo_lsp::Severity;
+pub use codigo_lsp::{SignatureHelp, Symbol};
 pub use command::{Category, Cmd, Key, Shortcut};
 pub use document::{detect_indent, DocId, Document, OpenError, SaveError};
+pub use keymap::Keymap;
 pub use lsp::{
-    char_in_line, edits_for, Answer, Counts, FileChange, Hub, Mark, Place, PlaceEdit, Problem,
-    Query, QueryError, QueryKind, ServerState, ServerStatus, MAX_PROBLEMS,
+    char_in_line, edits_for, Answer, CodeAction, Counts, FileChange, Hub, Mark, Place, PlaceEdit,
+    Problem, Query, QueryError, QueryKind, ServerState, ServerStatus, MAX_PROBLEMS,
 };
 pub use session::SessionState;
 pub use settings::{Appearance, AutoSave, Settings};

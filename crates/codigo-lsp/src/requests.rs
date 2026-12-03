@@ -80,6 +80,114 @@ pub fn parse_hover(value: &Value) -> Option<String> {
     Some(joined.chars().take(MAX_HOVER_CHARS).collect())
 }
 
+/// The longest signature label or documentation kept.
+const MAX_SIGNATURE_CHARS: usize = 2_000;
+/// More parameters than this is not a signature, it is a hostile reply.
+const MAX_PARAMETERS: usize = 200;
+
+/// A function's signature as a server describes it for the call being typed.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SignatureHelp {
+    pub label: String,
+    /// The char range in `label` of each parameter the server located.
+    pub parameters: Vec<Option<(usize, usize)>>,
+    /// The parameter the caret is on.
+    pub active: Option<usize>,
+    pub documentation: Option<String>,
+}
+
+impl SignatureHelp {
+    /// The char range of the active parameter in the label.
+    pub fn active_range(&self) -> Option<(usize, usize)> {
+        self.parameters.get(self.active?).copied().flatten()
+    }
+}
+
+/// Read a `textDocument/signatureHelp` reply: the signature the server says is active, with the
+/// parameter under the caret. `None` when there is no signature.
+pub fn parse_signature_help(value: &Value) -> Option<SignatureHelp> {
+    let signatures = value.get("signatures")?.as_array()?;
+    let index = value
+        .get("activeSignature")
+        .and_then(Value::as_u64)
+        .and_then(|n| usize::try_from(n).ok())
+        .unwrap_or(0);
+    let signature = signatures.get(index).or_else(|| signatures.first())?;
+    let label: Vec<char> = signature
+        .get("label")?
+        .as_str()?
+        .chars()
+        .take(MAX_SIGNATURE_CHARS)
+        .collect();
+    if label.is_empty() {
+        return None;
+    }
+    // Protocol offsets are UTF-16. Clamp them to the visible prefix.
+    let utf16_to_char_index = |units: u64| -> usize {
+        let mut seen = 0u64;
+        for (i, c) in label.iter().enumerate() {
+            if seen >= units {
+                return i;
+            }
+            seen += c.len_utf16() as u64;
+        }
+        label.len()
+    };
+    let parameters: Vec<Option<(usize, usize)>> = signature
+        .get("parameters")
+        .and_then(Value::as_array)
+        .map(|list| {
+            list.iter()
+                .take(MAX_PARAMETERS)
+                .map(|p| match p.get("label")? {
+                    Value::String(text) => {
+                        let needle: Vec<char> =
+                            text.chars().take(MAX_SIGNATURE_CHARS + 1).collect();
+                        if needle.is_empty() {
+                            return None;
+                        }
+                        label
+                            .windows(needle.len())
+                            .position(|w| w == needle.as_slice())
+                            .map(|at| (at, at + needle.len()))
+                    }
+                    Value::Array(pair) => {
+                        let a = utf16_to_char_index(pair.first()?.as_u64()?);
+                        let b = utf16_to_char_index(pair.get(1)?.as_u64()?);
+                        (a < b).then_some((a, b))
+                    }
+                    _ => None,
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let active = signature
+        .get("activeParameter")
+        .or_else(|| value.get("activeParameter"))
+        .and_then(Value::as_u64)
+        .and_then(|n| usize::try_from(n).ok())
+        .filter(|n| *n < parameters.len());
+    let documentation = signature.get("documentation").and_then(|d| match d {
+        Value::String(s) => Some(s.as_str()),
+        Value::Object(o) => o.get("value").and_then(Value::as_str),
+        _ => None,
+    });
+    let documentation = documentation
+        .map(|d| {
+            d.trim()
+                .chars()
+                .take(MAX_SIGNATURE_CHARS)
+                .collect::<String>()
+        })
+        .filter(|d| !d.is_empty());
+    Some(SignatureHelp {
+        label: label.into_iter().collect(),
+        parameters,
+        active,
+        documentation,
+    })
+}
+
 /// One replacement a server asks for: the range, and the text that takes its place.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct TextEdit {
@@ -274,6 +382,134 @@ pub fn strip_snippet(snippet: &str) -> String {
     out
 }
 
+/// The most code actions a server's answer keeps.
+const MAX_ACTIONS: usize = 100;
+const MAX_TITLE: usize = 200;
+
+/// One thing a server offers to do at a place: a quick fix or a refactoring that is a set of text
+/// edits. Actions that only run a server-side command are left out: nothing here can run them,
+/// and offering them would be a button that does nothing.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CodeAction {
+    pub title: String,
+    /// `quickfix`, `refactor.extract`, `source.organizeImports`... when the server says.
+    pub kind: Option<String>,
+    /// The server's pick for the diagnostic at hand.
+    pub preferred: bool,
+    pub edits: Vec<FileEdits>,
+}
+
+/// The answer to `textDocument/codeAction`: `(Command | CodeAction)[]`. Disabled actions, commands
+/// and actions with no edit are skipped; preferred ones come first.
+pub fn parse_code_actions(value: &Value) -> Vec<CodeAction> {
+    let mut out: Vec<CodeAction> = value
+        .as_array()
+        .map(|a| {
+            a.iter()
+                .filter_map(|v| {
+                    if v.get("disabled").is_some() {
+                        return None;
+                    }
+                    let title: String = v.get("title")?.as_str()?.chars().take(MAX_TITLE).collect();
+                    let edits = v.get("edit").map(parse_workspace_edit)?;
+                    if title.trim().is_empty() || edits.is_empty() {
+                        return None;
+                    }
+                    Some(CodeAction {
+                        title,
+                        kind: v.get("kind").and_then(Value::as_str).map(str::to_owned),
+                        preferred: v.get("isPreferred").and_then(Value::as_bool) == Some(true),
+                        edits,
+                    })
+                })
+                .take(MAX_ACTIONS)
+                .collect()
+        })
+        .unwrap_or_default();
+    out.sort_by_key(|a| !a.preferred);
+    out
+}
+
+/// The most symbols read from one reply, and the deepest nesting kept.
+const MAX_SYMBOLS: usize = 5_000;
+const MAX_SYMBOL_DEPTH: usize = 32;
+
+/// One entry of a file's outline: a function, a type, a field…, in the order the file has them.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Symbol {
+    pub name: String,
+    /// What the server says about it (a signature, a type), when it says anything.
+    pub detail: Option<String>,
+    /// The protocol's `SymbolKind` number (12 is a function, 5 a class…).
+    pub kind: u32,
+    /// How many symbols contain this one.
+    pub depth: usize,
+    /// Where the name is: a line and a UTF-16 column.
+    pub line: u32,
+    pub character: u32,
+}
+
+/// Read a `textDocument/documentSymbol` reply: `DocumentSymbol[]` (a tree) or
+/// `SymbolInformation[]` (a flat list that may name a container). Either way the result is a
+/// flat list in file order with each symbol's depth.
+pub fn parse_document_symbols(value: &Value) -> Vec<Symbol> {
+    let mut out = Vec::new();
+    if let Some(list) = value.as_array() {
+        for item in list {
+            read_symbol(item, 0, &mut out);
+            if out.len() >= MAX_SYMBOLS {
+                break;
+            }
+        }
+    }
+    out
+}
+
+fn read_symbol(item: &Value, depth: usize, out: &mut Vec<Symbol>) {
+    if out.len() >= MAX_SYMBOLS {
+        return;
+    }
+    let Some(name) = item
+        .get("name")
+        .and_then(Value::as_str)
+        .filter(|n| !n.is_empty())
+    else {
+        return;
+    };
+    // A DocumentSymbol has `selectionRange` (the name) and `range` (the whole body); a
+    // SymbolInformation has `location.range`.
+    let range = item
+        .get("selectionRange")
+        .or_else(|| item.get("range"))
+        .or_else(|| item.get("location").and_then(|l| l.get("range")))
+        .and_then(parse_range);
+    let Some(range) = range else { return };
+    out.push(Symbol {
+        name: name.chars().take(MAX_TEXT).collect(),
+        detail: item
+            .get("detail")
+            .or_else(|| item.get("containerName"))
+            .and_then(Value::as_str)
+            .filter(|d| !d.is_empty())
+            .map(|d| d.chars().take(MAX_TEXT).collect()),
+        kind: item
+            .get("kind")
+            .and_then(Value::as_u64)
+            .and_then(|k| u32::try_from(k).ok())
+            .unwrap_or(0),
+        depth,
+        line: range.start.line,
+        character: range.start.character,
+    });
+    if depth < MAX_SYMBOL_DEPTH {
+        if let Some(children) = item.get("children").and_then(Value::as_array) {
+            for child in children {
+                read_symbol(child, depth + 1, out);
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -368,5 +604,152 @@ mod tests {
         assert_eq!(got.len(), 1);
         assert_eq!(got[0].edits.len(), 2);
         assert!(parse_workspace_edit(&json!(3)).is_empty());
+    }
+    #[test]
+    fn code_actions_keep_edits_and_drop_commands_and_disabled() {
+        let edit = json!({"changes": {"file:///a.rs": [{"range": range(1), "newText": "x"}]}});
+        let v = json!([
+            {"title": "Add import", "kind": "quickfix", "edit": edit.clone()},
+            {"title": "Use this", "isPreferred": true, "edit": edit.clone()},
+            {"title": "Run a command", "command": {"title": "x", "command": "do"}},
+            {"title": "Off", "disabled": {"reason": "no"}, "edit": edit.clone()},
+            {"title": "Empty", "edit": {"changes": {}}},
+            {"title": "  ", "edit": edit.clone()},
+            {"command": "bare", "title": "Command", "arguments": []},
+            "junk", 5
+        ]);
+        let got = parse_code_actions(&v);
+        let titles: Vec<_> = got.iter().map(|a| a.title.as_str()).collect();
+        assert_eq!(titles, ["Use this", "Add import"], "preferred first");
+        assert_eq!(got[1].kind.as_deref(), Some("quickfix"));
+        assert!(got[0].preferred && !got[1].preferred);
+        assert_eq!(got[0].edits[0].uri, "file:///a.rs");
+        assert!(parse_code_actions(&Value::Null).is_empty());
+        assert!(parse_code_actions(&json!({"title": "x"})).is_empty());
+    }
+
+    #[test]
+    fn a_flood_of_code_actions_is_capped() {
+        let edit = json!({"changes": {"file:///a.rs": [{"range": range(1), "newText": "x"}]}});
+        let many: Vec<Value> = (0..500)
+            .map(|n| json!({"title": format!("a{n}"), "edit": edit.clone()}))
+            .collect();
+        assert_eq!(parse_code_actions(&Value::Array(many)).len(), MAX_ACTIONS);
+    }
+
+    #[test]
+    fn signature_help_locates_the_active_parameter_in_both_label_forms() {
+        let by_text = json!({"signatures":[{"label":"add(a: i32, b: i32)",
+            "parameters":[{"label":"a: i32"},{"label":"b: i32"}],"activeParameter":1}]});
+        let h = parse_signature_help(&by_text).expect("signature");
+        assert_eq!(h.label, "add(a: i32, b: i32)");
+        assert_eq!(h.active_range(), Some((12, 18)));
+        let by_offsets = json!({"activeSignature":1,"signatures":[
+            {"label":"ignored()"},
+            {"label":"f(é, y)","parameters":[{"label":[2,3]},{"label":[5,6]}],"activeParameter":0,
+             "documentation":{"kind":"markdown","value":" Adds. "}}]});
+        let h = parse_signature_help(&by_offsets).expect("signature");
+        assert_eq!(h.label, "f(é, y)");
+        assert_eq!(h.active_range(), Some((2, 3)));
+        assert_eq!(h.documentation.as_deref(), Some("Adds."));
+    }
+
+    #[test]
+    fn signature_help_locates_parameters_within_the_visible_label() {
+        let reply = json!({
+            "signatures": [{
+                "label": format!("{}extra", "x".repeat(MAX_SIGNATURE_CHARS)),
+                "parameters": [
+                    {"label": "extra"},
+                    {"label": [MAX_SIGNATURE_CHARS - 1, MAX_SIGNATURE_CHARS + 5]}
+                ],
+                "activeParameter": 1
+            }]
+        });
+        let help = parse_signature_help(&reply).expect("signature");
+        assert_eq!(help.label.len(), MAX_SIGNATURE_CHARS);
+        assert_eq!(help.parameters[0], None);
+        assert_eq!(
+            help.active_range(),
+            Some((MAX_SIGNATURE_CHARS - 1, MAX_SIGNATURE_CHARS))
+        );
+    }
+
+    #[test]
+    fn signature_help_survives_hostile_replies() {
+        assert!(parse_signature_help(&json!(null)).is_none());
+        assert!(parse_signature_help(&json!({"signatures":[]})).is_none());
+        assert!(parse_signature_help(&json!({"signatures":[{"label":""}]})).is_none());
+        let wild = json!({"activeSignature":99,"signatures":[{"label":"f(x)",
+            "parameters":[{"label":[9,2]},{"label":[0,9999]},{"label":""},{"label":7}],
+            "activeParameter":4000000000u64}]});
+        let h = parse_signature_help(&wild).expect("falls back to the first signature");
+        assert_eq!(h.active, None);
+        assert_eq!(h.parameters[0], None);
+        assert_eq!(h.parameters[1], Some((0, 4)));
+        assert_eq!(h.parameters[2], None);
+        assert_eq!(h.parameters[3], None);
+    }
+
+    #[test]
+    fn document_symbols_flatten_a_tree_and_a_flat_list() {
+        let tree = json!([
+            {"name": "Config", "kind": 23, "range": {"start": {"line": 0, "character": 0}, "end": {"line": 9, "character": 1}},
+             "selectionRange": {"start": {"line": 0, "character": 7}, "end": {"line": 0, "character": 13}},
+             "children": [
+               {"name": "load", "detail": "fn() -> Config", "kind": 6,
+                "range": {"start": {"line": 2, "character": 4}, "end": {"line": 4, "character": 5}},
+                "selectionRange": {"start": {"line": 2, "character": 11}, "end": {"line": 2, "character": 15}}}
+             ]},
+            {"name": "main", "kind": 12,
+             "range": {"start": {"line": 11, "character": 0}, "end": {"line": 12, "character": 1}},
+             "selectionRange": {"start": {"line": 11, "character": 3}, "end": {"line": 11, "character": 7}}}
+        ]);
+        let symbols = parse_document_symbols(&tree);
+        let names: Vec<(&str, usize, u32)> = symbols
+            .iter()
+            .map(|s| (s.name.as_str(), s.depth, s.line))
+            .collect();
+        assert_eq!(names, [("Config", 0, 0), ("load", 1, 2), ("main", 0, 11)]);
+        assert_eq!(symbols[0].character, 7);
+        assert_eq!(symbols[1].detail.as_deref(), Some("fn() -> Config"));
+
+        let flat = json!([
+            {"name": "run", "kind": 12, "containerName": "app",
+             "location": {"uri": "file:///a.rs",
+                          "range": {"start": {"line": 5, "character": 1}, "end": {"line": 6, "character": 0}}}}
+        ]);
+        let symbols = parse_document_symbols(&flat);
+        assert_eq!(symbols.len(), 1);
+        assert_eq!(symbols[0].detail.as_deref(), Some("app"));
+        assert_eq!((symbols[0].line, symbols[0].character), (5, 1));
+    }
+
+    #[test]
+    fn document_symbols_survive_hostile_replies() {
+        for junk in [
+            json!(null),
+            json!(7),
+            json!("x"),
+            json!({"a": 1}),
+            json!([null, 3, {}, {"name": ""}, {"name": "x"}]),
+        ] {
+            assert!(parse_document_symbols(&junk).is_empty());
+        }
+        // A tree nested far past the limit is cut, not followed to the bottom.
+        let mut node = json!({"name": "leaf", "range": {"start": {"line": 0, "character": 0}, "end": {"line": 0, "character": 1}}});
+        for _ in 0..500 {
+            node = json!({"name": "n", "range": {"start": {"line": 0, "character": 0}, "end": {"line": 0, "character": 1}}, "children": [node]});
+        }
+        let symbols = parse_document_symbols(&json!([node]));
+        assert!(symbols.len() <= MAX_SYMBOL_DEPTH + 1);
+        // And a huge flat list is capped.
+        let many: Vec<Value> = (0..MAX_SYMBOLS + 50)
+            .map(|i| json!({"name": format!("s{i}"), "range": {"start": {"line": 1, "character": 0}, "end": {"line": 1, "character": 1}}}))
+            .collect();
+        assert_eq!(
+            parse_document_symbols(&Value::Array(many)).len(),
+            MAX_SYMBOLS
+        );
     }
 }

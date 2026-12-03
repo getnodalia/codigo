@@ -55,17 +55,18 @@ line icons in Código's green, and the suite's own window controls on Linux.
 ## What it does
 
 - **A text editor built for speed.** Only the rows on screen are laid out, so a file of a million
-  lines opens and scrolls without trouble. Multiple cursors, find and replace, unlimited undo, and
-  Unicode that behaves: the file's encoding and line endings are kept when you save.
+  lines opens and scrolls without trouble. Multiple cursors, find and replace (in the project too),
+  code folding, sticky scroll, bracket matching, expand selection, a navigation history, unlimited
+  undo, and Unicode that behaves: the file's encoding and line endings are kept when you save, and the status bar lets you reopen or save with another encoding.
 - **Syntax highlighting for 15 languages** through tree-sitter, from Rust, Python and TypeScript to
   Go, C++, HTML and YAML. Other files open as plain text.
 - **Language servers.** With one installed, Código underlines errors as you type, lists them in the
-  Problems panel and offers hover, completion, go to definition, find references, rename symbol and
-  format document. It never installs a server for you.
+  Problems panel and offers hover, completion, go to definition, find references, rename symbol,
+  format document, quick fixes, parameter hints and an outline of the file to jump around in. It never installs a server for you.
 - **A terminal and a run console.** `F5` runs the project, chosen from what the folder contains
   (Cargo, npm, Go, Python, Gradle, CMake, Make and more), and a `path:line:column` in the output is
   a link.
-- **A debugger** through the Debug Adapter Protocol, with breakpoints, a call stack and variables.
+- **A debugger** through the Debug Adapter Protocol, with breakpoints (conditional and log points), a call stack and variables.
   Código installs no debugger: when one is missing it says which to install.
 - **Git, GitHub and GitLab, in the window.** Stage by hunk, commit, branch, merge and resolve
   conflicts, and read, review and check out pull requests and merge requests (gitlab.com or your own
@@ -81,10 +82,11 @@ line icons in Código's green, and the suite's own window controls on Linux.
   and the Quality tab also checks Nodalia's engineering rules in a folder that uses the theme.
 - **Projects and workspace.** A file explorer that respects `.gitignore`, quick open (`Ctrl+P`),
   search across the project, a command palette and a minimap, with tabs and folders restored at the
-  next launch.
+  next launch. Drop files on the window to open them, or a folder to make it the project.
 - **Yours to customise.** A large Preferences window with a search: colour themes (Dracula, One
   Dark, Monokai, Solarized, GitHub, Nord, Gruvbox, Tokyo Night, Catppuccin), every colour editable,
-  any installed code font, line height, cursor style, rulers, interface zoom and the terminal shell.
+  any installed code font, line height, cursor style, rulers, interface zoom and the terminal shell,
+  your own keyboard shortcuts in `keybindings.json`, and VS Code colour themes you can import.
 - **Nodalia Design.** Light, dark and high-contrast themes, round window controls on Linux (native
   ones on macOS and Windows), a global menu over D-Bus on Linux, a reduced-motion option and an
   in-app update check, in English and Spanish.

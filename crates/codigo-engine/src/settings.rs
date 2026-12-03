@@ -85,6 +85,14 @@ pub struct Settings {
     pub show_whitespace: bool,
     /// The overview strip beside the editor.
     pub minimap: bool,
+    /// Chevrons in the gutter to fold blocks of code.
+    pub code_folding: bool,
+    /// Draw the bracket beside the caret and its partner.
+    pub bracket_matching: bool,
+    /// Shade the other places the word under the caret appears.
+    pub highlight_occurrences: bool,
+    /// Keep the lines that open the blocks around the top line pinned to the top.
+    pub sticky_scroll: bool,
     pub auto_close_pairs: bool,
     pub trim_trailing_whitespace_on_save: bool,
     pub insert_final_newline_on_save: bool,
@@ -126,7 +134,7 @@ impl Default for Settings {
             cursor_style: CursorStyle::Line,
             cursor_blink: true,
             rulers: Vec::new(),
-            indent_guides: false,
+            indent_guides: true,
             ui_scale: 1.0,
             terminal_shell: String::new(),
             gitlab_host: "gitlab.com".to_owned(),
@@ -135,6 +143,10 @@ impl Default for Settings {
             highlight_active_line: true,
             show_whitespace: false,
             minimap: true,
+            code_folding: true,
+            bracket_matching: true,
+            highlight_occurrences: true,
+            sticky_scroll: true,
             auto_close_pairs: true,
             trim_trailing_whitespace_on_save: false,
             insert_final_newline_on_save: false,

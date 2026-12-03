@@ -27,6 +27,7 @@ what does not exist yet.
 | `crates/codigo-syntax` | Languages, tree-sitter parsing and highlight scopes |
 | `crates/codigo-lsp` | The language server client: JSON-RPC framing, UTF-16 positions, the off-thread `Client`, the server registry and spawning. No UI, no engine types |
 | `crates/codigo-term` | The terminal: a program in a pseudo-terminal, the screen it draws, key encoding and `path:line:column` links. No UI |
+| `crates/codigo-secret` | Where secrets (AI keys, tokens) are kept: the system keyring, and on macOS `nodalia-secrets` so an update never re-asks for the Keychain password. No UI |
 | `crates/codigo-quality` | The quality and security analysis: rules, structure checks on the syntax tree, duplication, the project report and gate. No UI |
 | `crates/codigo-nodalia` | Tools for building Nodalia apps: the project template (its files are in `templates/`, pinned to the same nodalia-design and foundation commits as this repo). No UI |
 | `crates/codigo-workspace` | Folder walking with ignore rules, the tree, fuzzy matching, project search, git status |

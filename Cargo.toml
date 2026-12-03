@@ -11,6 +11,7 @@ members = [
     "crates/codigo-github",
     "crates/codigo-gitlab",
     "crates/codigo-ai",
+    "crates/codigo-secret",
     "crates/codigo-term",
     "crates/codigo-quality",
     "crates/codigo-nodalia",
@@ -18,7 +19,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.10.0-dev"
+version = "0.12.0"
 edition = "2021"
 rust-version = "1.91"
 license = "MIT OR Apache-2.0"
@@ -36,6 +37,7 @@ codigo-git = { path = "crates/codigo-git" }
 codigo-github = { path = "crates/codigo-github" }
 codigo-gitlab = { path = "crates/codigo-gitlab" }
 codigo-ai = { path = "crates/codigo-ai" }
+codigo-secret = { path = "crates/codigo-secret" }
 codigo-term = { path = "crates/codigo-term" }
 codigo-quality = { path = "crates/codigo-quality" }
 codigo-nodalia = { path = "crates/codigo-nodalia" }
@@ -44,6 +46,7 @@ ropey = { version = "1.6", default-features = false, features = ["simd"] }
 unicode-segmentation = "1"
 unicode-width = "0.2"
 regex = "1"
+encoding_rs = "0.8"
 ignore = "0.4"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -59,6 +62,10 @@ streaming-iterator = "0.1"
 
 eframe = { version = "0.37", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "system_fonts", "wayland", "x11"] }
 egui = "0.37"
+# Files and folders opened from the file manager: the command line, the macOS open-documents
+# Apple event and the hand-over to the Código already running.
+nodalia-open = { git = "https://github.com/getnodalia/nodalia-design", rev = "9f6840e101ee411be1e8e2105f797dbe593b37fe" }
+nodalia-secrets = { git = "https://github.com/getnodalia/nodalia-design", rev = "6c87950ab99b50e07fd9c9aa421de8b371c54305" }
 nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "8bb4b7dcbf186644ab606b806569c851056cee2c", features = ["egui", "creator", "engineering"] }
 
 [workspace.lints.rust]
@@ -81,3 +88,7 @@ opt-level = 1
 [profile.release]
 lto = "thin"
 codegen-units = 4
+
+# egui 0.37.0 with a subtler scroll rubber band (https://github.com/getnodalia/foundation, see NODALIA.md there).
+[patch.crates-io]
+egui = { git = "https://github.com/getnodalia/foundation", rev = "6d9b65cee4a63cfe734436cc30dd68a4a02102fb" }

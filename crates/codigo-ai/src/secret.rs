@@ -5,35 +5,25 @@
 
 use crate::{Error, Provider, Result};
 
-const SERVICE: &str = "dev.danielmiguelt.Codigo";
-
-fn entry(provider: Provider) -> Result<keyring::Entry> {
-    keyring::Entry::new(SERVICE, &format!("ai-{}", provider.id()))
-        .map_err(|e| Error::Keyring(e.to_string()))
+fn account(provider: Provider) -> String {
+    format!("ai-{}", provider.id())
 }
 
 /// Keep the key for a provider in the keyring.
 pub fn store(provider: Provider, key: &str) -> Result<()> {
-    entry(provider)?
-        .set_password(key)
-        .map_err(|e| Error::Keyring(e.to_string()))
+    codigo_secret::write(&account(provider), key).map_err(Error::Keyring)
 }
 
 /// The saved key, if there is one and a keyring to ask.
 pub fn load(provider: Provider) -> Option<String> {
-    entry(provider)
+    codigo_secret::read(&account(provider))
         .ok()?
-        .get_password()
-        .ok()
         .filter(|k| !k.is_empty())
 }
 
 /// Forget the saved key.
 pub fn delete(provider: Provider) -> Result<()> {
-    match entry(provider)?.delete_credential() {
-        Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
-        Err(e) => Err(Error::Keyring(e.to_string())),
-    }
+    codigo_secret::remove(&account(provider)).map_err(Error::Keyring)
 }
 
 /// A key as typed or pasted: no spaces or line breaks, which would make a header invalid.

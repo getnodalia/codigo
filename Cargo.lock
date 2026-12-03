@@ -658,9 +658,9 @@ dependencies = [
 
 [[package]]
 name = "codigo-ai"
-version = "0.10.0-dev"
+version = "0.12.0"
 dependencies = [
- "keyring",
+ "codigo-secret",
  "serde_json",
  "thiserror 2.0.21",
  "ureq",
@@ -668,7 +668,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-app"
-version = "0.10.0-dev"
+version = "0.12.0"
 dependencies = [
  "codigo-ai",
  "codigo-dap",
@@ -684,6 +684,7 @@ dependencies = [
  "codigo-workspace",
  "eframe",
  "egui",
+ "nodalia-open",
  "nodalia-theme",
  "nodalia-update",
  "png 0.17.16",
@@ -702,7 +703,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-dap"
-version = "0.10.0-dev"
+version = "0.12.0"
 dependencies = [
  "codigo-lsp",
  "serde",
@@ -714,7 +715,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-engine"
-version = "0.10.0-dev"
+version = "0.12.0"
 dependencies = [
  "codigo-lsp",
  "codigo-syntax",
@@ -730,7 +731,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-git"
-version = "0.10.0-dev"
+version = "0.12.0"
 dependencies = [
  "tempfile",
  "thiserror 2.0.21",
@@ -738,9 +739,9 @@ dependencies = [
 
 [[package]]
 name = "codigo-github"
-version = "0.10.0-dev"
+version = "0.12.0"
 dependencies = [
- "keyring",
+ "codigo-secret",
  "serde_json",
  "thiserror 2.0.21",
  "ureq",
@@ -748,9 +749,9 @@ dependencies = [
 
 [[package]]
 name = "codigo-gitlab"
-version = "0.10.0-dev"
+version = "0.12.0"
 dependencies = [
- "keyring",
+ "codigo-secret",
  "serde_json",
  "thiserror 2.0.21",
  "ureq",
@@ -758,7 +759,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-lsp"
-version = "0.10.0-dev"
+version = "0.12.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -769,7 +770,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-nodalia"
-version = "0.10.0-dev"
+version = "0.12.0"
 dependencies = [
  "nodalia-theme",
  "tempfile",
@@ -777,7 +778,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-quality"
-version = "0.10.0-dev"
+version = "0.12.0"
 dependencies = [
  "codigo-syntax",
  "codigo-workspace",
@@ -788,8 +789,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "codigo-secret"
+version = "0.12.0"
+dependencies = [
+ "keyring",
+ "nodalia-secrets",
+]
+
+[[package]]
 name = "codigo-syntax"
-version = "0.10.0-dev"
+version = "0.12.0"
 dependencies = [
  "codigo-text",
  "ropey",
@@ -814,7 +823,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-term"
-version = "0.10.0-dev"
+version = "0.12.0"
 dependencies = [
  "portable-pty",
  "thiserror 2.0.21",
@@ -824,8 +833,9 @@ dependencies = [
 
 [[package]]
 name = "codigo-text"
-version = "0.10.0-dev"
+version = "0.12.0"
 dependencies = [
+ "encoding_rs",
  "regex",
  "ropey",
  "unicode-segmentation",
@@ -834,7 +844,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-workspace"
-version = "0.10.0-dev"
+version = "0.12.0"
 dependencies = [
  "codigo-text",
  "ignore",
@@ -947,6 +957,12 @@ dependencies = [
  "core-foundation 0.9.4",
  "libc",
 ]
+
+[[package]]
+name = "core_detect"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
 
 [[package]]
 name = "cpufeatures"
@@ -1190,8 +1206,7 @@ dependencies = [
 [[package]]
 name = "egui"
 version = "0.37.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bec9144f49b7a28b5f395d3147e325b4fe3e77ba686eac11d1bdf0a7da3f375f"
+source = "git+https://github.com/getnodalia/foundation?rev=6d9b65cee4a63cfe734436cc30dd68a4a02102fb#6d9b65cee4a63cfe734436cc30dd68a4a02102fb"
 dependencies = [
  "accesskit",
  "ahash",
@@ -1293,6 +1308,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e73ce90f54750be8672c02be0743fe47530e6f251e066f0ee2869b59eb297af5"
 dependencies = [
  "bytemuck",
+]
+
+[[package]]
+name = "encoding_rs"
+version = "0.8.44"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "89253175e704ab869b04f9db224d38630e0211a53841a79181deae0889e169f5"
+dependencies = [
+ "cfg-if",
+ "core_detect",
+ "multiversion_no_op",
+ "rustversion",
+ "scopeguard",
+ "simdutf8",
 ]
 
 [[package]]
@@ -2141,8 +2170,6 @@ dependencies = [
  "log",
  "openssl",
  "secret-service",
- "security-framework 2.11.1",
- "security-framework 3.7.0",
  "windows-sys 0.60.2",
  "zeroize",
 ]
@@ -2324,6 +2351,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "multiversion_no_op"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
+
+[[package]]
 name = "naga"
 version = "30.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2413,6 +2446,25 @@ dependencies = [
  "cfg_aliases 0.2.2",
  "libc",
  "memoffset",
+]
+
+[[package]]
+name = "nodalia-open"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=9f6840e101ee411be1e8e2105f797dbe593b37fe#9f6840e101ee411be1e8e2105f797dbe593b37fe"
+dependencies = [
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "serde_json",
+]
+
+[[package]]
+name = "nodalia-secrets"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=6c87950ab99b50e07fd9c9aa421de8b371c54305#6c87950ab99b50e07fd9c9aa421de8b371c54305"
+dependencies = [
+ "security-framework",
 ]
 
 [[package]]
@@ -3552,7 +3604,7 @@ dependencies = [
  "openssl-probe",
  "rustls-pki-types",
  "schannel",
- "security-framework 3.7.0",
+ "security-framework",
 ]
 
 [[package]]
@@ -3579,7 +3631,7 @@ dependencies = [
  "rustls-native-certs",
  "rustls-platform-verifier-android",
  "rustls-webpki",
- "security-framework 3.7.0",
+ "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
  "windows-sys 0.61.2",
@@ -3655,19 +3707,6 @@ dependencies = [
  "serde",
  "sha2",
  "zbus 4.4.0",
-]
-
-[[package]]
-name = "security-framework"
-version = "2.11.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "897b2245f0b511c87893af39b033e5ca9cce68824c4d7e7630b5a1d339658d02"
-dependencies = [
- "bitflags 2.13.2",
- "core-foundation 0.9.4",
- "core-foundation-sys",
- "libc",
- "security-framework-sys",
 ]
 
 [[package]]

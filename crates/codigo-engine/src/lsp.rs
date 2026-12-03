@@ -11,10 +11,11 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use codigo_lsp::{
-    char_to_utf16, parse_completion, parse_hover, parse_locations, parse_text_edits,
-    parse_workspace_edit, path_to_uri, server_for, spawn_with, uri_to_path, utf16_to_char,
-    CompletionItem, Diagnostic, Event, Pending, Position, ServerSpec, Severity, SpawnError,
-    Spawned, TextEdit, Waker,
+    char_to_utf16, parse_code_actions, parse_completion, parse_document_symbols, parse_hover,
+    parse_locations, parse_signature_help, parse_text_edits, parse_workspace_edit, path_to_uri,
+    server_for, spawn_with, uri_to_path, utf16_to_char, CompletionItem, Diagnostic, Event, Pending,
+    Position, Range, ServerSpec, Severity, SignatureHelp, SpawnError, Spawned, Symbol, TextEdit,
+    Waker,
 };
 
 use crate::document::Document;
@@ -81,11 +82,16 @@ pub const MAX_PROBLEMS: usize = 1_000;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum QueryKind {
     Definition,
+    TypeDefinition,
+    Implementation,
     Hover,
     Completion,
     References,
     Rename,
     Format,
+    CodeAction,
+    Signature,
+    Symbols,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -121,8 +127,23 @@ pub struct FileChange {
     pub edits: Vec<PlaceEdit>,
 }
 
+/// One thing a server offers to do about the code under the caret: a quick fix or a refactoring,
+/// already resolved to the edits it makes.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CodeAction {
+    pub title: String,
+    /// The protocol's kind (`quickfix`, `refactor.extract`, `source.organizeImports`…).
+    pub kind: Option<String>,
+    /// The server's suggestion for the one to apply without asking.
+    pub preferred: bool,
+    pub changes: Vec<FileChange>,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Answer {
+    Actions(Vec<CodeAction>),
+    Signature(Option<SignatureHelp>),
+    Symbols(Vec<Symbol>),
     Places(Vec<Place>),
     References(Vec<Place>),
     Edits(Vec<FileChange>),
@@ -144,7 +165,9 @@ impl Query {
         let reply = self.pending.poll()?;
         Some(reply.map_err(|e| e.message).map(|value| {
             match self.kind {
-                QueryKind::Definition => Answer::Places(places(&value)),
+                QueryKind::Definition | QueryKind::TypeDefinition | QueryKind::Implementation => {
+                    Answer::Places(places(&value))
+                }
                 QueryKind::References => Answer::References(places(&value)),
                 QueryKind::Rename => Answer::Edits(
                     parse_workspace_edit(&value)
@@ -171,6 +194,28 @@ impl Query {
                 ),
                 QueryKind::Hover => Answer::Hover(parse_hover(&value)),
                 QueryKind::Completion => Answer::Completion(parse_completion(&value)),
+                QueryKind::Signature => Answer::Signature(parse_signature_help(&value)),
+                QueryKind::Symbols => Answer::Symbols(parse_document_symbols(&value)),
+                QueryKind::CodeAction => Answer::Actions(
+                    parse_code_actions(&value)
+                        .into_iter()
+                        .map(|a| CodeAction {
+                            title: a.title,
+                            kind: a.kind,
+                            preferred: a.preferred,
+                            changes: a
+                                .edits
+                                .into_iter()
+                                .filter_map(|f| {
+                                    Some(FileChange {
+                                        path: uri_to_path(&f.uri)?,
+                                        edits: f.edits.into_iter().map(place_edit).collect(),
+                                    })
+                                })
+                                .collect(),
+                        })
+                        .collect(),
+                ),
             }
         }))
     }
@@ -605,12 +650,35 @@ impl Hub {
         at: usize,
         kind: QueryKind,
     ) -> Result<Query, QueryError> {
-        self.ask(doc, at, kind, "", (4, true))
+        self.ask(doc, at, at, kind, "", (4, true))
+    }
+
+    /// What the server offers to do about the chars `start..end` of `doc`, with the diagnostics
+    /// that touch them.
+    pub fn code_actions(
+        &mut self,
+        doc: &Document,
+        start: usize,
+        end: usize,
+    ) -> Result<Query, QueryError> {
+        self.ask(
+            doc,
+            start,
+            end.max(start),
+            QueryKind::CodeAction,
+            "",
+            (4, true),
+        )
+    }
+
+    /// The outline of `doc`: its functions, types and other named parts, in file order.
+    pub fn symbols(&mut self, doc: &Document) -> Result<Query, QueryError> {
+        self.ask(doc, 0, 0, QueryKind::Symbols, "", (4, true))
     }
 
     /// Rename the symbol at `at` to `name`.
     pub fn rename(&mut self, doc: &Document, at: usize, name: &str) -> Result<Query, QueryError> {
-        self.ask(doc, at, QueryKind::Rename, name, (4, true))
+        self.ask(doc, at, at, QueryKind::Rename, name, (4, true))
     }
 
     /// Format the whole of `doc`.
@@ -620,13 +688,14 @@ impl Hub {
         tab_size: u32,
         insert_spaces: bool,
     ) -> Result<Query, QueryError> {
-        self.ask(doc, 0, QueryKind::Format, "", (tab_size, insert_spaces))
+        self.ask(doc, 0, 0, QueryKind::Format, "", (tab_size, insert_spaces))
     }
 
     fn ask(
         &mut self,
         doc: &Document,
         at: usize,
+        end: usize,
         kind: QueryKind,
         name: &str,
         indent: (u32, bool),
@@ -653,12 +722,50 @@ impl Hub {
             line: u32::try_from(line).unwrap_or(u32::MAX),
             character: char_to_utf16(&buffer.line_text(line), col),
         };
+        let (end_line, end_col) = buffer.line_col(end);
+        let end_position = Position {
+            line: u32::try_from(end_line).unwrap_or(u32::MAX),
+            character: char_to_utf16(&buffer.line_text(end_line), end_col),
+        };
         let client = &running.server.client;
         let pending = match kind {
+            QueryKind::CodeAction => {
+                let range = Range {
+                    start: position,
+                    end: end_position,
+                };
+                let touching: Vec<Diagnostic> = self
+                    .diagnostics
+                    .get(path)
+                    .map(|all| {
+                        all.iter()
+                            .filter(|d| {
+                                (d.range.start.line, d.range.start.character)
+                                    <= (range.end.line, range.end.character)
+                                    && (d.range.end.line, d.range.end.character)
+                                        >= (range.start.line, range.start.character)
+                            })
+                            .take(50)
+                            .cloned()
+                            .collect()
+                    })
+                    .unwrap_or_default();
+                client.code_actions(&synced.uri, range, &touching)
+            }
             QueryKind::Definition => {
                 client.at_position("textDocument/definition", &synced.uri, position)
             }
+            QueryKind::TypeDefinition => {
+                client.at_position("textDocument/typeDefinition", &synced.uri, position)
+            }
+            QueryKind::Implementation => {
+                client.at_position("textDocument/implementation", &synced.uri, position)
+            }
             QueryKind::Hover => client.at_position("textDocument/hover", &synced.uri, position),
+            QueryKind::Signature => {
+                client.at_position("textDocument/signatureHelp", &synced.uri, position)
+            }
+            QueryKind::Symbols => client.document_symbols(&synced.uri),
             QueryKind::Completion => {
                 client.at_position("textDocument/completion", &synced.uri, position)
             }
