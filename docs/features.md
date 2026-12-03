@@ -9,6 +9,16 @@ service or tool, it says so.
   match count, line operations (move, duplicate, delete, join, comment, indent), unlimited undo and
   Unicode that behaves: grapheme-aware movement, wide characters, and the file's encoding and line
   endings kept when you save.
+- **Folding, sticky scroll and navigation.** Every indented block folds (a chevron in the margin, a
+  **…** that unfolds it; `Ctrl+Shift+[` and `Ctrl+Shift+]`, plus *Fold all* and *Unfold all*), and
+  the lines a long block hangs from stay pinned at the top (up to three, a click goes there). The
+  bracket under the caret and its partner are marked (`Ctrl+Shift+\` jumps between them) and so
+  are the other occurrences of the word under it; each of the four can be turned off in
+  Preferences ▸ Display. *Expand selection* and *Shrink selection* (`Alt+Shift+→` and `←`) follow
+  the syntax tree, and *Go back* and *Go forward* (`Alt+←` and `→`) return to where long jumps
+  (definitions, references, search results, other tabs) started. Edit commands change the case of
+  the selection (upper, lower, title), sort lines either way, reverse them, remove duplicates and
+  transpose two characters. Fold shortcuts have not been tried on a real Spanish keyboard.
 - **Syntax highlighting for 15 languages** through tree-sitter: Rust, Python, JavaScript,
   TypeScript, JSON, TOML, Markdown, Bash, C, C++, Go, Java, HTML, CSS and YAML. Other files open as
   plain text, and the status bar lets you pick a language by hand.
@@ -123,7 +133,9 @@ service or tool, it says so.
 - **Files you can tell apart.** Every file type has its own drawn symbol in the explorer and in
   the tabs, so you find the Rust, the Python or the Dockerfile at a glance.
 - **Projects.** Open a folder to get a file explorer that respects `.gitignore` and shows git status
-  in colour, quick open by fuzzy file name (`Ctrl+P`), search across the project (`Ctrl+Shift+F`)
+  in colour, quick open by fuzzy file name (`Ctrl+P`), search across the project (`Ctrl+Shift+F`,
+  with *Replace with* and a *Replace all* that asks for a second press: files with unsaved changes
+  and non-UTF-8 files are skipped and counted, each file is written atomically, open tabs reload)
   and a command palette (`Ctrl+Shift+P`) that reaches every command.
 - **Pick up where you left off.** Tabs, the folder, the sidebar and recent folders come back at the
   next launch.
@@ -136,6 +148,10 @@ service or tool, it says so.
   change any single colour of the editor or of each kind of code; the code font (any font installed
   on the computer), its size and line height; the cursor (line, block or underline, blinking or
   not); rulers and indent guides; the interface zoom; the terminal's shell; auto save and what is
-  cleaned on save. A live preview shows each change as you make it. Not done yet: importing a
-  VS Code theme, per-language settings and a keybindings editor.
+  cleaned on save. A live preview shows each change as you make it. *Import a VS Code theme…*
+  reads a theme `.json` file (comments and trailing commas included) into the editor and syntax
+  colours. *Customize keyboard shortcuts…* (Help menu) opens `keybindings.json`: command id to
+  keys (`"edit.upperCase": "Ctrl+Alt+U"`, an empty string removes one), applied when you save, with
+  the menus and the palette showing the new keys. Not done yet: per-language settings, a shortcut
+  editor inside the interface and importing VS Code's shortcuts.
 - **Spanish and English**, following your system language or your choice in Preferences.
