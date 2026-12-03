@@ -476,11 +476,32 @@ fn sidebar(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
         .show(ui, |ui| sidebar_content(ui, app, look, acts));
 }
 
+/// The smallest side a sidebar tab button shrinks to.
+const MIN_TAB: f32 = 24.0;
+
 /// The side of a sidebar tab button: 28 points when the row has room, shrinking to 24 so the
 /// whole row stays inside the sidebar island instead of running into the editor beside it.
 fn tab_size(width: f32, count: usize, gap: f32) -> f32 {
     let n = count.max(1) as f32;
-    ((width - gap * (n - 1.0)) / n).floor().clamp(24.0, 28.0)
+    ((width - gap * (n - 1.0)) / n).floor().clamp(MIN_TAB, 28.0)
+}
+
+/// Which of `count` sidebar tabs are drawn in a row `width` wide: all of them when they fit at
+/// the smallest size, otherwise as many as leave room for the "more" button, with the `active`
+/// one always among them so the open panel never hides in the menu.
+fn visible_tabs(width: f32, count: usize, gap: f32, active: usize) -> Vec<usize> {
+    let fit = ((width + gap) / (MIN_TAB + gap)).floor().max(0.0) as usize;
+    if fit >= count {
+        return (0..count).collect();
+    }
+    let shown = fit.saturating_sub(1).max(1);
+    let mut tabs: Vec<usize> = (0..shown).collect();
+    if let Some(last) = tabs.last_mut() {
+        if active >= shown {
+            *last = active;
+        }
+    }
+    tabs
 }
 
 fn sidebar_content(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
@@ -497,15 +518,32 @@ fn sidebar_content(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>)
         (Panel::Assistant, "sparkle", tr("Assistant")),
     ];
     // The tabs share the sidebar's width: they shrink a little before they would run past its
-    // edge, and wrap onto a second row if the sidebar is dragged very narrow.
+    // edge. Dragged narrower than the nine fit, the last ones move into a "more" menu, so the
+    // row stays one line and the open panel stays on it.
     let gap = 2.0;
-    let size = tab_size(ui.available_width(), panels.len(), gap);
-    ui.horizontal_wrapped(|ui| {
+    let width = ui.available_width();
+    let active = panels.iter().position(|p| p.0 == app.panel).unwrap_or(0);
+    let shown = visible_tabs(width, panels.len(), gap, active);
+    let overflow = shown.len() < panels.len();
+    let size = tab_size(width, shown.len() + usize::from(overflow), gap);
+    ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing = vec2(gap, gap);
-        for (panel, glyph, label) in panels {
+        for &i in &shown {
+            let (panel, glyph, label) = panels[i];
             if icon_button_sized(ui, look, glyph, label, app.panel == panel, size).clicked() {
                 acts.push(Act::Panel(panel));
             }
+        }
+        if overflow {
+            let more =
+                icon_button_sized(ui, look, "more-horizontal", tr("More panels"), false, size);
+            egui::Popup::menu(&more).show(|ui| {
+                for (i, (panel, _, label)) in panels.iter().enumerate() {
+                    if !shown.contains(&i) && ui.button(*label).clicked() {
+                        acts.push(Act::Panel(*panel));
+                    }
+                }
+            });
         }
     });
     if app.panel != Panel::Explorer {
@@ -1867,7 +1905,7 @@ mod crumb_tests {
 
 #[cfg(test)]
 mod tab_tests {
-    use super::{elided, tab_size};
+    use super::{elided, tab_size, visible_tabs};
 
     /// The row of nine tabs and its gaps are never wider than the sidebar gives it, down to the
     /// narrowest size at which they still fit on one row.
@@ -1882,10 +1920,34 @@ mod tab_tests {
     }
 
     #[test]
-    fn a_wide_sidebar_keeps_the_usual_size_and_a_tiny_one_wraps() {
+    fn a_wide_sidebar_keeps_the_usual_size_and_a_tiny_one_shrinks() {
         assert_eq!(tab_size(400.0, 9, 2.0), 28.0);
         assert_eq!(tab_size(100.0, 9, 2.0), 24.0);
         assert_eq!(tab_size(100.0, 0, 2.0), 28.0);
+    }
+
+    /// Nine tabs fit down to 232 points; below that the rest go into the menu, one row, and the
+    /// open panel stays drawn.
+    #[test]
+    fn a_narrow_row_keeps_one_line_and_the_open_panel() {
+        assert_eq!(visible_tabs(232.0, 9, 2.0, 0).len(), 9);
+        for width in 40..232 {
+            let width = width as f32;
+            for active in 0..9 {
+                let shown = visible_tabs(width, 9, 2.0, active);
+                assert!(shown.len() < 9 && !shown.is_empty(), "{width}");
+                assert!(shown.contains(&active), "{width}: panel {active} hidden");
+                // The shown tabs and the "more" button fit the row, but for the last-resort one.
+                let size = tab_size(width, shown.len() + 1, 2.0);
+                if width >= 74.0 {
+                    assert!((shown.len() as f32 + 1.0) * size + shown.len() as f32 * 2.0 <= width);
+                }
+                let mut unique = shown.clone();
+                unique.sort_unstable();
+                unique.dedup();
+                assert_eq!(unique.len(), shown.len());
+            }
+        }
     }
 
     /// A long file name is cut with `…` inside the room it is given; a short one is untouched.

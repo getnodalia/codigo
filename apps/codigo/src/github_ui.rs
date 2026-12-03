@@ -1073,11 +1073,12 @@ fn sign_in_view(ui: &mut Ui, app: &mut App, look: &Look) {
             );
             let uri = code.verification_uri.clone();
             let user_code = code.user_code.clone();
-            ui.horizontal(|ui| {
-                if cr::secondary_button(ui, look, tr("Copy code"), true).clicked() {
+            ui.horizontal_wrapped(|ui| {
+                if crate::widgets::secondary_button(ui, look, tr("Copy code"), true).clicked() {
                     ui.ctx().copy_text(user_code);
                 }
-                if cr::secondary_button(ui, look, tr("Open github.com"), true).clicked() {
+                if crate::widgets::secondary_button(ui, look, tr("Open github.com"), true).clicked()
+                {
                     ui.ctx().open_url(egui::OpenUrl::new_tab(uri));
                 }
             });
@@ -1087,7 +1088,7 @@ fn sign_in_view(ui: &mut Ui, app: &mut App, look: &Look) {
                     .size(font_size::SMALL)
                     .color(color(p.text_secondary)),
             );
-            if cr::secondary_button(ui, look, tr("Cancel"), true).clicked() {
+            if crate::widgets::secondary_button(ui, look, tr("Cancel"), true).clicked() {
                 if let SignIn::Waiting { cancel, .. } = &app.gh.signin {
                     cancel.store(true, Ordering::Relaxed);
                 }
@@ -1096,12 +1097,15 @@ fn sign_in_view(ui: &mut Ui, app: &mut App, look: &Look) {
         }
         SignIn::Idle => {
             if client_id().is_some()
-                && cr::primary_button(ui, look, tr("Sign in with GitHub"), true).clicked()
+                && crate::widgets::primary_button(ui, look, tr("Sign in with GitHub"), true)
+                    .clicked()
             {
                 sign_in_device(app);
             }
             ui.add_space(4.0);
-            if cr::secondary_button(ui, look, tr("Use the GitHub CLI session"), true).clicked() {
+            if crate::widgets::secondary_button(ui, look, tr("Use the GitHub CLI session"), true)
+                .clicked()
+            {
                 sign_in_cli(app);
             }
             ui.add_space(10.0);
@@ -1122,7 +1126,9 @@ fn sign_in_view(ui: &mut Ui, app: &mut App, look: &Look) {
             let enter = response.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
             ui.add_space(4.0);
             let ready = !app.gh.token_input.trim().is_empty();
-            if cr::primary_button(ui, look, tr("Sign in"), ready).clicked() || (enter && ready) {
+            if crate::widgets::primary_button(ui, look, tr("Sign in"), ready).clicked()
+                || (enter && ready)
+            {
                 let token = app.gh.token_input.trim().to_owned();
                 verify(app, token, true);
             }
@@ -1483,26 +1489,34 @@ pub fn item_overlay(
         ui.add_space(6.0);
         ui.horizontal_wrapped(|ui| {
             let ready = !view.comment.trim().is_empty() && !view.busy;
-            if cr::primary_button(ui, look, tr("Comment"), ready).clicked() {
+            if crate::widgets::primary_button(ui, look, tr("Comment"), ready).clicked() {
                 comment = true;
             }
             if view.is_pull && view.state == "open" {
-                if cr::secondary_button(ui, look, tr("Approve"), !view.busy).clicked() {
+                if crate::widgets::secondary_button(ui, look, tr("Approve"), !view.busy).clicked() {
                     post = Some(("Approved.", ReviewEvent::Approve));
                 }
-                if cr::secondary_button(ui, look, tr("Request changes"), ready).clicked() {
+                if crate::widgets::secondary_button(ui, look, tr("Request changes"), ready)
+                    .clicked()
+                {
                     post = Some(("Changes requested.", ReviewEvent::RequestChanges));
                 }
                 if same_repo
                     && app.vcs.root.is_some()
-                    && cr::secondary_button(ui, look, tr("Check out the branch"), !view.busy)
-                        .clicked()
+                    && crate::widgets::secondary_button(
+                        ui,
+                        look,
+                        tr("Check out the branch"),
+                        !view.busy,
+                    )
+                    .clicked()
                 {
                     checkout = true;
                 }
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if cr::secondary_button(ui, look, tr("Open on GitHub"), true).clicked() {
+                if crate::widgets::secondary_button(ui, look, tr("Open on GitHub"), true).clicked()
+                {
                     browser = true;
                 }
             });
@@ -1675,7 +1689,7 @@ fn review_diff(
         } else {
             tr("Comment on the line")
         };
-        if cr::primary_button(ui, look, label, ready).clicked() {
+        if crate::widgets::primary_button(ui, look, label, ready).clicked() {
             out = Some(view.inline.clone());
         }
         if view.reply_to.is_some() && ui.small_button(tr("Start a new thread")).clicked() {
@@ -1842,7 +1856,7 @@ pub fn pull_overlay(
         } else {
             tr("Create pull request")
         };
-        if cr::primary_button(ui, look, label, ready).clicked() {
+        if crate::widgets::primary_button(ui, look, label, ready).clicked() {
             go = true;
         }
     });
@@ -1932,7 +1946,7 @@ pub fn clone_overlay(
                             .desired_width(room),
                     )
                 });
-            if cr::secondary_button(ui, look, tr("Browse…"), !state.busy).clicked() {
+            if crate::widgets::secondary_button(ui, look, tr("Browse…"), !state.busy).clicked() {
                 browse = true;
             }
         });
@@ -1966,7 +1980,8 @@ pub fn clone_overlay(
             } else {
                 tr("Clone")
             };
-            if cr::primary_button(ui, look, label, ready).clicked() || (enter && ready) {
+            if crate::widgets::primary_button(ui, look, label, ready).clicked() || (enter && ready)
+            {
                 go = true;
             }
         });

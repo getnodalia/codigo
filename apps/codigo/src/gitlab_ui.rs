@@ -883,7 +883,9 @@ fn sign_in_view(ui: &mut Ui, app: &mut App, look: &Look) {
         let host = app.gl.host_input.trim().to_lowercase();
         let host_ok = valid_host(&host);
         ui.add_space(4.0);
-        if cr::secondary_button(ui, look, tr("Create a token on the server"), host_ok).clicked() {
+        if crate::widgets::secondary_button(ui, look, tr("Create a token on the server"), host_ok)
+            .clicked()
+        {
             ui.ctx().open_url(egui::OpenUrl::new_tab(token_page(&host)));
         }
         ui.add_space(6.0);
@@ -904,7 +906,9 @@ fn sign_in_view(ui: &mut Ui, app: &mut App, look: &Look) {
         let enter = response.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
         ui.add_space(4.0);
         let ready = host_ok && !app.gl.token_input.trim().is_empty();
-        if cr::primary_button(ui, look, tr("Sign in"), ready).clicked() || (enter && ready) {
+        if crate::widgets::primary_button(ui, look, tr("Sign in"), ready).clicked()
+            || (enter && ready)
+        {
             let token = app.gl.token_input.trim().to_owned();
             verify(app, host.clone(), token, true);
         }
@@ -1226,18 +1230,24 @@ pub fn item_overlay(
                 )
             });
         ui.add_space(6.0);
-        ui.horizontal(|ui| {
+        ui.horizontal_wrapped(|ui| {
             let can = !view.busy && !view.comment.trim().is_empty();
-            if cr::primary_button(ui, look, tr("Comment"), can).clicked() {
+            if crate::widgets::primary_button(ui, look, tr("Comment"), can).clicked() {
                 comment = true;
             }
             if view.is_mr
                 && view.state == "opened"
-                && cr::secondary_button(ui, look, tr("Approve"), !view.busy).clicked()
+                && crate::widgets::secondary_button(ui, look, tr("Approve"), !view.busy).clicked()
             {
                 approve = true;
             }
-            if cr::secondary_button(ui, look, tr("Open on GitLab"), !view.url.is_empty()).clicked()
+            if crate::widgets::secondary_button(
+                ui,
+                look,
+                tr("Open on GitLab"),
+                !view.url.is_empty(),
+            )
+            .clicked()
             {
                 browser = true;
             }
@@ -1463,7 +1473,7 @@ pub fn mr_overlay(ctx: &egui::Context, app: &mut App, look: &Look, mut state: Mr
         } else {
             tr("Create merge request")
         };
-        if cr::primary_button(ui, look, label, ready).clicked() {
+        if crate::widgets::primary_button(ui, look, label, ready).clicked() {
             go = true;
         }
     });

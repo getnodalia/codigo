@@ -672,7 +672,9 @@ fn merge_banner(ui: &mut Ui, app: &mut App, look: &Look, status: &RepoStatus) {
             p.status_success_fg
         })),
     );
-    if cr::secondary_button(ui, look, tr("Abort the merge"), app.vcs.busy.is_none()).clicked() {
+    if crate::widgets::secondary_button(ui, look, tr("Abort the merge"), app.vcs.busy.is_none())
+        .clicked()
+    {
         merge_abort(app);
     }
 }
@@ -745,11 +747,11 @@ fn not_a_repo(ui: &mut Ui, app: &mut App, look: &Look) {
             .color(color(look.palette.text_secondary)),
     );
     ui.add_space(8.0);
-    if cr::primary_button(ui, look, tr("Initialise repository"), true).clicked() {
+    if crate::widgets::primary_button(ui, look, tr("Initialise repository"), true).clicked() {
         init(app);
     }
     ui.add_space(4.0);
-    if cr::secondary_button(ui, look, tr("Clone a repository…"), true).clicked() {
+    if crate::widgets::secondary_button(ui, look, tr("Clone a repository…"), true).clicked() {
         app.overlay = Overlay::Clone(crate::github_ui::CloneSetup::new(app, String::new()));
     }
 }
@@ -849,17 +851,20 @@ fn commit_box(ui: &mut Ui, app: &mut App, look: &Look, status: &RepoStatus) {
     let staged = status.staged().count();
     let ready = staged > 0 && !app.vcs.message.trim().is_empty() && app.vcs.busy.is_none();
     ui.add_space(4.0);
-    ui.horizontal(|ui| {
+    ui.horizontal_wrapped(|ui| {
         let label = if staged > 0 {
             trf("Commit ({})", &[&staged.to_string()])
         } else {
             tr("Commit").to_owned()
         };
-        if cr::primary_button(ui, look, &label, ready).clicked() || (ctrl_enter && ready) {
+        if crate::widgets::primary_button(ui, look, &label, ready).clicked()
+            || (ctrl_enter && ready)
+        {
             commit(app);
         }
         if !status.changes.is_empty()
-            && cr::secondary_button(ui, look, tr("Stage all"), app.vcs.busy.is_none()).clicked()
+            && crate::widgets::secondary_button(ui, look, tr("Stage all"), app.vcs.busy.is_none())
+                .clicked()
         {
             stage_all(app);
         }
@@ -1044,7 +1049,7 @@ pub fn diff_overlay(ctx: &egui::Context, app: &mut App, look: &Look, view: DiffV
         if view.open.as_ref().is_some_and(|p| p.is_file()) {
             ui.add_space(8.0);
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if cr::secondary_button(ui, look, tr("Open file"), true).clicked() {
+                if crate::widgets::secondary_button(ui, look, tr("Open file"), true).clicked() {
                     open = true;
                 }
             });
