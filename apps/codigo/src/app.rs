@@ -396,6 +396,8 @@ impl App {
             Appearance::Dark => for_egui::apply(ctx, &appearance(true)),
         }
         nodalia_theme::engineering::apply_text_styles(ctx);
+        // Lists and side bars stop at their ends: no stretching past the top or bottom on a trackpad.
+        ctx.all_styles_mut(|s| s.spacing.scroll.kinetic.rubber_band = false);
     }
 
     /// List the installed fonts off the window thread, once.
