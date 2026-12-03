@@ -277,6 +277,9 @@ pub struct App {
     ignore_close: bool,
     /// A file chooser to open at the start of the next frame.
     pub pending_pick: Option<crate::dialogs::Request>,
+    /// Files and folders that reach Código from the file manager after it started (Finder, Open
+    /// With, a second launch with a path).
+    opener: nodalia_open::Opener,
     /// A file chooser is open on a worker thread.
     pub picking: bool,
 }
@@ -291,13 +294,19 @@ pub fn mode_for(dark: bool, high_contrast: bool) -> Mode {
 }
 
 impl App {
-    pub fn new(cc: &eframe::CreationContext<'_>, open: &[PathBuf]) -> App {
+    pub fn new(
+        cc: &eframe::CreationContext<'_>,
+        open: &[PathBuf],
+        opener: nodalia_open::Opener,
+    ) -> App {
         let settings = Settings::load();
         i18n::set(Lang::from_setting(&settings.language));
         // The Engineering suite's type: IBM Plex Sans for the interface and Plex Mono for the
         // editor and every value, with egui's faces and the system's behind them.
         nodalia_theme::engineering::install_fonts(&cc.egui_ctx);
         let (tx, rx) = channel();
+        let wake = cc.egui_ctx.clone();
+        opener.set_wake(move || wake.request_repaint());
         // Compiling a grammar's queries costs ~20 ms the first time; do it for
         // the common languages off the UI thread so the first open is instant.
         std::thread::spawn(|| {
@@ -375,6 +384,7 @@ impl App {
             ctx: cc.egui_ctx.clone(),
             ignore_close: false,
             pending_pick: None,
+            opener,
             picking: false,
         };
         app.apply_appearance(&cc.egui_ctx);
@@ -384,13 +394,33 @@ impl App {
         }
         app.restore(SessionState::load());
         for path in open {
-            if path.is_dir() {
-                app.open_project(path.clone(), true);
-            } else if path.is_file() {
-                app.open_path(path, None, true);
-            }
+            app.open_from_path(path);
         }
         app
+    }
+
+    /// A folder becomes the project, a file opens in a tab; anything else is ignored.
+    fn open_from_path(&mut self, path: &Path) {
+        if path.is_dir() {
+            self.open_project(path.to_path_buf(), true);
+        } else if path.is_file() {
+            self.open_path(path, None, true);
+        }
+    }
+
+    /// Opens what the file manager handed over since the last frame, and brings the window
+    /// forward.
+    fn open_from_file_manager(&mut self, ctx: &egui::Context) {
+        let paths = self.opener.take_files();
+        if paths.is_empty() {
+            return;
+        }
+        // Focus alone is ignored while the window is minimized.
+        ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
+        ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+        for path in &paths {
+            self.open_from_path(path);
+        }
     }
 
     pub fn ndl_controls(&self) -> bool {
@@ -2230,6 +2260,7 @@ impl eframe::App for App {
         self.apply_fonts_and_scale(&ctx);
         self.updates.tick(&ctx);
         self.poll();
+        self.open_from_file_manager(&ctx);
         self.sync_language_servers();
         crate::lsp_ui::poll(self);
         self.external_changes();

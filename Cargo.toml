@@ -59,6 +59,9 @@ streaming-iterator = "0.1"
 
 eframe = { version = "0.37", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "system_fonts", "wayland", "x11"] }
 egui = "0.37"
+# Files and folders opened from the file manager: the command line, the macOS open-documents
+# Apple event and the hand-over to the Código already running.
+nodalia-open = { git = "https://github.com/getnodalia/nodalia-design", rev = "9f6840e101ee411be1e8e2105f797dbe593b37fe" }
 nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "8bb4b7dcbf186644ab606b806569c851056cee2c", features = ["egui", "creator", "engineering"] }
 
 [workspace.lints.rust]
