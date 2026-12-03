@@ -43,6 +43,8 @@ rfd = "0.17"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 zbus = "=5.19.0"
+# The global menu in the desktop's top bar (src/linux_menu.rs): the shared exporter from nodalia-design.
+nodalia-global-menu = { git = "https://github.com/getnodalia/nodalia-design", rev = "fa9f561bd22930a4f75dad023234125e4f8192ae" }
 
 [dev-dependencies]
 tempfile.workspace = true
