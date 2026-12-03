@@ -11,6 +11,7 @@ members = [
     "crates/codigo-github",
     "crates/codigo-gitlab",
     "crates/codigo-ai",
+    "crates/codigo-secret",
     "crates/codigo-term",
     "crates/codigo-quality",
     "crates/codigo-nodalia",
@@ -36,6 +37,7 @@ codigo-git = { path = "crates/codigo-git" }
 codigo-github = { path = "crates/codigo-github" }
 codigo-gitlab = { path = "crates/codigo-gitlab" }
 codigo-ai = { path = "crates/codigo-ai" }
+codigo-secret = { path = "crates/codigo-secret" }
 codigo-term = { path = "crates/codigo-term" }
 codigo-quality = { path = "crates/codigo-quality" }
 codigo-nodalia = { path = "crates/codigo-nodalia" }
