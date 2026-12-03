@@ -7,31 +7,21 @@ use std::process::{Command, Stdio};
 
 use crate::{Error, Result};
 
-const SERVICE: &str = "dev.danielmiguelt.Codigo";
 const ACCOUNT: &str = "github";
-
-fn entry() -> Result<keyring::Entry> {
-    keyring::Entry::new(SERVICE, ACCOUNT).map_err(|e| Error::Keyring(e.to_string()))
-}
 
 /// Keep the token in the keyring.
 pub fn store(token: &str) -> Result<()> {
-    entry()?
-        .set_password(token)
-        .map_err(|e| Error::Keyring(e.to_string()))
+    codigo_secret::write(ACCOUNT, token).map_err(Error::Keyring)
 }
 
 /// The saved token, if there is one and a keyring to ask.
 pub fn load() -> Option<String> {
-    entry().ok()?.get_password().ok().filter(|t| !t.is_empty())
+    codigo_secret::read(ACCOUNT).ok()?.filter(|t| !t.is_empty())
 }
 
 /// Forget the saved token.
 pub fn delete() -> Result<()> {
-    match entry()?.delete_credential() {
-        Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
-        Err(e) => Err(Error::Keyring(e.to_string())),
-    }
+    codigo_secret::remove(ACCOUNT).map_err(Error::Keyring)
 }
 
 /// The token of the GitHub CLI (`gh`), when the person is signed in there. Asked for only when
