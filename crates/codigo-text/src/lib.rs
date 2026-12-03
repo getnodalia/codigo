@@ -31,7 +31,10 @@ pub use buffer::{
     Buffer, CaseChange, Indent, IndentRules, LineOrder, Motion, Pairs, BRACKET_SCAN_LIMIT,
 };
 pub use edit::{Change, Edit};
-pub use encoding::{decode, encode, DecodeError, Decoded, LineEnding};
+pub use encoding::{
+    decode, decode_as, decode_with, encode, encode_as, Charset, DecodeError, Decoded, LineEnding,
+    Unmappable,
+};
 pub use fold::{FoldRegion, Folds, FOLD_LINE_LIMIT};
 pub use search::{find_all, Match, Query};
 pub use selection::{Selection, Selections};

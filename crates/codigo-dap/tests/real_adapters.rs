@@ -63,7 +63,7 @@ fn drive(want: AdapterKind) {
     };
     let src = dir.path().join("prog.c");
     let mut breakpoints = BTreeMap::new();
-    breakpoints.insert(src.clone(), vec![8]);
+    breakpoints.insert(src.clone(), vec![codigo_dap::Breakpoint::at(8)]);
     let d = Debugger::start(
         LaunchSpec {
             adapter,

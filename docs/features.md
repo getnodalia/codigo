@@ -9,6 +9,16 @@ service or tool, it says so.
   match count, line operations (move, duplicate, delete, join, comment, indent), unlimited undo and
   Unicode that behaves: grapheme-aware movement, wide characters, and the file's encoding and line
   endings kept when you save.
+- **Encodings and line endings.** Código reads UTF-8, UTF-16 (with a byte-order mark) and
+  Windows-1252 (when the file is not valid UTF-8), and the status bar shows the encoding, the line
+  ending and the indentation of the file; click any of them to change it. *Reopen with encoding…*
+  decodes the file again (Windows-1250/1251/1252, ISO-8859-2/15, UTF-16 LE/BE, UTF-8), *Save with
+  encoding…* converts it, and a save that cannot represent a character is refused instead of
+  corrupting the file. *Convert line endings to LF/CRLF* and *Convert indentation to spaces/tabs*
+  are commands too.
+- **More ways to move.** *Go to type definition*, *Go to implementations* (`Ctrl+F12`), *Next
+  problem* (`Alt+F8`) and *Previous problem* (`Alt+Shift+F8`), *Open recent folder…*
+  (`Ctrl+Alt+R`), and *Copy the file's path* (absolute or relative to the project).
 - **Folding, sticky scroll and navigation.** Every indented block folds (a chevron in the margin, a
   **…** that unfolds it; `Ctrl+Shift+[` and `Ctrl+Shift+]`, plus *Fold all* and *Unfold all*), and
   the lines a long block hangs from stay pinned at the top (up to three, a click goes there). The
@@ -58,8 +68,9 @@ service or tool, it says so.
   expression field and the program's output. Continue (`F8`), step over (`F10`), into (`F11`),
   out (`Shift+F11`) and Stop (`Shift+F6`) are in the top bar and the Run menu. A lone file can be
   debugged too, and when the program to debug is not recognised Código asks once and remembers.
-  Código installs no debugger: when one is missing it says which to install. Conditional breakpoints and persistent
-  watches are not there yet.
+  Código installs no debugger: when one is missing it says which to install. Right-click the margin (or `Shift+F9`) to give a
+  breakpoint a condition or a log message: a marked circle stops only when the expression is true, a
+  diamond prints its message and keeps running. Persistent watches are not there yet.
 - **Git, in the window.** The Source control panel (`Ctrl+Shift+G`) shows the changes of the
   open repository, opens the diff of a file, stages and unstages, discards (with a second click to
   confirm), commits (`Ctrl+Enter` in the message box), switches and creates branches, and

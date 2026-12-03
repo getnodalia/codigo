@@ -1706,7 +1706,7 @@ fn status_bar(ui: &mut Ui, rect: Rect, app: &App, look: &Look, acts: &mut Vec<Ac
                 ui.add_space(6.0);
                 let language = ui
                     .add(
-                        egui::Label::new(small(doc.language().name.to_owned()))
+                        egui::Label::new(small(tr(doc.language().name).to_owned()))
                             .sense(Sense::click()),
                     )
                     .on_hover_cursor(CursorIcon::PointingHand)
@@ -1714,18 +1714,45 @@ fn status_bar(ui: &mut Ui, rect: Rect, app: &App, look: &Look, acts: &mut Vec<Ac
                 if language.clicked() {
                     acts.push(Act::Run(Cmd::ChangeLanguage));
                 }
-                ui.label(value("UTF-8".to_owned()));
-                ui.label(value(
-                    match doc.line_ending() {
-                        LineEnding::Lf => "LF",
-                        LineEnding::CrLf => "CRLF",
+                let charset = doc.buffer().charset();
+                let encoding = ui
+                    .add(
+                        egui::Label::new(value(if charset.is_utf8() && doc.buffer().bom() {
+                            "UTF-8 BOM".to_owned()
+                        } else {
+                            charset.label().to_owned()
+                        }))
+                        .sense(Sense::click()),
+                    )
+                    .on_hover_cursor(CursorIcon::PointingHand)
+                    .on_hover_text(tr("Reopen with encoding…"));
+                if encoding.clicked() {
+                    acts.push(Act::Run(Cmd::ReopenWithEncoding));
+                }
+                let (eol, to_eol) = match doc.line_ending() {
+                    LineEnding::Lf => ("LF", Cmd::ConvertToCrlf),
+                    LineEnding::CrLf => ("CRLF", Cmd::ConvertToLf),
+                };
+                let eol = ui
+                    .add(egui::Label::new(value(eol.to_owned())).sense(Sense::click()))
+                    .on_hover_cursor(CursorIcon::PointingHand)
+                    .on_hover_text(tr(to_eol.label()));
+                if eol.clicked() {
+                    acts.push(Act::Run(to_eol));
+                }
+                let (indent, to_indent) = match doc.buffer().indent {
+                    codigo_text::Indent::Tabs => (tr("Tabs").to_owned(), Cmd::IndentWithSpaces),
+                    codigo_text::Indent::Spaces(n) => {
+                        (trf("Spaces: {}", &[&n.to_string()]), Cmd::IndentWithTabs)
                     }
-                    .to_owned(),
-                ));
-                ui.label(small(match doc.buffer().indent {
-                    codigo_text::Indent::Tabs => tr("Tabs").to_owned(),
-                    codigo_text::Indent::Spaces(n) => trf("Spaces: {}", &[&n.to_string()]),
-                }));
+                };
+                let indent = ui
+                    .add(egui::Label::new(small(indent)).sense(Sense::click()))
+                    .on_hover_cursor(CursorIcon::PointingHand)
+                    .on_hover_text(tr(to_indent.label()));
+                if indent.clicked() {
+                    acts.push(Act::Run(to_indent));
+                }
                 let b = doc.buffer();
                 let (line, col) = b.line_col(b.primary().head);
                 let position = ui

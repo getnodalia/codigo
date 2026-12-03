@@ -82,6 +82,8 @@ pub const MAX_PROBLEMS: usize = 1_000;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum QueryKind {
     Definition,
+    TypeDefinition,
+    Implementation,
     Hover,
     Completion,
     References,
@@ -163,7 +165,9 @@ impl Query {
         let reply = self.pending.poll()?;
         Some(reply.map_err(|e| e.message).map(|value| {
             match self.kind {
-                QueryKind::Definition => Answer::Places(places(&value)),
+                QueryKind::Definition | QueryKind::TypeDefinition | QueryKind::Implementation => {
+                    Answer::Places(places(&value))
+                }
                 QueryKind::References => Answer::References(places(&value)),
                 QueryKind::Rename => Answer::Edits(
                     parse_workspace_edit(&value)
@@ -750,6 +754,12 @@ impl Hub {
             }
             QueryKind::Definition => {
                 client.at_position("textDocument/definition", &synced.uri, position)
+            }
+            QueryKind::TypeDefinition => {
+                client.at_position("textDocument/typeDefinition", &synced.uri, position)
+            }
+            QueryKind::Implementation => {
+                client.at_position("textDocument/implementation", &synced.uri, position)
             }
             QueryKind::Hover => client.at_position("textDocument/hover", &synced.uri, position),
             QueryKind::Signature => {

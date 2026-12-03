@@ -40,6 +40,9 @@ pub enum Overlay {
     QuickOpen(Picker),
     GoToLine(String),
     Language(Picker),
+    Recent(Picker),
+    /// Pick an encoding to reopen the file with (`false`) or to save it in (`true`).
+    Encoding(Picker, bool),
     Preferences(Box<crate::prefs_ui::PrefsState>),
     NewApp(crate::nodalia_ui::NewApp),
     Shortcuts(String),
@@ -56,6 +59,7 @@ pub enum Overlay {
     GlItem(Box<crate::gitlab_ui::ItemView>),
     GlNewMr(crate::gitlab_ui::MrSetup),
     Rename(crate::lsp_ui::RenameSetup),
+    Breakpoint(crate::debug_ui::BpSetup),
     References(crate::lsp_ui::RefsView),
     Actions(crate::lsp_ui::ActionsView),
     Symbols(SymbolsView),
@@ -99,6 +103,21 @@ impl Overlay {
             first: true,
             ..Picker::default()
         })
+    }
+    pub fn recent() -> Overlay {
+        Overlay::Recent(Picker {
+            first: true,
+            ..Picker::default()
+        })
+    }
+    pub fn encoding(save: bool) -> Overlay {
+        Overlay::Encoding(
+            Picker {
+                first: true,
+                ..Picker::default()
+            },
+            save,
+        )
     }
     pub fn go_to_line() -> Overlay {
         Overlay::GoToLine(String::new())
@@ -288,6 +307,8 @@ pub fn show(ctx: &egui::Context, app: &mut App, look: &Look) {
         Overlay::QuickOpen(picker) => quick_open(ctx, app, look, picker),
         Overlay::GoToLine(text) => go_to_line(ctx, app, look, text),
         Overlay::Language(picker) => language(ctx, app, look, picker),
+        Overlay::Recent(picker) => recent(ctx, app, look, picker),
+        Overlay::Encoding(picker, save) => encoding(ctx, app, look, picker, save),
         Overlay::Preferences(st) => crate::prefs_ui::overlay(ctx, app, look, st),
         Overlay::NewApp(state) => crate::nodalia_ui::new_app(ctx, app, look, state),
         Overlay::Shortcuts(filter) => shortcuts(ctx, look, filter),
@@ -304,6 +325,7 @@ pub fn show(ctx: &egui::Context, app: &mut App, look: &Look) {
         Overlay::GlItem(v) => crate::gitlab_ui::item_overlay(ctx, app, look, v),
         Overlay::GlNewMr(s) => crate::gitlab_ui::mr_overlay(ctx, app, look, s),
         Overlay::Rename(s) => crate::lsp_ui::rename_overlay(ctx, app, look, s),
+        Overlay::Breakpoint(s) => crate::debug_ui::bp_overlay(ctx, app, look, s),
         Overlay::References(v) => crate::lsp_ui::references_overlay(ctx, app, look, v),
         Overlay::Actions(v) => crate::lsp_ui::actions_overlay(ctx, app, look, v),
         Overlay::Symbols(v) => symbols_overlay(ctx, app, look, v),
@@ -575,7 +597,7 @@ fn language(ctx: &egui::Context, app: &mut App, look: &Look, mut picker: Picker)
         .filter_map(|r| {
             let l = langs.get(r.index)?;
             Some(Item {
-                label: l.name.to_owned(),
+                label: tr(l.name).to_owned(),
                 hint: if l.has_grammar() {
                     tr("Highlighting").to_owned()
                 } else {
@@ -610,6 +632,115 @@ fn language(ctx: &egui::Context, app: &mut App, look: &Look, mut picker: Picker)
         }
     }
     (Overlay::Language(picker), false)
+}
+
+fn recent(ctx: &egui::Context, app: &mut App, look: &Look, mut picker: Picker) -> Shown {
+    let folders: Vec<std::path::PathBuf> = app.settings.recent_projects.clone();
+    let names: Vec<String> = folders
+        .iter()
+        .map(|p| {
+            p.file_name().map_or_else(
+                || p.display().to_string(),
+                |n| n.to_string_lossy().into_owned(),
+            )
+        })
+        .collect();
+    if picker.ranked_for.as_deref() != Some(picker.query.as_str()) {
+        picker.ranked = rank(&picker.query, &names, |n| n.as_str(), 40);
+        picker.ranked_for = Some(picker.query.clone());
+    }
+    let items: Vec<Item> = picker
+        .ranked
+        .iter()
+        .filter_map(|r| {
+            Some(Item {
+                label: names.get(r.index)?.clone(),
+                hint: folders.get(r.index)?.display().to_string(),
+                positions: r.positions.clone(),
+            })
+        })
+        .collect();
+    let mut chosen = None;
+    let closed = modal(ctx, look, "recent", 560.0, true, |ui| {
+        chosen = picker_ui(
+            ui,
+            look,
+            &mut picker,
+            tr("Open a recent folder…"),
+            &items,
+            tr("No recent folder matches."),
+        );
+    });
+    if closed {
+        return (Overlay::None, true);
+    }
+    if let Some(path) = chosen
+        .and_then(|i| picker.ranked.get(i))
+        .and_then(|r| folders.get(r.index))
+    {
+        app.open_project(path.clone(), true);
+        return (Overlay::None, true);
+    }
+    (Overlay::Recent(picker), false)
+}
+
+fn encoding(
+    ctx: &egui::Context,
+    app: &mut App,
+    look: &Look,
+    mut picker: Picker,
+    save: bool,
+) -> Shown {
+    let current = app.active_doc().map(|d| d.buffer().charset());
+    let all = codigo_text::Charset::COMMON;
+    let names: Vec<&str> = all.iter().map(|c| c.label()).collect();
+    if picker.ranked_for.as_deref() != Some(picker.query.as_str()) {
+        picker.ranked = rank(&picker.query, &names, |n| n, 40);
+        picker.ranked_for = Some(picker.query.clone());
+    }
+    let items: Vec<Item> = picker
+        .ranked
+        .iter()
+        .filter_map(|r| {
+            let c = all.get(r.index)?;
+            Some(Item {
+                label: c.label().to_owned(),
+                hint: if Some(*c) == current {
+                    tr("Current").to_owned()
+                } else {
+                    String::new()
+                },
+                positions: r.positions.clone(),
+            })
+        })
+        .collect();
+    let mut chosen = None;
+    let closed = modal(ctx, look, "encoding", 480.0, true, |ui| {
+        chosen = picker_ui(
+            ui,
+            look,
+            &mut picker,
+            if save {
+                tr("Save with encoding…")
+            } else {
+                tr("Reopen with encoding…")
+            },
+            &items,
+            tr("No encoding matches."),
+        );
+    });
+    if closed {
+        return (Overlay::None, true);
+    }
+    if let Some(charset) = chosen
+        .and_then(|i| picker.ranked.get(i))
+        .and_then(|r| all.get(r.index))
+    {
+        app.use_encoding(*charset, save);
+        app.focus_editor = true;
+        return (Overlay::None, true);
+    }
+    (Overlay::Encoding(picker, save), false)
 }
 
 pub(crate) fn heading(ui: &mut Ui, look: &Look, title: &str, id: &str) -> bool {

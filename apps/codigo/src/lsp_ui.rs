@@ -136,9 +136,19 @@ pub fn poll(app: &mut App) {
             }
         }
         Ok(Answer::Places(places)) => {
+            let kind = flight.query.kind;
+            if places.len() > 1 && kind == QueryKind::Implementation {
+                let word = word_at(app, flight.anchor);
+                app.overlay = Overlay::References(references_view(app, word, places));
+                return;
+            }
             let Some(place) = places.into_iter().next() else {
                 if !flight.quiet {
-                    app.toast(tr("No definition found."));
+                    app.toast(match kind {
+                        QueryKind::TypeDefinition => tr("No type definition found."),
+                        QueryKind::Implementation => tr("No implementation found."),
+                        _ => tr("No definition found."),
+                    });
                 }
                 return;
             };
@@ -993,5 +1003,79 @@ pub fn show(ctx: &egui::Context, app: &mut App, look: &Look) {
                     });
                 });
         }
+    }
+}
+
+/// Move to the next (or previous) problem of the active file, wrapping round at its ends, and
+/// say what it is.
+pub fn go_to_problem(app: &mut App, forward: bool) {
+    let Some(tab) = app.tabs.get(app.active) else {
+        return;
+    };
+    let marks: Vec<_> = app
+        .lsp
+        .marks(&tab.doc)
+        .into_iter()
+        .filter(|m| m.severity != codigo_engine::Severity::Hint)
+        .collect();
+    let buffer = tab.doc.buffer();
+    let (line, col) = buffer.line_col(buffer.primary().head);
+    let Some(mark) = pick_problem(&marks, (line, col), forward) else {
+        app.toast(tr("No problems in this file."));
+        return;
+    };
+    let (mark_line, start, end) = (mark.line, mark.start, mark.end);
+    let first_line = mark.message.lines().next().unwrap_or("").to_owned();
+    app.select_range(mark_line, start, end);
+    app.toast(first_line);
+}
+
+/// The problem after `caret` (a line and a column), or before it, round the file's ends.
+fn pick_problem(
+    marks: &[codigo_engine::Mark],
+    caret: (usize, usize),
+    forward: bool,
+) -> Option<&codigo_engine::Mark> {
+    let key = |m: &codigo_engine::Mark| (m.line, m.start);
+    if forward {
+        marks
+            .iter()
+            .find(|m| key(m) > caret)
+            .or_else(|| marks.first())
+    } else {
+        marks
+            .iter()
+            .rev()
+            .find(|m| key(m) < caret)
+            .or_else(|| marks.last())
+    }
+}
+
+#[cfg(test)]
+mod problem_tests {
+    use super::*;
+    use codigo_engine::{Mark, Severity};
+
+    fn mark(line: usize, start: usize) -> Mark {
+        Mark {
+            line,
+            start,
+            end: start + 1,
+            severity: Severity::Error,
+            message: String::new(),
+            source: None,
+        }
+    }
+
+    #[test]
+    fn the_next_problem_wraps_round_and_the_previous_one_too() {
+        let marks = [mark(2, 4), mark(2, 9), mark(7, 0)];
+        let at = |c, f| pick_problem(&marks, c, f).map(|m| (m.line, m.start));
+        assert_eq!(at((0, 0), true), Some((2, 4)));
+        assert_eq!(at((2, 4), true), Some((2, 9)));
+        assert_eq!(at((7, 0), true), Some((2, 4)), "wraps to the first");
+        assert_eq!(at((2, 4), false), Some((7, 0)), "wraps to the last");
+        assert_eq!(at((7, 0), false), Some((2, 9)));
+        assert_eq!(pick_problem(&[], (0, 0), true), None);
     }
 }

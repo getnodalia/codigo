@@ -800,10 +800,43 @@ impl App {
         }
     }
 
+    /// Reopen the active file as `charset`, or save it in `charset` from now on.
+    pub fn use_encoding(&mut self, charset: codigo_text::Charset, save: bool) {
+        let Some(tab) = self.tabs.get_mut(self.active) else {
+            return;
+        };
+        if save {
+            match tab.doc.save_with(charset) {
+                Ok(()) => {
+                    let name = charset.label();
+                    self.toast(trf("Saved as {}.", &[name]));
+                }
+                Err(e) => self.toast(Self::save_error(&e)),
+            }
+        } else if tab.doc.buffer().is_dirty() {
+            self.toast(tr(
+                "Save the file, or close it without saving, to reopen it in another encoding.",
+            ));
+        } else {
+            match tab.doc.reopen_as(charset) {
+                Ok(()) => {
+                    tab.view.reveal = true;
+                    let name = charset.label();
+                    self.toast(trf("Reopened as {}.", &[name]));
+                }
+                Err(e) => self.toast(Self::error_text(&e)),
+            }
+        }
+    }
+
     pub fn save_error(e: &SaveError) -> String {
         match e {
             SaveError::NoPath => tr("This document has no file yet.").to_owned(),
             SaveError::Io(_) => tr("The file could not be saved.").to_owned(),
+            SaveError::Unmappable(c) => trf(
+                "This encoding cannot write the character {}. Nothing was saved.",
+                &[&c.to_string()],
+            ),
         }
     }
 
@@ -1357,6 +1390,29 @@ impl App {
                 }
             }
 
+            ConvertToLf | ConvertToCrlf => {
+                let ending = if cmd == ConvertToLf {
+                    codigo_text::LineEnding::Lf
+                } else {
+                    codigo_text::LineEnding::CrLf
+                };
+                if let Some(tab) = self.tabs.get_mut(self.active) {
+                    if !tab.doc.navigate(|b| b.convert_line_ending(ending)) {
+                        self.toast(trf("The file already uses {}.", &[ending.label()]));
+                    }
+                }
+            }
+            IndentWithSpaces | IndentWithTabs => {
+                let to = if cmd == IndentWithTabs {
+                    codigo_text::Indent::Tabs
+                } else {
+                    match self.active_doc().map(|d| d.buffer().indent) {
+                        Some(codigo_text::Indent::Spaces(n)) => codigo_text::Indent::Spaces(n),
+                        _ => codigo_text::Indent::Spaces(4),
+                    }
+                };
+                self.edit(|b| b.convert_indentation(to));
+            }
             UpperCase => self.edit(|b| b.change_case(codigo_text::CaseChange::Upper)),
             LowerCase => self.edit(|b| b.change_case(codigo_text::CaseChange::Lower)),
             TitleCase => self.edit(|b| b.change_case(codigo_text::CaseChange::Title)),
@@ -1435,6 +1491,36 @@ impl App {
                     self.toast(tr("Open a folder first."));
                 }
             }
+            OpenRecent => {
+                if self.settings.recent_projects.is_empty() {
+                    self.toast(tr("There are no recent folders yet."));
+                } else {
+                    self.overlay = Overlay::recent();
+                }
+            }
+            CopyFilePath | CopyRelativePath => {
+                let path = self
+                    .active_doc()
+                    .and_then(|d| d.path().map(Path::to_path_buf));
+                let Some(path) = path else {
+                    self.toast(tr("Save the file first to copy its path."));
+                    return;
+                };
+                let shown = match (&self.project, cmd == CopyRelativePath) {
+                    (Some(p), true) => path.strip_prefix(&p.root).unwrap_or(&path).to_path_buf(),
+                    _ => path,
+                };
+                ctx.copy_text(shown.display().to_string());
+                self.toast(tr("Path copied."));
+            }
+            ReopenWithEncoding | SaveWithEncoding => {
+                let save = cmd == SaveWithEncoding;
+                if self.active_doc().is_some_and(|d| d.path().is_some()) {
+                    self.overlay = Overlay::encoding(save);
+                } else {
+                    self.toast(tr("Save the file first to choose its encoding."));
+                }
+            }
             ChangeLanguage => {
                 if self.active_tab().is_some() {
                     self.overlay = Overlay::language();
@@ -1456,6 +1542,14 @@ impl App {
             }
             GoToSymbol => crate::lsp_ui::ask(self, codigo_engine::QueryKind::Symbols, false),
             GoToDefinition => crate::lsp_ui::ask(self, codigo_engine::QueryKind::Definition, false),
+            GoToTypeDefinition => {
+                crate::lsp_ui::ask(self, codigo_engine::QueryKind::TypeDefinition, false)
+            }
+            GoToImplementation => {
+                crate::lsp_ui::ask(self, codigo_engine::QueryKind::Implementation, false)
+            }
+            NextProblem => crate::lsp_ui::go_to_problem(self, true),
+            PreviousProblem => crate::lsp_ui::go_to_problem(self, false),
             FindReferences => crate::lsp_ui::ask(self, codigo_engine::QueryKind::References, false),
             RenameSymbol => crate::lsp_ui::open_rename(self),
             EditSnippets => crate::snippets_ui::open_user_file(self),
@@ -1481,6 +1575,7 @@ impl App {
             DebugStepInto => self.debug.resume(codigo_dap::Command::StepInto),
             DebugStepOut => self.debug.resume(codigo_dap::Command::StepOut),
             ToggleBreakpoint => crate::debug_ui::toggle_at_caret(self),
+            EditBreakpoint => crate::debug_ui::edit_at_caret(self),
             ShowDebug => {
                 self.sidebar_visible = true;
                 self.panel = Panel::Debug;
@@ -2162,6 +2257,9 @@ impl App {
             } else {
                 self.toast(tr("Save the file first to set a breakpoint in it."));
             }
+        }
+        if let Some(line) = out.gutter_edit {
+            crate::debug_ui::open_edit(self, line);
         }
         for cmd in out.commands {
             self.run(ctx, cmd);
