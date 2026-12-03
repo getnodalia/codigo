@@ -17,7 +17,18 @@ pub fn icon(ui: &mut Ui, name: &str, size: f32, ink: Color32) -> Response {
 
 /// A round, borderless icon button with an accessible label.
 pub fn icon_button(ui: &mut Ui, look: &Look, name: &str, label: &str, active: bool) -> Response {
-    let size = 28.0;
+    icon_button_sized(ui, look, name, label, active, 28.0)
+}
+
+/// [`icon_button`] in a square of `size` points, for rows that must fit a narrow panel.
+pub fn icon_button_sized(
+    ui: &mut Ui,
+    look: &Look,
+    name: &str,
+    label: &str,
+    active: bool,
+    size: f32,
+) -> Response {
     let (rect, response) = ui.allocate_exact_size(vec2(size, size), Sense::click());
     paint_icon_button(ui, look, rect, &response, name, active);
     response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));

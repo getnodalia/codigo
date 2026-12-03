@@ -789,20 +789,10 @@ pub struct Outcome {}
 pub fn panel(ui: &mut Ui, app: &mut App, look: &Look) -> Outcome {
     let p = look.palette;
     let cfg = config(app);
+    // The buttons take the right edge first; the model name gets what is left and is cut short
+    // with "…" rather than running under them in a narrow sidebar.
     ui.horizontal(|ui| {
-        ui.label(
-            RichText::new(format!("{} · {}", cfg.provider.name(), {
-                let m = cfg.model.trim();
-                if m.is_empty() {
-                    "—"
-                } else {
-                    m
-                }
-            }))
-            .size(font_size::SMALL)
-            .color(color(p.text_secondary)),
-        );
-        crate::widgets::trailing(ui, |ui| {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             if crate::widgets::small_icon_button(
                 ui,
                 look,
@@ -828,10 +818,27 @@ pub fn panel(ui: &mut Ui, app: &mut App, look: &Look) -> Outcome {
                 app.ai.busy = false;
                 app.ai.serial += 1;
             }
+            ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                let model = cfg.model.trim();
+                let model = if model.is_empty() { "—" } else { model };
+                ui.add(
+                    egui::Label::new(
+                        RichText::new(format!("{} · {}", cfg.provider.name(), model))
+                            .size(font_size::SMALL)
+                            .color(color(p.text_secondary)),
+                    )
+                    .truncate(),
+                );
+            });
         });
     });
     ui.add_space(4.0);
-    let input_height = 170.0;
+    // Narrower than the usual sidebar the notes under the box wrap onto more lines.
+    let input_height = if ui.available_width() < 230.0 {
+        190.0
+    } else {
+        170.0
+    };
     let height = (ui.available_height() - input_height).max(80.0);
     let mut apply_turn: Option<usize> = None;
     let mut copy: Option<String> = None;
