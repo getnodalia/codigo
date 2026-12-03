@@ -20,7 +20,9 @@ use nodalia_theme::{font_size, Mode};
 use crate::app::{App, Panel};
 use crate::i18n::{tr, trf};
 use crate::overlays::{Confirm, Overlay};
-use crate::widgets::{icon, icon_button, small_icon_button, toggle_chip, trailing};
+use crate::widgets::{
+    icon, icon_button, icon_button_sized, small_icon_button, toggle_chip, trailing,
+};
 use crate::{chrome, editor, overlays};
 
 const STATUS_H: f32 = 24.0;
@@ -474,32 +476,37 @@ fn sidebar(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
         .show(ui, |ui| sidebar_content(ui, app, look, acts));
 }
 
+/// The side of a sidebar tab button: 28 points when the row has room, shrinking to 24 so the
+/// whole row stays inside the sidebar island instead of running into the editor beside it.
+fn tab_size(width: f32, count: usize, gap: f32) -> f32 {
+    let n = count.max(1) as f32;
+    ((width - gap * (n - 1.0)) / n).floor().clamp(24.0, 28.0)
+}
+
 fn sidebar_content(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
     ui.spacing_mut().item_spacing = vec2(4.0, 4.0);
-    ui.horizontal(|ui| {
-        ui.spacing_mut().item_spacing.x = 2.0;
-        for (panel, glyph, label) in [
-            (Panel::Explorer, "folder", tr("Files")),
-            (Panel::Search, "search", tr("Search")),
-            (Panel::Quality, "shield-check", tr("Quality")),
-            (Panel::Problems, "warning", tr("Problems")),
-            (Panel::Git, "branch", tr("Source control")),
-            (Panel::GitHub, "brand-github", tr("GitHub")),
-            (Panel::GitLab, "brand-gitlab", tr("GitLab")),
-            (Panel::Debug, "bug", tr("Debug")),
-            (Panel::Assistant, "sparkle", tr("Assistant")),
-        ] {
-            if icon_button(ui, look, glyph, label, app.panel == panel).clicked() {
+    let panels = [
+        (Panel::Explorer, "folder", tr("Files")),
+        (Panel::Search, "search", tr("Search")),
+        (Panel::Quality, "shield-check", tr("Quality")),
+        (Panel::Problems, "warning", tr("Problems")),
+        (Panel::Git, "branch", tr("Source control")),
+        (Panel::GitHub, "brand-github", tr("GitHub")),
+        (Panel::GitLab, "brand-gitlab", tr("GitLab")),
+        (Panel::Debug, "bug", tr("Debug")),
+        (Panel::Assistant, "sparkle", tr("Assistant")),
+    ];
+    // The tabs share the sidebar's width: they shrink a little before they would run past its
+    // edge, and wrap onto a second row if the sidebar is dragged very narrow.
+    let gap = 2.0;
+    let size = tab_size(ui.available_width(), panels.len(), gap);
+    ui.horizontal_wrapped(|ui| {
+        ui.spacing_mut().item_spacing = vec2(gap, gap);
+        for (panel, glyph, label) in panels {
+            if icon_button_sized(ui, look, glyph, label, app.panel == panel, size).clicked() {
                 acts.push(Act::Panel(panel));
             }
         }
-        trailing(ui, |ui| {
-            if app.project.is_some()
-                && small_icon_button(ui, look, "refresh", tr("Refresh"), false).clicked()
-            {
-                acts.push(Act::RefreshExplorer);
-            }
-        });
     });
     if app.panel != Panel::Explorer {
         eng::panel_header(
@@ -634,6 +641,9 @@ fn explorer(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
         trailing(ui, |ui| {
             if small_icon_button(ui, look, "close", tr("Close folder"), false).clicked() {
                 acts.push(Act::CloseProject);
+            }
+            if small_icon_button(ui, look, "refresh", tr("Refresh"), false).clicked() {
+                acts.push(Act::RefreshExplorer);
             }
         });
     });
@@ -1796,5 +1806,29 @@ mod crumb_tests {
     fn roots_and_dots_are_not_parts() {
         assert_eq!(crumb_parts(Path::new("/./x/y.rs")), ["x", "y.rs"]);
         assert!(crumb_parts(Path::new("")).is_empty());
+    }
+}
+
+#[cfg(test)]
+mod tab_tests {
+    use super::tab_size;
+
+    /// The row of nine tabs and its gaps are never wider than the sidebar gives it, down to the
+    /// narrowest size at which they still fit on one row.
+    #[test]
+    fn the_tab_row_never_runs_past_its_width() {
+        for width in 9 * 24 + 16..600 {
+            let width = width as f32;
+            let size = tab_size(width, 9, 2.0);
+            assert!(9.0 * size + 16.0 <= width, "{width}: {size}");
+            assert!((24.0..=28.0).contains(&size));
+        }
+    }
+
+    #[test]
+    fn a_wide_sidebar_keeps_the_usual_size_and_a_tiny_one_wraps() {
+        assert_eq!(tab_size(400.0, 9, 2.0), 28.0);
+        assert_eq!(tab_size(100.0, 9, 2.0), 24.0);
+        assert_eq!(tab_size(100.0, 0, 2.0), 28.0);
     }
 }
