@@ -67,6 +67,57 @@ const STICKY_MAX: usize = 3;
 /// The text revision and caret a cached bracket pair or word was worked out for.
 type CaretKey = (u64, usize);
 
+/// How a breakpoint looks in the gutter: what it does when the program gets there.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BpKind {
+    /// Stops every time.
+    Plain,
+    /// Stops only when its condition holds.
+    Conditional,
+    /// Prints a message and carries on.
+    Log,
+}
+
+/// Draw a breakpoint of `radius` points: a red dot, the dot with a question mark when it has a
+/// condition, and a blue diamond for a logpoint.
+pub fn paint_breakpoint(
+    painter: &egui::Painter,
+    look: &Look,
+    centre: egui::Pos2,
+    kind: BpKind,
+    radius: f32,
+) {
+    let p = &look.palette;
+    match kind {
+        BpKind::Plain => {
+            painter.circle_filled(centre, radius, color(p.status_danger_fg));
+        }
+        BpKind::Conditional => {
+            painter.circle_filled(centre, radius, color(p.status_danger_fg));
+            painter.text(
+                centre,
+                Align2::CENTER_CENTER,
+                "?",
+                FontId::proportional(radius * 1.7),
+                color(p.status_danger_bg),
+            );
+        }
+        BpKind::Log => {
+            let r = radius * 1.15;
+            painter.add(egui::Shape::convex_polygon(
+                vec![
+                    pos2(centre.x, centre.y - r),
+                    pos2(centre.x + r, centre.y),
+                    pos2(centre.x, centre.y + r),
+                    pos2(centre.x - r, centre.y),
+                ],
+                color(p.status_info_fg),
+                Stroke::NONE,
+            ));
+        }
+    }
+}
+
 /// Per-tab view state that is not part of the document.
 #[derive(Default)]
 pub struct View {
@@ -75,8 +126,8 @@ pub struct View {
     pub reveal: bool,
     /// Lines the working copy changed against git, for the gutter.
     pub marks: Vec<LineChange>,
-    /// Lines (zero-based) with a breakpoint, sorted, for the gutter.
-    pub breakpoints: Vec<usize>,
+    /// Lines (zero-based) with a breakpoint, sorted, and what each does, for the gutter.
+    pub breakpoints: Vec<(usize, BpKind)>,
     /// Who last changed each line, and the revision of the text that was read, for the blame
     /// shown after the caret's line.
     pub blame: Option<std::sync::Arc<(u64, Vec<codigo_git::BlameLine>)>>,
@@ -175,6 +226,8 @@ pub struct Output {
     pub copied: Option<String>,
     /// The gutter was clicked on this line (zero-based): toggle a breakpoint.
     pub gutter_click: Option<usize>,
+    /// The gutter was right-clicked on this line (zero-based): edit that breakpoint.
+    pub gutter_edit: Option<usize>,
 }
 
 pub fn indent_rules(language_id: &str) -> IndentRules {
@@ -1135,8 +1188,10 @@ fn show_text(
             }
             for (y, line, _) in &gutter_items {
                 let centre = pos2(gx + 9.0, y + m.row_h / 2.0);
-                if view.breakpoints.binary_search(line).is_ok() {
-                    painter.circle_filled(centre, 4.5, color(p.status_danger_fg));
+                if let Ok(i) = view.breakpoints.binary_search_by_key(line, |(l, _)| *l) {
+                    if let Some((_, kind)) = view.breakpoints.get(i) {
+                        paint_breakpoint(&painter, look, centre, *kind, 4.5);
+                    }
                 }
                 if view.exec_line == Some(*line) {
                     let tri = vec![
@@ -1593,10 +1648,11 @@ fn pointer(
     _opts: &Options,
     out: &mut Output,
 ) {
-    let (pos, pressed, mods) = ui.input(|i| {
+    let (pos, pressed, secondary, mods) = ui.input(|i| {
         (
             i.pointer.interact_pos(),
             i.pointer.button_pressed(PointerButton::Primary),
+            i.pointer.button_pressed(PointerButton::Secondary),
             i.modifiers,
         )
     });
@@ -1617,6 +1673,11 @@ fn pointer(
             view.folds.unfold(line);
             return;
         }
+    }
+    if secondary && response.hovered() && pos.x < gx + m.gutter {
+        let idx = at(doc, view);
+        out.gutter_edit = Some(doc.buffer().line_of(idx));
+        return;
     }
     if pressed && response.hovered() && pos.x < gx + m.gutter {
         let idx = at(doc, view);

@@ -7,7 +7,7 @@ use std::time::Instant;
 use ropey::Rope;
 
 use crate::edit::{self, line_end_char, Change, Edit};
-use crate::encoding::{Decoded, LineEnding};
+use crate::encoding::{Charset, Decoded, LineEnding};
 use crate::history::{History, Step};
 use crate::motion;
 use crate::selection::{Selection, Selections};
@@ -96,6 +96,7 @@ pub struct Buffer {
     revision: u64,
     line_ending: LineEnding,
     bom: bool,
+    charset: Charset,
     pub indent: Indent,
     pub tab_width: usize,
 }
@@ -115,6 +116,7 @@ impl Buffer {
             revision: 0,
             line_ending: LineEnding::Lf,
             bom: false,
+            charset: Charset::UTF8,
             indent: Indent::Spaces(4),
             tab_width: 4,
         }
@@ -132,6 +134,7 @@ impl Buffer {
             rope: Rope::from_str(&decoded.text),
             line_ending: decoded.line_ending,
             bom: decoded.bom,
+            charset: decoded.charset,
             ..Buffer::new()
         }
     }
@@ -203,8 +206,32 @@ impl Buffer {
         self.line_ending = ending;
     }
 
+    /// Write the file with `ending` from now on. The text is not touched, but it counts as
+    /// changed, so it can be saved. Returns false when the file already used it.
+    pub fn convert_line_ending(&mut self, ending: LineEnding) -> bool {
+        if self.line_ending == ending {
+            return false;
+        }
+        self.line_ending = ending;
+        self.history.forget_saved();
+        true
+    }
+
     pub fn bom(&self) -> bool {
         self.bom
+    }
+
+    /// The encoding the file is read and written in.
+    pub fn charset(&self) -> Charset {
+        self.charset
+    }
+
+    pub fn set_charset(&mut self, charset: Charset) {
+        self.charset = charset;
+    }
+
+    pub fn set_bom(&mut self, bom: bool) {
+        self.bom = bom;
     }
 
     pub fn is_dirty(&self) -> bool {

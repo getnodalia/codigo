@@ -12,8 +12,8 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use codigo_dap::{
-    adapters_for, prepare, Command, Debugger, Install, LaunchSpec, Missing, Prepare, ScopeVars,
-    StopInfo, Update, Variable,
+    adapters_for, prepare, Breakpoint, Command, Debugger, Install, LaunchSpec, Missing, Prepare,
+    ScopeVars, StopInfo, Update, Variable,
 };
 use egui::{CornerRadius, FontId, RichText, ScrollArea, Sense, TextEdit, Ui};
 use nodalia_theme::creator::Look;
@@ -52,12 +52,38 @@ pub enum Effect {
     Reveal,
 }
 
+/// What a breakpoint does besides stopping: only when a condition holds, or log and go on.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct BpMeta {
+    pub condition: Option<String>,
+    pub log: Option<String>,
+}
+
+impl BpMeta {
+    pub fn kind(&self) -> crate::editor::BpKind {
+        use crate::editor::BpKind;
+        if self.log.is_some() {
+            BpKind::Log
+        } else if self.condition.is_some() {
+            BpKind::Conditional
+        } else {
+            BpKind::Plain
+        }
+    }
+}
+
+/// The text of a field, or nothing when it is blank.
+fn non_blank(text: &str) -> Option<String> {
+    let t = text.trim();
+    (!t.is_empty()).then(|| t.to_owned())
+}
+
 #[derive(Default)]
 pub struct DebugPanel {
     pub phase: Phase,
     session: Option<Debugger>,
     /// Breakpoints by file, as 1-based lines.
-    pub breakpoints: BTreeMap<PathBuf, BTreeSet<usize>>,
+    pub breakpoints: BTreeMap<PathBuf, BTreeMap<usize, BpMeta>>,
     pub stop: Option<StopInfo>,
     children: HashMap<i64, Vec<Variable>>,
     open: BTreeSet<i64>,
@@ -101,12 +127,59 @@ impl DebugPanel {
         self.phase != Phase::Idle
     }
 
-    /// The 0-based lines of a file that carry a breakpoint, sorted.
-    pub fn lines_of(&self, path: &Path) -> Vec<usize> {
+    /// The 0-based lines of a file that carry a breakpoint, sorted, with what each one does.
+    pub fn lines_of(&self, path: &Path) -> Vec<(usize, crate::editor::BpKind)> {
         self.breakpoints
             .get(path)
-            .map(|s| s.iter().map(|l| l.saturating_sub(1)).collect())
+            .map(|s| {
+                s.iter()
+                    .map(|(l, meta)| (l.saturating_sub(1), meta.kind()))
+                    .collect()
+            })
             .unwrap_or_default()
+    }
+
+    /// The breakpoint on a 0-based line, if there is one.
+    pub fn meta_at(&self, path: &Path, line0: usize) -> Option<&BpMeta> {
+        self.breakpoints.get(path)?.get(&(line0 + 1))
+    }
+
+    fn marks_of(&self, path: &Path) -> Vec<Breakpoint> {
+        self.breakpoints
+            .get(path)
+            .map(|s| {
+                s.iter()
+                    .map(|(line, meta)| Breakpoint {
+                        line: *line,
+                        condition: meta.condition.clone(),
+                        log_message: meta.log.clone(),
+                    })
+                    .collect()
+            })
+            .unwrap_or_default()
+    }
+
+    fn sync(&self, path: &Path) {
+        if let Some(s) = &self.session {
+            s.send(Command::SetBreakpoints(
+                path.to_path_buf(),
+                self.marks_of(path),
+            ));
+        }
+    }
+
+    /// Give the breakpoint on a 0-based line a condition and/or a log message (blank clears
+    /// each); a line without one gets it. With both blank the breakpoint is plain again.
+    pub fn set_meta(&mut self, path: &Path, line0: usize, condition: &str, log: &str) {
+        let meta = BpMeta {
+            condition: non_blank(condition),
+            log: non_blank(log),
+        };
+        self.breakpoints
+            .entry(path.to_path_buf())
+            .or_default()
+            .insert(line0 + 1, meta);
+        self.sync(path);
     }
 
     /// The 0-based line the program is stopped on, when that is in `path`.
@@ -120,16 +193,13 @@ impl DebugPanel {
     pub fn toggle(&mut self, path: &Path, line0: usize) {
         let line = line0 + 1;
         let lines = self.breakpoints.entry(path.to_path_buf()).or_default();
-        if !lines.remove(&line) {
-            lines.insert(line);
+        if lines.remove(&line).is_none() {
+            lines.insert(line, BpMeta::default());
         }
-        let now: Vec<usize> = lines.iter().copied().collect();
-        if now.is_empty() {
+        if lines.is_empty() {
             self.breakpoints.remove(path);
         }
-        if let Some(s) = &self.session {
-            s.send(Command::SetBreakpoints(path.to_path_buf(), now));
-        }
+        self.sync(path);
     }
 
     pub fn remove_breakpoint(&mut self, path: &Path, line: usize) {
@@ -305,11 +375,11 @@ pub fn start(app: &mut App) {
         .tabs
         .get(app.active)
         .and_then(|t| t.doc.path().map(Path::to_path_buf));
-    let breakpoints: BTreeMap<PathBuf, Vec<usize>> = app
+    let breakpoints: BTreeMap<PathBuf, Vec<Breakpoint>> = app
         .debug
         .breakpoints
-        .iter()
-        .map(|(p, l)| (p.clone(), l.iter().copied().collect()))
+        .keys()
+        .map(|p| (p.clone(), app.debug.marks_of(p)))
         .collect();
     app.debug.phase = Phase::Preparing;
     app.debug.notice = None;
@@ -428,6 +498,128 @@ pub fn toggle_at_caret(app: &mut App) {
     let buffer = tab.doc.buffer();
     let line = buffer.line_of(buffer.primary().head);
     app.debug.toggle(&path, line);
+}
+
+// --- The breakpoint dialog -------------------------------------------------------------------
+
+/// The dialog that gives a breakpoint a condition or a log message.
+pub struct BpSetup {
+    path: PathBuf,
+    line: usize,
+    condition: String,
+    log: String,
+    focus: bool,
+}
+
+/// Edit the breakpoint on a 0-based line of the active file; a line without one gets it.
+pub fn open_edit(app: &mut App, line: usize) {
+    let Some(path) = app
+        .tabs
+        .get(app.active)
+        .and_then(|t| t.doc.path().map(Path::to_path_buf))
+    else {
+        app.toast(tr("Save the file first to set a breakpoint in it."));
+        return;
+    };
+    let meta = app.debug.meta_at(&path, line).cloned().unwrap_or_default();
+    app.overlay = crate::overlays::Overlay::Breakpoint(BpSetup {
+        path,
+        line,
+        condition: meta.condition.unwrap_or_default(),
+        log: meta.log.unwrap_or_default(),
+        focus: true,
+    });
+}
+
+/// Edit the breakpoint on the caret's line.
+pub fn edit_at_caret(app: &mut App) {
+    let Some(tab) = app.tabs.get(app.active) else {
+        return;
+    };
+    let buffer = tab.doc.buffer();
+    let line = buffer.line_of(buffer.primary().head);
+    open_edit(app, line);
+}
+
+pub fn bp_overlay(
+    ctx: &egui::Context,
+    app: &mut App,
+    look: &Look,
+    mut setup: BpSetup,
+) -> crate::overlays::Shown {
+    use crate::overlays::{heading, modal, Overlay};
+    use nodalia_theme::creator as cr;
+    let mut closed = false;
+    let mut save = false;
+    let mut remove = false;
+    let dismissed = modal(ctx, look, "breakpoint", 480.0, true, |ui| {
+        closed = heading(
+            ui,
+            look,
+            &trf("Breakpoint on line {}", &[&(setup.line + 1).to_string()]),
+            "breakpoint",
+        );
+        let hint = |ui: &mut Ui, text: String| {
+            ui.label(
+                RichText::new(text)
+                    .size(font_size::SMALL)
+                    .color(color(look.palette.text_tertiary)),
+            );
+        };
+        let field = |ui: &mut Ui, text: &mut String, hint_text: &str| {
+            cr::field_frame(look)
+                .inner_margin(egui::Margin::symmetric(10, 4))
+                .show(ui, |ui| {
+                    ui.add(
+                        TextEdit::singleline(text)
+                            .frame(egui::Frame::NONE)
+                            .hint_text(hint_text)
+                            .font(FontId::monospace(font_size::BODY))
+                            .desired_width(f32::INFINITY),
+                    )
+                })
+                .inner
+        };
+        hint(ui, tr("Stop only when this expression is true:").to_owned());
+        let first = field(ui, &mut setup.condition, tr("for example i > 3"));
+        ui.add_space(8.0);
+        hint(
+            ui,
+            tr("Or log this message and keep running; {expression} prints a value:").to_owned(),
+        );
+        field(ui, &mut setup.log, tr("for example i is {i}"));
+        if setup.focus {
+            first.request_focus();
+            setup.focus = false;
+        }
+        ui.add_space(10.0);
+        ui.horizontal(|ui| {
+            if cr::primary_button(ui, look, tr("Save"), true).clicked() {
+                save = true;
+            }
+            if cr::secondary_button(ui, look, tr("Remove breakpoint"), true).clicked() {
+                remove = true;
+            }
+        });
+        if ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Enter)) {
+            save = true;
+        }
+    });
+    if closed || dismissed {
+        return (Overlay::None, true);
+    }
+    if remove {
+        if app.debug.meta_at(&setup.path, setup.line).is_some() {
+            app.debug.toggle(&setup.path, setup.line);
+        }
+        return (Overlay::None, true);
+    }
+    if save {
+        app.debug
+            .set_meta(&setup.path, setup.line, &setup.condition, &setup.log);
+        return (Overlay::None, true);
+    }
+    (Overlay::Breakpoint(setup), false)
 }
 
 // --- The panel -------------------------------------------------------------------------------
@@ -741,13 +933,13 @@ fn breakpoints(
         );
         return;
     }
-    let all: Vec<(PathBuf, usize)> = d
+    let all: Vec<(PathBuf, usize, BpMeta)> = d
         .breakpoints
         .iter()
-        .flat_map(|(path, lines)| lines.iter().map(|l| (path.clone(), *l)))
+        .flat_map(|(path, lines)| lines.iter().map(|(l, m)| (path.clone(), *l, m.clone())))
         .collect();
     let mut remove = None;
-    for (path, line) in &all {
+    for (path, line, meta) in &all {
         let shown = root
             .and_then(|r| path.strip_prefix(r).ok())
             .unwrap_or(path)
@@ -755,8 +947,7 @@ fn breakpoints(
             .into_owned();
         ui.horizontal(|ui| {
             let (dot, _) = ui.allocate_exact_size(egui::vec2(12.0, 16.0), Sense::hover());
-            ui.painter()
-                .circle_filled(dot.center(), 4.0, color(p.status_danger_fg));
+            crate::editor::paint_breakpoint(ui.painter(), look, dot.center(), meta.kind(), 4.0);
             let label = ui.add(
                 egui::Label::new(
                     RichText::new(format!("{shown}:{line}")).size(font_size::SMALL + 1.0),
@@ -764,6 +955,15 @@ fn breakpoints(
                 .sense(Sense::click())
                 .truncate(),
             );
+            let detail = match (&meta.condition, &meta.log) {
+                (_, Some(m)) => Some(trf("Logs: {}", &[m])),
+                (Some(c), None) => Some(trf("When: {}", &[c])),
+                (None, None) => None,
+            };
+            let label = match detail {
+                Some(d) => label.on_hover_text(d),
+                None => label,
+            };
             if label.clicked() {
                 outcome.open = Some((path.clone(), line.saturating_sub(1)));
             }
@@ -829,11 +1029,39 @@ mod tests {
         let mut d = DebugPanel::default();
         let f = PathBuf::from("/x/main.rs");
         d.toggle(&f, 4);
-        assert_eq!(d.breakpoints[&f].iter().copied().collect::<Vec<_>>(), [5]);
-        assert_eq!(d.lines_of(&f), [4]);
+        assert_eq!(d.breakpoints[&f].keys().copied().collect::<Vec<_>>(), [5]);
+        assert_eq!(d.lines_of(&f), [(4, crate::editor::BpKind::Plain)]);
         d.toggle(&f, 4);
         assert!(d.breakpoints.is_empty());
         assert!(d.lines_of(&f).is_empty());
+    }
+
+    #[test]
+    fn a_breakpoint_can_be_conditional_or_a_logpoint_and_goes_back_to_plain() {
+        use crate::editor::BpKind;
+        let mut d = DebugPanel::default();
+        let f = PathBuf::from("/x/main.rs");
+        d.set_meta(&f, 2, "  i > 3 ", "");
+        assert_eq!(d.lines_of(&f), [(2, BpKind::Conditional)]);
+        assert_eq!(
+            d.meta_at(&f, 2).and_then(|m| m.condition.as_deref()),
+            Some("i > 3")
+        );
+        let sent = d.marks_of(&f);
+        assert_eq!(sent.len(), 1);
+        assert_eq!(
+            (sent[0].line, sent[0].condition.as_deref()),
+            (3, Some("i > 3"))
+        );
+        // A log message wins the icon: the point never stops, whatever the condition.
+        d.set_meta(&f, 2, "i > 3", "i is {i}");
+        assert_eq!(d.lines_of(&f), [(2, BpKind::Log)]);
+        d.set_meta(&f, 2, " ", "");
+        assert_eq!(d.lines_of(&f), [(2, BpKind::Plain)]);
+        // Toggling removes it whatever it was.
+        d.set_meta(&f, 2, "x", "");
+        d.toggle(&f, 2);
+        assert!(d.breakpoints.is_empty());
     }
 
     #[test]

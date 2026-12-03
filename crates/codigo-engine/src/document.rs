@@ -7,7 +7,10 @@ use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
 use codigo_syntax::{detect_with_first_line, LanguageDef, Syntax};
-use codigo_text::{decode, encode, Buffer, Change, DecodeError, Indent, LineEnding};
+use codigo_text::{
+    decode, decode_as, decode_with, encode_as, Buffer, Change, Charset, DecodeError, Indent,
+    LineEnding,
+};
 use thiserror::Error;
 
 /// Files bigger than this are refused: an editor is for source, and a rope of a 1 GB log is a
@@ -44,6 +47,8 @@ pub enum SaveError {
     NoPath,
     #[error("could not write the file: {0}")]
     Io(#[from] io::Error),
+    #[error("the encoding cannot write the character {0:?}")]
+    Unmappable(char),
 }
 
 /// What the file looked like when it was last read or written.
@@ -228,11 +233,13 @@ impl Document {
     }
 
     fn write_to(&mut self, path: &Path) -> Result<(), SaveError> {
-        let bytes = encode(
+        let bytes = encode_as(
             &self.buffer.text(),
             self.buffer.line_ending(),
             self.buffer.bom(),
-        );
+            self.buffer.charset(),
+        )
+        .map_err(|e| SaveError::Unmappable(e.0))?;
         write_atomic(path, &bytes)?;
         let meta = fs::metadata(path)?;
         self.disk = Some(DiskState {
@@ -242,6 +249,52 @@ impl Document {
         self.buffer.mark_saved();
         self.conflict = false;
         Ok(())
+    }
+
+    /// Read the file again as `charset`, as one undoable edit: for a file whose encoding was
+    /// guessed wrong. Unsaved edits are replaced, so the caller asks first.
+    pub fn reopen_as(&mut self, charset: Charset) -> Result<(), OpenError> {
+        let path = self
+            .path
+            .clone()
+            .ok_or_else(|| OpenError::Io(io::Error::new(io::ErrorKind::NotFound, "no file")))?;
+        let meta = fs::metadata(&path)?;
+        if meta.len() > MAX_OPEN_BYTES {
+            return Err(OpenError::TooLarge);
+        }
+        let decoded = decode_as(&fs::read(&path)?, charset);
+        self.buffer.set_line_ending(decoded.line_ending);
+        self.buffer.set_charset(decoded.charset);
+        self.buffer.set_bom(decoded.bom);
+        let changes = self.buffer.replace_all_text(&decoded.text);
+        self.after_changes(&changes);
+        self.buffer.mark_saved();
+        self.disk = Some(DiskState {
+            modified: meta.modified().ok(),
+            len: meta.len(),
+        });
+        self.conflict = false;
+        Ok(())
+    }
+
+    /// Write the file in `charset` from now on. Nothing changes when the text has a character
+    /// the encoding cannot write. UTF-16 files always carry their byte order mark, since without
+    /// it nothing could tell what they are.
+    pub fn save_with(&mut self, charset: Charset) -> Result<(), SaveError> {
+        let (old_charset, old_bom) = (self.buffer.charset(), self.buffer.bom());
+        let utf16 = |c: Charset| c == Charset::UTF16_LE || c == Charset::UTF16_BE;
+        self.buffer.set_charset(charset);
+        if utf16(charset) {
+            self.buffer.set_bom(true);
+        } else if utf16(old_charset) {
+            self.buffer.set_bom(false);
+        }
+        let saved = self.save();
+        if saved.is_err() {
+            self.buffer.set_charset(old_charset);
+            self.buffer.set_bom(old_bom);
+        }
+        saved
     }
 
     /// True when the file on disk is not the one this document last read or wrote: another
@@ -267,8 +320,11 @@ impl Document {
         if meta.len() > MAX_OPEN_BYTES {
             return Err(OpenError::TooLarge);
         }
-        let decoded = decode(&fs::read(&path)?)?;
+        // The code page the file was read as stays when the new bytes are not UTF-8 either.
+        let decoded = decode_with(&fs::read(&path)?, Some(self.buffer.charset()))?;
         self.buffer.set_line_ending(decoded.line_ending);
+        self.buffer.set_charset(decoded.charset);
+        self.buffer.set_bom(decoded.bom);
         let changes = self.buffer.replace_all_text(&decoded.text);
         self.after_changes(&changes);
         self.buffer.mark_saved();
@@ -459,17 +515,12 @@ mod tests {
     }
 
     #[test]
-    fn refuses_binary_non_utf8_missing_and_huge_files() {
+    fn refuses_binary_missing_and_huge_files() {
         let d = tempfile::tempdir().expect("tempdir");
         let bin = write(d.path(), "b.dat", b"ab\0cd");
         assert!(matches!(
             Document::open(DocId(1), &bin),
             Err(OpenError::Binary)
-        ));
-        let latin = write(d.path(), "l.txt", b"caf\xe9");
-        assert!(matches!(
-            Document::open(DocId(1), &latin),
-            Err(OpenError::NotUtf8)
         ));
         assert!(matches!(
             Document::open(DocId(1), &d.path().join("missing")),
@@ -479,6 +530,55 @@ mod tests {
             Document::open(DocId(1), d.path()),
             Err(OpenError::Io(_)) | Err(OpenError::NotUtf8) | Err(OpenError::Binary)
         ));
+    }
+
+    #[test]
+    fn a_latin_file_opens_as_windows_1252_and_saves_in_the_same_bytes() {
+        let d = tempfile::tempdir().expect("tempdir");
+        let p = write(d.path(), "l.txt", b"caf\xe9\r\n");
+        let mut doc = Document::open(DocId(1), &p).expect("open");
+        assert_eq!(doc.buffer().text(), "café\n");
+        assert_eq!(doc.buffer().charset(), Charset::WINDOWS_1252);
+        doc.apply(|b| b.insert_text("ñ"));
+        doc.save().expect("save");
+        assert_eq!(fs::read(&p).expect("read"), b"\xf1caf\xe9\r\n");
+    }
+
+    #[test]
+    fn reopening_as_another_encoding_and_saving_with_one_change_the_file() {
+        let d = tempfile::tempdir().expect("tempdir");
+        let p = write(d.path(), "u.txt", "ñandú".as_bytes());
+        let mut doc = Document::open(DocId(1), &p).expect("open");
+        assert_eq!(doc.buffer().charset(), Charset::UTF8);
+        // Wrong on purpose: the bytes read as Windows-1252, then back.
+        doc.reopen_as(Charset::WINDOWS_1252).expect("reopen");
+        assert_eq!(doc.buffer().text(), "Ã±andÃº");
+        assert!(!doc.buffer().is_dirty());
+        doc.reopen_as(Charset::UTF8).expect("reopen");
+        assert_eq!(doc.buffer().text(), "ñandú");
+        // To UTF-16 the file gets its mark; back to UTF-8 the mark goes.
+        doc.save_with(Charset::UTF16_LE).expect("save");
+        assert_eq!(&fs::read(&p).expect("read")[..2], &[0xFF, 0xFE]);
+        assert_eq!(
+            Document::open(DocId(2), &p).expect("open").buffer().text(),
+            "ñandú"
+        );
+        doc.save_with(Charset::UTF8).expect("save");
+        assert_eq!(fs::read(&p).expect("read"), "ñandú".as_bytes());
+    }
+
+    #[test]
+    fn saving_with_an_encoding_that_cannot_write_the_text_changes_nothing() {
+        let d = tempfile::tempdir().expect("tempdir");
+        let p = write(d.path(), "e.txt", "precio 5€".as_bytes());
+        let mut doc = Document::open(DocId(1), &p).expect("open");
+        let latin2 = Charset::from_label("ISO-8859-2").expect("label");
+        assert!(matches!(
+            doc.save_with(latin2),
+            Err(SaveError::Unmappable('€'))
+        ));
+        assert_eq!(doc.buffer().charset(), Charset::UTF8);
+        assert_eq!(fs::read(&p).expect("read"), "precio 5€".as_bytes());
     }
 
     #[test]

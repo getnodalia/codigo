@@ -57,7 +57,7 @@ line icons in Código's green, and the suite's own window controls on Linux.
 - **A text editor built for speed.** Only the rows on screen are laid out, so a file of a million
   lines opens and scrolls without trouble. Multiple cursors, find and replace (in the project too),
   code folding, sticky scroll, bracket matching, expand selection, a navigation history, unlimited
-  undo, and Unicode that behaves: the file's encoding and line endings are kept when you save.
+  undo, and Unicode that behaves: the file's encoding and line endings are kept when you save, and the status bar lets you reopen or save with another encoding.
 - **Syntax highlighting for 15 languages** through tree-sitter, from Rust, Python and TypeScript to
   Go, C++, HTML and YAML. Other files open as plain text.
 - **Language servers.** With one installed, Código underlines errors as you type, lists them in the
@@ -66,7 +66,7 @@ line icons in Código's green, and the suite's own window controls on Linux.
 - **A terminal and a run console.** `F5` runs the project, chosen from what the folder contains
   (Cargo, npm, Go, Python, Gradle, CMake, Make and more), and a `path:line:column` in the output is
   a link.
-- **A debugger** through the Debug Adapter Protocol, with breakpoints, a call stack and variables.
+- **A debugger** through the Debug Adapter Protocol, with breakpoints (conditional and log points), a call stack and variables.
   Código installs no debugger: when one is missing it says which to install.
 - **Git, GitHub and GitLab, in the window.** Stage by hunk, commit, branch, merge and resolve
   conflicts, and read, review and check out pull requests and merge requests (gitlab.com or your own

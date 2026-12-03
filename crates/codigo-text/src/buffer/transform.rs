@@ -128,6 +128,43 @@ impl Buffer {
         self.replace_block(first, last, lines)
     }
 
+    /// Write the indentation of every line as `to`, a tab counting for `tab_width` columns, and
+    /// type with `to` from now on. Only the whitespace at the start of a line changes.
+    pub fn convert_indentation(&mut self, to: super::Indent) -> Vec<Change> {
+        let width = self.tab_width.max(1);
+        let mut edits: Vec<Edit> = Vec::new();
+        for line in 0..self.line_count() {
+            let text = self.line_text(line);
+            let lead: String = text
+                .chars()
+                .take_while(|c| *c == ' ' || *c == '\t')
+                .collect();
+            if lead.is_empty() {
+                continue;
+            }
+            let columns = lead.chars().fold(0usize, |col, c| {
+                if c == '\t' {
+                    (col / width + 1) * width
+                } else {
+                    col + 1
+                }
+            });
+            let new = match to {
+                super::Indent::Tabs => "\t".repeat(columns / width) + &" ".repeat(columns % width),
+                super::Indent::Spaces(_) => " ".repeat(columns),
+            };
+            if new != lead {
+                let start = self.line_start(line);
+                edits.push(Edit::new(start..start + lead.chars().count(), new));
+            }
+        }
+        self.indent = to;
+        if edits.is_empty() {
+            return Vec::new();
+        }
+        self.apply_edits(edits).unwrap_or_default()
+    }
+
     /// Remove the lines that repeat an earlier one in the selection, keeping the first.
     pub fn remove_duplicate_lines(&mut self) -> Vec<Change> {
         let Some((first, last)) = self.block_of_lines() else {
@@ -271,6 +308,38 @@ mod tests {
 
     fn select(b: &mut Buffer, from: usize, to: usize) {
         b.set_selections(Selections::single(Selection::new(from, to)));
+    }
+
+    #[test]
+    fn indentation_converts_between_tabs_and_spaces_by_columns() {
+        let mut b = buf("a\n\tb\n    c\n  \td\n \te");
+        b.tab_width = 4;
+        let changes = b.convert_indentation(super::super::Indent::Spaces(4));
+        assert!(!changes.is_empty());
+        assert_eq!(b.text(), "a\n    b\n    c\n    d\n    e");
+        assert_eq!(b.indent, super::super::Indent::Spaces(4));
+        b.convert_indentation(super::super::Indent::Tabs);
+        assert_eq!(b.text(), "a\n\tb\n\tc\n\td\n\te");
+        // Text after the indent is never touched, and a converted buffer converts to no change.
+        let mut b = buf("x\t y\n\tz  ");
+        assert!(b.convert_indentation(super::super::Indent::Tabs).is_empty());
+        assert_eq!(b.text(), "x\t y\n\tz  ");
+        // One undo puts it all back.
+        let mut b = buf("\ta\n\t\tb");
+        b.convert_indentation(super::super::Indent::Spaces(4));
+        b.undo();
+        assert_eq!(b.text(), "\ta\n\t\tb");
+    }
+
+    #[test]
+    fn changing_the_line_ending_leaves_the_text_unsaved() {
+        let mut b = buf("a\nb");
+        b.mark_saved();
+        assert!(!b.is_dirty());
+        assert!(b.convert_line_ending(crate::LineEnding::CrLf));
+        assert!(b.is_dirty());
+        assert_eq!(b.line_ending(), crate::LineEnding::CrLf);
+        assert!(!b.convert_line_ending(crate::LineEnding::CrLf));
     }
 
     #[test]
