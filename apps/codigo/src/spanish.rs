@@ -367,6 +367,7 @@ pub const SPANISH: &[(&str, &str)] = &[
     ("Minimize", "Minimizar"),
     ("Minor", "Menor"),
     ("Model", "Modelo"),
+    ("More panels", "Más paneles"),
     ("Move line down", "Mover línea hacia abajo"),
     ("Move line up", "Mover línea hacia arriba"),
     ("Move the shared code into one function.", "Lleva el código compartido a una sola función."),

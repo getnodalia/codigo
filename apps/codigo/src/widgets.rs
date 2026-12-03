@@ -35,6 +35,62 @@ pub fn icon_button_sized(
     response.on_hover_text(label)
 }
 
+/// `text` shortened with an ellipsis so an NDL button holding it (14 points of padding on each
+/// side) fits the room `ui` has left, instead of widening a narrow sidebar past its edge.
+pub fn fit_button_text(ui: &Ui, text: &str) -> String {
+    const PADDING: f32 = 28.0 + 6.0;
+    let font = FontId::proportional(13.0);
+    // The whole row, not what is left of it: in a wrapping row a button that does not fit
+    // after its neighbour moves to the next line, and only one that cannot fit alone is cut.
+    let row = ui.max_rect().width();
+    let row = if row.is_finite() && row > 0.0 {
+        row
+    } else {
+        ui.available_width()
+    };
+    let room = (row - PADDING).max(24.0);
+    let width = |t: &str| {
+        ui.painter()
+            .layout_no_wrap(t.to_owned(), font.clone(), Color32::WHITE)
+            .size()
+            .x
+    };
+    if width(text) <= room {
+        return text.to_owned();
+    }
+    let mut kept: Vec<char> = text.chars().collect();
+    while !kept.is_empty() {
+        kept.pop();
+        let candidate: String = kept.iter().collect::<String>().trim_end().to_owned() + "…";
+        if width(&candidate) <= room {
+            return candidate;
+        }
+    }
+    "…".to_owned()
+}
+
+/// [`nodalia_theme::creator::primary_button`] whose label gives way before the button overflows.
+pub fn primary_button(ui: &mut Ui, look: &Look, text: &str, enabled: bool) -> Response {
+    let shown = fit_button_text(ui, text);
+    let response = nodalia_theme::creator::primary_button(ui, look, &shown, enabled);
+    if shown == text {
+        response
+    } else {
+        response.on_hover_text(text)
+    }
+}
+
+/// [`nodalia_theme::creator::secondary_button`] whose label gives way before the button overflows.
+pub fn secondary_button(ui: &mut Ui, look: &Look, text: &str, enabled: bool) -> Response {
+    let shown = fit_button_text(ui, text);
+    let response = nodalia_theme::creator::secondary_button(ui, look, &shown, enabled);
+    if shown == text {
+        response
+    } else {
+        response.on_hover_text(text)
+    }
+}
+
 /// A smaller icon button for dense rows (tabs, the find bar).
 pub fn small_icon_button(
     ui: &mut Ui,
@@ -224,6 +280,31 @@ pub fn trailing<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> R {
 mod tests {
     use super::*;
     use nodalia_theme::{Accent, Mode};
+
+    /// A button label that cannot fit the sidebar is cut with an ellipsis so the button, with its
+    /// padding, stays inside the row; one that fits is untouched.
+    #[test]
+    fn a_long_button_label_is_cut_to_the_row() {
+        let ctx = egui::Context::default();
+        let mut checked = false;
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+            ui.set_max_width(180.0);
+            let long = "Create a token on the server";
+            let shown = fit_button_text(ui, long);
+            assert!(shown.ends_with('…') && shown.len() < long.len(), "{shown}");
+            let width = ui
+                .painter()
+                .layout_no_wrap(shown, FontId::proportional(13.0), Color32::WHITE)
+                .size()
+                .x;
+            assert!(width + 28.0 <= 180.0, "{width}");
+            assert_eq!(fit_button_text(ui, "Sign in"), "Sign in");
+            assert_eq!(fit_button_text(ui, ""), "");
+            checked = true;
+        });
+        out.textures_delta.clear();
+        assert!(checked);
+    }
 
     /// The panels' tab rows once drew five labels in boxes made for two characters, on top of one
     /// another. Each chip must take the room of its own label, and a narrow sidebar must wrap.

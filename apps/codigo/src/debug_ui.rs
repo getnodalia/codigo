@@ -593,11 +593,11 @@ pub fn bp_overlay(
             setup.focus = false;
         }
         ui.add_space(10.0);
-        ui.horizontal(|ui| {
-            if cr::primary_button(ui, look, tr("Save"), true).clicked() {
+        ui.horizontal_wrapped(|ui| {
+            if crate::widgets::primary_button(ui, look, tr("Save"), true).clicked() {
                 save = true;
             }
-            if cr::secondary_button(ui, look, tr("Remove breakpoint"), true).clicked() {
+            if crate::widgets::secondary_button(ui, look, tr("Remove breakpoint"), true).clicked() {
                 remove = true;
             }
         });
@@ -635,7 +635,6 @@ pub struct Outcome {
 /// What a missing debugger looks like: what is wrong, how to fix it, and the buttons to do it.
 /// True when the person asked to try again.
 fn missing_view(ui: &mut Ui, look: &Look, m: &Missing) -> bool {
-    use nodalia_theme::creator as cr;
     let p = look.palette;
     let mut retry = false;
     ui.add_space(6.0);
@@ -659,18 +658,19 @@ fn missing_view(ui: &mut Ui, look: &Look, m: &Missing) -> bool {
             );
         });
         ui.horizontal_wrapped(|ui| {
-            if cr::secondary_button(ui, look, tr("Copy the command"), true).clicked() {
+            if crate::widgets::secondary_button(ui, look, tr("Copy the command"), true).clicked() {
                 ui.ctx().copy_text(command.clone());
             }
             if m.install == Install::XcodeTools
-                && cr::primary_button(ui, look, tr("Install the developer tools"), true).clicked()
+                && crate::widgets::primary_button(ui, look, tr("Install the developer tools"), true)
+                    .clicked()
             {
                 install_xcode_tools();
             }
         });
     }
     ui.add_space(2.0);
-    if cr::secondary_button(ui, look, tr("Try again"), true).clicked() {
+    if crate::widgets::secondary_button(ui, look, tr("Try again"), true).clicked() {
         retry = true;
     }
     retry

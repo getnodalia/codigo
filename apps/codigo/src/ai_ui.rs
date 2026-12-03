@@ -746,11 +746,12 @@ fn proposal_card(ui: &mut Ui, look: &Look, proposal: &Proposal) -> Option<CardAc
             ui.add_space(2.0);
             match &proposal.stand {
                 Stand::Pending => {
-                    ui.horizontal(|ui| {
-                        if cr::primary_button(ui, look, tr("Apply"), true).clicked() {
+                    ui.horizontal_wrapped(|ui| {
+                        if crate::widgets::primary_button(ui, look, tr("Apply"), true).clicked() {
                             act = Some(CardAct::Apply);
                         }
-                        if cr::secondary_button(ui, look, tr("Reject"), true).clicked() {
+                        if crate::widgets::secondary_button(ui, look, tr("Reject"), true).clicked()
+                        {
                             act = Some(CardAct::Reject);
                         }
                     });
@@ -973,7 +974,7 @@ pub fn panel(ui: &mut Ui, app: &mut App, look: &Look) -> Outcome {
     );
     ui.horizontal(|ui| {
         let ready = !app.ai.input.trim().is_empty() && !app.ai.busy;
-        if cr::primary_button(ui, look, tr("Send"), ready).clicked() {
+        if crate::widgets::primary_button(ui, look, tr("Send"), ready).clicked() {
             send_now = true;
         }
     });
@@ -1094,13 +1095,18 @@ pub fn settings_overlay(
                             .desired_width(f32::INFINITY),
                     )
                 });
-            ui.horizontal(|ui| {
+            ui.horizontal_wrapped(|ui| {
                 let ok = codigo_ai::secret::clean(&state.key_input).is_some();
-                if cr::primary_button(ui, look, tr("Save key"), ok).clicked() {
+                if crate::widgets::primary_button(ui, look, tr("Save key"), ok).clicked() {
                     save_key = true;
                 }
-                if cr::secondary_button(ui, look, tr("Remove key"), state.has_key == Some(true))
-                    .clicked()
+                if crate::widgets::secondary_button(
+                    ui,
+                    look,
+                    tr("Remove key"),
+                    state.has_key == Some(true),
+                )
+                .clicked()
                 {
                     remove_key = true;
                 }

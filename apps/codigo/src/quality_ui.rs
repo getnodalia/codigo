@@ -6,7 +6,7 @@ use std::path::PathBuf;
 
 use codigo_quality::{Finding, Gate, Kind, Severity};
 use egui::{pos2, vec2, CornerRadius, FontId, RichText, ScrollArea, Sense, Ui};
-use nodalia_theme::creator::{self as cr, Look};
+use nodalia_theme::creator::Look;
 use nodalia_theme::font_size;
 use nodalia_theme::for_egui::color;
 
@@ -72,7 +72,7 @@ pub fn panel(ui: &mut Ui, app: &App, look: &Look) -> Outcome {
         } else {
             tr("Analyze")
         };
-        if cr::primary_button(ui, look, label, !state.running).clicked() {
+        if crate::widgets::primary_button(ui, look, label, !state.running).clicked() {
             out.analyze = true;
         }
     });
