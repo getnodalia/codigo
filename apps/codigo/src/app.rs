@@ -1029,6 +1029,31 @@ impl App {
         self.save_settings();
     }
 
+    /// A file the assistant wrote: an open copy reads the new text (or is flagged when it has
+    /// edits of its own), so what is on screen is what is on disk.
+    pub fn file_written_by_assistant(&mut self, path: &Path) {
+        let mut reloaded = false;
+        if let Some(tab) = self.tabs.iter_mut().find(|t| t.doc.path() == Some(path)) {
+            if tab.doc.is_dirty() {
+                tab.doc.conflict = true;
+            } else {
+                reloaded = tab.doc.reload().is_ok();
+            }
+        }
+        if reloaded {
+            self.load_marks(path.to_path_buf());
+        }
+    }
+
+    /// The assistant finished and may have made or removed files: list the folder again.
+    pub fn project_changed_by_assistant(&mut self) {
+        if let Some(p) = &mut self.project {
+            p.explorer.refresh();
+        }
+        self.list_files();
+        self.refresh_git();
+    }
+
     pub fn list_files(&mut self) {
         let Some(root) = self.project.as_ref().map(|p| p.root.clone()) else {
             return;

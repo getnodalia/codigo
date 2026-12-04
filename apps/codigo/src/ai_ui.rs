@@ -7,12 +7,18 @@
 
 use std::collections::HashMap;
 use std::ops::Range;
-
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{mpsc, Arc};
+use std::time::Duration;
 
+use codigo_ai::agent::{Call, Entry};
 use codigo_ai::context::{self, Active, Context};
 use codigo_ai::edits::{self, Change, FileEdit, Locate};
+use codigo_ai::normalize;
 use codigo_ai::prompts::{self, Task};
+use codigo_ai::run::{self, Approval, Event, Host, Job};
+use codigo_ai::tools::{Policy, Risk, Sandbox};
 use codigo_ai::{Config, Message, Provider};
 use codigo_engine::DocId;
 use codigo_text::Edit;
@@ -44,6 +50,30 @@ pub enum Who {
     Assistant,
     /// An error from the provider or the setup, shown in the conversation.
     Problem,
+    /// One step the agent took: a file read, a change, a command.
+    Tool,
+}
+
+/// How a step of the agent stands.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Ran {
+    Running,
+    Done(String),
+    Failed(String),
+}
+
+/// A step the agent took, shown as one line in the conversation.
+pub struct ToolRow {
+    pub id: String,
+    pub call: Call,
+    pub state: Ran,
+}
+
+/// A step that waits for the person's yes.
+pub struct Pending {
+    pub call: Call,
+    pub risk: Risk,
+    reply: mpsc::Sender<bool>,
 }
 
 /// Where a proposed change stands.
@@ -72,11 +102,17 @@ pub struct Turn {
     /// What was sent (a task turn carries the code).
     pub sent: String,
     pub target: Option<Target>,
+    pub tool: Option<ToolRow>,
 }
 
 #[derive(Default)]
 pub struct AiPanel {
     pub turns: Vec<Turn>,
+    /// What the agent has been told and has done, in the form the provider takes.
+    pub transcript: Vec<Entry>,
+    /// Stops the run in progress; a new one is made for each run.
+    pub cancel: Arc<AtomicBool>,
+    pub approval: Option<Pending>,
     pub input: String,
     pub with_selection: bool,
     pub busy: bool,
@@ -107,6 +143,23 @@ pub enum AiMsg {
     /// A key was kept, or why not.
     KeyStored(Provider, String, Result<(), String>),
     KeyRemoved(Provider, Result<(), String>),
+    /// Something the agent did or said.
+    Agent {
+        serial: u64,
+        event: Event,
+    },
+    /// The agent waits for a yes to something.
+    Ask {
+        serial: u64,
+        approval: Approval,
+        reply: mpsc::Sender<bool>,
+    },
+    /// The agent's run ended.
+    AgentDone {
+        serial: u64,
+        entries: Vec<Entry>,
+        result: Result<(), String>,
+    },
     /// A file the assistant proposed was written, or why not.
     Created {
         uid: u64,
@@ -127,6 +180,10 @@ fn config(app: &App) -> Config {
         },
         base_url: app.settings.ai_base_url.clone(),
     }
+}
+
+fn policy(app: &App) -> Policy {
+    Policy::from_id(&app.settings.ai_policy)
 }
 
 fn spawn(app: &App, work: impl FnOnce() -> AiMsg + Send + 'static) {
@@ -339,6 +396,24 @@ fn context_line(app: &App) -> String {
     trf("The assistant sees: {}.", &[&parts.join(" · ")])
 }
 
+/// The first instruction and what the assistant is told about the project.
+fn system_text(base: &str, gathered: Option<Gathered>) -> String {
+    let Some(mut g) = gathered else {
+        return base.to_owned();
+    };
+    for (rel, abs) in g.from_disk {
+        if let Ok(text) = std::fs::read_to_string(&abs) {
+            g.context.attached.push((rel, text));
+        }
+    }
+    let ctx = g.context.render();
+    if ctx.is_empty() {
+        base.to_owned()
+    } else {
+        format!("{base}\n\n{ctx}")
+    }
+}
+
 fn send(
     app: &mut App,
     shown: String,
@@ -350,6 +425,139 @@ fn send(
         app.toast(tr("The assistant is still answering."));
         return;
     }
+    let root = app.project.as_ref().map(|p| p.root.clone());
+    match root {
+        Some(root) if app.settings.ai_agent => send_agent(app, root, shown, sent, gathered),
+        _ => send_chat(app, shown, sent, target, gathered),
+    }
+}
+
+/// Work on the request as an agent: it looks, changes files and runs commands by itself, and
+/// every step shows in the conversation as it happens.
+fn send_agent(
+    app: &mut App,
+    root: PathBuf,
+    shown: String,
+    sent: String,
+    gathered: Option<Gathered>,
+) {
+    let cfg = config(app);
+    let uid = app.ai.fresh_uid();
+    app.ai.turns.push(Turn {
+        uid,
+        edits: Vec::new(),
+        role: Who::User,
+        shown,
+        sent: sent.clone(),
+        target: None,
+        tool: None,
+    });
+    app.ai.busy = true;
+    app.ai.serial += 1;
+    app.ai.scroll_down = true;
+    app.ai.cancel = Arc::new(AtomicBool::new(false));
+    let serial = app.ai.serial;
+    let cancel = app.ai.cancel.clone();
+    let policy = policy(app);
+    let mut entries = app.ai.transcript.clone();
+    entries.push(Entry::User(sent));
+    run::fit(&mut entries, MAX_TRANSCRIPT);
+    let session_key = app.ai.session_keys.get(&cfg.provider).cloned();
+    let tx = app.sender();
+    let ctx = app.egui_ctx().clone();
+    let _ = std::thread::Builder::new()
+        .name("codigo-agent".into())
+        .spawn(move || {
+            let key = if cfg.provider.needs_key() {
+                session_key.or_else(|| codigo_ai::secret::load(cfg.provider))
+            } else {
+                None
+            };
+            let result = match Sandbox::new(&root) {
+                _ if cfg.provider.needs_key() && key.is_none() => {
+                    Err(tr("Add your API key in the assistant settings first.").to_owned())
+                }
+                None => Err(tr("The project folder cannot be read.").to_owned()),
+                Some(sandbox) => {
+                    let system = system_text(prompts::AGENT_SYSTEM, gathered);
+                    let mut host = UiHost {
+                        tx: tx.clone(),
+                        ctx: ctx.clone(),
+                        serial,
+                        cancel: cancel.clone(),
+                    };
+                    let job = Job {
+                        config: &cfg,
+                        key: key.as_deref(),
+                        system: &system,
+                        sandbox: &sandbox,
+                        policy,
+                        cancel: &cancel,
+                    };
+                    run::run(&job, &mut entries, &mut host).map_err(|e| e.to_string())
+                }
+            };
+            let _ = tx.send(Msg::Ai(AiMsg::AgentDone {
+                serial,
+                entries,
+                result,
+            }));
+            ctx.request_repaint();
+        });
+}
+
+/// What the whole conversation may weigh when it goes to the provider.
+const MAX_TRANSCRIPT: usize = 300_000;
+
+/// The window's side of an agent run: it shows what happens and carries the person's answers.
+struct UiHost {
+    tx: std::sync::mpsc::Sender<Msg>,
+    ctx: egui::Context,
+    serial: u64,
+    cancel: Arc<AtomicBool>,
+}
+
+impl Host for UiHost {
+    fn event(&mut self, event: Event) {
+        let _ = self.tx.send(Msg::Ai(AiMsg::Agent {
+            serial: self.serial,
+            event,
+        }));
+        self.ctx.request_repaint();
+    }
+
+    fn approve(&mut self, approval: &Approval) -> bool {
+        let (reply, answer) = mpsc::channel();
+        let sent = self.tx.send(Msg::Ai(AiMsg::Ask {
+            serial: self.serial,
+            approval: approval.clone(),
+            reply,
+        }));
+        if sent.is_err() {
+            return false;
+        }
+        self.ctx.request_repaint();
+        loop {
+            match answer.recv_timeout(Duration::from_millis(200)) {
+                Ok(yes) => return yes,
+                Err(mpsc::RecvTimeoutError::Timeout) => {
+                    if self.cancel.load(Ordering::Relaxed) {
+                        return false;
+                    }
+                }
+                Err(mpsc::RecvTimeoutError::Disconnected) => return false,
+            }
+        }
+    }
+}
+
+fn send_chat(
+    app: &mut App,
+    shown: String,
+    sent: String,
+    target: Option<Target>,
+    gathered: Option<Gathered>,
+) {
     let cfg = config(app);
     let uid = app.ai.fresh_uid();
     app.ai.turns.push(Turn {
@@ -359,6 +567,7 @@ fn send(
         shown,
         sent,
         target: target.clone(),
+        tool: None,
     });
     app.ai.busy = true;
     app.ai.serial += 1;
@@ -370,7 +579,7 @@ fn send(
         .turns
         .iter()
         .skip(skip)
-        .filter(|t| t.role != Who::Problem)
+        .filter(|t| matches!(t.role, Who::User | Who::Assistant))
         .map(|t| match t.role {
             Who::User => Message::user(t.sent.clone()),
             _ => Message::assistant(t.sent.clone()),
@@ -383,22 +592,7 @@ fn send(
         } else {
             None
         };
-        let system = match gathered {
-            Some(mut g) => {
-                for (rel, abs) in g.from_disk {
-                    if let Ok(text) = std::fs::read_to_string(&abs) {
-                        g.context.attached.push((rel, text));
-                    }
-                }
-                let ctx = g.context.render();
-                if ctx.is_empty() {
-                    prompts::SYSTEM.to_owned()
-                } else {
-                    format!("{}\n\n{ctx}", prompts::SYSTEM)
-                }
-            }
-            None => prompts::SYSTEM.to_owned(),
-        };
+        let system = system_text(prompts::SYSTEM, gathered);
         let result = if cfg.provider.needs_key() && key.is_none() {
             Err(tr("Add your API key in the assistant settings first.").to_owned())
         } else {
@@ -440,9 +634,9 @@ pub fn on_msg(app: &mut App, msg: AiMsg) {
                 Vec::new()
             };
             let shown = if proposals.is_empty() {
-                text.clone()
+                normalize::markdown(&text)
             } else {
-                edits::strip(&text)
+                normalize::markdown(&edits::strip(&text))
             };
             let uid = app.ai.fresh_uid();
             app.ai.turns.push(Turn {
@@ -452,7 +646,118 @@ pub fn on_msg(app: &mut App, msg: AiMsg) {
                 shown,
                 sent: text,
                 target,
+                tool: None,
             });
+        }
+        AiMsg::Agent { serial, event } => {
+            if serial != app.ai.serial {
+                return;
+            }
+            app.ai.scroll_down = true;
+            match event {
+                Event::Say(text) => {
+                    let uid = app.ai.fresh_uid();
+                    app.ai.turns.push(Turn {
+                        uid,
+                        edits: Vec::new(),
+                        role: Who::Assistant,
+                        shown: normalize::markdown(&text),
+                        sent: text,
+                        target: None,
+                        tool: None,
+                    });
+                }
+                Event::Start(call) => {
+                    let uid = app.ai.fresh_uid();
+                    app.ai.turns.push(Turn {
+                        uid,
+                        edits: Vec::new(),
+                        role: Who::Tool,
+                        shown: String::new(),
+                        sent: String::new(),
+                        target: None,
+                        tool: Some(ToolRow {
+                            id: call.id.clone(),
+                            call,
+                            state: Ran::Running,
+                        }),
+                    });
+                }
+                Event::Done { id, error, text } => {
+                    if let Some(row) = app
+                        .ai
+                        .turns
+                        .iter_mut()
+                        .rev()
+                        .filter_map(|t| t.tool.as_mut())
+                        .find(|r| r.id == id)
+                    {
+                        row.state = if error {
+                            Ran::Failed(text)
+                        } else {
+                            Ran::Done(text)
+                        };
+                    }
+                }
+                Event::Changed(path) => app.file_written_by_assistant(&path),
+            }
+        }
+        AiMsg::Ask {
+            serial,
+            approval,
+            reply,
+        } => {
+            if serial != app.ai.serial {
+                let _ = reply.send(false);
+                return;
+            }
+            app.ai.scroll_down = true;
+            app.ai.approval = Some(Pending {
+                call: approval.call,
+                risk: approval.risk,
+                reply,
+            });
+        }
+        AiMsg::AgentDone {
+            serial,
+            mut entries,
+            result,
+        } => {
+            if serial != app.ai.serial {
+                return;
+            }
+            app.ai.busy = false;
+            app.ai.approval = None;
+            app.ai.scroll_down = true;
+            // A request that never got an answer is not kept, so asking again starts clean.
+            if matches!(entries.last(), Some(Entry::User(_))) {
+                entries.pop();
+            }
+            app.ai.transcript = entries;
+            // Tools that were still running when it ended did not finish.
+            for row in app.ai.turns.iter_mut().filter_map(|t| t.tool.as_mut()) {
+                if row.state == Ran::Running {
+                    row.state = Ran::Failed(String::new());
+                }
+            }
+            if let Err(e) = result {
+                let uid = app.ai.fresh_uid();
+                let stopped = app.ai.cancel.load(Ordering::Relaxed);
+                app.ai.turns.push(Turn {
+                    uid,
+                    edits: Vec::new(),
+                    role: Who::Problem,
+                    shown: if stopped {
+                        tr("Stopped.").to_owned()
+                    } else {
+                        e.clone()
+                    },
+                    sent: e,
+                    target: None,
+                    tool: None,
+                });
+            }
+            app.project_changed_by_assistant();
         }
         AiMsg::HasKey(provider, has) => {
             if let Overlay::AiSettings(s) = &mut app.overlay {
@@ -785,6 +1090,196 @@ fn proposal_card(ui: &mut Ui, look: &Look, proposal: &Proposal) -> Option<CardAc
     act
 }
 
+/// Stop the run in progress, and the step it is waiting on.
+fn stop_run(app: &mut App) {
+    app.ai.cancel.store(true, Ordering::Relaxed);
+    if let Some(pending) = app.ai.approval.take() {
+        let _ = pending.reply.send(false);
+    }
+}
+
+/// The words for a step: what it does, and to what.
+fn tool_label(call: &Call) -> String {
+    let what = codigo_ai::tools::summary(call);
+    match call.name.as_str() {
+        "list_files" if what.is_empty() => tr("Listing the project").to_owned(),
+        "list_files" => trf("Listing {}", &[&what]),
+        "read_file" => trf("Reading {}", &[&what]),
+        "search" => trf("Searching for {}", &[&what]),
+        "edit_file" => trf("Editing {}", &[&what]),
+        "write_file" => trf("Writing {}", &[&what]),
+        "run_command" => trf("Running {}", &[&what]),
+        _ => what,
+    }
+}
+
+fn tool_icon(call: &Call) -> &'static str {
+    match call.name.as_str() {
+        "list_files" => "folder",
+        "read_file" => "file-text",
+        "search" => "search",
+        "edit_file" => "pencil",
+        "write_file" => "plus",
+        "run_command" => "terminal",
+        _ => "code",
+    }
+}
+
+/// One step of the agent as a quiet line: an icon, what it does and how it ended. A command's
+/// output, and the reason a step failed, open under it.
+fn tool_row(ui: &mut Ui, look: &Look, row: &ToolRow) {
+    let p = look.palette;
+    let label = tool_label(&row.call);
+    let detail = match &row.state {
+        Ran::Failed(text) | Ran::Done(text)
+            if row.call.name == "run_command" || matches!(row.state, Ran::Failed(_)) =>
+        {
+            Some(text.trim())
+        }
+        _ => None,
+    }
+    .filter(|t| !t.is_empty());
+    let header = |ui: &mut Ui| {
+        crate::widgets::icon(ui, tool_icon(&row.call), 13.0, color(p.text_tertiary));
+        ui.add(
+            egui::Label::new(
+                RichText::new(label.clone())
+                    .font(if row.call.name == "run_command" {
+                        FontId::monospace(font_size::SMALL)
+                    } else {
+                        FontId::proportional(font_size::SMALL)
+                    })
+                    .color(color(p.text_secondary)),
+            )
+            .truncate(),
+        );
+        match &row.state {
+            Ran::Running => {
+                ui.add(egui::Spinner::new().size(11.0));
+            }
+            Ran::Done(_) => {
+                crate::widgets::icon(ui, "check", 12.0, color(p.status_success_fg));
+            }
+            Ran::Failed(_) => {
+                crate::widgets::icon(ui, "close", 12.0, color(p.status_danger_fg));
+            }
+        }
+    };
+    ui.add_space(2.0);
+    match detail {
+        Some(text) => {
+            let id = ui.make_persistent_id(("ai-tool", &row.id));
+            egui::collapsing_header::CollapsingState::load_with_default_open(ui.ctx(), id, false)
+                .show_header(ui, header)
+                .body(|ui| {
+                    ui.add(
+                        egui::Label::new(
+                            RichText::new(clip_lines(text, 40))
+                                .font(FontId::monospace(font_size::SMALL))
+                                .color(color(p.text_secondary)),
+                        )
+                        .wrap_mode(egui::TextWrapMode::Extend),
+                    );
+                });
+        }
+        None => {
+            ui.horizontal(header);
+        }
+    }
+}
+
+/// The first `max` lines of `text`.
+fn clip_lines(text: &str, max: usize) -> String {
+    let mut lines: Vec<&str> = text.lines().take(max + 1).collect();
+    let more = lines.len() > max;
+    lines.truncate(max);
+    let mut out = lines.join("\n");
+    if more {
+        out.push_str("\n…");
+    }
+    out
+}
+
+/// The question the agent asks before something it was told to ask about: what it wants to do,
+/// and Allow or Don't allow.
+fn approval_card(ui: &mut Ui, look: &Look, pending: &Pending, policy: Policy) -> Option<bool> {
+    let p = look.palette;
+    let mut answer = None;
+    ui.add_space(6.0);
+    egui::Frame::NONE
+        .fill(color(p.surface_raised))
+        .stroke(egui::Stroke::new(
+            1.0,
+            color(if pending.risk == Risk::Dangerous {
+                p.status_danger_fg
+            } else {
+                p.border_strong
+            }),
+        ))
+        .corner_radius(egui::CornerRadius::same(8))
+        .inner_margin(egui::Margin::same(8))
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            let why = if pending.risk == Risk::Dangerous {
+                tr("This could lose work or reach outside the project. Allow it?")
+            } else if policy == Policy::Careful {
+                tr("Allow this step?")
+            } else {
+                tr("The assistant is asking before it goes on.")
+            };
+            ui.add(
+                egui::Label::new(
+                    RichText::new(why)
+                        .strong()
+                        .size(font_size::SMALL)
+                        .color(color(p.text_primary)),
+                )
+                .wrap(),
+            );
+            ui.add_space(2.0);
+            ui.add(
+                egui::Label::new(
+                    RichText::new(tool_label(&pending.call))
+                        .font(FontId::monospace(font_size::SMALL))
+                        .color(color(p.text_secondary)),
+                )
+                .wrap(),
+            );
+            if pending.call.name == "edit_file" {
+                if let (Some(old), Some(new)) =
+                    (pending.call.str("old_text"), pending.call.str("new_text"))
+                {
+                    let (removed, added) = edits::diff_lines(old, new);
+                    for (mark, lines, ink) in [
+                        ("−", &removed, p.status_danger_fg),
+                        ("+", &added, p.status_success_fg),
+                    ] {
+                        for line in lines.iter().take(12) {
+                            ui.add(
+                                egui::Label::new(
+                                    RichText::new(format!("{mark} {line}"))
+                                        .font(FontId::monospace(font_size::SMALL))
+                                        .color(color(ink)),
+                                )
+                                .wrap_mode(egui::TextWrapMode::Truncate),
+                            );
+                        }
+                    }
+                }
+            }
+            ui.add_space(4.0);
+            ui.horizontal_wrapped(|ui| {
+                if crate::widgets::primary_button(ui, look, tr("Allow"), true).clicked() {
+                    answer = Some(true);
+                }
+                if crate::widgets::secondary_button(ui, look, tr("Don't allow"), true).clicked() {
+                    answer = Some(false);
+                }
+            });
+        });
+    answer
+}
+
 pub struct Outcome {}
 
 pub fn panel(ui: &mut Ui, app: &mut App, look: &Look) -> Outcome {
@@ -815,7 +1310,9 @@ pub fn panel(ui: &mut Ui, app: &mut App, look: &Look) -> Outcome {
                 )
                 .clicked()
             {
+                stop_run(app);
                 app.ai.turns.clear();
+                app.ai.transcript.clear();
                 app.ai.busy = false;
                 app.ai.serial += 1;
             }
@@ -844,6 +1341,7 @@ pub fn panel(ui: &mut Ui, app: &mut App, look: &Look) -> Outcome {
     let mut apply_turn: Option<usize> = None;
     let mut copy: Option<String> = None;
     let mut card_act: Option<(usize, usize, CardAct)> = None;
+    let mut answer: Option<bool> = None;
     ScrollArea::vertical()
         .id_salt("ai-turns")
         .max_height(height)
@@ -853,9 +1351,11 @@ pub fn panel(ui: &mut Ui, app: &mut App, look: &Look) -> Outcome {
             if app.ai.turns.is_empty() {
                 ui.add(
                     egui::Label::new(
-                        RichText::new(tr(
-                            "Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.",
-                        ))
+                        RichText::new(if app.settings.ai_agent && app.project.is_some() {
+                            tr("Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.")
+                        } else {
+                            tr("Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.")
+                        })
                         .size(font_size::SMALL)
                         .color(color(p.text_secondary)),
                     )
@@ -863,17 +1363,26 @@ pub fn panel(ui: &mut Ui, app: &mut App, look: &Look) -> Outcome {
                 );
             }
             for (i, turn) in app.ai.turns.iter().enumerate() {
+                if let Some(row) = &turn.tool {
+                    tool_row(ui, look, row);
+                    continue;
+                }
                 ui.add_space(6.0);
                 let (who, tint) = match turn.role {
                     Who::User => (tr("You"), color(p.text_secondary)),
                     Who::Assistant => (tr("Assistant"), color(p.accent_text)),
                     Who::Problem => (tr("Problem"), color(p.status_danger_fg)),
+                    Who::Tool => continue,
                 };
                 ui.label(RichText::new(who).strong().size(font_size::SMALL).color(tint));
-                ui.add(
-                    egui::Label::new(RichText::new(&turn.shown).color(color(p.text_primary)))
-                        .wrap(),
-                );
+                if turn.role == Who::Assistant {
+                    crate::markdown::show(ui, look, &turn.shown);
+                } else {
+                    ui.add(
+                        egui::Label::new(RichText::new(&turn.shown).color(color(p.text_primary)))
+                            .wrap(),
+                    );
+                }
                 if turn.role == Who::Assistant {
                     for (n, proposal) in turn.edits.iter().enumerate() {
                         if let Some(act) = proposal_card(ui, look, proposal) {
@@ -908,11 +1417,23 @@ pub fn panel(ui: &mut Ui, app: &mut App, look: &Look) -> Outcome {
                     }
                 }
             }
-            if app.ai.busy {
+            if let Some(pending) = &app.ai.approval {
+                if let Some(yes) = approval_card(ui, look, pending, policy(app)) {
+                    answer = Some(yes);
+                }
+            } else if app.ai.busy {
                 ui.add_space(6.0);
-                ui.label(RichText::new(tr("Thinking…")).color(color(p.text_secondary)));
+                ui.horizontal(|ui| {
+                    ui.add(egui::Spinner::new().size(12.0));
+                    ui.label(RichText::new(tr("Working…")).color(color(p.text_secondary)));
+                });
             }
         });
+    if let Some(yes) = answer {
+        if let Some(pending) = app.ai.approval.take() {
+            let _ = pending.reply.send(yes);
+        }
+    }
     if let Some(i) = apply_turn {
         apply(app, i);
     }
@@ -974,7 +1495,11 @@ pub fn panel(ui: &mut Ui, app: &mut App, look: &Look) -> Outcome {
     );
     ui.horizontal(|ui| {
         let ready = !app.ai.input.trim().is_empty() && !app.ai.busy;
-        if crate::widgets::primary_button(ui, look, tr("Send"), ready).clicked() {
+        if app.ai.busy {
+            if crate::widgets::secondary_button(ui, look, tr("Stop"), true).clicked() {
+                stop_run(app);
+            }
+        } else if crate::widgets::primary_button(ui, look, tr("Send"), ready).clicked() {
             send_now = true;
         }
     });

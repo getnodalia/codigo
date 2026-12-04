@@ -166,14 +166,8 @@ pub fn read_reply(provider: Provider, value: &Value) -> Result<String> {
     }
 }
 
-/// Ask the provider and wait for the whole answer.
-pub fn complete(
-    config: &Config,
-    key: Option<&str>,
-    system: &str,
-    messages: &[Message],
-) -> Result<String> {
-    let request = build(config, key, system, messages)?;
+/// Send a built request and read the reply's JSON, with the key kept out of every error.
+pub fn send(key: Option<&str>, request: &Request) -> Result<Value> {
     let scrub = |t: &str| match key {
         Some(k) if k.len() >= 6 => t.replace(k, "***"),
         _ => t.to_owned(),
@@ -197,7 +191,7 @@ pub fn complete(
         .map_err(|e| Error::Network(scrub(&e.to_string())))?;
     let value: Value = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
     match status {
-        200..=299 => read_reply(config.provider, &value),
+        200..=299 => Ok(value),
         401 | 403 => Err(Error::Unauthorized),
         429 => Err(Error::RateLimited),
         _ => {
@@ -209,4 +203,16 @@ pub fn complete(
             Err(Error::Api(scrub(message)))
         }
     }
+}
+
+/// Ask the provider and wait for the whole answer.
+pub fn complete(
+    config: &Config,
+    key: Option<&str>,
+    system: &str,
+    messages: &[Message],
+) -> Result<String> {
+    let request = build(config, key, system, messages)?;
+    let value = send(key, &request)?;
+    read_reply(config.provider, &value)
 }

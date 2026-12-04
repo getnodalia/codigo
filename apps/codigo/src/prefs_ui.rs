@@ -1330,6 +1330,37 @@ fn tools(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
         "Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.",
         |ui| switch(ui, &mut s.ai_context),
     );
+    env.changed |= row(
+        cx,
+        ui,
+        look,
+        "Let the assistant work on its own",
+        "It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.",
+        |ui| switch(ui, &mut s.ai_agent),
+    );
+    env.changed |= row(
+        cx,
+        ui,
+        look,
+        "Ask before",
+        "Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.",
+        |ui| {
+            let mut policy = codigo_ai::tools::Policy::from_id(&s.ai_policy);
+            let changed = choice(
+                ui,
+                &mut policy,
+                &[
+                    (codigo_ai::tools::Policy::Careful, tr("Everything")),
+                    (codigo_ai::tools::Policy::Balanced, tr("Dangerous things")),
+                    (codigo_ai::tools::Policy::Free, tr("Nothing")),
+                ],
+            );
+            if changed {
+                s.ai_policy = policy.id().to_owned();
+            }
+            changed
+        },
+    );
     section(cx, "Updates");
     env.changed |= row(
         cx,
