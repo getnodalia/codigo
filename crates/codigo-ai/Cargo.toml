@@ -11,9 +11,14 @@ publish = false
 
 [dependencies]
 serde_json.workspace = true
+regex.workspace = true
+ignore.workspace = true
 thiserror.workspace = true
 codigo-secret.workspace = true
 ureq = { version = "3.5", features = ["platform-verifier", "json"] }
+
+[dev-dependencies]
+tempfile.workspace = true
 
 [lints]
 workspace = true

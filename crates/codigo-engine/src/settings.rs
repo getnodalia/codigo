@@ -118,6 +118,11 @@ pub struct Settings {
     /// Send the open file, the selection and an outline of the folder along with each question,
     /// so the assistant can see the code it is asked about.
     pub ai_context: bool,
+    /// The assistant works as an agent: it reads, edits files and runs commands in the project by
+    /// itself. Off: it only answers and proposes changes the person applies.
+    pub ai_agent: bool,
+    /// How much the agent does before asking (`careful`, `balanced` or `free`).
+    pub ai_policy: String,
     pub recent_projects: Vec<PathBuf>,
 }
 
@@ -162,6 +167,8 @@ impl Default for Settings {
             ai_model: String::new(),
             ai_base_url: String::new(),
             ai_context: true,
+            ai_agent: true,
+            ai_policy: "balanced".into(),
             recent_projects: Vec::new(),
         }
     }
@@ -220,6 +227,9 @@ impl Settings {
         self.recent_projects.truncate(MAX_RECENT);
         self.ai_model.truncate(200);
         self.ai_base_url.truncate(500);
+        if !["careful", "balanced", "free"].contains(&self.ai_policy.as_str()) {
+            self.ai_policy = "balanced".into();
+        }
     }
 
     /// Put a project at the front of the recent list.

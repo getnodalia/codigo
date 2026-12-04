@@ -137,10 +137,19 @@ service or tool, it says so.
   turns the context off. Pick Anthropic, OpenAI, Ollama or any OpenAI-compatible address in
   *Assistant settings…*. Código ships no key and no account: the key is kept in the system's
   keyring, is sent only to the provider's own host (over https, or to your own computer) and never
-  appears in an error, and nothing is sent until you ask. The proposals are plain text blocks the
-  model writes (it has no tools): a block whose old lines are not in the file, or appear twice, is
-  shown as failed and is not applied. Tried end to end against a local server that replies with
-  such blocks; the real Anthropic and OpenAI services and the keyring have not been tried.
+  appears in an error, and nothing is sent until you ask. With a project open the assistant works
+  as an agent: it calls tools to list, read and search files, edit and write files and run
+  commands in the project folder (never outside it; symlinks that leave it are refused), and each
+  step shows in the panel with its result. Open tabs reload when it changes their file, or are
+  marked as conflicting when they have unsaved edits. It asks before dangerous things (deleting,
+  `git push`, `sudo`, reaching outside the project) and refuses commands that could wipe your
+  files; *Ask before* in Preferences chooses Everything, Dangerous things or Nothing, and a switch
+  there turns the agent off. *Stop* ends a run at any time. Its replies are drawn as Markdown.
+  With the agent off, or with no project open, the proposals are plain text blocks the model
+  writes: a block whose old lines are not in the file, or appear twice, is shown as failed and is
+  not applied. Tried end to end against a local OpenAI-compatible server (writing a file, running
+  a command, the approval card, in light and dark and in Spanish); the real Anthropic and OpenAI
+  services and the keyring have not been tried.
 - **Files you can tell apart.** Every file type has its own drawn symbol in the explorer and in
   the tabs, so you find the Rust, the Python or the Dockerfile at a glance.
 - **Projects.** Open a folder to get a file explorer that respects `.gitignore` and shows git status
