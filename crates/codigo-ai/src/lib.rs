@@ -15,12 +15,15 @@
     clippy::unreachable
 )]
 
+pub mod agent;
 mod chat;
 pub mod context;
 pub mod edits;
 pub mod prompts;
 mod provider;
+pub mod safety;
 pub mod secret;
+pub mod tools;
 
 pub use chat::{complete, Message, Role};
 pub use provider::{Config, Provider};

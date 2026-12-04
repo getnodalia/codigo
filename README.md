@@ -74,10 +74,12 @@ line icons in Código's green, and the suite's own window controls on Linux.
   SSH keys and credential helper work as always.
 - **Code quality and security, built in.** The Quality tab analyses the folder on your computer,
   with no server to run and nothing leaving it.
-- **AI assistants, with your own key.** An assistant that sees the open file, your selection and
-  the project, and proposes changes as a diff you accept or reject, with Anthropic, OpenAI, Ollama
-  or any OpenAI-compatible address. Código ships no key and no account, and nothing is sent until
-  you ask.
+- **An AI assistant that does the work, with your own key.** Tell it what to do and it reads the
+  project, edits files and runs commands itself, showing each step, and asks first only when
+  something is risky (deleting, pushing, `sudo`, anything outside the folder; you can make it
+  ask more in Preferences). It works with Anthropic, OpenAI, Ollama or any OpenAI-compatible
+  address; a model that cannot use tools falls back to proposed changes as a diff. Código ships no
+  key and no account, and nothing is sent until you ask.
 - **Tools for building Nodalia apps.** *New Nodalia app* creates a Rust egui app in Nodalia Design,
   and the Quality tab also checks Nodalia's engineering rules in a folder that uses the theme.
 - **Projects and workspace.** A file explorer that respects `.gitignore`, quick open (`Ctrl+P`),
@@ -135,7 +137,7 @@ cargo fmt --all -- --check && cargo clippy --workspace --all-targets --locked --
 | Git | Working |
 | GitLab | Sign-in error path tried against gitlab.com; lists, comments, approvals, merge request creation, the keyring and private clones not yet run against a real account |
 | GitHub | Status, diffs, staging, committing, cloning and public reads tried; reviews, the keyring and browser sign-in not yet run against a real account |
-| AI assistants | Context and edit proposals tried against a local OpenAI-compatible server (Apply, undo, new file); the Anthropic and OpenAI services not yet |
+| AI assistants | The agent (read, edit, run, approvals, Stop) and the edit proposals tried against a local OpenAI-compatible server; the Anthropic and OpenAI services not yet |
 | App icon | Done: portrait of Alan Turing |
 | Nodalia interface | Done: Nodalia theme and icons, rounded islands, main menu, Nodalia window controls on Linux |
 | Global menu | Done on Linux (D-Bus), in the top bar of the shell |

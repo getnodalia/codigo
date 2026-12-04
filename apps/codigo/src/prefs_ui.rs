@@ -1330,6 +1330,29 @@ fn tools(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
         "Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.",
         |ui| switch(ui, &mut s.ai_context),
     );
+    let mut approval = codigo_ai::agent::Approval::from_id(&s.ai_approval);
+    let asked = row(
+        cx,
+        ui,
+        look,
+        "When the assistant asks before acting",
+        "It reads, edits files and runs commands on its own. Deleting, pushing, going outside the project or reaching the internet always ask. You can make it ask before every command, or before every change too.",
+        |ui| {
+            choice(
+                ui,
+                &mut approval,
+                &[
+                    (codigo_ai::agent::Approval::Auto, tr("Only risky things")),
+                    (codigo_ai::agent::Approval::Commands, tr("Every command")),
+                    (codigo_ai::agent::Approval::Everything, tr("Everything")),
+                ],
+            )
+        },
+    );
+    if asked {
+        s.ai_approval = approval.id().to_owned();
+        env.changed = true;
+    }
     section(cx, "Updates");
     env.changed |= row(
         cx,

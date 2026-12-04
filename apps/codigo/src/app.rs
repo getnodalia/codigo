@@ -2154,7 +2154,10 @@ impl App {
                     tab.doc.conflict = true;
                 } else if tab.doc.reload().is_ok() {
                     reloaded = tab.doc.path().map(Path::to_path_buf);
-                    toasts.push(tr("The file changed on disk and was reloaded."));
+                    // The assistant editing files is the point of asking it to: no news there.
+                    if !self.ai.busy {
+                        toasts.push(tr("The file changed on disk and was reloaded."));
+                    }
                 }
             }
         }

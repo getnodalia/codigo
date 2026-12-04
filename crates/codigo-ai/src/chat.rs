@@ -11,7 +11,7 @@ const USER_AGENT: &str = concat!("Codigo/", env!("CARGO_PKG_VERSION"));
 const MAX_BODY: u64 = 8 * 1024 * 1024;
 const MAX_TOKENS: u32 = 4096;
 /// The most text of the conversation sent in one request.
-const MAX_INPUT: usize = 200_000;
+pub(crate) const MAX_INPUT: usize = 200_000;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Role {
@@ -50,7 +50,7 @@ impl Message {
     }
 }
 
-fn agent() -> ureq::Agent {
+fn http() -> ureq::Agent {
     let tls = ureq::tls::TlsConfig::builder()
         .root_certs(ureq::tls::RootCerts::PlatformVerifier)
         .build();
@@ -63,7 +63,7 @@ fn agent() -> ureq::Agent {
 }
 
 /// The newest messages that fit, oldest dropped first; the last message is always kept.
-fn fit(messages: &[Message]) -> Vec<&Message> {
+pub(crate) fn fit(messages: &[Message]) -> Vec<&Message> {
     let mut kept: Vec<&Message> = Vec::new();
     let mut size = 0usize;
     for m in messages.iter().rev() {
@@ -88,58 +88,77 @@ pub struct Request {
     pub body: Value,
 }
 
-pub fn build(
+/// Where requests go and the headers that carry the key (only there, and only to this host).
+pub(crate) fn endpoint(
     config: &Config,
     key: Option<&str>,
-    system: &str,
-    messages: &[Message],
-) -> Result<Request> {
+) -> Result<(String, Vec<(&'static str, String)>)> {
     let base = config.base()?;
-    let model = config.model()?.to_owned();
-    let kept = fit(messages);
-    if kept.is_empty() {
-        return Err(Error::Setup("write something to ask first".into()));
-    }
     if config.provider.needs_key() && key.is_none() {
         return Err(Error::Setup(format!(
             "add your {} key in the AI settings first",
             config.provider.name()
         )));
     }
-    let list: Vec<Value> = kept
-        .iter()
-        .map(|m| json!({ "role": m.role.wire(), "content": m.text }))
-        .collect();
     Ok(match config.provider {
         Provider::Anthropic => {
             let mut headers = vec![("anthropic-version", "2023-06-01".to_owned())];
             if let Some(k) = key {
                 headers.push(("x-api-key", k.to_owned()));
             }
-            Request {
-                url: format!("{base}/v1/messages"),
-                headers,
-                body: json!({
-                    "model": model,
-                    "max_tokens": MAX_TOKENS,
-                    "system": system,
-                    "messages": list,
-                }),
-            }
+            (format!("{base}/v1/messages"), headers)
         }
         Provider::OpenAi | Provider::Ollama | Provider::Custom => {
-            let mut all = vec![json!({ "role": "system", "content": system })];
-            all.extend(list);
             let headers = key
                 .map(|k| vec![("Authorization", format!("Bearer {k}"))])
                 .unwrap_or_default();
-            Request {
-                url: format!("{base}/chat/completions"),
-                headers,
-                body: json!({ "model": model, "messages": all }),
-            }
+            (format!("{base}/chat/completions"), headers)
         }
     })
+}
+
+pub fn build(
+    config: &Config,
+    key: Option<&str>,
+    system: &str,
+    messages: &[Message],
+) -> Result<Request> {
+    let model = config.model()?.to_owned();
+    let kept = fit(messages);
+    if kept.is_empty() {
+        return Err(Error::Setup("write something to ask first".into()));
+    }
+    let (url, headers) = endpoint(config, key)?;
+    let list: Vec<Value> = kept
+        .iter()
+        .map(|m| json!({ "role": m.role.wire(), "content": m.text }))
+        .collect();
+    let body = match config.provider {
+        Provider::Anthropic => json!({
+            "model": model,
+            "max_tokens": MAX_TOKENS,
+            "system": system,
+            "messages": list,
+        }),
+        Provider::OpenAi | Provider::Ollama | Provider::Custom => {
+            let mut all = vec![json!({ "role": "system", "content": system })];
+            all.extend(list);
+            json!({ "model": model, "messages": all })
+        }
+    };
+    Ok(Request { url, headers, body })
+}
+
+/// Ask the provider and wait for the whole answer.
+pub fn complete(
+    config: &Config,
+    key: Option<&str>,
+    system: &str,
+    messages: &[Message],
+) -> Result<String> {
+    let request = build(config, key, system, messages)?;
+    let value = post(key, &request)?;
+    read_reply(config.provider, &value)
 }
 
 /// The answer's text, from either provider's reply.
@@ -166,19 +185,14 @@ pub fn read_reply(provider: Provider, value: &Value) -> Result<String> {
     }
 }
 
-/// Ask the provider and wait for the whole answer.
-pub fn complete(
-    config: &Config,
-    key: Option<&str>,
-    system: &str,
-    messages: &[Message],
-) -> Result<String> {
-    let request = build(config, key, system, messages)?;
+/// Send a request and return the provider's JSON answer, or what went wrong, with the key never
+/// in the message.
+pub(crate) fn post(key: Option<&str>, request: &Request) -> Result<Value> {
     let scrub = |t: &str| match key {
         Some(k) if k.len() >= 6 => t.replace(k, "***"),
         _ => t.to_owned(),
     };
-    let mut call = agent()
+    let mut call = http()
         .post(&request.url)
         .header("User-Agent", USER_AGENT)
         .header("Content-Type", "application/json");
@@ -197,7 +211,7 @@ pub fn complete(
         .map_err(|e| Error::Network(scrub(&e.to_string())))?;
     let value: Value = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
     match status {
-        200..=299 => read_reply(config.provider, &value),
+        200..=299 => Ok(value),
         401 | 403 => Err(Error::Unauthorized),
         429 => Err(Error::RateLimited),
         _ => {
