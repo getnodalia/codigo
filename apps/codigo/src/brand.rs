@@ -36,14 +36,10 @@ impl Brand {
             Brand::GitLab => include_bytes!("../../../assets/brand/gitlab-mark.png"),
         }
     }
-
-    fn key(self) -> egui::Id {
-        egui::Id::unique(("codigo-brand-mark", self.icon_name()))
-    }
 }
 
 /// Decode a mark into RGBA pixels: `(width, height, rgba)`.
-fn decode(bytes: &[u8]) -> Option<(usize, usize, Vec<u8>)> {
+pub(crate) fn decode(bytes: &[u8]) -> Option<(usize, usize, Vec<u8>)> {
     let mut decoder = png::Decoder::new(std::io::Cursor::new(bytes));
     decoder.set_transformations(png::Transformations::EXPAND | png::Transformations::STRIP_16);
     let mut reader = decoder.read_info().ok()?;
@@ -63,22 +59,21 @@ fn decode(bytes: &[u8]) -> Option<(usize, usize, Vec<u8>)> {
     Some((info.width as usize, info.height as usize, rgba))
 }
 
-fn texture(ctx: &Context, brand: Brand) -> Option<TextureHandle> {
-    if let Some(t) = ctx.data(|d| d.get_temp::<TextureHandle>(brand.key())) {
+/// The texture of a white-on-transparent mask, decoded once per `name` and kept in the context.
+pub(crate) fn mask_texture(ctx: &Context, name: &'static str, png: &[u8]) -> Option<TextureHandle> {
+    let key = egui::Id::unique(("codigo-mark", name));
+    if let Some(t) = ctx.data(|d| d.get_temp::<TextureHandle>(key)) {
         return Some(t);
     }
-    let (w, h, rgba) = decode(brand.png())?;
+    let (w, h, rgba) = decode(png)?;
     let image = ColorImage::from_rgba_unmultiplied([w, h], &rgba);
-    let handle = ctx.load_texture(brand.icon_name(), image, TextureOptions::LINEAR);
-    ctx.data_mut(|d| d.insert_temp(brand.key(), handle.clone()));
+    let handle = ctx.load_texture(name, image, TextureOptions::LINEAR);
+    ctx.data_mut(|d| d.insert_temp(key, handle.clone()));
     Some(handle)
 }
 
-/// Paint a mark in `rect`, as wide and tall as fits, in the colour `ink`.
-pub fn paint(painter: &Painter, rect: Rect, brand: Brand, ink: Color32) {
-    let Some(tex) = texture(painter.ctx(), brand) else {
-        return;
-    };
+/// Paint a mask texture in the largest square that fits `rect`, in the colour `ink`.
+pub(crate) fn paint_texture(painter: &Painter, rect: Rect, tex: &TextureHandle, ink: Color32) {
     let side = rect.width().min(rect.height());
     let square = Rect::from_center_size(rect.center(), egui::vec2(side, side));
     painter.image(
@@ -87,6 +82,14 @@ pub fn paint(painter: &Painter, rect: Rect, brand: Brand, ink: Color32) {
         Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)),
         ink,
     );
+}
+
+/// Paint a mark in `rect`, as wide and tall as fits, in the colour `ink`.
+pub fn paint(painter: &Painter, rect: Rect, brand: Brand, ink: Color32) {
+    let Some(tex) = mask_texture(painter.ctx(), brand.icon_name(), brand.png()) else {
+        return;
+    };
+    paint_texture(painter, rect, &tex, ink);
 }
 
 #[cfg(test)]
