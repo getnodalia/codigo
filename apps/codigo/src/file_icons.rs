@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! One small icon per kind of file, so the explorer and the tabs tell files apart at a glance.
-//! Each is a symbol drawn here as vector strokes (a gear, a bolt, a database, a flask...) inside a
-//! rounded tile tinted from the palette. They are original to Código: no one else's logo.
+//!
+//! A programming language shows its own official logo (Rust's gear, Python's snakes, the `JS`
+//! square...), as a white-on-transparent mask painted in the language's brand colour (see
+//! `ATTRIBUTION.md`; the marks are trademarks of their owners, shown only to name the language).
+//! Kinds of file that have no logo (XML, SQL, Makefile, INI, pictures, lock files, Git files)
+//! keep a symbol drawn here as vector strokes inside a rounded tile tinted from the palette.
 
 use codigo_syntax::detect;
 use egui::{pos2, CornerRadius, Painter, Rect, Shape, Stroke};
@@ -353,6 +357,60 @@ fn language_glyph(id: &str) -> Option<(&'static [Op], Tone)> {
     })
 }
 
+/// A language's official logo: the mask PNG and the logo's brand colour as `0xRRGGBB`.
+type Mark = (&'static str, &'static [u8], u32);
+
+macro_rules! mark {
+    ($slug:literal, $hex:literal) => {
+        (
+            $slug,
+            include_bytes!(concat!("../../../assets/brand/languages/", $slug, ".png")),
+            $hex,
+        )
+    };
+}
+
+/// The official logo of a language id, or `None` where the language has none (it then keeps its
+/// drawn symbol). Colours are the brands' own, from Simple Icons.
+fn language_mark(id: &str) -> Option<Mark> {
+    Some(match id {
+        "rust" => mark!("rust", 0x000000),
+        "python" => mark!("python", 0x3776AB),
+        "javascript" => mark!("javascript", 0xF7DF1E),
+        "typescript" => mark!("typescript", 0x3178C6),
+        "tsx" => mark!("react", 0x61DAFB),
+        "json" => mark!("json", 0x000000),
+        "toml" => mark!("toml", 0x9C4121),
+        "yaml" => mark!("yaml", 0xCB171E),
+        "markdown" => mark!("markdown", 0x000000),
+        "bash" => mark!("gnubash", 0x4EAA25),
+        "c" => mark!("c", 0xA8B9CC),
+        "cpp" => mark!("cplusplus", 0x00599C),
+        "go" => mark!("go", 0x00ADD8),
+        "java" => mark!("java", 0xEA2D2E),
+        "html" => mark!("html5", 0xE34F26),
+        "css" => mark!("css", 0x663399),
+        "scss" => mark!("sass", 0xCC6699),
+        "csharp" => mark!("csharp", 0x512BD4),
+        "kotlin" => mark!("kotlin", 0x7F52FF),
+        "swift" => mark!("swift", 0xF05138),
+        "dart" => mark!("dart", 0x0175C2),
+        "scala" => mark!("scala", 0xDC322F),
+        "zig" => mark!("zig", 0xF7A41D),
+        "php" => mark!("php", 0x777BB4),
+        "ruby" => mark!("ruby", 0xCC342D),
+        "lua" => mark!("lua", 0x000080),
+        "elixir" => mark!("elixir", 0x8847B9),
+        "haskell" => mark!("haskell", 0x5D4F85),
+        "ocaml" => mark!("ocaml", 0xEC6813),
+        "perl" => mark!("perl", 0x0073A1),
+        "r" => mark!("r", 0x276DC3),
+        "dockerfile" => mark!("docker", 0x6172FF),
+        "cmake" => mark!("cmake", 0x064F8C),
+        _ => return None,
+    })
+}
+
 /// Kinds of file that are not source languages.
 fn other_glyph(name: &str) -> Option<(&'static [Op], Tone)> {
     let lower = name.to_ascii_lowercase();
@@ -369,8 +427,67 @@ fn other_glyph(name: &str) -> Option<(&'static [Op], Tone)> {
     }
 }
 
-fn glyph(name: &str) -> Option<(&'static [Op], Tone)> {
-    other_glyph(name).or_else(|| language_glyph(detect(name).id))
+enum Icon {
+    Mark(Mark),
+    Glyph(&'static [Op], Tone),
+}
+
+fn icon(name: &str) -> Option<Icon> {
+    if let Some((ops, tone)) = other_glyph(name) {
+        return Some(Icon::Glyph(ops, tone));
+    }
+    let id = detect(name).id;
+    language_mark(id)
+        .map(Icon::Mark)
+        .or_else(|| language_glyph(id).map(|(o, t)| Icon::Glyph(o, t)))
+}
+
+fn luminance(c: egui::Color32) -> f32 {
+    let lin = |v: u8| {
+        let v = f32::from(v) / 255.0;
+        if v <= 0.04045 {
+            v / 12.92
+        } else {
+            ((v + 0.055) / 1.055).powf(2.4)
+        }
+    };
+    0.2126 * lin(c.r()) + 0.7152 * lin(c.g()) + 0.0722 * lin(c.b())
+}
+
+fn contrast(a: egui::Color32, b: egui::Color32) -> f32 {
+    let (la, lb) = (luminance(a), luminance(b));
+    (la.max(lb) + 0.05) / (la.min(lb) + 0.05)
+}
+
+/// The contrast a logo needs against the panel behind it. Any logo has to stand out from the
+/// panel (a pale yellow on the light theme); a very dark one on a dark panel (Rust's black, Lua's
+/// navy) is thin ink and needs far more, or it reads as a grey smudge.
+const MIN_CONTRAST: f32 = 1.6;
+const MIN_CONTRAST_DARK_INK: f32 = 7.0;
+
+fn needed_contrast(brand: egui::Color32, panel: egui::Color32) -> f32 {
+    if luminance(panel) < 0.2 && luminance(brand) < 0.1 {
+        MIN_CONTRAST_DARK_INK
+    } else {
+        MIN_CONTRAST
+    }
+}
+
+/// A logo's brand colour, nudged toward the text colour only as far as it takes to stay legible
+/// on the panel (Rust's black in the dark theme, a pale yellow in the light one).
+fn mark_color(look: &Look, hex: u32) -> egui::Color32 {
+    let brand = egui::Color32::from_rgb((hex >> 16) as u8, (hex >> 8) as u8, hex as u8);
+    let p = &look.palette;
+    let (bg, text) = (color(p.surface_panel), color(p.text_primary));
+    let need = needed_contrast(brand, bg);
+    let mut out = brand;
+    for step in 1..=10 {
+        if contrast(out, bg) >= need {
+            break;
+        }
+        out = mix(brand, text, step as f32 / 10.0);
+    }
+    out
 }
 
 fn tone_color(look: &Look, tone: Tone) -> egui::Color32 {
@@ -398,7 +515,7 @@ fn mix(a: egui::Color32, b: egui::Color32, t: f32) -> egui::Color32 {
 
 /// Whether `file_name` has a symbol of its own.
 pub fn has(file_name: &str) -> bool {
-    glyph(file_name).is_some()
+    icon(file_name).is_some()
 }
 
 fn arc_points(cx: f32, cy: f32, rx: f32, ry: f32, a0: f32, a1: f32) -> Vec<P> {
@@ -414,8 +531,16 @@ fn arc_points(cx: f32, cy: f32, rx: f32, ry: f32, a0: f32, a1: f32) -> Vec<P> {
 /// Draw the icon of `file_name` inside `rect`. Returns false for a file with no symbol of its
 /// own, so the caller can draw its generic file icon.
 pub fn paint(painter: &Painter, look: &Look, rect: Rect, file_name: &str) -> bool {
-    let Some((ops, tone)) = glyph(file_name) else {
-        return false;
+    let (ops, tone) = match icon(file_name) {
+        Some(Icon::Mark((slug, png, hex))) => {
+            let Some(tex) = crate::brand::mask_texture(painter.ctx(), slug, png) else {
+                return false;
+            };
+            crate::brand::paint_texture(painter, rect, &tex, mark_color(look, hex));
+            return true;
+        }
+        Some(Icon::Glyph(ops, tone)) => (ops, tone),
+        None => return false,
     };
     let ink = tone_color(look, tone);
     painter.rect_filled(rect, CornerRadius::same(4), ink.gamma_multiply(0.2));
@@ -495,6 +620,47 @@ mod tests {
         }
         for name in ["a.png", "Cargo.lock", ".gitignore"] {
             check(other_glyph(name).map(|g| g.0).unwrap_or(&[]));
+        }
+    }
+
+    #[test]
+    fn logos_decode_and_only_languages_without_one_keep_a_drawn_symbol() {
+        let mut drawn = Vec::new();
+        for lang in codigo_syntax::languages() {
+            match language_mark(lang.id) {
+                Some((slug, png, _)) => {
+                    let (w, h, rgba) = crate::brand::decode(png).expect(slug);
+                    assert_eq!(w, h, "{slug}");
+                    assert!(
+                        rgba.as_chunks::<4>().0.iter().any(|p| p[3] == 255),
+                        "{slug}"
+                    );
+                }
+                None if lang.id != "text" => drawn.push(lang.id),
+                None => {}
+            }
+        }
+        // No official logo exists for these; they keep their own drawn symbol.
+        assert_eq!(drawn, ["xml", "sql", "makefile", "ini"]);
+    }
+
+    #[test]
+    fn a_logo_stays_legible_on_both_themes() {
+        use nodalia_theme::{Accent, Mode};
+        for mode in [Mode::Light, Mode::Dark, Mode::LightHc, Mode::DarkHc] {
+            let look = Look::new(mode.palette_with(Accent::Codigo));
+            let bg = color(look.palette.surface_panel);
+            for lang in codigo_syntax::languages() {
+                let Some((slug, _, hex)) = language_mark(lang.id) else {
+                    continue;
+                };
+                let brand = egui::Color32::from_rgb((hex >> 16) as u8, (hex >> 8) as u8, hex as u8);
+                let need = needed_contrast(brand, bg);
+                assert!(
+                    contrast(mark_color(&look, hex), bg) >= need,
+                    "{slug} in {mode:?}"
+                );
+            }
         }
     }
 
