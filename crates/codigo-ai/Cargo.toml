@@ -13,7 +13,12 @@ publish = false
 serde_json.workspace = true
 thiserror.workspace = true
 codigo-secret.workspace = true
+codigo-text.workspace = true
+codigo-workspace.workspace = true
 ureq = { version = "3.5", features = ["platform-verifier", "json"] }
 
 [lints]
 workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

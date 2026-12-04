@@ -118,6 +118,9 @@ pub struct Settings {
     /// Send the open file, the selection and an outline of the folder along with each question,
     /// so the assistant can see the code it is asked about.
     pub ai_context: bool,
+    /// How much the assistant asks before it acts: `auto` (only what is hard to undo),
+    /// `commands` (every command) or `everything` (every edit and command).
+    pub ai_approval: String,
     pub recent_projects: Vec<PathBuf>,
 }
 
@@ -162,6 +165,7 @@ impl Default for Settings {
             ai_model: String::new(),
             ai_base_url: String::new(),
             ai_context: true,
+            ai_approval: "auto".into(),
             recent_projects: Vec::new(),
         }
     }
@@ -220,6 +224,9 @@ impl Settings {
         self.recent_projects.truncate(MAX_RECENT);
         self.ai_model.truncate(200);
         self.ai_base_url.truncate(500);
+        if !["auto", "commands", "everything"].contains(&self.ai_approval.as_str()) {
+            self.ai_approval = "auto".into();
+        }
     }
 
     /// Put a project at the front of the recent list.
