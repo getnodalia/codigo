@@ -136,7 +136,7 @@ mod tests {
     fn a_fresh_start_shows_the_sidebar() {
         let s = SessionState::default();
         assert!(s.sidebar_visible);
-        assert_eq!(s.sidebar_width, 280.0);
+        assert_eq!(s.sidebar_width, 300.0);
     }
 
     #[test]
