@@ -89,6 +89,7 @@
 	Changed {} places in {} files.	Mengubah {} tempat di {} file.
 	Changes ({})	Perubahan ({})
 	Changes requested.	Perubahan diminta.
+	Changes {} line(s) of {}. Undo brings the old code back.	Mengubah {} baris di {}. Urungkan mengembalikan kode lama.
 	Check for updates when Código starts	Periksa pembaruan saat Código dimulai
 	Check for updates…	Periksa pembaruan…
 	Check out the branch	Checkout branch
@@ -194,6 +195,7 @@
 	Debug output left in the code	Output debug tertinggal di dalam kode
 	Delete line	Hapus baris
 	Describe the change	Jelaskan perubahannya
+	Describe the change…	Jelaskan perubahannya…
 	Discard changes	Buang perubahan
 	Discard hunk	Buang hunk
 	Display	Tampilan
@@ -210,6 +212,8 @@
 	Edit	Edit
 	Edit breakpoint (condition or log message)…	Edit breakpoint (kondisi atau pesan log)…
 	Edit user snippets	Edit snippet pengguna
+	Edit with AI	Edit dengan AI
+	Edit with AI…	Edit dengan AI…
 	Editing {}	Mengedit {}
 	Editor	Editor
 	Editor colours	Warna editor
@@ -278,6 +282,7 @@
 	Go to type definition	Buka definisi tipe
 	Goes back to how Código was when it was installed. Your recent projects are kept.	Mengembalikan Código seperti saat pertama dipasang. Proyek terbaru Anda tetap disimpan.
 	Goes back to the colours of the theme.	Mengembalikan ke warna tema.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	Teks abu-abu setelah kursor yang diterima dengan Tab. Setelah setiap jeda mengetik, kode di sekitar kursor dikirim ke penyedia, jadi fitur ini mati sampai Anda menyalakannya. Ctrl+Alt+Spasi meminta satu saran apa pun pengaturan ini.
 	Group related parameters into a struct.	Kelompokkan parameter yang saling terkait ke dalam sebuah struct.
 	HTML is written from a string	HTML ditulis dari sebuah string
 	Has merge conflicts	Memiliki konflik merge
@@ -377,6 +382,7 @@
 	Minimize	Minimalkan
 	Minor	Minor
 	Model	Model
+	Model for suggestions as you type (optional)	Model untuk saran saat mengetik (opsional)
 	More panels	Panel lainnya
 	Move line down	Pindahkan baris ke bawah
 	Move line up	Pindahkan baris ke atas
@@ -554,7 +560,11 @@
 	Restore	Pulihkan
 	Return an error with ? or handle the None and Err cases.	Kembalikan error dengan ? atau tangani kasus None dan Err.
 	Reverse lines	Balik urutan baris
+	Review my changes	Tinjau perubahan saya
+	Review my changes with AI	Tinjau perubahan saya dengan AI
 	Review posted.	Review terkirim.
+	Review the staged changes	Tinjau perubahan yang di-stage
+	Review with AI	Tinjau dengan AI
 	Revoke the token, create a new one and keep it out of the repository.	Cabut token, buat yang baru, dan jauhkan dari repositori.
 	Rulers	Penggaris
 	Run	Jalankan
@@ -564,6 +574,7 @@
 	Running {}	Menjalankan {}
 	Running…	Menjalankan…
 	SQL built by joining strings	SQL disusun dengan menggabungkan string
+	Same as above	Sama seperti di atas
 	Save	Simpan
 	Save all	Simpan semua
 	Save and debug	Simpan dan debug
@@ -593,6 +604,7 @@
 	Select a language…	Pilih bahasa…
 	Select all	Pilih semua
 	Select all occurrences	Pilih semua kemunculan
+	Select less code to edit at once.	Pilih lebih sedikit kode untuk diedit sekaligus.
 	Select line	Pilih baris
 	Selection	Seleksi
 	Send	Kirim
@@ -674,6 +686,8 @@
 	Stopped.	Dihentikan.
 	Strings	String
 	Stronger borders and text, for easier reading.	Batas dan teks yang lebih tegas, agar lebih mudah dibaca.
+	Suggest code as you type	Sarankan kode saat mengetik
+	Suggest code at the caret	Sarankan kode di kursor
 	Suggest completions	Sarankan pelengkapan
 	Switch branch	Pindah branch
 	Switch or create a branch	Pindah atau buat branch
@@ -696,6 +710,7 @@
 	That folder no longer exists.	Folder itu sudah tidak ada.
 	That is not a server address such as gitlab.com.	Itu bukan alamat server seperti gitlab.com.
 	That path is outside the project.	Path itu berada di luar proyek.
+	The answer had no code to put in.	Jawabannya tidak berisi kode untuk dimasukkan.
 	The assistant is asking before it goes on.	Asisten bertanya sebelum melanjutkan.
 	The assistant is still answering.	Asisten masih menjawab.
 	The assistant sees: {}.	Asisten melihat: {}.
@@ -738,9 +753,11 @@
 	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Token disimpan di keyring sistem Anda, tidak pernah di file, dan hanya dikirim ke server itu. Token memerlukan scope api.
 	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Token disimpan di keyring sistem Anda, tidak pernah di file. Token memerlukan scope repo.
 	Theme	Tema
+	There are no changes to review.	Tidak ada perubahan untuk ditinjau.
 	There are no recent folders yet.	Belum ada folder terbaru.
 	There is no code to ask about.	Tidak ada kode untuk ditanyakan.
 	There is no language server for this file.	Tidak ada server bahasa untuk file ini.
+	There is no suggestion here.	Tidak ada saran di sini.
 	There is nothing stashed.	Tidak ada yang di-stash.
 	These files have changes that are not saved.	File ini memiliki perubahan yang belum disimpan.
 	Thin vertical lines at each level of indentation.	Garis vertikal tipis pada setiap tingkat indentasi.
@@ -752,6 +769,7 @@
 	This encoding cannot write the character {}. Nothing was saved.	Encoding ini tidak dapat menulis karakter {}. Tidak ada yang disimpan.
 	This file changed on disk while you had unsaved edits.	File ini berubah di disk saat Anda memiliki edit yang belum disimpan.
 	This file is not UTF-8 text.	File ini bukan teks UTF-8.
+	This file is too large to suggest code in.	Berkas ini terlalu besar untuk menyarankan kode.
 	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Folder ini tidak memiliki remote GitHub. Buka repositori hasil clone, atau lihat pull request Anda sendiri.
 	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Folder ini tidak memiliki remote di {}. Buka proyek hasil clone, atau lihat merge request Anda sendiri.
 	This folder is not a GitHub repository.	Folder ini bukan repositori GitHub.
@@ -815,13 +833,17 @@
 	Word wrap	Bungkus baris
 	Working…	Bekerja…
 	Wrap the unsafe part in a small safe function and say why it is sound.	Bungkus bagian yang tidak aman dalam fungsi aman yang kecil dan jelaskan mengapa itu benar.
+	Write @codebase to search the whole project.	Tulis @codebase untuk mencari di seluruh proyek.
 	Write a comment…	Tulis komentar…
 	Write a commit message first.	Tulis pesan commit terlebih dahulu.
 	Write a reply…	Tulis balasan…
 	Write tests for	Tulis tes untuk
 	Write tests for this code	Tulis tes untuk kode ini
 	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Tulis teks Inggris lewat tr() atau trf() dan tambahkan bahasa Spanyolnya ke tabel SPANISH.
+	Write the commit message with AI	Tulis pesan commit dengan AI
+	Write with AI	Tulis dengan AI
 	Writing {}	Menulis {}
+	Writing…	Menulis…
 	You	Anda
 	Your question goes to {}.	Pertanyaan Anda dikirim ke {}.
 	Zoom in	Perbesar

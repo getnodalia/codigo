@@ -89,6 +89,7 @@
 	Changed {} places in {} files.	Modificati {} punti in {} file.
 	Changes ({})	Modifiche ({})
 	Changes requested.	Modifiche richieste.
+	Changes {} line(s) of {}. Undo brings the old code back.	Modifica {} riga/righe di {}. Annulla ripristina il codice precedente.
 	Check for updates when Código starts	Cerca aggiornamenti all'avvio di Código
 	Check for updates…	Verifica aggiornamenti…
 	Check out the branch	Passa al branch
@@ -194,6 +195,7 @@
 	Debug output left in the code	Output di debug lasciato nel codice
 	Delete line	Elimina riga
 	Describe the change	Descrivi la modifica
+	Describe the change…	Descrivi la modifica…
 	Discard changes	Scarta modifiche
 	Discard hunk	Scarta blocco
 	Display	Visualizzazione
@@ -210,6 +212,8 @@
 	Edit	Modifica
 	Edit breakpoint (condition or log message)…	Modifica breakpoint (condizione o messaggio di log)…
 	Edit user snippets	Modifica snippet utente
+	Edit with AI	Modifica con l'IA
+	Edit with AI…	Modifica con l'IA…
 	Editing {}	Modifica di {}
 	Editor	Editor
 	Editor colours	Colori dell'editor
@@ -278,6 +282,7 @@
 	Go to type definition	Vai alla definizione del tipo
 	Goes back to how Código was when it was installed. Your recent projects are kept.	Riporta Código allo stato dell'installazione. I progetti recenti vengono conservati.
 	Goes back to the colours of the theme.	Torna ai colori del tema.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	Testo grigio dopo il cursore che Tab accetta. A ogni pausa nella digitazione invia al provider il codice intorno al cursore, quindi resta disattivato finché non lo attivi. Ctrl+Alt+Spazio chiede un suggerimento a prescindere da questa impostazione.
 	Group related parameters into a struct.	Raggruppa i parametri correlati in una struct.
 	HTML is written from a string	L'HTML viene scritto da una stringa
 	Has merge conflicts	Ha conflitti di merge
@@ -377,6 +382,7 @@
 	Minimize	Riduci a icona
 	Minor	Minore
 	Model	Modello
+	Model for suggestions as you type (optional)	Modello per i suggerimenti mentre scrivi (facoltativo)
 	More panels	Altri pannelli
 	Move line down	Sposta riga giù
 	Move line up	Sposta riga su
@@ -554,7 +560,11 @@
 	Restore	Ripristina
 	Return an error with ? or handle the None and Err cases.	Restituisci un errore con ? oppure gestisci i casi None ed Err.
 	Reverse lines	Inverti righe
+	Review my changes	Rivedi le mie modifiche
+	Review my changes with AI	Rivedi le mie modifiche con l'IA
 	Review posted.	Revisione pubblicata.
+	Review the staged changes	Rivedi le modifiche in stage
+	Review with AI	Rivedi con l'IA
 	Revoke the token, create a new one and keep it out of the repository.	Revoca il token, creane uno nuovo e tienilo fuori dal repository.
 	Rulers	Righelli
 	Run	Esegui
@@ -564,6 +574,7 @@
 	Running {}	Esecuzione di {}
 	Running…	Esecuzione in corso…
 	SQL built by joining strings	SQL costruito concatenando stringhe
+	Same as above	Lo stesso di sopra
 	Save	Salva
 	Save all	Salva tutto
 	Save and debug	Salva ed esegui il debug
@@ -593,6 +604,7 @@
 	Select a language…	Seleziona un linguaggio…
 	Select all	Seleziona tutto
 	Select all occurrences	Seleziona tutte le occorrenze
+	Select less code to edit at once.	Seleziona meno codice per modificarlo in una volta sola.
 	Select line	Seleziona riga
 	Selection	Selezione
 	Send	Invia
@@ -674,6 +686,8 @@
 	Stopped.	Interrotto.
 	Strings	Stringhe
 	Stronger borders and text, for easier reading.	Bordi e testo più marcati, per una lettura più semplice.
+	Suggest code as you type	Suggerisci codice mentre scrivi
+	Suggest code at the caret	Suggerisci codice al cursore
 	Suggest completions	Suggerisci completamenti
 	Switch branch	Cambia branch
 	Switch or create a branch	Cambia o crea un branch
@@ -696,6 +710,7 @@
 	That folder no longer exists.	Quella cartella non esiste più.
 	That is not a server address such as gitlab.com.	Non è un indirizzo di server come gitlab.com.
 	That path is outside the project.	Quel percorso è fuori dal progetto.
+	The answer had no code to put in.	La risposta non conteneva codice da inserire.
 	The assistant is asking before it goes on.	L'assistente chiede conferma prima di proseguire.
 	The assistant is still answering.	L'assistente sta ancora rispondendo.
 	The assistant sees: {}.	L'assistente vede: {}.
@@ -738,9 +753,11 @@
 	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Il token è conservato nel portachiavi di sistema, mai in un file, e viene inviato solo a quel server. Richiede lo scope api.
 	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Il token è conservato nel portachiavi di sistema, mai in un file. Richiede lo scope repo.
 	Theme	Tema
+	There are no changes to review.	Non ci sono modifiche da rivedere.
 	There are no recent folders yet.	Non ci sono ancora cartelle recenti.
 	There is no code to ask about.	Non c'è codice su cui fare domande.
 	There is no language server for this file.	Non c'è alcun language server per questo file.
+	There is no suggestion here.	Qui non c'è nessun suggerimento.
 	There is nothing stashed.	Non c'è nulla in stash.
 	These files have changes that are not saved.	Questi file hanno modifiche non salvate.
 	Thin vertical lines at each level of indentation.	Sottili linee verticali a ogni livello di rientro.
@@ -752,6 +769,7 @@
 	This encoding cannot write the character {}. Nothing was saved.	Questa codifica non può scrivere il carattere {}. Non è stato salvato nulla.
 	This file changed on disk while you had unsaved edits.	Questo file è cambiato sul disco mentre avevi modifiche non salvate.
 	This file is not UTF-8 text.	Questo file non è testo UTF-8.
+	This file is too large to suggest code in.	Questo file è troppo grande per suggerire codice.
 	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Questa cartella non ha un remote GitHub. Apri un repository clonato, oppure guarda le tue pull request.
 	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Questa cartella non ha un remote su {}. Apri un progetto clonato, oppure guarda le tue merge request.
 	This folder is not a GitHub repository.	Questa cartella non è un repository GitHub.
@@ -815,13 +833,17 @@
 	Word wrap	A capo automatico
 	Working…	Elaborazione in corso…
 	Wrap the unsafe part in a small safe function and say why it is sound.	Racchiudi la parte non sicura in una piccola funzione sicura e spiega perché è corretta.
+	Write @codebase to search the whole project.	Scrivi @codebase per cercare in tutto il progetto.
 	Write a comment…	Scrivi un commento…
 	Write a commit message first.	Scrivi prima un messaggio di commit.
 	Write a reply…	Scrivi una risposta…
 	Write tests for	Scrivi test per
 	Write tests for this code	Scrivi test per questo codice
 	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Scrivi l'inglese tramite tr() o trf() e aggiungi il relativo spagnolo alla tabella SPANISH.
+	Write the commit message with AI	Scrivi il messaggio di commit con l'IA
+	Write with AI	Scrivi con l'IA
 	Writing {}	Scrittura di {}
+	Writing…	Scrittura…
 	You	Tu
 	Your question goes to {}.	La tua domanda viene inviata a {}.
 	Zoom in	Ingrandisci

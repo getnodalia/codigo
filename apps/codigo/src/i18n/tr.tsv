@@ -89,6 +89,7 @@
 	Changed {} places in {} files.	{} dosyada {} yer değiştirildi.
 	Changes ({})	Değişiklikler ({})
 	Changes requested.	Değişiklik istendi.
+	Changes {} line(s) of {}. Undo brings the old code back.	{} satırı değiştirir ({}). Geri Al eski kodu geri getirir.
 	Check for updates when Código starts	Código başlarken güncellemeleri denetle
 	Check for updates…	Güncellemeleri denetle…
 	Check out the branch	Dalı çek (checkout)
@@ -194,6 +195,7 @@
 	Debug output left in the code	Kodda bırakılmış hata ayıklama çıktısı
 	Delete line	Satırı sil
 	Describe the change	Değişikliği açıklayın
+	Describe the change…	Değişikliği anlatın…
 	Discard changes	Değişiklikleri at
 	Discard hunk	Parçayı at
 	Display	Ekran
@@ -210,6 +212,8 @@
 	Edit	Düzenle
 	Edit breakpoint (condition or log message)…	Kesme noktasını düzenle (koşul veya günlük iletisi)…
 	Edit user snippets	Kullanıcı parçacıklarını düzenle
+	Edit with AI	Yapay zekayla düzenle
+	Edit with AI…	Yapay zekayla düzenle…
 	Editing {}	{} düzenleniyor
 	Editor	Düzenleyici
 	Editor colours	Düzenleyici renkleri
@@ -278,6 +282,7 @@
 	Go to type definition	Tür tanımına git
 	Goes back to how Código was when it was installed. Your recent projects are kept.	Código'yu yüklendiği haline döndürür. Son projeleriniz korunur.
 	Goes back to the colours of the theme.	Temanın renklerine döndürür.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	İmleçten sonra gelen ve Tab ile kabul edilen gri metin. Yazmaya her ara verdiğinizde imlecin çevresindeki kodu sağlayıcıya gönderir; bu yüzden siz açana kadar kapalıdır. Ctrl+Alt+Boşluk, bu ayardan bağımsız olarak bir öneri ister.
 	Group related parameters into a struct.	İlgili parametreleri bir struct içinde toplayın.
 	HTML is written from a string	HTML bir dizgeden yazılıyor
 	Has merge conflicts	Birleştirme çakışmaları var
@@ -377,6 +382,7 @@
 	Minimize	Simge durumuna küçült
 	Minor	Küçük
 	Model	Model
+	Model for suggestions as you type (optional)	Yazarken öneriler için model (isteğe bağlı)
 	More panels	Diğer paneller
 	Move line down	Satırı aşağı taşı
 	Move line up	Satırı yukarı taşı
@@ -554,7 +560,11 @@
 	Restore	Geri yükle
 	Return an error with ? or handle the None and Err cases.	Bir hatayı ? ile döndürün veya None ve Err durumlarını işleyin.
 	Reverse lines	Satırları ters çevir
+	Review my changes	Değişikliklerimi incele
+	Review my changes with AI	Değişikliklerimi yapay zekayla incele
 	Review posted.	İnceleme gönderildi.
+	Review the staged changes	Hazırlanan değişiklikleri incele
+	Review with AI	Yapay zekayla incele
 	Revoke the token, create a new one and keep it out of the repository.	Belirteci iptal edin, yenisini oluşturun ve depoya koymayın.
 	Rulers	Cetveller
 	Run	Çalıştır
@@ -564,6 +574,7 @@
 	Running {}	{} çalışıyor
 	Running…	Çalışıyor…
 	SQL built by joining strings	Dizgeler birleştirilerek oluşturulan SQL
+	Same as above	Yukarıdakiyle aynı
 	Save	Kaydet
 	Save all	Tümünü kaydet
 	Save and debug	Kaydet ve hata ayıkla
@@ -593,6 +604,7 @@
 	Select a language…	Bir dil seçin…
 	Select all	Tümünü seç
 	Select all occurrences	Tüm geçtiği yerleri seç
+	Select less code to edit at once.	Tek seferde düzenlemek için daha az kod seçin.
 	Select line	Satırı seç
 	Selection	Seçim
 	Send	Gönder
@@ -674,6 +686,8 @@
 	Stopped.	Durduruldu.
 	Strings	Dizgeler
 	Stronger borders and text, for easier reading.	Daha kolay okumak için daha güçlü kenarlıklar ve metin.
+	Suggest code as you type	Yazarken kod öner
+	Suggest code at the caret	İmleçte kod öner
 	Suggest completions	Tamamlama öner
 	Switch branch	Dalı değiştir
 	Switch or create a branch	Dal değiştir veya oluştur
@@ -696,6 +710,7 @@
 	That folder no longer exists.	Bu klasör artık yok.
 	That is not a server address such as gitlab.com.	Bu, gitlab.com gibi bir sunucu adresi değil.
 	That path is outside the project.	Bu yol projenin dışında.
+	The answer had no code to put in.	Yanıtta eklenecek kod yoktu.
 	The assistant is asking before it goes on.	Asistan devam etmeden önce soruyor.
 	The assistant is still answering.	Asistan hâlâ yanıt veriyor.
 	The assistant sees: {}.	Asistanın gördüğü: {}.
@@ -738,9 +753,11 @@
 	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Belirteç sistem anahtarlığınızda saklanır, hiçbir zaman bir dosyada değil, ve yalnızca o sunucuya gönderilir. api kapsamı gerekir.
 	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Belirteç sistem anahtarlığınızda saklanır, hiçbir zaman bir dosyada değil. repo kapsamı gerekir.
 	Theme	Tema
+	There are no changes to review.	İncelenecek değişiklik yok.
 	There are no recent folders yet.	Henüz son klasör yok.
 	There is no code to ask about.	Hakkında soru sorulacak kod yok.
 	There is no language server for this file.	Bu dosya için dil sunucusu yok.
+	There is no suggestion here.	Burada öneri yok.
 	There is nothing stashed.	Stash'lenmiş bir şey yok.
 	These files have changes that are not saved.	Bu dosyalarda kaydedilmemiş değişiklikler var.
 	Thin vertical lines at each level of indentation.	Her girinti düzeyinde ince dikey çizgiler.
@@ -752,6 +769,7 @@
 	This encoding cannot write the character {}. Nothing was saved.	Bu kodlama {} karakterini yazamıyor. Hiçbir şey kaydedilmedi.
 	This file changed on disk while you had unsaved edits.	Kaydedilmemiş düzenlemeleriniz varken bu dosya diskte değişti.
 	This file is not UTF-8 text.	Bu dosya UTF-8 metni değil.
+	This file is too large to suggest code in.	Bu dosya kod önermek için çok büyük.
 	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Bu klasörün bir GitHub uzak deposu yok. Klonlanmış bir depo açın veya kendi çekme isteklerinize bakın.
 	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Bu klasörün {} üzerinde bir uzak deposu yok. Klonlanmış bir proje açın veya kendi birleştirme isteklerinize bakın.
 	This folder is not a GitHub repository.	Bu klasör bir GitHub deposu değil.
@@ -815,13 +833,17 @@
 	Word wrap	Sözcük kaydırma
 	Working…	Çalışıyor…
 	Wrap the unsafe part in a small safe function and say why it is sound.	Güvensiz kısmı küçük, güvenli bir işleve sarın ve neden sağlam olduğunu belirtin.
+	Write @codebase to search the whole project.	Tüm projede aramak için @codebase yazın.
 	Write a comment…	Bir yorum yazın…
 	Write a commit message first.	Önce bir commit iletisi yazın.
 	Write a reply…	Bir yanıt yazın…
 	Write tests for	Şunun için test yaz
 	Write tests for this code	Bu kod için test yaz
 	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	İngilizce metni tr() veya trf() üzerinden yazın ve İspanyolcasını SPANISH tablosuna ekleyin.
+	Write the commit message with AI	Commit iletisini yapay zekayla yaz
+	Write with AI	Yapay zekayla yaz
 	Writing {}	{} yazılıyor
+	Writing…	Yazılıyor…
 	You	Siz
 	Your question goes to {}.	Sorunuz {} hizmetine gider.
 	Zoom in	Yakınlaştır

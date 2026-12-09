@@ -89,6 +89,7 @@
 	Changed {} places in {} files.	Đã thay đổi {} vị trí trong {} tệp.
 	Changes ({})	Thay đổi ({})
 	Changes requested.	Đã yêu cầu thay đổi.
+	Changes {} line(s) of {}. Undo brings the old code back.	Thay đổi {} dòng trong {}. Hoàn tác đưa mã cũ trở lại.
 	Check for updates when Código starts	Kiểm tra bản cập nhật khi Código khởi động
 	Check for updates…	Kiểm tra bản cập nhật…
 	Check out the branch	Chuyển sang nhánh
@@ -194,6 +195,7 @@
 	Debug output left in the code	Đầu ra gỡ lỗi còn sót lại trong mã
 	Delete line	Xóa dòng
 	Describe the change	Mô tả thay đổi
+	Describe the change…	Mô tả thay đổi…
 	Discard changes	Loại bỏ thay đổi
 	Discard hunk	Loại bỏ hunk
 	Display	Hiển thị
@@ -210,6 +212,8 @@
 	Edit	Chỉnh sửa
 	Edit breakpoint (condition or log message)…	Sửa điểm dừng (điều kiện hoặc thông điệp nhật ký)…
 	Edit user snippets	Sửa snippet người dùng
+	Edit with AI	Chỉnh sửa bằng AI
+	Edit with AI…	Chỉnh sửa bằng AI…
 	Editing {}	Đang sửa {}
 	Editor	Trình soạn thảo
 	Editor colours	Màu trình soạn thảo
@@ -278,6 +282,7 @@
 	Go to type definition	Chuyển đến định nghĩa kiểu
 	Goes back to how Código was when it was installed. Your recent projects are kept.	Đưa Código về trạng thái lúc mới cài đặt. Các dự án gần đây của bạn được giữ lại.
 	Goes back to the colours of the theme.	Đưa về màu của giao diện màu.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	Văn bản màu xám sau con trỏ mà Tab chấp nhận. Sau mỗi lần ngừng gõ, nó gửi mã quanh con trỏ cho nhà cung cấp, nên mặc định tắt cho đến khi bạn bật. Ctrl+Alt+Phím cách yêu cầu một gợi ý bất kể cài đặt này.
 	Group related parameters into a struct.	Gom các tham số liên quan vào một struct.
 	HTML is written from a string	HTML được viết từ một chuỗi
 	Has merge conflicts	Có xung đột hợp nhất
@@ -377,6 +382,7 @@
 	Minimize	Thu nhỏ
 	Minor	Nhỏ
 	Model	Mô hình
+	Model for suggestions as you type (optional)	Mô hình cho gợi ý khi gõ (tùy chọn)
 	More panels	Thêm bảng
 	Move line down	Di chuyển dòng xuống
 	Move line up	Di chuyển dòng lên
@@ -554,7 +560,11 @@
 	Restore	Khôi phục
 	Return an error with ? or handle the None and Err cases.	Hãy trả về lỗi bằng ? hoặc xử lý các trường hợp None và Err.
 	Reverse lines	Đảo ngược thứ tự dòng
+	Review my changes	Xem lại các thay đổi của tôi
+	Review my changes with AI	Xem lại các thay đổi của tôi bằng AI
 	Review posted.	Đã đăng bài đánh giá.
+	Review the staged changes	Xem lại các thay đổi đã đưa vào stage
+	Review with AI	Xem lại bằng AI
 	Revoke the token, create a new one and keep it out of the repository.	Hãy thu hồi token, tạo token mới và giữ nó ngoài kho lưu trữ.
 	Rulers	Thước
 	Run	Chạy
@@ -564,6 +574,7 @@
 	Running {}	Đang chạy {}
 	Running…	Đang chạy…
 	SQL built by joining strings	SQL được tạo bằng cách nối chuỗi
+	Same as above	Giống ở trên
 	Save	Lưu
 	Save all	Lưu tất cả
 	Save and debug	Lưu và gỡ lỗi
@@ -593,6 +604,7 @@
 	Select a language…	Chọn một ngôn ngữ…
 	Select all	Chọn tất cả
 	Select all occurrences	Chọn tất cả các lần xuất hiện
+	Select less code to edit at once.	Hãy chọn ít mã hơn để chỉnh sửa một lần.
 	Select line	Chọn dòng
 	Selection	Vùng chọn
 	Send	Gửi
@@ -674,6 +686,8 @@
 	Stopped.	Đã dừng.
 	Strings	Chuỗi
 	Stronger borders and text, for easier reading.	Viền và chữ đậm hơn, dễ đọc hơn.
+	Suggest code as you type	Gợi ý mã khi bạn gõ
+	Suggest code at the caret	Gợi ý mã tại con trỏ
 	Suggest completions	Gợi ý hoàn thành
 	Switch branch	Chuyển nhánh
 	Switch or create a branch	Chuyển hoặc tạo nhánh
@@ -696,6 +710,7 @@
 	That folder no longer exists.	Thư mục đó không còn tồn tại.
 	That is not a server address such as gitlab.com.	Đó không phải địa chỉ máy chủ như gitlab.com.
 	That path is outside the project.	Đường dẫn đó nằm ngoài dự án.
+	The answer had no code to put in.	Câu trả lời không có mã để chèn.
 	The assistant is asking before it goes on.	Trợ lý đang hỏi trước khi tiếp tục.
 	The assistant is still answering.	Trợ lý vẫn đang trả lời.
 	The assistant sees: {}.	Trợ lý thấy: {}.
@@ -738,9 +753,11 @@
 	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Token được giữ trong kho khóa của hệ thống, không bao giờ trong tệp, và chỉ được gửi đến máy chủ đó. Nó cần phạm vi api.
 	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Token được giữ trong kho khóa của hệ thống, không bao giờ trong tệp. Nó cần phạm vi repo.
 	Theme	Chủ đề
+	There are no changes to review.	Không có thay đổi nào để xem lại.
 	There are no recent folders yet.	Chưa có thư mục gần đây nào.
 	There is no code to ask about.	Không có mã để hỏi.
 	There is no language server for this file.	Không có máy chủ ngôn ngữ cho tệp này.
+	There is no suggestion here.	Ở đây không có gợi ý nào.
 	There is nothing stashed.	Không có gì được stash.
 	These files have changes that are not saved.	Các tệp này có thay đổi chưa lưu.
 	Thin vertical lines at each level of indentation.	Các đường dọc mảnh ở mỗi mức thụt lề.
@@ -752,6 +769,7 @@
 	This encoding cannot write the character {}. Nothing was saved.	Bảng mã này không thể ghi ký tự {}. Chưa lưu gì cả.
 	This file changed on disk while you had unsaved edits.	Tệp này đã thay đổi trên đĩa trong khi bạn có chỉnh sửa chưa lưu.
 	This file is not UTF-8 text.	Tệp này không phải văn bản UTF-8.
+	This file is too large to suggest code in.	Tệp này quá lớn để gợi ý mã.
 	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Thư mục này không có remote GitHub. Hãy mở một kho lưu trữ đã clone, hoặc xem pull request của chính bạn.
 	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Thư mục này không có remote trên {}. Hãy mở một dự án đã clone, hoặc xem merge request của chính bạn.
 	This folder is not a GitHub repository.	Thư mục này không phải kho lưu trữ GitHub.
@@ -815,13 +833,17 @@
 	Word wrap	Ngắt dòng
 	Working…	Đang xử lý…
 	Wrap the unsafe part in a small safe function and say why it is sound.	Hãy bọc phần không an toàn trong một hàm an toàn nhỏ và nói rõ vì sao nó đúng đắn.
+	Write @codebase to search the whole project.	Gõ @codebase để tìm trong toàn bộ dự án.
 	Write a comment…	Viết bình luận…
 	Write a commit message first.	Hãy viết thông điệp commit trước.
 	Write a reply…	Viết trả lời…
 	Write tests for	Viết kiểm thử cho
 	Write tests for this code	Viết kiểm thử cho mã này
 	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Hãy viết tiếng Anh qua tr() hoặc trf() và thêm tiếng Tây Ban Nha vào bảng SPANISH.
+	Write the commit message with AI	Viết thông điệp commit bằng AI
+	Write with AI	Viết bằng AI
 	Writing {}	Đang ghi {}
+	Writing…	Đang viết…
 	You	Bạn
 	Your question goes to {}.	Câu hỏi của bạn được gửi đến {}.
 	Zoom in	Phóng to

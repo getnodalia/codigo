@@ -89,6 +89,7 @@
 	Changed {} places in {} files.	Змінено місць: {}, файлів: {}.
 	Changes ({})	Зміни ({})
 	Changes requested.	Запитано зміни.
+	Changes {} line(s) of {}. Undo brings the old code back.	Змінює рядків: {} у {}. «Скасувати» поверне попередній код.
 	Check for updates when Código starts	Перевіряти оновлення під час запуску Código
 	Check for updates…	Перевірити оновлення…
 	Check out the branch	Перемкнутися на гілку
@@ -194,6 +195,7 @@
 	Debug output left in the code	У коді залишився налагоджувальний вивід
 	Delete line	Видалити рядок
 	Describe the change	Опишіть зміну
+	Describe the change…	Опишіть зміну…
 	Discard changes	Відхилити зміни
 	Discard hunk	Відхилити фрагмент
 	Display	Відображення
@@ -210,6 +212,8 @@
 	Edit	Редагування
 	Edit breakpoint (condition or log message)…	Редагувати точку зупину (умова або повідомлення журналу)…
 	Edit user snippets	Редагувати власні сніпети
+	Edit with AI	Змінити за допомогою ШІ
+	Edit with AI…	Змінити за допомогою ШІ…
 	Editing {}	Редагування {}
 	Editor	Редактор
 	Editor colours	Кольори редактора
@@ -278,6 +282,7 @@
 	Go to type definition	Перейти до визначення типу
 	Goes back to how Código was when it was installed. Your recent projects are kept.	Повертає Código до стану на момент встановлення. Нещодавні проєкти зберігаються.
 	Goes back to the colours of the theme.	Повертає кольори теми.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	Сірий текст після курсора, який приймає Tab. Після кожної паузи в наборі він надсилає провайдеру код навколо курсора, тому за замовчуванням вимкнений. Ctrl+Alt+Пробіл запитує одну пропозицію незалежно від цього налаштування.
 	Group related parameters into a struct.	Згрупуйте повʼязані параметри в структуру.
 	HTML is written from a string	HTML записують із рядка
 	Has merge conflicts	Має конфлікти злиття
@@ -377,6 +382,7 @@
 	Minimize	Згорнути
 	Minor	Незначна
 	Model	Модель
+	Model for suggestions as you type (optional)	Модель для пропозицій під час набору (необов'язково)
 	More panels	Більше панелей
 	Move line down	Перемістити рядок вниз
 	Move line up	Перемістити рядок вгору
@@ -554,7 +560,11 @@
 	Restore	Відновити
 	Return an error with ? or handle the None and Err cases.	Поверніть помилку через ? або обробте випадки None та Err.
 	Reverse lines	Розвернути рядки
+	Review my changes	Перевірити мої зміни
+	Review my changes with AI	Перевірити мої зміни за допомогою ШІ
 	Review posted.	Рецензію опубліковано.
+	Review the staged changes	Перевірити додані до індексу зміни
+	Review with AI	Перевірити зі ШІ
 	Revoke the token, create a new one and keep it out of the repository.	Відкличте токен, створіть новий і тримайте його поза репозиторієм.
 	Rulers	Лінійки
 	Run	Запустити
@@ -564,6 +574,7 @@
 	Running {}	Виконується {}
 	Running…	Виконується…
 	SQL built by joining strings	SQL, зібраний зʼєднанням рядків
+	Same as above	Та сама, що вище
 	Save	Зберегти
 	Save all	Зберегти все
 	Save and debug	Зберегти й налагодити
@@ -593,6 +604,7 @@
 	Select a language…	Вибрати мову…
 	Select all	Вибрати все
 	Select all occurrences	Виділити всі входження
+	Select less code to edit at once.	Виділіть менше коду, щоб змінити його за один раз.
 	Select line	Виділити рядок
 	Selection	Виділення
 	Send	Надіслати
@@ -674,6 +686,8 @@
 	Stopped.	Зупинено.
 	Strings	Рядки
 	Stronger borders and text, for easier reading.	Сильніші межі та текст для легшого читання.
+	Suggest code as you type	Пропонувати код під час набору
+	Suggest code at the caret	Запропонувати код біля курсора
 	Suggest completions	Пропонувати доповнення
 	Switch branch	Перемкнути гілку
 	Switch or create a branch	Перемкнути або створити гілку
@@ -696,6 +710,7 @@
 	That folder no longer exists.	Цієї теки більше не існує.
 	That is not a server address such as gitlab.com.	Це не адреса сервера на кшталт gitlab.com.
 	That path is outside the project.	Цей шлях поза проєктом.
+	The answer had no code to put in.	У відповіді не було коду для вставки.
 	The assistant is asking before it goes on.	Асистент запитує, перш ніж продовжити.
 	The assistant is still answering.	Асистент ще відповідає.
 	The assistant sees: {}.	Асистент бачить: {}.
@@ -738,9 +753,11 @@
 	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Токен зберігається в системній звʼязці ключів, ніколи у файлі, і надсилається лише на цей сервер. Йому потрібна область api.
 	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Токен зберігається в системній звʼязці ключів, ніколи у файлі. Йому потрібна область repo.
 	Theme	Тема
+	There are no changes to review.	Немає змін для перевірки.
 	There are no recent folders yet.	Нещодавніх тек поки немає.
 	There is no code to ask about.	Немає коду, про який запитати.
 	There is no language server for this file.	Для цього файлу немає мовного сервера.
+	There is no suggestion here.	Тут немає пропозиції.
 	There is nothing stashed.	Нічого не сховано.
 	These files have changes that are not saved.	Ці файли мають незбережені зміни.
 	Thin vertical lines at each level of indentation.	Тонкі вертикальні лінії на кожному рівні відступу.
@@ -752,6 +769,7 @@
 	This encoding cannot write the character {}. Nothing was saved.	Це кодування не може записати символ {}. Нічого не збережено.
 	This file changed on disk while you had unsaved edits.	Цей файл змінився на диску, поки в ньому були незбережені правки.
 	This file is not UTF-8 text.	Цей файл не є текстом UTF-8.
+	This file is too large to suggest code in.	Цей файл завеликий, щоб пропонувати в ньому код.
 	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Ця тека не має віддаленого репозиторію GitHub. Відкрийте клонований репозиторій або перегляньте власні пул-реквести.
 	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Ця тека не має віддаленого репозиторію на {}. Відкрийте клонований проєкт або перегляньте власні запити на злиття.
 	This folder is not a GitHub repository.	Ця тека не є репозиторієм GitHub.
@@ -815,13 +833,17 @@
 	Word wrap	Перенесення слів
 	Working…	Виконується…
 	Wrap the unsafe part in a small safe function and say why it is sound.	Загорніть небезпечну частину в невелику безпечну функцію й поясніть, чому вона коректна.
+	Write @codebase to search the whole project.	Напишіть @codebase, щоб шукати в усьому проєкті.
 	Write a comment…	Напишіть коментар…
 	Write a commit message first.	Спершу напишіть повідомлення коміту.
 	Write a reply…	Напишіть відповідь…
 	Write tests for	Написати тести для
 	Write tests for this code	Написати тести для цього коду
 	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Напишіть англійський текст через tr() або trf() і додайте його іспанський переклад до таблиці SPANISH.
+	Write the commit message with AI	Написати повідомлення коміту за допомогою ШІ
+	Write with AI	Написати зі ШІ
 	Writing {}	Запис {}
+	Writing…	Пишу…
 	You	Ви
 	Your question goes to {}.	Ваше запитання надсилається до {}.
 	Zoom in	Збільшити

@@ -89,6 +89,7 @@
 	Changed {} places in {} files.	{} módosítás {} fájlban.
 	Changes ({})	Módosítások ({})
 	Changes requested.	Módosítások kérve.
+	Changes {} line(s) of {}. Undo brings the old code back.	{} sort módosít itt: {}. A Visszavonás visszahozza a régi kódot.
 	Check for updates when Código starts	Frissítések keresése a Código indulásakor
 	Check for updates…	Frissítések keresése…
 	Check out the branch	Az ág kicsekkolása
@@ -194,6 +195,7 @@
 	Debug output left in the code	Hibakeresési kimenet maradt a kódban
 	Delete line	Sor törlése
 	Describe the change	Írd le a módosítást
+	Describe the change…	Írja le a módosítást…
 	Discard changes	Módosítások elvetése
 	Discard hunk	Szakasz elvetése
 	Display	Megjelenítés
@@ -210,6 +212,8 @@
 	Edit	Szerkesztés
 	Edit breakpoint (condition or log message)…	Töréspont szerkesztése (feltétel vagy naplóüzenet)…
 	Edit user snippets	Felhasználói snippetek szerkesztése
+	Edit with AI	Szerkesztés MI-vel
+	Edit with AI…	Szerkesztés MI-vel…
 	Editing {}	{} szerkesztése
 	Editor	Szerkesztő
 	Editor colours	Szerkesztő színei
@@ -278,6 +282,7 @@
 	Go to type definition	Ugrás a típusdefinícióra
 	Goes back to how Código was when it was installed. Your recent projects are kept.	Visszaállítja a Código telepítéskori állapotát. A legutóbbi projektjeid megmaradnak.
 	Goes back to the colours of the theme.	Visszaállítja a téma színeit.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	Szürke szöveg a kurzor után, amelyet a Tab fogad el. Minden gépelési szünet után elküldi a szolgáltatónak a kurzor körüli kódot, ezért kikapcsolt, amíg be nem kapcsolja. A Ctrl+Alt+Szóköz ettől a beállítástól függetlenül kér egy javaslatot.
 	Group related parameters into a struct.	Fogd össze a kapcsolódó paramétereket egy structba.
 	HTML is written from a string	A HTML egy karakterláncból íródik
 	Has merge conflicts	Egyesítési ütközések vannak
@@ -377,6 +382,7 @@
 	Minimize	Kis méret
 	Minor	Kisebb
 	Model	Modell
+	Model for suggestions as you type (optional)	Modell a gépelés közbeni javaslatokhoz (nem kötelező)
 	More panels	További panelek
 	Move line down	Sor mozgatása lefelé
 	Move line up	Sor mozgatása felfelé
@@ -554,7 +560,11 @@
 	Restore	Visszaállítás
 	Return an error with ? or handle the None and Err cases.	Adj vissza hibát a ? operátorral, vagy kezeld a None és Err eseteket.
 	Reverse lines	Sorok megfordítása
+	Review my changes	Módosításaim átnézése
+	Review my changes with AI	Módosításaim átnézése MI-vel
 	Review posted.	Az értékelés elküldve.
+	Review the staged changes	A színpadra tett módosítások átnézése
+	Review with AI	Átnézés MI-vel
 	Revoke the token, create a new one and keep it out of the repository.	Vond vissza a tokent, hozz létre egy újat, és tartsd távol a tárháztól.
 	Rulers	Vonalzók
 	Run	Futtatás
@@ -564,6 +574,7 @@
 	Running {}	{} futtatása
 	Running…	Futtatás…
 	SQL built by joining strings	Karakterlánc-összefűzéssel épített SQL
+	Same as above	Ugyanaz, mint fent
 	Save	Mentés
 	Save all	Összes mentése
 	Save and debug	Mentés és hibakeresés
@@ -593,6 +604,7 @@
 	Select a language…	Nyelv kiválasztása…
 	Select all	Összes kijelölése
 	Select all occurrences	Az összes előfordulás kijelölése
+	Select less code to edit at once.	Jelöljön ki kevesebb kódot, hogy egyszerre szerkeszthesse.
 	Select line	Sor kijelölése
 	Selection	Kijelölés
 	Send	Küldés
@@ -674,6 +686,8 @@
 	Stopped.	Leállítva.
 	Strings	Karakterláncok
 	Stronger borders and text, for easier reading.	Erősebb szegélyek és szöveg a könnyebb olvashatóságért.
+	Suggest code as you type	Kódjavaslat gépelés közben
+	Suggest code at the caret	Kódjavaslat a kurzornál
 	Suggest completions	Kiegészítések javaslata
 	Switch branch	Ág váltása
 	Switch or create a branch	Ág váltása vagy létrehozása
@@ -696,6 +710,7 @@
 	That folder no longer exists.	Ez a mappa már nem létezik.
 	That is not a server address such as gitlab.com.	Ez nem kiszolgálócím, például gitlab.com.
 	That path is outside the project.	Ez az elérési út a projekten kívül van.
+	The answer had no code to put in.	A válasz nem tartalmazott beillesztendő kódot.
 	The assistant is asking before it goes on.	Az asszisztens rákérdez, mielőtt folytatja.
 	The assistant is still answering.	Az asszisztens még válaszol.
 	The assistant sees: {}.	Az asszisztens ezt látja: {}.
@@ -738,9 +753,11 @@
 	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	A token a rendszer kulcstartójában van tárolva, soha nem fájlban, és csak ennek a kiszolgálónak lesz elküldve. Az api hatókör kell hozzá.
 	The token is kept in your system's keyring, never in a file. It needs the repo scope.	A token a rendszer kulcstartójában van tárolva, soha nem fájlban. A repo hatókör kell hozzá.
 	Theme	Téma
+	There are no changes to review.	Nincs átnézendő módosítás.
 	There are no recent folders yet.	Még nincsenek legutóbbi mappák.
 	There is no code to ask about.	Nincs kód, amiről kérdezhetnél.
 	There is no language server for this file.	Ehhez a fájlhoz nincs nyelvi kiszolgáló.
+	There is no suggestion here.	Itt nincs javaslat.
 	There is nothing stashed.	Nincs semmi félretéve.
 	These files have changes that are not saved.	Ezekben a fájlokban nem mentett módosítások vannak.
 	Thin vertical lines at each level of indentation.	Vékony függőleges vonalak minden behúzási szinten.
@@ -752,6 +769,7 @@
 	This encoding cannot write the character {}. Nothing was saved.	Ez a kódolás nem tudja leírni a(z) {} karaktert. Semmi sem lett mentve.
 	This file changed on disk while you had unsaved edits.	Ez a fájl megváltozott a lemezen, miközben nem mentett szerkesztéseid voltak.
 	This file is not UTF-8 text.	Ez a fájl nem UTF-8 szöveg.
+	This file is too large to suggest code in.	Ez a fájl túl nagy ahhoz, hogy kódot javasoljunk benne.
 	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Ennek a mappának nincs GitHub-remote-ja. Nyiss meg egy klónozott tárházat, vagy nézd meg a saját pull requestjeidet.
 	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Ennek a mappának nincs remote-ja itt: {}. Nyiss meg egy klónozott projektet, vagy nézd meg a saját merge requestjeidet.
 	This folder is not a GitHub repository.	Ez a mappa nem GitHub-tárház.
@@ -815,13 +833,17 @@
 	Word wrap	Sortörés
 	Working…	Dolgozik…
 	Wrap the unsafe part in a small safe function and say why it is sound.	Csomagold a nem biztonságos részt egy kis biztonságos függvénybe, és indokold, miért megbízható.
+	Write @codebase to search the whole project.	Írja be: @codebase, hogy az egész projektben keressen.
 	Write a comment…	Írj egy hozzászólást…
 	Write a commit message first.	Előbb írj egy commitüzenetet.
 	Write a reply…	Írj egy választ…
 	Write tests for	Tesztek írása ehhez:
 	Write tests for this code	Tesztek írása ehhez a kódhoz
 	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Írj angolul a tr() vagy trf() függvénnyel, és add hozzá a spanyol fordítást a SPANISH táblához.
+	Write the commit message with AI	Commit-üzenet írása MI-vel
+	Write with AI	Írás MI-vel
 	Writing {}	{} írása
+	Writing…	Írás…
 	You	Te
 	Your question goes to {}.	A kérdésed ide megy: {}.
 	Zoom in	Nagyítás

@@ -89,6 +89,7 @@
 	Changed {} places in {} files.	Změněná místa: {}, soubory: {}.
 	Changes ({})	Změny ({})
 	Changes requested.	Požadovány změny.
+	Changes {} line(s) of {}. Undo brings the old code back.	Změní {} řádek/řádků v souboru {}. Zpět vrátí starý kód.
 	Check for updates when Código starts	Při spuštění Código hledat aktualizace
 	Check for updates…	Zkontrolovat aktualizace…
 	Check out the branch	Přepnout na větev
@@ -194,6 +195,7 @@
 	Debug output left in the code	Ladicí výstup ponechaný v kódu
 	Delete line	Odstranit řádek
 	Describe the change	Popište změnu
+	Describe the change…	Popište změnu…
 	Discard changes	Zahodit změny
 	Discard hunk	Zahodit blok změn
 	Display	Zobrazení
@@ -210,6 +212,8 @@
 	Edit	Úpravy
 	Edit breakpoint (condition or log message)…	Upravit zarážku (podmínka nebo zpráva do protokolu)…
 	Edit user snippets	Upravit uživatelské fragmenty kódu
+	Edit with AI	Upravit pomocí AI
+	Edit with AI…	Upravit pomocí AI…
 	Editing {}	Úpravy: {}
 	Editor	Editor
 	Editor colours	Barvy editoru
@@ -278,6 +282,7 @@
 	Go to type definition	Přejít na definici typu
 	Goes back to how Código was when it was installed. Your recent projects are kept.	Vrátí Código do stavu po instalaci. Poslední projekty zůstanou zachovány.
 	Goes back to the colours of the theme.	Vrátí barvy motivu.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	Šedý text za kurzorem, který přijme Tab. Po každé pauze při psaní odešle poskytovateli kód kolem kurzoru, proto je vypnutý, dokud ho nezapnete. Ctrl+Alt+Mezerník požádá o jeden návrh bez ohledu na toto nastavení.
 	Group related parameters into a struct.	Seskupte související parametry do struktury.
 	HTML is written from a string	HTML se zapisuje z řetězce
 	Has merge conflicts	Obsahuje konflikty sloučení
@@ -377,6 +382,7 @@
 	Minimize	Minimalizovat
 	Minor	Drobná
 	Model	Model
+	Model for suggestions as you type (optional)	Model pro návrhy při psaní (volitelné)
 	More panels	Další panely
 	Move line down	Přesunout řádek dolů
 	Move line up	Přesunout řádek nahoru
@@ -554,7 +560,11 @@
 	Restore	Obnovit
 	Return an error with ? or handle the None and Err cases.	Vraťte chybu pomocí ? nebo ošetřete případy None a Err.
 	Reverse lines	Obrátit pořadí řádků
+	Review my changes	Zkontrolovat mé změny
+	Review my changes with AI	Zkontrolovat mé změny pomocí AI
 	Review posted.	Recenze byla odeslána.
+	Review the staged changes	Zkontrolovat připravené změny
+	Review with AI	Zkontrolovat pomocí AI
 	Revoke the token, create a new one and keep it out of the repository.	Zrušte platnost tokenu, vytvořte nový a nechte jej mimo repozitář.
 	Rulers	Pravítka
 	Run	Spustit
@@ -564,6 +574,7 @@
 	Running {}	Spouštím {}
 	Running…	Spouštění…
 	SQL built by joining strings	SQL sestavené spojováním řetězců
+	Same as above	Stejný jako výše
 	Save	Uložit
 	Save all	Uložit vše
 	Save and debug	Uložit a ladit
@@ -593,6 +604,7 @@
 	Select a language…	Vybrat jazyk…
 	Select all	Vybrat vše
 	Select all occurrences	Vybrat všechny výskyty
+	Select less code to edit at once.	Vyberte méně kódu, abyste ho upravili najednou.
 	Select line	Vybrat řádek
 	Selection	Výběr
 	Send	Odeslat
@@ -674,6 +686,8 @@
 	Stopped.	Zastaveno.
 	Strings	Řetězce
 	Stronger borders and text, for easier reading.	Výraznější ohraničení a text pro snazší čtení.
+	Suggest code as you type	Navrhovat kód při psaní
+	Suggest code at the caret	Navrhnout kód u kurzoru
 	Suggest completions	Navrhovat doplnění
 	Switch branch	Přepnout větev
 	Switch or create a branch	Přepnout nebo vytvořit větev
@@ -696,6 +710,7 @@
 	That folder no longer exists.	Tato složka již neexistuje.
 	That is not a server address such as gitlab.com.	To není adresa serveru, například gitlab.com.
 	That path is outside the project.	Tato cesta je mimo projekt.
+	The answer had no code to put in.	Odpověď neobsahovala žádný kód k vložení.
 	The assistant is asking before it goes on.	Asistent se ptá, než bude pokračovat.
 	The assistant is still answering.	Asistent stále odpovídá.
 	The assistant sees: {}.	Asistent vidí: {}.
@@ -738,9 +753,11 @@
 	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Token je uložen v systémovém úložišti klíčů, nikdy v souboru, a odesílá se pouze na tento server. Potřebuje rozsah api.
 	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Token je uložen v systémovém úložišti klíčů, nikdy v souboru. Potřebuje rozsah repo.
 	Theme	Motiv
+	There are no changes to review.	Nejsou žádné změny ke kontrole.
 	There are no recent folders yet.	Zatím nejsou žádné nedávné složky.
 	There is no code to ask about.	Není žádný kód, na který by se šlo ptát.
 	There is no language server for this file.	Pro tento soubor neexistuje žádný jazykový server.
+	There is no suggestion here.	Tady není žádný návrh.
 	There is nothing stashed.	Nic není odloženo ve stashi.
 	These files have changes that are not saved.	Tyto soubory mají neuložené změny.
 	Thin vertical lines at each level of indentation.	Tenké svislé čáry na každé úrovni odsazení.
@@ -752,6 +769,7 @@
 	This encoding cannot write the character {}. Nothing was saved.	Toto kódování neumí zapsat znak {}. Nic nebylo uloženo.
 	This file changed on disk while you had unsaved edits.	Tento soubor se změnil na disku, zatímco jste měli neuložené úpravy.
 	This file is not UTF-8 text.	Tento soubor není text v UTF-8.
+	This file is too large to suggest code in.	Tento soubor je příliš velký na navrhování kódu.
 	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Tato složka nemá vzdálený repozitář na GitHubu. Otevřete naklonovaný repozitář, nebo se podívejte na své vlastní pull requesty.
 	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Tato složka nemá vzdálený repozitář na {}. Otevřete naklonovaný projekt, nebo se podívejte na své vlastní merge requesty.
 	This folder is not a GitHub repository.	Tato složka není repozitář GitHub.
@@ -815,13 +833,17 @@
 	Word wrap	Zalamování řádků
 	Working…	Pracuji…
 	Wrap the unsafe part in a small safe function and say why it is sound.	Zabalte nebezpečnou část do malé bezpečné funkce a uveďte, proč je správná.
+	Write @codebase to search the whole project.	Napište @codebase pro prohledání celého projektu.
 	Write a comment…	Napsat komentář…
 	Write a commit message first.	Nejprve napište zprávu commitu.
 	Write a reply…	Napsat odpověď…
 	Write tests for	Napsat testy pro
 	Write tests for this code	Napsat testy pro tento kód
 	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Napište anglický text přes tr() nebo trf() a jeho španělský překlad přidejte do tabulky SPANISH.
+	Write the commit message with AI	Napsat zprávu commitu pomocí AI
+	Write with AI	Napsat pomocí AI
 	Writing {}	Zapisuji {}
+	Writing…	Píšu…
 	You	Vy
 	Your question goes to {}.	Váš dotaz se odešle poskytovateli {}.
 	Zoom in	Přiblížit
