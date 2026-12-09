@@ -39,8 +39,12 @@ restore, language server diagnostics, hover, completion, go to definition, type 
    provider and key chosen by the user, the key kept in the system's keyring), and so is an agent
    that reads and edits files and runs commands in the project on its own, with approvals only for
    dangerous things (Preferences: Everything, Dangerous things or Nothing) and replies drawn as
-   Markdown. Still to do: inline completions as you type, review of a change for quality and
-   security, and trying the real Anthropic and OpenAI services and the keyring.
+   Markdown. Also in: grey suggestions as you type that Tab accepts (off by default, optional
+   cheaper model, `Ctrl+Alt+Space` asks for one), *Edit with AI* on the selection or the line
+   (`Ctrl+K`, one undo step), a commit message written from the staged changes, a review of the
+   staged or working changes, and `@codebase` to search the whole project for the question.
+   Still to do: next-edit prediction, an embeddings index, and trying the real Anthropic and
+   OpenAI services and the keyring.
 6. **Git in the editor** is in (changes, diffs, stage by hunk, commit, branches, push and pull,
    stash, merge and conflict resolution, blame at the end of the line, and GitHub pull requests,
    issues, cloning, creating a pull request and line comments on a diff); still to do: trying the
