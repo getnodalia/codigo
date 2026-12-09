@@ -27,7 +27,7 @@ use nodalia_theme::creator::{self as cr, Look};
 use nodalia_theme::font_size;
 use nodalia_theme::for_egui::color;
 
-use crate::app::{App, Msg, Panel};
+use crate::app::{App, Msg};
 use crate::i18n::{tr, trf};
 use crate::overlays::{heading, modal, Overlay, Shown};
 
@@ -209,8 +209,8 @@ fn spawn(app: &App, work: impl FnOnce() -> AiMsg + Send + 'static) {
 }
 
 pub fn show(app: &mut App) {
-    app.sidebar_visible = true;
-    app.panel = Panel::Assistant;
+    app.assistant_open = true;
+    app.session_dirty = true;
     app.ai.focus = true;
 }
 

@@ -20,16 +20,16 @@ use nodalia_theme::{font_size, Mode};
 use crate::app::{App, Panel};
 use crate::i18n::{tr, trf};
 use crate::overlays::{Confirm, Overlay};
-use crate::widgets::{
-    icon, icon_button, icon_button_sized, small_icon_button, toggle_chip, trailing,
-};
+use crate::widgets::{icon, icon_button, small_icon_button, toggle_chip, trailing};
 use crate::{chrome, editor, overlays};
 
-const STATUS_H: f32 = 24.0;
+const STATUS_H: f32 = eng::layout::STATUS_BAR;
 const TAB_H: f32 = 34.0;
 const ROW_H: f32 = 24.0;
-const MIN_SIDEBAR: f32 = 200.0;
-const MAX_SIDEBAR: f32 = 520.0;
+const MIN_SIDEBAR: f32 = 248.0;
+const MAX_SIDEBAR: f32 = 560.0;
+const MIN_ASSISTANT: f32 = 300.0;
+const MAX_ASSISTANT: f32 = 720.0;
 
 /// What the person asked for during a frame.
 enum Act {
@@ -85,8 +85,13 @@ pub fn show(ui: &mut Ui, app: &mut App) {
         pos2(full.right() - gap, status.top()),
     );
     let side_width = app.sidebar_width.clamp(MIN_SIDEBAR, MAX_SIDEBAR);
+    let assist_width = app.assistant_width.clamp(MIN_ASSISTANT, MAX_ASSISTANT);
     let show_sidebar = app.sidebar_visible && body.width() > side_width + 360.0;
-    let center = if show_sidebar {
+    let used_left = if show_sidebar { side_width + gap } else { 0.0 };
+    let show_assistant =
+        app.assistant_open && body.width() > used_left + assist_width + gap + 360.0;
+    let mut center = body;
+    if show_sidebar {
         let side = Rect::from_min_max(body.min, pos2(body.left() + side_width, body.bottom()));
         island(ui, &look, side, "sidebar", |ui| {
             sidebar(ui, app, &look, &mut acts)
@@ -103,10 +108,31 @@ pub fn show(ui: &mut Ui, app: &mut App) {
                 (side_width + response.drag_delta().x).clamp(MIN_SIDEBAR, MAX_SIDEBAR);
             app.session_dirty = true;
         }
-        Rect::from_min_max(pos2(side.right() + gap, body.top()), body.max)
-    } else {
-        body
-    };
+        center.min.x = side.right() + gap;
+    }
+    if show_assistant {
+        let dock = Rect::from_min_max(pos2(body.right() - assist_width, body.top()), body.max);
+        island(ui, &look, dock, "assistant", |ui| {
+            assistant_dock(ui, app, &look, &mut acts)
+        });
+        let handle = Rect::from_min_max(
+            pos2(dock.left() - gap, body.top()),
+            pos2(dock.left(), body.bottom()),
+        );
+        let response = ui
+            .interact(
+                handle,
+                ui.scope_id().with("assistant-resize"),
+                Sense::drag(),
+            )
+            .on_hover_cursor(CursorIcon::ResizeHorizontal);
+        if response.dragged() {
+            app.assistant_width =
+                (assist_width - response.drag_delta().x).clamp(MIN_ASSISTANT, MAX_ASSISTANT);
+            app.session_dirty = true;
+        }
+        center.max.x = dock.left() - gap;
+    }
     let (editor_area, term_area) = if app.term.open && !app.term.tabs.is_empty() {
         let height = app.term.height.clamp(
             crate::terminal_ui::MIN_HEIGHT,
@@ -270,94 +296,112 @@ fn top_bar(
         pos2(bar.left() + left_reserved, bar.top()),
         pos2(bar.right() - right_reserved, bar.bottom()),
     );
-    ui.scope_builder(
-        UiBuilder::new()
-            .max_rect(inner)
-            .layout(Layout::left_to_right(Align::Center)),
-        |ui| {
-            let menu = icon_button(ui, look, "menu", tr("Main menu"), false);
-            egui::Popup::menu(&menu).show(|ui| {
-                ui.set_min_width(220.0);
-                for (label, cmd) in [
-                    (tr("Preferences"), Cmd::Preferences),
-                    (tr("Keyboard shortcuts"), Cmd::KeyboardShortcuts),
-                    (tr("About Código"), Cmd::About),
-                ] {
-                    if ui.button(label).clicked() {
-                        acts.push(Act::Run(cmd));
+    // What runs and what opens panels sits on the right, from the edge in; it is laid out first
+    // so the search field in the middle knows how far it may reach.
+    let cluster = ui
+        .scope_builder(
+            UiBuilder::new()
+                .max_rect(inner)
+                .layout(Layout::right_to_left(Align::Center)),
+            |ui| actions(ui, app, look, acts),
+        )
+        .response
+        .rect;
+    let left = ui
+        .scope_builder(
+            UiBuilder::new()
+                .max_rect(inner)
+                .layout(Layout::left_to_right(Align::Center)),
+            |ui| {
+                let menu = icon_button(ui, look, "menu", tr("Main menu"), false);
+                egui::Popup::menu(&menu).show(|ui| {
+                    ui.set_min_width(220.0);
+                    for (label, cmd) in [
+                        (tr("Preferences"), Cmd::Preferences),
+                        (tr("Keyboard shortcuts"), Cmd::KeyboardShortcuts),
+                        (tr("About Código"), Cmd::About),
+                    ] {
+                        if ui.button(label).clicked() {
+                            acts.push(Act::Run(cmd));
+                        }
                     }
-                }
-                if ui.button(tr("Check for updates…")).clicked() {
-                    acts.push(Act::Updates);
-                }
-                ui.separator();
-                for (label, cmd) in [
-                    (tr("Open folder…"), Cmd::OpenFolder),
-                    (tr("Open file…"), Cmd::OpenFile),
-                    (tr("New file"), Cmd::NewFile),
-                    (tr("Clone repository…"), Cmd::CloneRepository),
-                ] {
-                    if ui.button(label).clicked() {
-                        acts.push(Act::Run(cmd));
+                    if ui.button(tr("Check for updates…")).clicked() {
+                        acts.push(Act::Updates);
                     }
+                    ui.separator();
+                    for (label, cmd) in [
+                        (tr("Open folder…"), Cmd::OpenFolder),
+                        (tr("Open file…"), Cmd::OpenFile),
+                        (tr("New file"), Cmd::NewFile),
+                        (tr("Clone repository…"), Cmd::CloneRepository),
+                    ] {
+                        if ui.button(label).clicked() {
+                            acts.push(Act::Run(cmd));
+                        }
+                    }
+                    ui.separator();
+                    if ui.button(tr("Quit")).clicked() {
+                        acts.push(Act::Run(Cmd::Quit));
+                    }
+                });
+                if icon_button(
+                    ui,
+                    look,
+                    "sidebar",
+                    tr("Show or hide the sidebar"),
+                    app.sidebar_visible,
+                )
+                .clicked()
+                {
+                    acts.push(Act::Run(Cmd::ToggleSidebar));
                 }
-                ui.separator();
-                if ui.button(tr("Quit")).clicked() {
-                    acts.push(Act::Run(Cmd::Quit));
-                }
-            });
-            if icon_button(
-                ui,
-                look,
-                "sidebar",
-                tr("Show or hide the sidebar"),
-                app.sidebar_visible,
-            )
-            .clicked()
-            {
-                acts.push(Act::Run(Cmd::ToggleSidebar));
-            }
-            ui.add_space(4.0);
-            logo(ui, 22.0);
-            ui.label(
-                RichText::new(crate::app::NAME)
-                    .strong()
-                    .size(font_size::LARGE)
-                    .color(color(p.text_primary)),
-            );
+                ui.add_space(4.0);
+                logo(ui, 24.0);
+            },
+        )
+        .response
+        .rect;
 
-            // The palette, as a wide field in the middle of the bar.
-            let rest = ui.available_width();
-            let width = (rest - 460.0).clamp(160.0, 420.0);
-            ui.add_space(((rest - width) / 2.0 - 190.0).max(8.0));
-            let hint = match &app.project {
-                Some(p) => p
-                    .root
-                    .file_name()
-                    .map_or_else(String::new, |n| n.to_string_lossy().into_owned()),
-                None => tr("Search files and commands").to_owned(),
-            };
-            if palette_button(ui, look, &hint, width).clicked() {
-                acts.push(Act::Run(if app.project.is_some() {
-                    Cmd::QuickOpen
-                } else {
-                    Cmd::CommandPalette
-                }));
-            }
-            ui.add_space(10.0);
-            actions(ui, app, look, acts);
-        },
-    );
+    // The search field is centred on the window when there is room, and otherwise takes what
+    // is left between the two clusters.
+    let from = left.right() + 14.0;
+    let to = (cluster.left() - 14.0).max(from);
+    let width = (bar.width() * 0.36).clamp(240.0, 480.0).min(to - from);
+    if width >= 120.0 {
+        let x = (bar.center().x - width / 2.0).clamp(from, (to - width).max(from));
+        let field = Rect::from_min_size(pos2(x, bar.center().y - 14.0), vec2(width, 28.0));
+        let hint = match &app.project {
+            Some(p) => p
+                .root
+                .file_name()
+                .map_or_else(String::new, |n| n.to_string_lossy().into_owned()),
+            None => tr("Search files and commands").to_owned(),
+        };
+        let clicked = ui
+            .scope_builder(UiBuilder::new().max_rect(field), |ui| {
+                palette_button(ui, look, &hint, width).clicked()
+            })
+            .inner;
+        if clicked {
+            acts.push(Act::Run(if app.project.is_some() {
+                Cmd::QuickOpen
+            } else {
+                Cmd::CommandPalette
+            }));
+        }
+    }
     if ndl {
         chrome::controls(ui, bar, p, mode);
     }
 }
 
-/// The buttons that run things: run, stop, and the panels you want one click away.
+/// The right side of the bar, laid out from the edge in: the assistant and the terminal, then
+/// the run controls in a pill of their own so they read as one group.
 fn actions(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
     use crate::widgets::tool_button;
     let p = &look.palette;
-    ui.spacing_mut().item_spacing.x = 2.0;
+    ui.spacing_mut().item_spacing.x = 4.0;
+    ui.add_space(6.0);
     let has_project = app.project.is_some();
     let running = crate::terminal_ui::task_running(app);
     let debugging = app.debug.active();
@@ -367,49 +411,59 @@ fn actions(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
             .map(|s| format!("{}  ({})", tr(cmd.label()), shortcut_label(&s)))
             .unwrap_or_else(|| tr(cmd.label()).to_string())
     };
-    let go = color(p.status_success_fg);
-    let stop = color(p.status_danger_fg);
-    let step = color(p.accent_text);
-    let mut act = |cmd: Cmd, name: &str, enabled: bool, tint: egui::Color32, ui: &mut Ui| {
-        if tool_button(ui, look, name, tr(cmd.label()), &hint(cmd), enabled, tint) {
-            acts.push(Act::Run(cmd));
-        }
-    };
-    act(
-        Cmd::RunProject,
-        "play",
-        has_project && !running && !debugging,
-        go,
+    if icon_button(
         ui,
-    );
-    act(
-        Cmd::StartDebugging,
-        "bug",
-        has_project && !running && !debugging,
-        go,
-        ui,
-    );
-    if debugging {
-        act(Cmd::DebugContinue, "play", stopped, go, ui);
-        act(Cmd::DebugStepOver, "step-over", stopped, step, ui);
-        act(Cmd::DebugStepInto, "step-into", stopped, step, ui);
-        act(Cmd::DebugStepOut, "step-out", stopped, step, ui);
-        act(Cmd::StopDebugging, "stop", true, stop, ui);
-    } else {
-        act(Cmd::StopRun, "stop", running, stop, ui);
+        look,
+        "sparkle",
+        &hint(Cmd::ToggleAssistant),
+        app.assistant_open,
+    )
+    .clicked()
+    {
+        acts.push(Act::Run(Cmd::ToggleAssistant));
     }
-    ui.add_space(6.0);
     if icon_button(
         ui,
         look,
         "terminal",
-        tr(Cmd::ToggleTerminal.label()),
+        &hint(Cmd::ToggleTerminal),
         app.term.open,
     )
     .clicked()
     {
         acts.push(Act::Run(Cmd::ToggleTerminal));
     }
+    ui.add_space(6.0);
+    let go = color(p.status_success_fg);
+    let stop = color(p.status_danger_fg);
+    let step = color(p.accent_text);
+    egui::Frame::NONE
+        .fill(color(p.surface_panel))
+        .corner_radius(CornerRadius::same(17))
+        .inner_margin(Margin::symmetric(4, 2))
+        .show(ui, |ui| {
+            // `horizontal` follows the right-to-left direction of this row, so the buttons are
+            // added from the last to the first.
+            ui.horizontal(|ui| {
+                ui.spacing_mut().item_spacing.x = 2.0;
+                let mut act = |cmd: Cmd, name: &str, enabled: bool, tint: Color32, ui: &mut Ui| {
+                    if tool_button(ui, look, name, tr(cmd.label()), &hint(cmd), enabled, tint) {
+                        acts.push(Act::Run(cmd));
+                    }
+                };
+                if debugging {
+                    act(Cmd::StopDebugging, "stop", true, stop, ui);
+                    act(Cmd::DebugStepOut, "step-out", stopped, step, ui);
+                    act(Cmd::DebugStepInto, "step-into", stopped, step, ui);
+                    act(Cmd::DebugStepOver, "step-over", stopped, step, ui);
+                    act(Cmd::DebugContinue, "play", stopped, go, ui);
+                } else {
+                    act(Cmd::StopRun, "stop", running, stop, ui);
+                    act(Cmd::StartDebugging, "bug", has_project && !running, go, ui);
+                    act(Cmd::RunProject, "play", has_project && !running, go, ui);
+                }
+            });
+        });
 }
 
 fn palette_button(ui: &mut Ui, look: &Look, text: &str, width: f32) -> egui::Response {
@@ -461,7 +515,7 @@ pub fn logo(ui: &mut Ui, size: f32) {
 
 // --- Sidebar -----------------------------------------------------------------------------------
 
-/// Room between the sidebar island's edge and what it holds, as in the other Engineering apps.
+/// Room between an island's edge and what it holds, as in the other Engineering apps.
 const SIDEBAR_PAD: Margin = Margin {
     left: 10,
     right: 10,
@@ -469,100 +523,172 @@ const SIDEBAR_PAD: Margin = Margin {
     bottom: 8,
 };
 
+/// Width of the strip of panel buttons on the sidebar's left edge.
+const RAIL_W: f32 = 46.0;
+const RAIL_BUTTON: f32 = 34.0;
+
+/// The sidebar island: a rail of panel buttons and the open panel beside it.
 fn sidebar(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
-    egui::Frame::NONE
-        .inner_margin(SIDEBAR_PAD)
-        .show(ui, |ui| sidebar_content(ui, app, look, acts));
+    let rect = ui.max_rect();
+    let rail_rect = Rect::from_min_max(rect.min, pos2(rect.left() + RAIL_W, rect.bottom()));
+    rail(ui, rail_rect, app, look, acts);
+    ui.painter().line_segment(
+        [
+            pos2(rail_rect.right(), rect.top() + 12.0),
+            pos2(rail_rect.right(), rect.bottom() - 12.0),
+        ],
+        Stroke::new(1.0, color(look.palette.border_subtle)),
+    );
+    let content = Rect::from_min_max(pos2(rail_rect.right(), rect.top()), rect.max);
+    ui.scope_builder(UiBuilder::new().max_rect(content), |ui| {
+        egui::Frame::NONE
+            .inner_margin(SIDEBAR_PAD)
+            .show(ui, |ui| sidebar_content(ui, app, look, acts));
+    });
 }
 
-/// The smallest side a sidebar tab button shrinks to.
-const MIN_TAB: f32 = 24.0;
-
-/// The side of a sidebar tab button: 28 points when the row has room, shrinking to 24 so the
-/// whole row stays inside the sidebar island instead of running into the editor beside it.
-fn tab_size(width: f32, count: usize, gap: f32) -> f32 {
-    let n = count.max(1) as f32;
-    ((width - gap * (n - 1.0)) / n).floor().clamp(MIN_TAB, 28.0)
+/// The panels, in groups: where the files are, source control, and what to look at while working.
+fn rail_groups() -> [Vec<(Panel, &'static str, &'static str)>; 3] {
+    [
+        vec![
+            (Panel::Explorer, "folder", tr("Files")),
+            (Panel::Search, "search", tr("Search")),
+        ],
+        vec![
+            (Panel::Git, "branch", tr("Source control")),
+            (Panel::GitHub, "brand-github", tr("GitHub")),
+            (Panel::GitLab, "brand-gitlab", tr("GitLab")),
+        ],
+        vec![
+            (Panel::Debug, "bug", tr("Debug")),
+            (Panel::Problems, "warning", tr("Problems")),
+            (Panel::Quality, "shield-check", tr("Quality")),
+        ],
+    ]
 }
 
-/// Which of `count` sidebar tabs are drawn in a row `width` wide: all of them when they fit at
-/// the smallest size, otherwise as many as leave room for the "more" button, with the `active`
-/// one always among them so the open panel never hides in the menu.
-fn visible_tabs(width: f32, count: usize, gap: f32, active: usize) -> Vec<usize> {
-    let fit = ((width + gap) / (MIN_TAB + gap)).floor().max(0.0) as usize;
-    if fit >= count {
-        return (0..count).collect();
+/// A dot on a rail button that has something to say, such as problems to look at.
+fn rail_badge(app: &App, look: &Look, panel: Panel) -> Option<Color32> {
+    let p = &look.palette;
+    match panel {
+        Panel::Problems if app.lsp.enabled() => {
+            let counts = app.lsp.totals();
+            if counts.errors > 0 {
+                Some(color(p.status_danger_fg))
+            } else if counts.warnings > 0 {
+                Some(color(p.status_warning_fg))
+            } else {
+                None
+            }
+        }
+        Panel::Git => app
+            .project
+            .as_ref()
+            .and_then(|project| project.git.as_ref())
+            .filter(|git| !git.is_clean())
+            .map(|_| color(p.accent_default)),
+        _ => None,
     }
-    let shown = fit.saturating_sub(1).max(1);
-    let mut tabs: Vec<usize> = (0..shown).collect();
-    if let Some(last) = tabs.last_mut() {
-        if active >= shown {
-            *last = active;
+}
+
+fn rail(ui: &mut Ui, rect: Rect, app: &App, look: &Look, acts: &mut Vec<Act>) {
+    let p = &look.palette;
+    let centre = rect.center().x;
+    let mut y = rect.top() + SIDEBAR_PAD.top as f32;
+    for (n, group) in rail_groups().iter().enumerate() {
+        if n > 0 {
+            y += 6.0;
+            ui.painter().line_segment(
+                [pos2(centre - 9.0, y), pos2(centre + 9.0, y)],
+                Stroke::new(1.0, color(p.border_subtle)),
+            );
+            y += 8.0;
+        }
+        for &(panel, glyph, label) in group {
+            let button = Rect::from_center_size(
+                pos2(centre, y + RAIL_BUTTON / 2.0),
+                vec2(RAIL_BUTTON, RAIL_BUTTON),
+            );
+            y += RAIL_BUTTON + 2.0;
+            let on = app.panel == panel;
+            let response = ui.interact(button, ui.scope_id().with(("rail", glyph)), Sense::click());
+            response
+                .widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, on, label));
+            let painter = ui.painter();
+            if on {
+                painter.rect_filled(button, CornerRadius::same(10), color(p.accent_subtle));
+                painter.rect_filled(
+                    Rect::from_min_size(
+                        pos2(rect.left() + 2.0, button.top() + 8.0),
+                        vec2(3.0, button.height() - 16.0),
+                    ),
+                    CornerRadius::same(2),
+                    color(p.accent_default),
+                );
+            } else if response.hovered() {
+                painter.rect_filled(button, CornerRadius::same(10), color(p.control_bg_hover));
+            }
+            let ink = if on {
+                color(p.accent_text)
+            } else if response.hovered() {
+                color(p.text_primary)
+            } else {
+                color(p.text_secondary)
+            };
+            crate::widgets::paint_named(
+                painter,
+                Rect::from_center_size(button.center(), vec2(18.0, 18.0)),
+                glyph,
+                ink,
+            );
+            if let Some(dot) = rail_badge(app, look, panel) {
+                let at = pos2(button.right() - 7.0, button.top() + 7.0);
+                painter.circle_filled(at, 5.0, color(p.surface_panel));
+                painter.circle_filled(at, 3.5, dot);
+            }
+            if response
+                .on_hover_cursor(CursorIcon::PointingHand)
+                .on_hover_text(label)
+                .clicked()
+            {
+                acts.push(Act::Panel(panel));
+            }
         }
     }
-    tabs
 }
 
 fn sidebar_content(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
     ui.spacing_mut().item_spacing = vec2(4.0, 4.0);
-    let panels = [
-        (Panel::Explorer, "folder", tr("Files")),
-        (Panel::Search, "search", tr("Search")),
-        (Panel::Quality, "shield-check", tr("Quality")),
-        (Panel::Problems, "warning", tr("Problems")),
-        (Panel::Git, "branch", tr("Source control")),
-        (Panel::GitHub, "brand-github", tr("GitHub")),
-        (Panel::GitLab, "brand-gitlab", tr("GitLab")),
-        (Panel::Debug, "bug", tr("Debug")),
-        (Panel::Assistant, "sparkle", tr("Assistant")),
-    ];
-    // The tabs share the sidebar's width: they shrink a little before they would run past its
-    // edge. Dragged narrower than the nine fit, the last ones move into a "more" menu, so the
-    // row stays one line and the open panel stays on it.
-    let gap = 2.0;
-    let width = ui.available_width();
-    let active = panels.iter().position(|p| p.0 == app.panel).unwrap_or(0);
-    let shown = visible_tabs(width, panels.len(), gap, active);
-    let overflow = shown.len() < panels.len();
-    let size = tab_size(width, shown.len() + usize::from(overflow), gap);
-    ui.horizontal(|ui| {
-        ui.spacing_mut().item_spacing = vec2(gap, gap);
-        for &i in &shown {
-            let (panel, glyph, label) = panels[i];
-            if icon_button_sized(ui, look, glyph, label, app.panel == panel, size).clicked() {
-                acts.push(Act::Panel(panel));
+    // Every panel opens with the same header: its name, and on the right what acts on it.
+    let title = match app.panel {
+        Panel::Explorer => app
+            .project
+            .as_ref()
+            .and_then(|p| p.root.file_name())
+            .map_or_else(
+                || tr("Files").to_owned(),
+                |n| n.to_string_lossy().into_owned(),
+            ),
+        Panel::Search => tr("Search").to_owned(),
+        Panel::Quality => tr("Quality").to_owned(),
+        Panel::Problems => tr("Problems").to_owned(),
+        Panel::Debug => tr("Debug").to_owned(),
+        Panel::Git => tr("Source control").to_owned(),
+        Panel::GitHub => tr("GitHub").to_owned(),
+        Panel::GitLab => tr("GitLab").to_owned(),
+    };
+    let explorer_open = app.panel == Panel::Explorer && app.project.is_some();
+    eng::panel_header(ui, &eng_look(look), &title, |ui| {
+        if explorer_open {
+            if small_icon_button(ui, look, "close", tr("Close folder"), false).clicked() {
+                acts.push(Act::CloseProject);
+            }
+            if small_icon_button(ui, look, "refresh", tr("Refresh"), false).clicked() {
+                acts.push(Act::RefreshExplorer);
             }
         }
-        if overflow {
-            let more =
-                icon_button_sized(ui, look, "more-horizontal", tr("More panels"), false, size);
-            egui::Popup::menu(&more).show(|ui| {
-                for (i, (panel, _, label)) in panels.iter().enumerate() {
-                    if !shown.contains(&i) && ui.button(*label).clicked() {
-                        acts.push(Act::Panel(*panel));
-                    }
-                }
-            });
-        }
     });
-    if app.panel != Panel::Explorer {
-        eng::panel_header(
-            ui,
-            &eng_look(look),
-            match app.panel {
-                Panel::Explorer | Panel::Search => tr("Search"),
-                Panel::Quality => tr("Quality"),
-                Panel::Problems => tr("Problems"),
-                Panel::Debug => tr("Debug"),
-                Panel::Git => tr("Source control"),
-                Panel::GitHub => tr("GitHub"),
-                Panel::GitLab => tr("GitLab"),
-                Panel::Assistant => tr("Assistant"),
-            },
-            |_| {},
-        );
-    }
-    ui.add_space(4.0);
+    ui.add_space(2.0);
     match app.panel {
         Panel::Explorer => explorer(ui, app, look, acts),
         Panel::Search => search_panel(ui, app, look, acts),
@@ -580,9 +706,6 @@ fn sidebar_content(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>)
             crate::github_ui::panel(ui, app, look);
         }
         Panel::GitLab => crate::gitlab_ui::panel(ui, app, look),
-        Panel::Assistant => {
-            crate::ai_ui::panel(ui, app, look);
-        }
         Panel::Debug => {
             let outcome = crate::debug_ui::panel(ui, app, look);
             if let Some((path, line)) = outcome.open {
@@ -613,6 +736,22 @@ fn sidebar_content(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>)
             }
         }
     }
+}
+
+/// The assistant's island on the right: it stays open beside the files and the editor.
+fn assistant_dock(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
+    egui::Frame::NONE.inner_margin(SIDEBAR_PAD).show(ui, |ui| {
+        ui.spacing_mut().item_spacing = vec2(4.0, 4.0);
+        eng::panel_header(ui, &eng_look(look), tr("Assistant"), |ui| {
+            if small_icon_button(ui, look, "close", tr("Show or hide the assistant"), false)
+                .clicked()
+            {
+                acts.push(Act::Run(Cmd::ToggleAssistant));
+            }
+        });
+        ui.add_space(2.0);
+        crate::ai_ui::panel(ui, app, look);
+    });
 }
 
 fn git_ink(look: &Look, status: Status) -> Color32 {
@@ -664,26 +803,6 @@ fn explorer(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
         no_project(ui, app, look, acts);
         return;
     };
-    let name = project
-        .root
-        .file_name()
-        .map_or_else(String::new, |n| n.to_string_lossy().into_owned());
-    ui.horizontal(|ui| {
-        ui.label(
-            RichText::new(name.to_uppercase())
-                .strong()
-                .size(font_size::SMALL)
-                .color(color(p.text_secondary)),
-        );
-        trailing(ui, |ui| {
-            if small_icon_button(ui, look, "close", tr("Close folder"), false).clicked() {
-                acts.push(Act::CloseProject);
-            }
-            if small_icon_button(ui, look, "refresh", tr("Refresh"), false).clicked() {
-                acts.push(Act::RefreshExplorer);
-            }
-        });
-    });
     let rows = project.explorer.rows();
     if project.explorer.root_loading() {
         ui.add_space(8.0);
@@ -1642,20 +1761,38 @@ fn welcome(ui: &mut Ui, app: &App, look: &Look, acts: &mut Vec<Act>) {
                     }
                 }
             }
-            ui.add_space(20.0);
+            ui.add_space(24.0);
+            // What to press to start, one command a row: its name and its keys in the mono face.
             let hint = |ui: &mut Ui, cmd: Cmd| {
                 let keys = cmd
                     .shortcut()
                     .map(|s| shortcut_label(&s))
                     .unwrap_or_default();
-                ui.label(
-                    RichText::new(format!("{}   {keys}", tr(cmd.label())))
-                        .size(font_size::SMALL)
-                        .color(color(p.text_tertiary)),
+                let row = 300.0_f32.min(ui.available_width());
+                ui.allocate_ui_with_layout(
+                    vec2(row, 22.0),
+                    Layout::left_to_right(Align::Center),
+                    |ui| {
+                        ui.label(
+                            RichText::new(tr(cmd.label()))
+                                .size(font_size::SMALL)
+                                .color(color(p.text_secondary)),
+                        );
+                        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                            ui.label(
+                                RichText::new(keys)
+                                    .font(eng::value_font())
+                                    .size(font_size::SMALL)
+                                    .color(color(p.text_tertiary)),
+                            );
+                        });
+                    },
                 );
             };
             hint(ui, Cmd::CommandPalette);
             hint(ui, Cmd::QuickOpen);
+            hint(ui, Cmd::AiShow);
+            hint(ui, Cmd::ToggleTerminal);
         },
     );
 }
@@ -1681,166 +1818,206 @@ pub fn shortcut_label(s: &codigo_engine::Shortcut) -> String {
 fn status_bar(ui: &mut Ui, rect: Rect, app: &App, look: &Look, acts: &mut Vec<Act>) {
     let p = &look.palette;
     let ink = color(p.text_secondary);
-    ui.scope_builder(
-        UiBuilder::new()
-            .max_rect(rect)
-            .layout(Layout::left_to_right(Align::Center)),
-        |ui| {
-            ui.spacing_mut().item_spacing.x = 14.0;
-            ui.add_space(6.0);
-            let small = |text: String| RichText::new(text).font(eng::caption()).color(ink);
-            // Numbers and positions are set in the suite's mono face so columns line up.
-            let value = |text: String| {
-                RichText::new(text)
-                    .font(FontId::new(
-                        eng::size::CAPTION + 0.5,
-                        egui::FontFamily::Monospace,
-                    ))
-                    .color(color(p.text_primary))
-            };
-            if let Some(git) = app.project.as_ref().and_then(|p| p.git.as_ref()) {
+    ui.scope_builder(UiBuilder::new().max_rect(rect), |ui| {
+        ui.allocate_ui_with_layout(
+            vec2(rect.width(), rect.height()),
+            Layout::left_to_right(Align::Center),
+            |ui| {
+                ui.style_mut().override_font_id = Some(eng::caption());
+                ui.spacing_mut().item_spacing.x = 14.0;
+                ui.add_space(8.0);
+                let small = |text: String| RichText::new(text).font(eng::caption()).color(ink);
+                // Numbers and positions are set in the suite's mono face so columns line up.
+                let value = |text: String| {
+                    RichText::new(text)
+                        .font(FontId::new(
+                            eng::size::CAPTION + 0.5,
+                            egui::FontFamily::Monospace,
+                        ))
+                        .color(color(p.text_primary))
+                };
+                let doc = app.active_doc();
+                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                    ui.spacing_mut().item_spacing.x = 14.0;
+                    ui.add_space(8.0);
+                    if let Some(doc) = doc {
+                        status_document(ui, doc, &small, &value, acts);
+                    }
+                    ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+                        status_project(ui, app, look, &small, acts);
+                    });
+                });
+            },
+        );
+    });
+}
+
+/// The left of the status bar: the branch, the problems, and the language server.
+fn status_project(
+    ui: &mut Ui,
+    app: &App,
+    look: &Look,
+    small: &dyn Fn(String) -> RichText,
+    acts: &mut Vec<Act>,
+) {
+    let p = &look.palette;
+    let ink = color(p.text_secondary);
+    if let Some(git) = app.project.as_ref().and_then(|p| p.git.as_ref()) {
+        let mut text = git
+            .branch
+            .clone()
+            .unwrap_or_else(|| tr("detached").to_owned());
+        if git.ahead > 0 {
+            text.push_str(&format!(" ↑{}", git.ahead));
+        }
+        if git.behind > 0 {
+            text.push_str(&format!(" ↓{}", git.behind));
+        }
+        let clicked = ui
+            .horizontal(|ui| {
+                ui.spacing_mut().item_spacing.x = 4.0;
                 icon(ui, "branch", 13.0, ink);
-                let branch = git
-                    .branch
-                    .clone()
-                    .unwrap_or_else(|| tr("detached").to_owned());
-                let mut text = branch;
-                if git.ahead > 0 {
-                    text.push_str(&format!(" ↑{}", git.ahead));
-                }
-                if git.behind > 0 {
-                    text.push_str(&format!(" ↓{}", git.behind));
-                }
-                ui.label(small(text));
+                ui.add(egui::Label::new(small(text)).sense(Sense::click()))
+                    .on_hover_cursor(CursorIcon::PointingHand)
+                    .on_hover_text(tr("Show source control"))
+                    .clicked()
+            })
+            .inner;
+        if clicked {
+            acts.push(Act::Run(Cmd::GitShow));
+        }
+    }
+    let counts = app.lsp.totals();
+    if app.lsp.enabled() {
+        let tip = trf(
+            "{} errors, {} warnings",
+            &[&counts.errors.to_string(), &counts.warnings.to_string()],
+        );
+        let mut clicked = false;
+        for (text, ink) in [
+            (format!("✕ {}", counts.errors), p.status_danger_fg),
+            (format!("▲ {}", counts.warnings), p.status_warning_fg),
+        ] {
+            let dim = counts.errors + counts.warnings == 0;
+            let r = ui
+                .add(
+                    egui::Label::new(small(text).color(color(if dim {
+                        p.text_tertiary
+                    } else {
+                        ink
+                    })))
+                    .sense(Sense::click()),
+                )
+                .on_hover_cursor(CursorIcon::PointingHand)
+                .on_hover_text(tip.clone());
+            clicked |= r.clicked();
+        }
+        if clicked {
+            acts.push(Act::Run(Cmd::ShowProblems));
+        }
+    }
+    let Some(doc) = app.active_doc() else {
+        return;
+    };
+    if let Some(status) = app.lsp.status_for(doc.language().id) {
+        use codigo_engine::ServerState;
+        let name = status.name.to_owned();
+        match status.state {
+            ServerState::Starting => {
+                ui.label(small(trf("{} is starting…", &[&name])));
             }
-            let counts = app.lsp.totals();
-            if app.lsp.enabled() {
-                let tip = trf(
-                    "{} errors, {} warnings",
-                    &[&counts.errors.to_string(), &counts.warnings.to_string()],
-                );
-                let mut clicked = false;
-                for (text, ink) in [
-                    (format!("✕ {}", counts.errors), p.status_danger_fg),
-                    (format!("▲ {}", counts.warnings), p.status_warning_fg),
-                ] {
-                    let dim = counts.errors + counts.warnings == 0;
-                    let r = ui
-                        .add(
-                            egui::Label::new(
-                                RichText::new(text)
-                                    .size(font_size::SMALL)
-                                    .color(color(if dim { p.text_tertiary } else { ink })),
-                            )
-                            .sense(Sense::click()),
-                        )
-                        .on_hover_cursor(CursorIcon::PointingHand)
-                        .on_hover_text(tip.clone());
-                    clicked |= r.clicked();
-                }
-                if clicked {
-                    acts.push(Act::Run(Cmd::ShowProblems));
-                }
+            ServerState::Ready(None) => {
+                ui.label(small(name));
             }
-            let Some(doc) = app.active_doc() else {
-                return;
-            };
-            if let Some(status) = app.lsp.status_for(doc.language().id) {
-                use codigo_engine::ServerState;
-                let name = status.name.to_owned();
-                match status.state {
-                    ServerState::Starting => {
-                        ui.label(small(trf("{} is starting…", &[&name])));
-                    }
-                    ServerState::Ready(None) => {
-                        ui.label(small(name));
-                    }
-                    ServerState::Ready(Some(progress)) => {
-                        ui.label(small(format!("{name} · {progress}")));
-                    }
-                    ServerState::Missing(install) => {
-                        ui.label(small(trf("{} is not installed", &[&name])))
-                            .on_hover_text(trf("Install it with: {}", &[install]));
-                    }
-                    ServerState::Failed(why) => {
-                        ui.label(small(trf("{} stopped", &[&name])))
-                            .on_hover_text(why);
-                    }
-                }
+            ServerState::Ready(Some(progress)) => {
+                ui.label(small(format!("{name} · {progress}")));
             }
-            trailing(ui, |ui| {
-                ui.add_space(6.0);
-                let language = ui
-                    .add(
-                        egui::Label::new(small(tr(doc.language().name).to_owned()))
-                            .sense(Sense::click()),
-                    )
-                    .on_hover_cursor(CursorIcon::PointingHand)
-                    .on_hover_text(tr("Change the language of this file"));
-                if language.clicked() {
-                    acts.push(Act::Run(Cmd::ChangeLanguage));
-                }
-                let charset = doc.buffer().charset();
-                let encoding = ui
-                    .add(
-                        egui::Label::new(value(if charset.is_utf8() && doc.buffer().bom() {
-                            "UTF-8 BOM".to_owned()
-                        } else {
-                            charset.label().to_owned()
-                        }))
-                        .sense(Sense::click()),
-                    )
-                    .on_hover_cursor(CursorIcon::PointingHand)
-                    .on_hover_text(tr("Reopen with encoding…"));
-                if encoding.clicked() {
-                    acts.push(Act::Run(Cmd::ReopenWithEncoding));
-                }
-                let (eol, to_eol) = match doc.line_ending() {
-                    LineEnding::Lf => ("LF", Cmd::ConvertToCrlf),
-                    LineEnding::CrLf => ("CRLF", Cmd::ConvertToLf),
-                };
-                let eol = ui
-                    .add(egui::Label::new(value(eol.to_owned())).sense(Sense::click()))
-                    .on_hover_cursor(CursorIcon::PointingHand)
-                    .on_hover_text(tr(to_eol.label()));
-                if eol.clicked() {
-                    acts.push(Act::Run(to_eol));
-                }
-                let (indent, to_indent) = match doc.buffer().indent {
-                    codigo_text::Indent::Tabs => (tr("Tabs").to_owned(), Cmd::IndentWithSpaces),
-                    codigo_text::Indent::Spaces(n) => {
-                        (trf("Spaces: {}", &[&n.to_string()]), Cmd::IndentWithTabs)
-                    }
-                };
-                let indent = ui
-                    .add(egui::Label::new(small(indent)).sense(Sense::click()))
-                    .on_hover_cursor(CursorIcon::PointingHand)
-                    .on_hover_text(tr(to_indent.label()));
-                if indent.clicked() {
-                    acts.push(Act::Run(to_indent));
-                }
-                let b = doc.buffer();
-                let (line, col) = b.line_col(b.primary().head);
-                let position = ui
-                    .add(
-                        egui::Label::new(value(trf(
-                            "Line {}, column {}",
-                            &[&(line + 1).to_string(), &(col + 1).to_string()],
-                        )))
-                        .sense(Sense::click()),
-                    )
-                    .on_hover_cursor(CursorIcon::PointingHand)
-                    .on_hover_text(tr("Go to line…"));
-                if position.clicked() {
-                    acts.push(Act::Run(Cmd::GoToLine));
-                }
-                let n = b.selections().len();
-                if n > 1 {
-                    ui.label(small(trf("{} cursors", &[&n.to_string()])));
-                }
-            });
-        },
-    );
+            ServerState::Missing(install) => {
+                ui.label(small(trf("{} is not installed", &[&name])))
+                    .on_hover_text(trf("Install it with: {}", &[install]));
+            }
+            ServerState::Failed(why) => {
+                ui.label(small(trf("{} stopped", &[&name])))
+                    .on_hover_text(why);
+            }
+        }
+    }
+}
+
+/// The right of the status bar, from the edge in: the language, the encoding, the line ending,
+/// the indentation and the caret position.
+fn status_document(
+    ui: &mut Ui,
+    doc: &codigo_engine::Document,
+    small: &dyn Fn(String) -> RichText,
+    value: &dyn Fn(String) -> RichText,
+    acts: &mut Vec<Act>,
+) {
+    let language = ui
+        .add(egui::Label::new(small(tr(doc.language().name).to_owned())).sense(Sense::click()))
+        .on_hover_cursor(CursorIcon::PointingHand)
+        .on_hover_text(tr("Change the language of this file"));
+    if language.clicked() {
+        acts.push(Act::Run(Cmd::ChangeLanguage));
+    }
+    let charset = doc.buffer().charset();
+    let encoding = ui
+        .add(
+            egui::Label::new(value(if charset.is_utf8() && doc.buffer().bom() {
+                "UTF-8 BOM".to_owned()
+            } else {
+                charset.label().to_owned()
+            }))
+            .sense(Sense::click()),
+        )
+        .on_hover_cursor(CursorIcon::PointingHand)
+        .on_hover_text(tr("Reopen with encoding…"));
+    if encoding.clicked() {
+        acts.push(Act::Run(Cmd::ReopenWithEncoding));
+    }
+    let (eol, to_eol) = match doc.line_ending() {
+        LineEnding::Lf => ("LF", Cmd::ConvertToCrlf),
+        LineEnding::CrLf => ("CRLF", Cmd::ConvertToLf),
+    };
+    let eol = ui
+        .add(egui::Label::new(value(eol.to_owned())).sense(Sense::click()))
+        .on_hover_cursor(CursorIcon::PointingHand)
+        .on_hover_text(tr(to_eol.label()));
+    if eol.clicked() {
+        acts.push(Act::Run(to_eol));
+    }
+    let (indent, to_indent) = match doc.buffer().indent {
+        codigo_text::Indent::Tabs => (tr("Tabs").to_owned(), Cmd::IndentWithSpaces),
+        codigo_text::Indent::Spaces(n) => {
+            (trf("Spaces: {}", &[&n.to_string()]), Cmd::IndentWithTabs)
+        }
+    };
+    let indent = ui
+        .add(egui::Label::new(small(indent)).sense(Sense::click()))
+        .on_hover_cursor(CursorIcon::PointingHand)
+        .on_hover_text(tr(to_indent.label()));
+    if indent.clicked() {
+        acts.push(Act::Run(to_indent));
+    }
+    let b = doc.buffer();
+    let (line, col) = b.line_col(b.primary().head);
+    let position = ui
+        .add(
+            egui::Label::new(value(trf(
+                "Line {}, column {}",
+                &[&(line + 1).to_string(), &(col + 1).to_string()],
+            )))
+            .sense(Sense::click()),
+        )
+        .on_hover_cursor(CursorIcon::PointingHand)
+        .on_hover_text(tr("Go to line…"));
+    if position.clicked() {
+        acts.push(Act::Run(Cmd::GoToLine));
+    }
+    let n = b.selections().len();
+    if n > 1 {
+        ui.label(small(trf("{} cursors", &[&n.to_string()])));
+    }
 }
 
 // --- Toasts ------------------------------------------------------------------------------------
@@ -1875,6 +2052,45 @@ fn toasts(ui: &mut Ui, app: &App, look: &Look) {
 }
 
 #[cfg(test)]
+mod rail_tests {
+    use super::rail_groups;
+    use crate::app::Panel;
+
+    /// Every panel has exactly one button on the rail, so none is unreachable and none is doubled
+    /// (the assistant has its own island, not a button here).
+    #[test]
+    fn every_panel_has_one_rail_button() {
+        let all = [
+            Panel::Explorer,
+            Panel::Search,
+            Panel::Quality,
+            Panel::Problems,
+            Panel::Debug,
+            Panel::Git,
+            Panel::GitHub,
+            Panel::GitLab,
+        ];
+        let shown: Vec<Panel> = rail_groups()
+            .iter()
+            .flatten()
+            .map(|(panel, _, _)| *panel)
+            .collect();
+        assert_eq!(shown.len(), all.len());
+        for panel in all {
+            assert_eq!(shown.iter().filter(|p| **p == panel).count(), 1);
+        }
+        // Each glyph exists in the icon set, so no button draws empty.
+        for (_, glyph, label) in rail_groups().iter().flatten() {
+            assert!(!label.is_empty());
+            let known = nodalia_theme::icons::get(glyph).is_some()
+                || crate::brand::Brand::from_icon_name(glyph).is_some()
+                || *glyph == "bug";
+            assert!(known, "{glyph}");
+        }
+    }
+}
+
+#[cfg(test)]
 mod crumb_tests {
     use super::crumb_parts;
     use std::path::Path;
@@ -1904,50 +2120,7 @@ mod crumb_tests {
 
 #[cfg(test)]
 mod tab_tests {
-    use super::{elided, tab_size, visible_tabs};
-
-    /// The row of nine tabs and its gaps are never wider than the sidebar gives it, down to the
-    /// narrowest size at which they still fit on one row.
-    #[test]
-    fn the_tab_row_never_runs_past_its_width() {
-        for width in 9 * 24 + 16..600 {
-            let width = width as f32;
-            let size = tab_size(width, 9, 2.0);
-            assert!(9.0 * size + 16.0 <= width, "{width}: {size}");
-            assert!((24.0..=28.0).contains(&size));
-        }
-    }
-
-    #[test]
-    fn a_wide_sidebar_keeps_the_usual_size_and_a_tiny_one_shrinks() {
-        assert_eq!(tab_size(400.0, 9, 2.0), 28.0);
-        assert_eq!(tab_size(100.0, 9, 2.0), 24.0);
-        assert_eq!(tab_size(100.0, 0, 2.0), 28.0);
-    }
-
-    /// Nine tabs fit down to 232 points; below that the rest go into the menu, one row, and the
-    /// open panel stays drawn.
-    #[test]
-    fn a_narrow_row_keeps_one_line_and_the_open_panel() {
-        assert_eq!(visible_tabs(232.0, 9, 2.0, 0).len(), 9);
-        for width in 40..232 {
-            let width = width as f32;
-            for active in 0..9 {
-                let shown = visible_tabs(width, 9, 2.0, active);
-                assert!(shown.len() < 9 && !shown.is_empty(), "{width}");
-                assert!(shown.contains(&active), "{width}: panel {active} hidden");
-                // The shown tabs and the "more" button fit the row, but for the last-resort one.
-                let size = tab_size(width, shown.len() + 1, 2.0);
-                if width >= 74.0 {
-                    assert!((shown.len() as f32 + 1.0) * size + shown.len() as f32 * 2.0 <= width);
-                }
-                let mut unique = shown.clone();
-                unique.sort_unstable();
-                unique.dedup();
-                assert_eq!(unique.len(), shown.len());
-            }
-        }
-    }
+    use super::elided;
 
     /// A long file name is cut with `…` inside the room it is given; a short one is untouched.
     #[test]

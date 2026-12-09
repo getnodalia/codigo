@@ -18,6 +18,9 @@ pub struct SessionState {
     pub active: usize,
     pub sidebar_visible: bool,
     pub sidebar_width: f32,
+    /// Whether the assistant island on the right was open, and how wide.
+    pub assistant_open: bool,
+    pub assistant_width: f32,
 }
 
 impl Default for SessionState {
@@ -28,7 +31,9 @@ impl Default for SessionState {
             tabs: Vec::new(),
             active: 0,
             sidebar_visible: true,
-            sidebar_width: 280.0,
+            sidebar_width: 300.0,
+            assistant_open: false,
+            assistant_width: 380.0,
         }
     }
 }
@@ -67,6 +72,11 @@ impl SessionState {
         } else {
             260.0
         };
+        self.assistant_width = if self.assistant_width.is_finite() {
+            self.assistant_width.clamp(280.0, 720.0)
+        } else {
+            380.0
+        };
     }
 
     pub fn save_to(&self, path: &Path) -> io::Result<()> {
@@ -103,6 +113,8 @@ mod tests {
             active: 9,
             sidebar_visible: true,
             sidebar_width: 9999.0,
+            assistant_open: true,
+            assistant_width: 9999.0,
         };
         let p = d.path().join("session.json");
         s.save_to(&p).expect("save");
@@ -111,13 +123,20 @@ mod tests {
         assert_eq!(back.tabs, vec![keep]);
         assert_eq!(back.active, 0);
         assert_eq!(back.sidebar_width, 640.0);
+        // The assistant's width is kept in range too, and an older file without it still loads.
+        assert!(back.assistant_open);
+        assert_eq!(back.assistant_width, 720.0);
+        let older: SessionState =
+            serde_json::from_str(r#"{"sidebar_width": 300.0}"#).expect("older session");
+        assert!(!older.assistant_open);
+        assert_eq!(older.assistant_width, 380.0);
     }
 
     #[test]
     fn a_fresh_start_shows_the_sidebar() {
         let s = SessionState::default();
         assert!(s.sidebar_visible);
-        assert_eq!(s.sidebar_width, 280.0);
+        assert_eq!(s.sidebar_width, 300.0);
     }
 
     #[test]

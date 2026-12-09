@@ -47,7 +47,7 @@ line icons in Código's green, and the suite's own window controls on Linux.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/getnodalia/nodalia-web/main/assets/screens/codigo/codigo-editor-light.jpg" alt="The same project in the light theme, with the sidebar of nine panels" width="100%"><p align="center"><sub><b>Light and dark</b>, chosen in Preferences.</sub></p></td>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/getnodalia/nodalia-web/main/assets/screens/codigo/codigo-editor-light.jpg" alt="The same project in the light theme, with the panel rail, the sidebar and the assistant beside the editor" width="100%"><p align="center"><sub><b>Light and dark</b>, chosen in Preferences.</sub></p></td>
 <td width="50%" valign="top"><img src="https://raw.githubusercontent.com/getnodalia/nodalia-web/main/assets/screens/codigo/codigo-search-dark.jpg" alt="Project-wide search with Replace by and Replace all: seventeen results in two files" width="100%"><p align="center"><sub><b>Search and replace</b> across the whole project, each result with its file and line.</sub></p></td>
 </tr>
 <tr>
