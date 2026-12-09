@@ -39,6 +39,8 @@ pub struct Context {
     pub active: Option<Active>,
     /// Files the person mentioned: path and text.
     pub attached: Vec<(String, String)>,
+    /// Places in the project found for a question that asked to look through it.
+    pub found: Vec<crate::retrieve::Excerpt>,
 }
 
 /// Around line `cursor` of `text`, at most `max` bytes, cut at line boundaries. The first number
@@ -134,6 +136,20 @@ impl Context {
                 fenced("", clip(text, MAX_ATTACHED))
             ));
         }
+        if !self.found.is_empty() {
+            out.push_str(
+                "\nThese places in the project matched the question's words (a search, so they \
+may miss things and may not all matter):\n",
+            );
+            for e in &self.found {
+                out.push_str(&format!(
+                    "\n{} from line {}:\n{}\n",
+                    e.path,
+                    e.line,
+                    fenced("", &e.text)
+                ));
+            }
+        }
         out
     }
 }
@@ -202,6 +218,11 @@ mod tests {
                 selection: Some((1, "main".into())),
             }),
             attached: vec![("Cargo.toml".into(), "[package]".into())],
+            found: vec![crate::retrieve::Excerpt {
+                path: "src/net.rs".into(),
+                line: 12,
+                text: "fn retry() {}".into(),
+            }],
         };
         let text = ctx.render();
         for needle in [
@@ -211,6 +232,7 @@ mod tests {
             "fn main() {}",
             "selected this, starting at line 1",
             "mentioned the file Cargo.toml",
+            "src/net.rs from line 12",
         ] {
             assert!(text.contains(needle), "{needle}\n{text}");
         }

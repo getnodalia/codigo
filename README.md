@@ -83,8 +83,11 @@ line icons in Código's green, and the suite's own window controls on Linux.
   and it works like an agent: it reads and edits files and runs commands in the project, you see
   every step, and it asks only before dangerous things (deleting, pushing, `sudo`, leaving the
   project), which you can change in Preferences. Turn the agent off and it only answers and
-  proposes changes as a diff you accept or reject. Código ships no key and no account, and nothing
-  is sent until you ask.
+  proposes changes as a diff you accept or reject. It can also suggest code as you type (grey text
+  that `Tab` accepts, off until you turn it on), edit the selection from a short instruction
+  (`Ctrl+K`), write your commit message, review your changes and search the whole project when you
+  write `@codebase`. Código ships no key and no account, and nothing is sent until you ask (or, for
+  suggestions as you type, until you turn them on).
 - **Tools for building Nodalia apps.** *New Nodalia app* creates a Rust egui app in Nodalia Design,
   and the Quality tab also checks Nodalia's engineering rules in a folder that uses the theme.
 - **Projects and workspace.** A file explorer that respects `.gitignore`, quick open (`Ctrl+P`),
@@ -142,7 +145,7 @@ cargo fmt --all -- --check && cargo clippy --workspace --all-targets --locked --
 | Git | Working |
 | GitLab | Sign-in error path tried against gitlab.com; lists, comments, approvals, merge request creation, the keyring and private clones not yet run against a real account |
 | GitHub | Status, diffs, staging, committing, cloning and public reads tried; reviews, the keyring and browser sign-in not yet run against a real account |
-| AI assistants | Context, edit proposals and the agent (edits files, runs commands, asks before dangerous ones) tried against a local OpenAI-compatible server; the Anthropic and OpenAI services not yet |
+| AI assistants | Context, edit proposals, the agent (edits files, runs commands, asks before dangerous ones), suggestions as you type, Edit with AI, commit messages, change review and `@codebase` tried against a local OpenAI-compatible server; the Anthropic and OpenAI services not yet |
 | App icon | Done: portrait of Alan Turing |
 | Nodalia interface | Done: Nodalia theme and icons, rounded islands, main menu, Nodalia window controls on Linux |
 | Global menu | Done on Linux (D-Bus), in the top bar of the shell |

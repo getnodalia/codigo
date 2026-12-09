@@ -33,6 +33,7 @@ mod gitlab_ui;
 mod glyphs;
 mod i18n;
 mod icon;
+mod inline_ui;
 mod layout;
 #[cfg(target_os = "linux")]
 mod linux_menu;

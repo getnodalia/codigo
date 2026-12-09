@@ -89,6 +89,7 @@
 	Changed {} places in {} files.	Изменено мест: {} в файлах: {}.
 	Changes ({})	Изменения ({})
 	Changes requested.	Запрошены изменения.
+	Changes {} line(s) of {}. Undo brings the old code back.	Изменяет строк: {} в {}. «Отменить» вернёт прежний код.
 	Check for updates when Código starts	Проверять обновления при запуске Código
 	Check for updates…	Проверить обновления…
 	Check out the branch	Переключиться на ветку
@@ -194,6 +195,7 @@
 	Debug output left in the code	В коде остался отладочный вывод
 	Delete line	Удалить строку
 	Describe the change	Опишите изменение
+	Describe the change…	Опишите изменение…
 	Discard changes	Отменить изменения
 	Discard hunk	Отменить фрагмент
 	Display	Отображение
@@ -210,6 +212,8 @@
 	Edit	Правка
 	Edit breakpoint (condition or log message)…	Изменить точку останова (условие или сообщение журнала)…
 	Edit user snippets	Изменить пользовательские сниппеты
+	Edit with AI	Изменить с помощью ИИ
+	Edit with AI…	Изменить с помощью ИИ…
 	Editing {}	Редактирование: {}
 	Editor	Редактор
 	Editor colours	Цвета редактора
@@ -278,6 +282,7 @@
 	Go to type definition	Перейти к определению типа
 	Goes back to how Código was when it was installed. Your recent projects are kept.	Возвращает Código к состоянию на момент установки. Недавние проекты сохраняются.
 	Goes back to the colours of the theme.	Возвращает цвета темы.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	Серый текст после курсора, который принимается клавишей Tab. После каждой паузы в наборе он отправляет провайдеру код вокруг курсора, поэтому по умолчанию выключен. Ctrl+Alt+Пробел запрашивает одно предложение независимо от этой настройки.
 	Group related parameters into a struct.	Сгруппируйте связанные параметры в структуру.
 	HTML is written from a string	HTML формируется из строки
 	Has merge conflicts	Есть конфликты слияния
@@ -377,6 +382,7 @@
 	Minimize	Свернуть
 	Minor	Незначительная
 	Model	Модель
+	Model for suggestions as you type (optional)	Модель для предложений при вводе (необязательно)
 	More panels	Другие панели
 	Move line down	Переместить строку вниз
 	Move line up	Переместить строку вверх
@@ -554,7 +560,11 @@
 	Restore	Восстановить
 	Return an error with ? or handle the None and Err cases.	Возвращайте ошибку через ? или обрабатывайте случаи None и Err.
 	Reverse lines	Обратить порядок строк
+	Review my changes	Проверить мои изменения
+	Review my changes with AI	Проверить мои изменения с помощью ИИ
 	Review posted.	Рецензия опубликована.
+	Review the staged changes	Проверить добавленные в индекс изменения
+	Review with AI	Проверить с ИИ
 	Revoke the token, create a new one and keep it out of the repository.	Отзовите токен, создайте новый и не храните его в репозитории.
 	Rulers	Линейки
 	Run	Запустить
@@ -564,6 +574,7 @@
 	Running {}	Выполняется {}
 	Running…	Выполнение…
 	SQL built by joining strings	SQL-запрос собирается склейкой строк
+	Same as above	Та же, что выше
 	Save	Сохранить
 	Save all	Сохранить все
 	Save and debug	Сохранить и отладить
@@ -593,6 +604,7 @@
 	Select a language…	Выбрать язык…
 	Select all	Выделить всё
 	Select all occurrences	Выделить все вхождения
+	Select less code to edit at once.	Выделите меньше кода, чтобы изменить его за один раз.
 	Select line	Выделить строку
 	Selection	Выделение
 	Send	Отправить
@@ -674,6 +686,8 @@
 	Stopped.	Остановлено.
 	Strings	Строки
 	Stronger borders and text, for easier reading.	Более чёткие границы и текст для удобного чтения.
+	Suggest code as you type	Предлагать код при вводе
+	Suggest code at the caret	Предложить код у курсора
 	Suggest completions	Предлагать автодополнение
 	Switch branch	Переключить ветку
 	Switch or create a branch	Переключить или создать ветку
@@ -696,6 +710,7 @@
 	That folder no longer exists.	Этой папки больше нет.
 	That is not a server address such as gitlab.com.	Это не адрес сервера, такой как gitlab.com.
 	That path is outside the project.	Этот путь находится за пределами проекта.
+	The answer had no code to put in.	В ответе не было кода для вставки.
 	The assistant is asking before it goes on.	Ассистент спрашивает, прежде чем продолжить.
 	The assistant is still answering.	Ассистент ещё отвечает.
 	The assistant sees: {}.	Ассистент видит: {}.
@@ -738,9 +753,11 @@
 	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Токен хранится в системной связке ключей, а не в файле, и отправляется только на этот сервер. Нужна область api.
 	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Токен хранится в системной связке ключей, а не в файле. Нужна область repo.
 	Theme	Тема
+	There are no changes to review.	Нет изменений для проверки.
 	There are no recent folders yet.	Недавних папок пока нет.
 	There is no code to ask about.	Нет кода, о котором можно спросить.
 	There is no language server for this file.	Для этого файла нет языкового сервера.
+	There is no suggestion here.	Здесь нет предложения.
 	There is nothing stashed.	Нет спрятанных изменений.
 	These files have changes that are not saved.	В этих файлах есть несохранённые изменения.
 	Thin vertical lines at each level of indentation.	Тонкие вертикальные линии на каждом уровне отступа.
@@ -752,6 +769,7 @@
 	This encoding cannot write the character {}. Nothing was saved.	Эта кодировка не может записать символ {}. Ничего не сохранено.
 	This file changed on disk while you had unsaved edits.	Этот файл изменился на диске, пока в нём были несохранённые правки.
 	This file is not UTF-8 text.	Этот файл не является текстом в UTF-8.
+	This file is too large to suggest code in.	Этот файл слишком большой, чтобы предлагать в нём код.
 	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	В этой папке нет удалённого репозитория GitHub. Откройте клонированный репозиторий или посмотрите свои запросы на вытягивание.
 	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	В этой папке нет удалённого репозитория на {}. Откройте клонированный проект или посмотрите свои запросы на слияние.
 	This folder is not a GitHub repository.	Эта папка не является репозиторием GitHub.
@@ -815,13 +833,17 @@
 	Word wrap	Перенос строк
 	Working…	Выполняется…
 	Wrap the unsafe part in a small safe function and say why it is sound.	Заключите небезопасную часть в небольшую безопасную функцию и объясните, почему она корректна.
+	Write @codebase to search the whole project.	Напишите @codebase, чтобы искать по всему проекту.
 	Write a comment…	Напишите комментарий…
 	Write a commit message first.	Сначала напишите сообщение коммита.
 	Write a reply…	Напишите ответ…
 	Write tests for	Написать тесты для
 	Write tests for this code	Написать тесты для этого кода
 	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Напишите английский текст через tr() или trf() и добавьте его испанский перевод в таблицу SPANISH.
+	Write the commit message with AI	Написать сообщение коммита с помощью ИИ
+	Write with AI	Написать с ИИ
 	Writing {}	Запись {}
+	Writing…	Пишу…
 	You	Вы
 	Your question goes to {}.	Ваш вопрос отправляется в {}.
 	Zoom in	Увеличить

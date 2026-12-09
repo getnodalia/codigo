@@ -89,6 +89,7 @@
 	Changed {} places in {} files.	Promijenjeno je {} mjesta u {} datoteka.
 	Changes ({})	Promjene ({})
 	Changes requested.	Zatražene su promjene.
+	Changes {} line(s) of {}. Undo brings the old code back.	Mijenja {} red(ova) u {}. Poništi vraća stari kod.
 	Check for updates when Código starts	Provjeri ažuriranja pri pokretanju programa Código
 	Check for updates…	Provjeri ažuriranja…
 	Check out the branch	Prebaci se na granu
@@ -194,6 +195,7 @@
 	Debug output left in the code	Debug ispis ostavljen u kodu
 	Delete line	Obriši liniju
 	Describe the change	Opišite promjenu
+	Describe the change…	Opišite izmjenu…
 	Discard changes	Odbaci promjene
 	Discard hunk	Odbaci blok promjena
 	Display	Prikaz
@@ -210,6 +212,8 @@
 	Edit	Uredi
 	Edit breakpoint (condition or log message)…	Uredi tačku prekida (uslov ili poruka za zapisnik)…
 	Edit user snippets	Uredi korisničke isječke
+	Edit with AI	Uredi pomoću AI
+	Edit with AI…	Uredi pomoću AI…
 	Editing {}	Uređivanje: {}
 	Editor	Uređivač
 	Editor colours	Boje uređivača
@@ -278,6 +282,7 @@
 	Go to type definition	Idi na definiciju tipa
 	Goes back to how Código was when it was installed. Your recent projects are kept.	Vraća Código u stanje kakvo je bilo pri instalaciji. Vaši nedavni projekti se zadržavaju.
 	Goes back to the colours of the theme.	Vraća boje teme.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	Sivi tekst iza kursora koji Tab prihvata. Nakon svake pauze u kucanju šalje pružaocu kod oko kursora, pa je isključeno dok ga ne uključite. Ctrl+Alt+Razmak traži jedan prijedlog bez obzira na ovu postavku.
 	Group related parameters into a struct.	Grupirajte srodne parametre u struct.
 	HTML is written from a string	HTML se piše iz niza znakova
 	Has merge conflicts	Ima konflikte spajanja
@@ -377,6 +382,7 @@
 	Minimize	Minimiziraj
 	Minor	Neznatno
 	Model	Model
+	Model for suggestions as you type (optional)	Model za prijedloge dok kucate (nije obavezno)
 	More panels	Više panela
 	Move line down	Pomjeri liniju nadolje
 	Move line up	Pomjeri liniju nagore
@@ -554,7 +560,11 @@
 	Restore	Vrati
 	Return an error with ? or handle the None and Err cases.	Vratite grešku pomoću ? ili obradite slučajeve None i Err.
 	Reverse lines	Obrni linije
+	Review my changes	Pregledaj moje izmjene
+	Review my changes with AI	Pregledaj moje izmjene pomoću AI
 	Review posted.	Pregled je objavljen.
+	Review the staged changes	Pregledaj pripremljene izmjene
+	Review with AI	Pregledaj pomoću AI
 	Revoke the token, create a new one and keep it out of the repository.	Opozovite token, kreirajte novi i držite ga van repozitorija.
 	Rulers	Ravnala
 	Run	Pokreni
@@ -564,6 +574,7 @@
 	Running {}	Pokretanje: {}
 	Running…	Pokretanje…
 	SQL built by joining strings	SQL izgrađen spajanjem nizova znakova
+	Same as above	Isti kao gore
 	Save	Sačuvaj
 	Save all	Sačuvaj sve
 	Save and debug	Sačuvaj i debugiraj
@@ -593,6 +604,7 @@
 	Select a language…	Odaberi jezik…
 	Select all	Odaberi sve
 	Select all occurrences	Odaberi sva pojavljivanja
+	Select less code to edit at once.	Odaberite manje koda da ga uredite odjednom.
 	Select line	Odaberi liniju
 	Selection	Odabir
 	Send	Pošalji
@@ -674,6 +686,8 @@
 	Stopped.	Zaustavljeno.
 	Strings	Nizovi znakova
 	Stronger borders and text, for easier reading.	Jače ivice i tekst, radi lakšeg čitanja.
+	Suggest code as you type	Predlaži kod dok kucaš
+	Suggest code at the caret	Predloži kod na kursoru
 	Suggest completions	Predloži dopune
 	Switch branch	Promijeni granu
 	Switch or create a branch	Promijeni ili kreiraj granu
@@ -696,6 +710,7 @@
 	That folder no longer exists.	Taj folder više ne postoji.
 	That is not a server address such as gitlab.com.	To nije adresa servera poput gitlab.com.
 	That path is outside the project.	Ta putanja je izvan projekta.
+	The answer had no code to put in.	Odgovor nije sadržavao kod za umetanje.
 	The assistant is asking before it goes on.	Asistent pita prije nego što nastavi.
 	The assistant is still answering.	Asistent još odgovara.
 	The assistant sees: {}.	Asistent vidi: {}.
@@ -738,9 +753,11 @@
 	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Token se čuva u sistemskom skladištu ključeva, nikad u datoteci, i šalje se samo tom serveru. Potreban mu je api opseg.
 	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Token se čuva u sistemskom skladištu ključeva, nikad u datoteci. Potreban mu je repo opseg.
 	Theme	Tema
+	There are no changes to review.	Nema izmjena za pregled.
 	There are no recent folders yet.	Još nema nedavnih foldera.
 	There is no code to ask about.	Nema koda o kojem bi se pitalo.
 	There is no language server for this file.	Za ovu datoteku nema jezičnog servera.
+	There is no suggestion here.	Ovdje nema prijedloga.
 	There is nothing stashed.	Ništa nije stashovano.
 	These files have changes that are not saved.	Ove datoteke imaju nesačuvane promjene.
 	Thin vertical lines at each level of indentation.	Tanke vertikalne linije na svakom nivou uvlačenja.
@@ -752,6 +769,7 @@
 	This encoding cannot write the character {}. Nothing was saved.	Ovo kodiranje ne može zapisati znak {}. Ništa nije sačuvano.
 	This file changed on disk while you had unsaved edits.	Ova datoteka je promijenjena na disku dok ste imali nesačuvane izmjene.
 	This file is not UTF-8 text.	Ova datoteka nije UTF-8 tekst.
+	This file is too large to suggest code in.	Ova datoteka je prevelika za prijedloge koda.
 	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Ovaj folder nema GitHub remote. Otvorite kloniran repozitorij ili pogledajte svoje pull requestove.
 	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Ovaj folder nema remote na {}. Otvorite kloniran projekt ili pogledajte svoje merge requestove.
 	This folder is not a GitHub repository.	Ovaj folder nije GitHub repozitorij.
@@ -815,13 +833,17 @@
 	Word wrap	Prelamanje riječi
 	Working…	Rad u toku…
 	Wrap the unsafe part in a small safe function and say why it is sound.	Umotajte nesigurni dio u malu sigurnu funkciju i objasnite zašto je ispravan.
+	Write @codebase to search the whole project.	Napišite @codebase za pretragu cijelog projekta.
 	Write a comment…	Napišite komentar…
 	Write a commit message first.	Prvo napišite poruku commita.
 	Write a reply…	Napišite odgovor…
 	Write tests for	Napiši testove za
 	Write tests for this code	Napiši testove za ovaj kod
 	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Napišite engleski tekst kroz tr() ili trf() i dodajte njegov španski prijevod u tabelu SPANISH.
+	Write the commit message with AI	Napiši poruku commita pomoću AI
+	Write with AI	Piši pomoću AI
 	Writing {}	Pisanje: {}
+	Writing…	Pišem…
 	You	Vi
 	Your question goes to {}.	Vaše pitanje ide na {}.
 	Zoom in	Uvećaj

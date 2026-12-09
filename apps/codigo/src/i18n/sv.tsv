@@ -89,6 +89,7 @@
 	Changed {} places in {} files.	Ändrade {} ställen i {} filer.
 	Changes ({})	Ändringar ({})
 	Changes requested.	Ändringar begärda.
+	Changes {} line(s) of {}. Undo brings the old code back.	Ändrar {} rad(er) i {}. Ångra ger tillbaka den gamla koden.
 	Check for updates when Código starts	Sök efter uppdateringar när Código startar
 	Check for updates…	Sök efter uppdateringar…
 	Check out the branch	Checka ut grenen
@@ -194,6 +195,7 @@
 	Debug output left in the code	Felsökningsutskrift kvar i koden
 	Delete line	Ta bort rad
 	Describe the change	Beskriv ändringen
+	Describe the change…	Beskriv ändringen …
 	Discard changes	Förkasta ändringar
 	Discard hunk	Förkasta hunk
 	Display	Visning
@@ -210,6 +212,8 @@
 	Edit	Redigera
 	Edit breakpoint (condition or log message)…	Redigera brytpunkt (villkor eller loggmeddelande)…
 	Edit user snippets	Redigera användarsnuttar
+	Edit with AI	Redigera med AI
+	Edit with AI…	Redigera med AI …
 	Editing {}	Redigerar {}
 	Editor	Redigerare
 	Editor colours	Redigerarfärger
@@ -278,6 +282,7 @@
 	Go to type definition	Gå till typdefinition
 	Goes back to how Código was when it was installed. Your recent projects are kept.	Återställer Código till hur det var vid installationen. Dina senaste projekt behålls.
 	Goes back to the colours of the theme.	Återställer temats färger.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	Grå text efter markören som Tab godkänner. Efter varje paus i skrivandet skickar den koden runt markören till leverantören, så den är avstängd tills du slår på den. Ctrl+Alt+Blanksteg ber om ett förslag oavsett denna inställning.
 	Group related parameters into a struct.	Gruppera relaterade parametrar i en struct.
 	HTML is written from a string	HTML skrivs från en sträng
 	Has merge conflicts	Har sammanslagningskonflikter
@@ -377,6 +382,7 @@
 	Minimize	Minimera
 	Minor	Mindre
 	Model	Modell
+	Model for suggestions as you type (optional)	Modell för förslag medan du skriver (valfritt)
 	More panels	Fler paneler
 	Move line down	Flytta raden nedåt
 	Move line up	Flytta raden uppåt
@@ -554,7 +560,11 @@
 	Restore	Återställ
 	Return an error with ? or handle the None and Err cases.	Returnera ett fel med ? eller hantera fallen None och Err.
 	Reverse lines	Vänd ordningen på raderna
+	Review my changes	Granska mina ändringar
+	Review my changes with AI	Granska mina ändringar med AI
 	Review posted.	Granskningen har skickats.
+	Review the staged changes	Granska de köade ändringarna
+	Review with AI	Granska med AI
 	Revoke the token, create a new one and keep it out of the repository.	Återkalla token, skapa en ny och håll den utanför repositoryt.
 	Rulers	Linjaler
 	Run	Kör
@@ -564,6 +574,7 @@
 	Running {}	Kör {}
 	Running…	Kör…
 	SQL built by joining strings	SQL som byggs genom att foga ihop strängar
+	Same as above	Samma som ovan
 	Save	Spara
 	Save all	Spara alla
 	Save and debug	Spara och felsök
@@ -593,6 +604,7 @@
 	Select a language…	Välj ett språk…
 	Select all	Markera alla
 	Select all occurrences	Markera alla förekomster
+	Select less code to edit at once.	Markera mindre kod för att redigera den på en gång.
 	Select line	Markera rad
 	Selection	Markering
 	Send	Skicka
@@ -674,6 +686,8 @@
 	Stopped.	Stoppad.
 	Strings	Strängar
 	Stronger borders and text, for easier reading.	Kraftigare kanter och text, för enklare läsning.
+	Suggest code as you type	Föreslå kod medan du skriver
+	Suggest code at the caret	Föreslå kod vid markören
 	Suggest completions	Föreslå komplettering
 	Switch branch	Byt gren
 	Switch or create a branch	Byt eller skapa en gren
@@ -696,6 +710,7 @@
 	That folder no longer exists.	Den mappen finns inte längre.
 	That is not a server address such as gitlab.com.	Det är inte en serveradress som gitlab.com.
 	That path is outside the project.	Den sökvägen ligger utanför projektet.
+	The answer had no code to put in.	Svaret innehöll ingen kod att sätta in.
 	The assistant is asking before it goes on.	Assistenten frågar innan den fortsätter.
 	The assistant is still answering.	Assistenten svarar fortfarande.
 	The assistant sees: {}.	Assistenten ser: {}.
@@ -738,9 +753,11 @@
 	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Token sparas i systemets nyckelring, aldrig i en fil, och skickas bara till den servern. Den behöver api-behörigheten.
 	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Token sparas i systemets nyckelring, aldrig i en fil. Den behöver repo-behörigheten.
 	Theme	Tema
+	There are no changes to review.	Det finns inga ändringar att granska.
 	There are no recent folders yet.	Det finns inga senaste mappar ännu.
 	There is no code to ask about.	Det finns ingen kod att fråga om.
 	There is no language server for this file.	Det finns ingen språkserver för den här filen.
+	There is no suggestion here.	Det finns inget förslag här.
 	There is nothing stashed.	Det finns inget stashat.
 	These files have changes that are not saved.	De här filerna har ändringar som inte är sparade.
 	Thin vertical lines at each level of indentation.	Tunna lodräta linjer vid varje indragsnivå.
@@ -752,6 +769,7 @@
 	This encoding cannot write the character {}. Nothing was saved.	Den här teckenkodningen kan inte skriva tecknet {}. Inget sparades.
 	This file changed on disk while you had unsaved edits.	Den här filen ändrades på disk medan du hade osparade ändringar.
 	This file is not UTF-8 text.	Den här filen är inte UTF-8-text.
+	This file is too large to suggest code in.	Filen är för stor för att föreslå kod i.
 	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Den här mappen har ingen GitHub-remote. Öppna ett klonat repository, eller titta på dina egna pull requests.
 	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Den här mappen har ingen remote på {}. Öppna ett klonat projekt, eller titta på dina egna merge requests.
 	This folder is not a GitHub repository.	Den här mappen är inte ett GitHub-repository.
@@ -815,13 +833,17 @@
 	Word wrap	Radbrytning
 	Working…	Arbetar…
 	Wrap the unsafe part in a small safe function and say why it is sound.	Kapsla in den osäkra delen i en liten säker funktion och förklara varför den är sund.
+	Write @codebase to search the whole project.	Skriv @codebase för att söka i hela projektet.
 	Write a comment…	Skriv en kommentar…
 	Write a commit message first.	Skriv först ett incheckningsmeddelande.
 	Write a reply…	Skriv ett svar…
 	Write tests for	Skriv tester för
 	Write tests for this code	Skriv tester för den här koden
 	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Skriv den engelska texten via tr() eller trf() och lägg till dess spanska i SPANISH-tabellen.
+	Write the commit message with AI	Skriv incheckningsmeddelandet med AI
+	Write with AI	Skriv med AI
 	Writing {}	Skriver {}
+	Writing…	Skriver …
 	You	Du
 	Your question goes to {}.	Din fråga skickas till {}.
 	Zoom in	Zooma in

@@ -257,6 +257,48 @@ impl Repo {
         Ok(text)
     }
 
+    /// What a commit of the staged changes would hold (`staged_only`), or everything that differs
+    /// from the last commit, as a summary followed by the patch, capped in size. Untracked files
+    /// are listed by name.
+    pub fn changes_diff(&self, staged_only: bool) -> Result<String> {
+        let base: &[&str] = if staged_only || !self.has_commits() {
+            &["--cached"]
+        } else {
+            &["HEAD"]
+        };
+        let run = |extra: &str| -> Result<String> {
+            let mut args = vec!["diff", "--no-color", "--no-ext-diff", extra];
+            args.extend(base);
+            self.git(&args)
+        };
+        let mut text = run("--stat")?;
+        text.push('\n');
+        text.push_str(&run("--patch")?);
+        if !staged_only {
+            let untracked: Vec<String> = self
+                .status()?
+                .changes
+                .iter()
+                .filter(|c| c.kind() == Kind::Untracked)
+                .map(|c| c.path.clone())
+                .collect();
+            if !untracked.is_empty() {
+                text.push_str("\nNew files not yet tracked:\n");
+                text.push_str(&untracked.join("\n"));
+                text.push('\n');
+            }
+        }
+        if text.len() > MAX_DIFF {
+            let mut cut = MAX_DIFF;
+            while !text.is_char_boundary(cut) {
+                cut -= 1;
+            }
+            text.truncate(cut);
+            text.push_str("\n… (the diff is too long to include)\n");
+        }
+        Ok(text)
+    }
+
     /// The URL of a remote, with any credentials removed.
     pub fn remote_url(&self, remote: &str) -> Option<String> {
         let url = self.git(&["remote", "get-url", remote]).ok()?;

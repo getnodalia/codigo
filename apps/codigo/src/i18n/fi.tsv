@@ -89,6 +89,7 @@
 	Changed {} places in {} files.	Muutettiin {} kohtaa {} tiedostossa.
 	Changes ({})	Muutokset ({})
 	Changes requested.	Muutoksia pyydetty.
+	Changes {} line(s) of {}. Undo brings the old code back.	Muuttaa {} rivi(ä) tiedostossa {}. Kumoa palauttaa vanhan koodin.
 	Check for updates when Código starts	Tarkista päivitykset, kun Código käynnistyy
 	Check for updates…	Tarkista päivitykset…
 	Check out the branch	Siirry haaraan
@@ -194,6 +195,7 @@
 	Debug output left in the code	Koodiin jäänyt virheenjäljitystuloste
 	Delete line	Poista rivi
 	Describe the change	Kuvaile muutos
+	Describe the change…	Kuvaile muutos…
 	Discard changes	Hylkää muutokset
 	Discard hunk	Hylkää lohko
 	Display	Näyttö
@@ -210,6 +212,8 @@
 	Edit	Muokkaa
 	Edit breakpoint (condition or log message)…	Muokkaa keskeytyskohtaa (ehto tai lokiviesti)…
 	Edit user snippets	Muokkaa omia koodinpätkiä
+	Edit with AI	Muokkaa tekoälyllä
+	Edit with AI…	Muokkaa tekoälyllä…
 	Editing {}	Muokataan: {}
 	Editor	Editori
 	Editor colours	Editorin värit
@@ -278,6 +282,7 @@
 	Go to type definition	Siirry tyypin määrittelyyn
 	Goes back to how Código was when it was installed. Your recent projects are kept.	Palauttaa Códigon asennuksen jälkeiseen tilaan. Viimeisimmät projektisi säilyvät.
 	Goes back to the colours of the theme.	Palauttaa teeman värit.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	Harmaa teksti kohdistimen jälkeen, jonka Tab hyväksyy. Jokaisen kirjoitustauon jälkeen se lähettää kohdistimen ympärillä olevan koodin palveluntarjoajalle, joten se on pois päältä, kunnes otat sen käyttöön. Ctrl+Alt+Välilyönti pyytää yhden ehdotuksen tästä asetuksesta riippumatta.
 	Group related parameters into a struct.	Ryhmittele toisiinsa liittyvät parametrit structiin.
 	HTML is written from a string	HTML kirjoitetaan merkkijonosta
 	Has merge conflicts	Sisältää merge-ristiriitoja
@@ -377,6 +382,7 @@
 	Minimize	Pienennä
 	Minor	Vähäinen
 	Model	Malli
+	Model for suggestions as you type (optional)	Malli kirjoitusaikaisille ehdotuksille (valinnainen)
 	More panels	Lisää paneeleita
 	Move line down	Siirrä rivi alas
 	Move line up	Siirrä rivi ylös
@@ -554,7 +560,11 @@
 	Restore	Palauta
 	Return an error with ? or handle the None and Err cases.	Palauta virhe ?-operaattorilla tai käsittele None- ja Err-tapaukset.
 	Reverse lines	Käännä rivien järjestys
+	Review my changes	Tarkista muutokseni
+	Review my changes with AI	Tarkista muutokseni tekoälyllä
 	Review posted.	Arvio lähetetty.
+	Review the staged changes	Tarkista valmistellut muutokset
+	Review with AI	Tarkista tekoälyllä
 	Revoke the token, create a new one and keep it out of the repository.	Mitätöi tunnus, luo uusi ja pidä se poissa repositoriosta.
 	Rulers	Viivaimet
 	Run	Suorita
@@ -564,6 +574,7 @@
 	Running {}	Ajetaan: {}
 	Running…	Ajetaan…
 	SQL built by joining strings	Merkkijonoja yhdistämällä rakennettu SQL
+	Same as above	Sama kuin yllä
 	Save	Tallenna
 	Save all	Tallenna kaikki
 	Save and debug	Tallenna ja jäljitä virheitä
@@ -593,6 +604,7 @@
 	Select a language…	Valitse kieli…
 	Select all	Valitse kaikki
 	Select all occurrences	Valitse kaikki esiintymät
+	Select less code to edit at once.	Valitse vähemmän koodia muokataksesi sen kerralla.
 	Select line	Valitse rivi
 	Selection	Valinta
 	Send	Lähetä
@@ -674,6 +686,8 @@
 	Stopped.	Pysäytetty.
 	Strings	Merkkijonot
 	Stronger borders and text, for easier reading.	Vahvemmat reunat ja teksti helpompaa lukemista varten.
+	Suggest code as you type	Ehdota koodia kirjoittaessa
+	Suggest code at the caret	Ehdota koodia kohdistimen kohdalle
 	Suggest completions	Ehdota täydennyksiä
 	Switch branch	Vaihda haaraa
 	Switch or create a branch	Vaihda haaraa tai luo haara
@@ -696,6 +710,7 @@
 	That folder no longer exists.	Kansiota ei ole enää olemassa.
 	That is not a server address such as gitlab.com.	Tämä ei ole palvelinosoite, kuten gitlab.com.
 	That path is outside the project.	Polku on projektin ulkopuolella.
+	The answer had no code to put in.	Vastauksessa ei ollut koodia lisättäväksi.
 	The assistant is asking before it goes on.	Avustaja kysyy lupaa ennen kuin jatkaa.
 	The assistant is still answering.	Avustaja vastaa vielä.
 	The assistant sees: {}.	Avustaja näkee: {}.
@@ -738,9 +753,11 @@
 	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Tunnus säilytetään järjestelmän avainnipussa, ei koskaan tiedostossa, ja se lähetetään vain kyseiselle palvelimelle. Se tarvitsee api-oikeuden.
 	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Tunnus säilytetään järjestelmän avainnipussa, ei koskaan tiedostossa. Se tarvitsee repo-oikeuden.
 	Theme	Teema
+	There are no changes to review.	Tarkistettavia muutoksia ei ole.
 	There are no recent folders yet.	Viimeaikaisia kansioita ei vielä ole.
 	There is no code to ask about.	Ei koodia, josta kysyä.
 	There is no language server for this file.	Tälle tiedostolle ei ole kielipalvelinta.
+	There is no suggestion here.	Tässä ei ole ehdotusta.
 	There is nothing stashed.	Mitään ei ole stashattu.
 	These files have changes that are not saved.	Näissä tiedostoissa on tallentamattomia muutoksia.
 	Thin vertical lines at each level of indentation.	Ohuet pystyviivat jokaisella sisennystasolla.
@@ -752,6 +769,7 @@
 	This encoding cannot write the character {}. Nothing was saved.	Tämä merkistökoodaus ei voi kirjoittaa merkkiä {}. Mitään ei tallennettu.
 	This file changed on disk while you had unsaved edits.	Tämä tiedosto muuttui levyllä, kun sinulla oli tallentamattomia muokkauksia.
 	This file is not UTF-8 text.	Tämä tiedosto ei ole UTF-8-tekstiä.
+	This file is too large to suggest code in.	Tiedosto on liian suuri koodin ehdottamiseen.
 	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Tällä kansiolla ei ole GitHub-remotea. Avaa kloonattu repositorio tai katso omia pull requestejasi.
 	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Tällä kansiolla ei ole remotea palvelussa {}. Avaa kloonattu projekti tai katso omia merge requestejasi.
 	This folder is not a GitHub repository.	Tämä kansio ei ole GitHub-repositorio.
@@ -815,13 +833,17 @@
 	Word wrap	Rivitys
 	Working…	Työskennellään…
 	Wrap the unsafe part in a small safe function and say why it is sound.	Kääri vaarallinen osa pieneen turvalliseen funktioon ja kerro, miksi se on pätevä.
+	Write @codebase to search the whole project.	Kirjoita @codebase hakeaksesi koko projektista.
 	Write a comment…	Kirjoita kommentti…
 	Write a commit message first.	Kirjoita ensin commit-viesti.
 	Write a reply…	Kirjoita vastaus…
 	Write tests for	Kirjoita testit kohteelle
 	Write tests for this code	Kirjoita testit tälle koodille
 	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Kirjoita englanti tr()- tai trf()-funktion kautta ja lisää sen espanja SPANISH-taulukkoon.
+	Write the commit message with AI	Kirjoita commit-viesti tekoälyllä
+	Write with AI	Kirjoita tekoälyllä
 	Writing {}	Kirjoitetaan: {}
+	Writing…	Kirjoitetaan…
 	You	Sinä
 	Your question goes to {}.	Kysymyksesi lähetetään palveluun {}.
 	Zoom in	Lähennä

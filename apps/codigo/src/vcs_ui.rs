@@ -868,6 +868,27 @@ fn commit_box(ui: &mut Ui, app: &mut App, look: &Look, status: &RepoStatus) {
         {
             stage_all(app);
         }
+        let writing = app.ai.writing_commit;
+        if staged > 0
+            && crate::widgets::secondary_button(
+                ui,
+                look,
+                if writing {
+                    tr("Writing…")
+                } else {
+                    tr("Write with AI")
+                },
+                !writing && app.vcs.busy.is_none(),
+            )
+            .clicked()
+        {
+            crate::ai_ui::commit_message(app);
+        }
+        if !status.changes.is_empty()
+            && crate::widgets::secondary_button(ui, look, tr("Review with AI"), true).clicked()
+        {
+            crate::ai_ui::review_changes(app);
+        }
     });
 }
 

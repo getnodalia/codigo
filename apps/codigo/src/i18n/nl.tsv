@@ -89,6 +89,7 @@
 	Changed {} places in {} files.	{} plaatsen gewijzigd in {} bestanden.
 	Changes ({})	Wijzigingen ({})
 	Changes requested.	Wijzigingen aangevraagd.
+	Changes {} line(s) of {}. Undo brings the old code back.	Wijzigt {} regel(s) van {}. Ongedaan maken brengt de oude code terug.
 	Check for updates when Código starts	Bij het starten van Código controleren op updates
 	Check for updates…	Controleren op updates…
 	Check out the branch	De branch uitchecken
@@ -194,6 +195,7 @@
 	Debug output left in the code	Debuguitvoer in de code achtergelaten
 	Delete line	Regel verwijderen
 	Describe the change	Beschrijf de wijziging
+	Describe the change…	Beschrijf de wijziging…
 	Discard changes	Wijzigingen verwerpen
 	Discard hunk	Hunk verwerpen
 	Display	Weergave
@@ -210,6 +212,8 @@
 	Edit	Bewerken
 	Edit breakpoint (condition or log message)…	Breakpoint bewerken (voorwaarde of logbericht)…
 	Edit user snippets	Gebruikerssnippets bewerken
+	Edit with AI	Bewerken met AI
+	Edit with AI…	Bewerken met AI…
 	Editing {}	{} bewerken
 	Editor	Editor
 	Editor colours	Editorkleuren
@@ -278,6 +282,7 @@
 	Go to type definition	Naar typedefinitie gaan
 	Goes back to how Código was when it was installed. Your recent projects are kept.	Zet Código terug naar de staat bij de installatie. Je recente projecten blijven behouden.
 	Goes back to the colours of the theme.	Zet de kleuren van het thema terug.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	Grijze tekst na de cursor die Tab accepteert. Na elke typpauze stuurt het de code rond de cursor naar de aanbieder, dus het staat uit tot je het aanzet. Ctrl+Alt+Spatie vraagt altijd om één suggestie, wat deze instelling ook zegt.
 	Group related parameters into a struct.	Groepeer gerelateerde parameters in een struct.
 	HTML is written from a string	HTML wordt geschreven vanuit een string
 	Has merge conflicts	Heeft mergeconflicten
@@ -377,6 +382,7 @@
 	Minimize	Minimaliseren
 	Minor	Klein
 	Model	Model
+	Model for suggestions as you type (optional)	Model voor suggesties tijdens het typen (optioneel)
 	More panels	Meer panelen
 	Move line down	Regel omlaag verplaatsen
 	Move line up	Regel omhoog verplaatsen
@@ -554,7 +560,11 @@
 	Restore	Herstellen
 	Return an error with ? or handle the None and Err cases.	Geef een fout terug met ? of behandel de gevallen None en Err.
 	Reverse lines	Regels omkeren
+	Review my changes	Mijn wijzigingen beoordelen
+	Review my changes with AI	Mijn wijzigingen beoordelen met AI
 	Review posted.	Beoordeling geplaatst.
+	Review the staged changes	De gestagede wijzigingen beoordelen
+	Review with AI	Beoordelen met AI
 	Revoke the token, create a new one and keep it out of the repository.	Trek het token in, maak een nieuw token aan en houd het buiten de repository.
 	Rulers	Linialen
 	Run	Uitvoeren
@@ -564,6 +574,7 @@
 	Running {}	{} wordt uitgevoerd
 	Running…	Uitvoeren…
 	SQL built by joining strings	SQL samengesteld door strings aan elkaar te plakken
+	Same as above	Hetzelfde als hierboven
 	Save	Opslaan
 	Save all	Alles opslaan
 	Save and debug	Opslaan en debuggen
@@ -593,6 +604,7 @@
 	Select a language…	Een taal selecteren…
 	Select all	Alles selecteren
 	Select all occurrences	Alle voorkomens selecteren
+	Select less code to edit at once.	Selecteer minder code om in één keer te bewerken.
 	Select line	Regel selecteren
 	Selection	Selectie
 	Send	Verzenden
@@ -674,6 +686,8 @@
 	Stopped.	Gestopt.
 	Strings	Strings
 	Stronger borders and text, for easier reading.	Sterkere randen en tekst, voor beter leesbaarheid.
+	Suggest code as you type	Code voorstellen tijdens het typen
+	Suggest code at the caret	Code voorstellen bij de cursor
 	Suggest completions	Aanvullingen voorstellen
 	Switch branch	Van branch wisselen
 	Switch or create a branch	Van branch wisselen of een branch aanmaken
@@ -696,6 +710,7 @@
 	That folder no longer exists.	Die map bestaat niet meer.
 	That is not a server address such as gitlab.com.	Dat is geen serveradres zoals gitlab.com.
 	That path is outside the project.	Dat pad ligt buiten het project.
+	The answer had no code to put in.	Het antwoord bevatte geen code om in te voegen.
 	The assistant is asking before it goes on.	De assistent vraagt toestemming voordat hij verdergaat.
 	The assistant is still answering.	De assistent is nog aan het antwoorden.
 	The assistant sees: {}.	De assistent ziet: {}.
@@ -738,9 +753,11 @@
 	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Het token wordt bewaard in de sleutelhanger van je systeem, nooit in een bestand, en wordt alleen naar die server verstuurd. Het heeft de scope api nodig.
 	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Het token wordt bewaard in de sleutelhanger van je systeem, nooit in een bestand. Het heeft de scope repo nodig.
 	Theme	Thema
+	There are no changes to review.	Er zijn geen wijzigingen om te beoordelen.
 	There are no recent folders yet.	Er zijn nog geen recente mappen.
 	There is no code to ask about.	Er is geen code om over te vragen.
 	There is no language server for this file.	Er is geen taalserver voor dit bestand.
+	There is no suggestion here.	Hier is geen suggestie.
 	There is nothing stashed.	Er is niets gestasht.
 	These files have changes that are not saved.	Deze bestanden hebben niet-opgeslagen wijzigingen.
 	Thin vertical lines at each level of indentation.	Dunne verticale lijnen bij elk inspringniveau.
@@ -752,6 +769,7 @@
 	This encoding cannot write the character {}. Nothing was saved.	Deze codering kan het teken {} niet schrijven. Er is niets opgeslagen.
 	This file changed on disk while you had unsaved edits.	Dit bestand is gewijzigd op schijf terwijl je niet-opgeslagen bewerkingen had.
 	This file is not UTF-8 text.	Dit bestand is geen UTF-8-tekst.
+	This file is too large to suggest code in.	Dit bestand is te groot om code in voor te stellen.
 	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Deze map heeft geen GitHub-remote. Open een gekloonde repository, of bekijk je eigen pull requests.
 	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Deze map heeft geen remote op {}. Open een gekloond project, of bekijk je eigen merge requests.
 	This folder is not a GitHub repository.	Deze map is geen GitHub-repository.
@@ -815,13 +833,17 @@
 	Word wrap	Regelterugloop
 	Working…	Bezig…
 	Wrap the unsafe part in a small safe function and say why it is sound.	Verpak het onveilige deel in een kleine veilige functie en leg uit waarom het veilig is.
+	Write @codebase to search the whole project.	Typ @codebase om het hele project te doorzoeken.
 	Write a comment…	Schrijf een opmerking…
 	Write a commit message first.	Schrijf eerst een commitbericht.
 	Write a reply…	Schrijf een antwoord…
 	Write tests for	Tests schrijven voor
 	Write tests for this code	Tests schrijven voor deze code
 	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Schrijf de Engelse tekst via tr() of trf() en voeg de Spaanse vertaling toe aan de SPANISH-tabel.
+	Write the commit message with AI	Commitbericht schrijven met AI
+	Write with AI	Schrijven met AI
 	Writing {}	{} wordt geschreven
+	Writing…	Bezig met schrijven…
 	You	Jij
 	Your question goes to {}.	Je vraag gaat naar {}.
 	Zoom in	Inzoomen

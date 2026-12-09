@@ -89,6 +89,7 @@
 	Changed {} places in {} files.	Променени са {} места в {} файла.
 	Changes ({})	Промени ({})
 	Changes requested.	Поискани са промени.
+	Changes {} line(s) of {}. Undo brings the old code back.	Променя {} ред(а) в {}. Отмяната връща стария код.
 	Check for updates when Código starts	Проверка за актуализации при стартиране на Código
 	Check for updates…	Проверка за актуализации…
 	Check out the branch	Преминаване към клона
@@ -194,6 +195,7 @@
 	Debug output left in the code	Остатъчен дебъг изход в кода
 	Delete line	Изтриване на реда
 	Describe the change	Опишете промяната
+	Describe the change…	Опишете промяната…
 	Discard changes	Отхвърляне на промените
 	Discard hunk	Отхвърляне на блока с промени
 	Display	Показване
@@ -210,6 +212,8 @@
 	Edit	Редактиране
 	Edit breakpoint (condition or log message)…	Редактиране на точката на прекъсване (условие или съобщение в журнала)…
 	Edit user snippets	Редактиране на потребителските фрагменти код
+	Edit with AI	Редактирай с ИИ
+	Edit with AI…	Редактирай с ИИ…
 	Editing {}	Редактиране на {}
 	Editor	Редактор
 	Editor colours	Цветове на редактора
@@ -278,6 +282,7 @@
 	Go to type definition	Към дефиницията на типа
 	Goes back to how Código was when it was installed. Your recent projects are kept.	Връща Código във вида му при инсталирането. Скорошните ви проекти се запазват.
 	Goes back to the colours of the theme.	Връща цветовете на темата.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	Сив текст след курсора, който се приема с Tab. След всяка пауза при писане изпраща на доставчика кода около курсора, затова е изключено, докато не го включите. Ctrl+Alt+Интервал иска едно предложение независимо от тази настройка.
 	Group related parameters into a struct.	Групирайте свързаните параметри в структура (struct).
 	HTML is written from a string	HTML се записва от низ
 	Has merge conflicts	Има конфликти при сливане
@@ -377,6 +382,7 @@
 	Minimize	Минимизиране
 	Minor	Незначителен
 	Model	Модел
+	Model for suggestions as you type (optional)	Модел за предложенията при писане (по избор)
 	More panels	Още панели
 	Move line down	Преместване на реда надолу
 	Move line up	Преместване на реда нагоре
@@ -554,7 +560,11 @@
 	Restore	Възстановяване
 	Return an error with ? or handle the None and Err cases.	Върнете грешка с ? или обработете случаите None и Err.
 	Reverse lines	Обръщане на реда на редовете
+	Review my changes	Прегледай промените ми
+	Review my changes with AI	Прегледай промените ми с ИИ
 	Review posted.	Прегледът е публикуван.
+	Review the staged changes	Прегледай подготвените промени
+	Review with AI	Прегледай с ИИ
 	Revoke the token, create a new one and keep it out of the repository.	Отнемете токена, създайте нов и го дръжте извън хранилището.
 	Rulers	Линийки
 	Run	Стартиране
@@ -564,6 +574,7 @@
 	Running {}	Изпълнява се {}
 	Running…	Изпълнява се…
 	SQL built by joining strings	SQL, съставен чрез слепване на низове
+	Same as above	Същият като по-горе
 	Save	Запазване
 	Save all	Запазване на всички
 	Save and debug	Запазване и дебъгване
@@ -593,6 +604,7 @@
 	Select a language…	Изберете език…
 	Select all	Избор на всичко
 	Select all occurrences	Избор на всички съвпадения
+	Select less code to edit at once.	Изберете по-малко код, за да го редактирате наведнъж.
 	Select line	Избор на ред
 	Selection	Селекция
 	Send	Изпращане
@@ -674,6 +686,8 @@
 	Stopped.	Спряно.
 	Strings	Низове
 	Stronger borders and text, for easier reading.	По-плътни рамки и текст за по-лесно четене.
+	Suggest code as you type	Предлагай код при писане
+	Suggest code at the caret	Предложи код при курсора
 	Suggest completions	Предлагане на довършвания
 	Switch branch	Смяна на клона
 	Switch or create a branch	Смяна или създаване на клон
@@ -696,6 +710,7 @@
 	That folder no longer exists.	Тази папка вече не съществува.
 	That is not a server address such as gitlab.com.	Това не е адрес на сървър като gitlab.com.
 	That path is outside the project.	Този път е извън проекта.
+	The answer had no code to put in.	Отговорът не съдържаше код за вмъкване.
 	The assistant is asking before it goes on.	Асистентът пита, преди да продължи.
 	The assistant is still answering.	Асистентът още отговаря.
 	The assistant sees: {}.	Асистентът вижда: {}.
@@ -738,9 +753,11 @@
 	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Токенът се пази в ключодържателя на системата ви, никога във файл, и се изпраща само до този сървър. Той се нуждае от обхват api.
 	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Токенът се пази в ключодържателя на системата ви, никога във файл. Той се нуждае от обхват repo.
 	Theme	Тема
+	There are no changes to review.	Няма промени за преглед.
 	There are no recent folders yet.	Все още няма скорошни папки.
 	There is no code to ask about.	Няма код, за който да питате.
 	There is no language server for this file.	Няма езиков сървър за този файл.
+	There is no suggestion here.	Тук няма предложение.
 	There is nothing stashed.	Няма отложени промени.
 	These files have changes that are not saved.	Тези файлове имат незапазени промени.
 	Thin vertical lines at each level of indentation.	Тънки вертикални линии на всяко ниво на отстъпа.
@@ -752,6 +769,7 @@
 	This encoding cannot write the character {}. Nothing was saved.	Това кодиране не може да запише знака {}. Нищо не беше запазено.
 	This file changed on disk while you had unsaved edits.	Този файл е променен на диска, докато имахте незапазени редакции.
 	This file is not UTF-8 text.	Този файл не е UTF-8 текст.
+	This file is too large to suggest code in.	Този файл е твърде голям, за да се предлага код в него.
 	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Тази папка няма отдалечено хранилище в GitHub. Отворете клонирано хранилище или прегледайте собствените си pull заявки.
 	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Тази папка няма отдалечено хранилище в {}. Отворете клониран проект или прегледайте собствените си заявки за сливане.
 	This folder is not a GitHub repository.	Тази папка не е хранилище в GitHub.
@@ -815,13 +833,17 @@
 	Word wrap	Пренасяне на думите
 	Working…	Работи…
 	Wrap the unsafe part in a small safe function and say why it is sound.	Обвийте опасната част в малка безопасна функция и обяснете защо е коректна.
+	Write @codebase to search the whole project.	Напишете @codebase, за да търсите в целия проект.
 	Write a comment…	Напишете коментар…
 	Write a commit message first.	Първо напишете съобщение за комита.
 	Write a reply…	Напишете отговор…
 	Write tests for	Напиши тестове за
 	Write tests for this code	Писане на тестове за този код
 	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Напишете английския текст чрез tr() или trf() и добавете испанския му превод в таблицата SPANISH.
+	Write the commit message with AI	Напиши съобщението за комит с ИИ
+	Write with AI	Напиши с ИИ
 	Writing {}	Писане на {}
+	Writing…	Пише се…
 	You	Вие
 	Your question goes to {}.	Въпросът ви се изпраща до {}.
 	Zoom in	Увеличаване

@@ -153,3 +153,80 @@ fn code_is_fenced_safely_and_the_replacement_is_found_in_an_answer() {
         Some("```rust\nx\n```")
     );
 }
+
+mod inline_tests {
+    use crate::inline::{clean, first_word, prompt, Request};
+
+    #[test]
+    fn a_fenced_answer_gives_the_code_inside() {
+        let got = clean("```rust\nlet x = 1;\n```", "fn main() {\n    ", "\n}");
+        assert_eq!(got.as_deref(), Some("let x = 1;"));
+    }
+
+    #[test]
+    fn the_start_of_the_line_is_not_repeated() {
+        let got = clean("let total = a + b;", "fn f() {\n    let total = ", "\n}");
+        assert_eq!(got.as_deref(), Some("a + b;"));
+        let got = clean("    let total = a + b;", "    let total = ", "");
+        assert_eq!(got.as_deref(), Some("a + b;"));
+    }
+
+    #[test]
+    fn what_already_follows_the_caret_is_not_repeated() {
+        let got = clean("x, y)", "call(", ")");
+        assert_eq!(got.as_deref(), Some("x, y"));
+    }
+
+    #[test]
+    fn closing_lines_that_are_already_there_are_dropped() {
+        let got = clean("a + b\n}", "fn add() -> i32 {\n    ", "\n}\n");
+        assert_eq!(got.as_deref(), Some("a + b"));
+        let got = clean("    if x {\n        y();\n    }", "    ", "\n    }\n}\n");
+        assert_eq!(got.as_deref(), Some("if x {\n        y();"));
+        // A block that is not already closed keeps its closing line.
+        let got = clean("if x {\n    y();\n}", "", "\nfn next() {}");
+        assert_eq!(got.as_deref(), Some("if x {\n    y();\n}"));
+    }
+
+    #[test]
+    fn nothing_to_add_is_none() {
+        assert_eq!(clean("   \n", "a", ""), None);
+        assert_eq!(clean("```\n```", "a", ""), None);
+    }
+
+    #[test]
+    fn suggestions_are_capped() {
+        let long = "x\n".repeat(200);
+        let got = clean(&long, "a", "").expect("some");
+        assert_eq!(got.lines().count(), 30);
+        let wide = "é".repeat(5_000);
+        let got = clean(&wide, "a", "").expect("some");
+        assert!(got.len() <= 2_000 && got.is_char_boundary(got.len()));
+    }
+
+    #[test]
+    fn the_prompt_keeps_the_end_of_what_came_before() {
+        let before = format!("{}\nlast line", "word ".repeat(5_000));
+        let r = Request {
+            file: "a.rs".into(),
+            language: "rust".into(),
+            before,
+            after: "tail".into(),
+            related: vec![("b.rs".into(), "fn b() {}".into())],
+        };
+        let p = prompt(&r);
+        assert!(p.contains("last line</before>"));
+        assert!(p.contains("Other open file b.rs"));
+        assert!(p.len() < 12_000);
+    }
+
+    #[test]
+    fn a_suggestion_is_accepted_one_word_at_a_time() {
+        assert_eq!(first_word("foo.bar(baz)"), "foo");
+        assert_eq!(first_word(".bar(baz)"), ".");
+        assert_eq!(first_word("  let x"), "  let");
+        assert_eq!(first_word("\n    foo"), "\n    foo");
+        assert_eq!(first_word(""), "");
+        assert_eq!(first_word("ñandú es"), "ñandú");
+    }
+}

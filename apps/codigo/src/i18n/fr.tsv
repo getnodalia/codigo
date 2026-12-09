@@ -89,6 +89,7 @@
 	Changed {} places in {} files.	{} emplacements modifiés dans {} fichiers.
 	Changes ({})	Modifications ({})
 	Changes requested.	Modifications demandées.
+	Changes {} line(s) of {}. Undo brings the old code back.	Modifie {} ligne(s) de {}. Annuler rétablit l'ancien code.
 	Check for updates when Código starts	Rechercher les mises à jour au démarrage de Código
 	Check for updates…	Rechercher des mises à jour…
 	Check out the branch	Extraire la branche
@@ -194,6 +195,7 @@
 	Debug output left in the code	Sortie de débogage laissée dans le code
 	Delete line	Supprimer la ligne
 	Describe the change	Décrivez la modification
+	Describe the change…	Décrivez la modification…
 	Discard changes	Abandonner les modifications
 	Discard hunk	Abandonner le bloc
 	Display	Affichage
@@ -210,6 +212,8 @@
 	Edit	Modifier
 	Edit breakpoint (condition or log message)…	Modifier le point d'arrêt (condition ou message de journal)…
 	Edit user snippets	Modifier les extraits de code utilisateur
+	Edit with AI	Modifier avec l'IA
+	Edit with AI…	Modifier avec l'IA…
 	Editing {}	Modification de {}
 	Editor	Éditeur
 	Editor colours	Couleurs de l'éditeur
@@ -278,6 +282,7 @@
 	Go to type definition	Aller à la définition du type
 	Goes back to how Código was when it was installed. Your recent projects are kept.	Rétablit Código tel qu'il était à l'installation. Vos projets récents sont conservés.
 	Goes back to the colours of the theme.	Rétablit les couleurs du thème.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	Texte grisé après le curseur que Tab accepte. À chaque pause de frappe, il envoie au fournisseur le code autour du curseur ; il reste donc désactivé tant que vous ne l'activez pas. Ctrl+Alt+Espace demande une suggestion quel que soit ce réglage.
 	Group related parameters into a struct.	Regroupez les paramètres liés dans une structure.
 	HTML is written from a string	Du HTML est écrit à partir d'une chaîne
 	Has merge conflicts	Présente des conflits de fusion
@@ -377,6 +382,7 @@
 	Minimize	Réduire
 	Minor	Mineur
 	Model	Modèle
+	Model for suggestions as you type (optional)	Modèle pour les suggestions en tapant (facultatif)
 	More panels	Autres panneaux
 	Move line down	Déplacer la ligne vers le bas
 	Move line up	Déplacer la ligne vers le haut
@@ -554,7 +560,11 @@
 	Restore	Restaurer
 	Return an error with ? or handle the None and Err cases.	Renvoyez une erreur avec ? ou gérez les cas None et Err.
 	Reverse lines	Inverser les lignes
+	Review my changes	Relire mes modifications
+	Review my changes with AI	Relire mes modifications avec l'IA
 	Review posted.	Revue publiée.
+	Review the staged changes	Relire les modifications indexées
+	Review with AI	Relire avec l'IA
 	Revoke the token, create a new one and keep it out of the repository.	Révoquez le jeton, créez-en un nouveau et gardez-le hors du dépôt.
 	Rulers	Règles
 	Run	Exécuter
@@ -564,6 +574,7 @@
 	Running {}	Exécution de {}
 	Running…	Exécution en cours…
 	SQL built by joining strings	SQL construit en concaténant des chaînes
+	Same as above	Le même que ci-dessus
 	Save	Enregistrer
 	Save all	Tout enregistrer
 	Save and debug	Enregistrer et déboguer
@@ -593,6 +604,7 @@
 	Select a language…	Sélectionner un langage…
 	Select all	Tout sélectionner
 	Select all occurrences	Sélectionner toutes les occurrences
+	Select less code to edit at once.	Sélectionnez moins de code pour le modifier en une fois.
 	Select line	Sélectionner la ligne
 	Selection	Sélection
 	Send	Envoyer
@@ -674,6 +686,8 @@
 	Stopped.	Arrêté.
 	Strings	Chaînes
 	Stronger borders and text, for easier reading.	Bordures et texte plus marqués, pour une lecture plus facile.
+	Suggest code as you type	Suggérer du code en tapant
+	Suggest code at the caret	Suggérer du code au curseur
 	Suggest completions	Suggérer des complétions
 	Switch branch	Changer de branche
 	Switch or create a branch	Changer de branche ou en créer une
@@ -696,6 +710,7 @@
 	That folder no longer exists.	Ce dossier n'existe plus.
 	That is not a server address such as gitlab.com.	Ce n'est pas une adresse de serveur comme gitlab.com.
 	That path is outside the project.	Ce chemin est en dehors du projet.
+	The answer had no code to put in.	La réponse ne contenait pas de code à insérer.
 	The assistant is asking before it goes on.	L'assistant demande confirmation avant de continuer.
 	The assistant is still answering.	L'assistant est encore en train de répondre.
 	The assistant sees: {}.	L'assistant voit : {}.
@@ -738,9 +753,11 @@
 	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Le jeton est conservé dans le trousseau de votre système, jamais dans un fichier, et n'est envoyé qu'à ce serveur. Il doit avoir la portée api.
 	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Le jeton est conservé dans le trousseau de votre système, jamais dans un fichier. Il doit avoir la portée repo.
 	Theme	Thème
+	There are no changes to review.	Il n'y a aucune modification à relire.
 	There are no recent folders yet.	Il n'y a pas encore de dossiers récents.
 	There is no code to ask about.	Il n'y a aucun code sur lequel poser une question.
 	There is no language server for this file.	Il n'y a aucun serveur de langage pour ce fichier.
+	There is no suggestion here.	Il n'y a aucune suggestion ici.
 	There is nothing stashed.	Rien n'a été remisé.
 	These files have changes that are not saved.	Ces fichiers contiennent des modifications non enregistrées.
 	Thin vertical lines at each level of indentation.	De fines lignes verticales à chaque niveau d'indentation.
@@ -752,6 +769,7 @@
 	This encoding cannot write the character {}. Nothing was saved.	Cet encodage ne peut pas écrire le caractère {}. Rien n'a été enregistré.
 	This file changed on disk while you had unsaved edits.	Ce fichier a changé sur le disque alors que vous aviez des modifications non enregistrées.
 	This file is not UTF-8 text.	Ce fichier n'est pas du texte UTF-8.
+	This file is too large to suggest code in.	Ce fichier est trop volumineux pour y suggérer du code.
 	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Ce dossier n'a pas de dépôt distant GitHub. Ouvrez un dépôt cloné, ou consultez vos propres pull requests.
 	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Ce dossier n'a pas de dépôt distant sur {}. Ouvrez un projet cloné, ou consultez vos propres demandes de fusion.
 	This folder is not a GitHub repository.	Ce dossier n'est pas un dépôt GitHub.
@@ -815,13 +833,17 @@
 	Word wrap	Retour automatique à la ligne
 	Working…	Travail en cours…
 	Wrap the unsafe part in a small safe function and say why it is sound.	Isolez la partie non sûre dans une petite fonction sûre et expliquez pourquoi elle est correcte.
+	Write @codebase to search the whole project.	Écrivez @codebase pour chercher dans tout le projet.
 	Write a comment…	Écrire un commentaire…
 	Write a commit message first.	Rédigez d'abord un message de commit.
 	Write a reply…	Écrire une réponse…
 	Write tests for	Écrire des tests pour
 	Write tests for this code	Écrire des tests pour ce code
 	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Écrivez l'anglais via tr() ou trf() et ajoutez son espagnol à la table SPANISH.
+	Write the commit message with AI	Rédiger le message de commit avec l'IA
+	Write with AI	Rédiger avec l'IA
 	Writing {}	Écriture de {}
+	Writing…	Rédaction…
 	You	Vous
 	Your question goes to {}.	Votre question est envoyée à {}.
 	Zoom in	Zoom avant

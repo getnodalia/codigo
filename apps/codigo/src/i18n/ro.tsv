@@ -89,6 +89,7 @@
 	Changed {} places in {} files.	Au fost modificate {} locuri în {} fișiere.
 	Changes ({})	Modificări ({})
 	Changes requested.	Modificări solicitate.
+	Changes {} line(s) of {}. Undo brings the old code back.	Modifică {} linie/linii din {}. Anularea readuce codul vechi.
 	Check for updates when Código starts	Verifică actualizările la pornirea Código
 	Check for updates…	Verifică actualizările…
 	Check out the branch	Treci pe ramură
@@ -194,6 +195,7 @@
 	Debug output left in the code	Ieșire de depanare rămasă în cod
 	Delete line	Șterge linia
 	Describe the change	Descrieți modificarea
+	Describe the change…	Descrie modificarea…
 	Discard changes	Renunță la modificări
 	Discard hunk	Renunță la hunk
 	Display	Afișare
@@ -210,6 +212,8 @@
 	Edit	Editare
 	Edit breakpoint (condition or log message)…	Editează punctul de întrerupere (condiție sau mesaj de jurnal)…
 	Edit user snippets	Editează fragmentele de cod ale utilizatorului
+	Edit with AI	Editează cu IA
+	Edit with AI…	Editează cu IA…
 	Editing {}	Se editează {}
 	Editor	Editor
 	Editor colours	Culorile editorului
@@ -278,6 +282,7 @@
 	Go to type definition	Salt la definiția tipului
 	Goes back to how Código was when it was installed. Your recent projects are kept.	Revine la starea Código de la instalare. Proiectele recente sunt păstrate.
 	Goes back to the colours of the theme.	Revine la culorile temei.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	Text gri după cursor pe care Tab îl acceptă. După fiecare pauză la tastare trimite furnizorului codul din jurul cursorului, așa că rămâne dezactivat până îl activezi. Ctrl+Alt+Spațiu cere o sugestie indiferent de această setare.
 	Group related parameters into a struct.	Grupați parametrii înrudiți într-un struct.
 	HTML is written from a string	HTML este scris dintr-un șir
 	Has merge conflicts	Are conflicte de îmbinare
@@ -377,6 +382,7 @@
 	Minimize	Minimizează
 	Minor	Minor
 	Model	Model
+	Model for suggestions as you type (optional)	Model pentru sugestiile din timpul scrierii (opțional)
 	More panels	Mai multe panouri
 	Move line down	Mută linia în jos
 	Move line up	Mută linia în sus
@@ -554,7 +560,11 @@
 	Restore	Restaurează
 	Return an error with ? or handle the None and Err cases.	Returnați o eroare cu ? sau tratați cazurile None și Err.
 	Reverse lines	Inversează liniile
+	Review my changes	Revizuiește modificările mele
+	Review my changes with AI	Revizuiește modificările mele cu IA
 	Review posted.	Recenzie publicată.
+	Review the staged changes	Revizuiește modificările pregătite
+	Review with AI	Revizuiește cu IA
 	Revoke the token, create a new one and keep it out of the repository.	Revocați tokenul, creați unul nou și nu-l păstrați în depozit.
 	Rulers	Rigle
 	Run	Rulează
@@ -564,6 +574,7 @@
 	Running {}	Se rulează {}
 	Running…	Se rulează…
 	SQL built by joining strings	SQL construit prin concatenarea șirurilor
+	Same as above	Același ca mai sus
 	Save	Salvează
 	Save all	Salvează tot
 	Save and debug	Salvează și depanează
@@ -593,6 +604,7 @@
 	Select a language…	Alegeți un limbaj…
 	Select all	Selectează tot
 	Select all occurrences	Selectează toate aparițiile
+	Select less code to edit at once.	Selectează mai puțin cod pentru a-l edita deodată.
 	Select line	Selectează linia
 	Selection	Selecție
 	Send	Trimite
@@ -674,6 +686,8 @@
 	Stopped.	Oprit.
 	Strings	Șiruri
 	Stronger borders and text, for easier reading.	Borduri și text mai accentuate, pentru o citire mai ușoară.
+	Suggest code as you type	Sugerează cod în timp ce scrii
+	Suggest code at the caret	Sugerează cod la cursor
 	Suggest completions	Sugerează completări
 	Switch branch	Schimbă ramura
 	Switch or create a branch	Schimbă sau creează o ramură
@@ -696,6 +710,7 @@
 	That folder no longer exists.	Acel folder nu mai există.
 	That is not a server address such as gitlab.com.	Aceasta nu este o adresă de server precum gitlab.com.
 	That path is outside the project.	Acea cale se află în afara proiectului.
+	The answer had no code to put in.	Răspunsul nu avea cod de inserat.
 	The assistant is asking before it goes on.	Asistentul vă întreabă înainte de a continua.
 	The assistant is still answering.	Asistentul încă răspunde.
 	The assistant sees: {}.	Asistentul vede: {}.
@@ -738,9 +753,11 @@
 	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Tokenul este păstrat în keyring-ul sistemului, niciodată într-un fișier, și este trimis doar acelui server. Necesită domeniul api.
 	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Tokenul este păstrat în keyring-ul sistemului, niciodată într-un fișier. Necesită domeniul repo.
 	Theme	Temă
+	There are no changes to review.	Nu există modificări de revizuit.
 	There are no recent folders yet.	Nu există încă foldere recente.
 	There is no code to ask about.	Nu există cod despre care să întrebați.
 	There is no language server for this file.	Nu există server de limbaj pentru acest fișier.
+	There is no suggestion here.	Aici nu există nicio sugestie.
 	There is nothing stashed.	Nu există nimic în stash.
 	These files have changes that are not saved.	Aceste fișiere au modificări nesalvate.
 	Thin vertical lines at each level of indentation.	Linii verticale subțiri la fiecare nivel de indentare.
@@ -752,6 +769,7 @@
 	This encoding cannot write the character {}. Nothing was saved.	Această codificare nu poate scrie caracterul {}. Nu s-a salvat nimic.
 	This file changed on disk while you had unsaved edits.	Acest fișier s-a modificat pe disc cât timp aveați editări nesalvate.
 	This file is not UTF-8 text.	Acest fișier nu este text UTF-8.
+	This file is too large to suggest code in.	Acest fișier este prea mare pentru a sugera cod.
 	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Acest folder nu are un remote GitHub. Deschideți un depozit clonat sau priviți propriile pull requests.
 	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Acest folder nu are un remote pe {}. Deschideți un proiect clonat sau priviți propriile merge requests.
 	This folder is not a GitHub repository.	Acest folder nu este un depozit GitHub.
@@ -815,13 +833,17 @@
 	Word wrap	Încadrare text
 	Working…	Se lucrează…
 	Wrap the unsafe part in a small safe function and say why it is sound.	Includeți partea nesigură într-o funcție sigură mică și explicați de ce este corectă.
+	Write @codebase to search the whole project.	Scrie @codebase pentru a căuta în tot proiectul.
 	Write a comment…	Scrieți un comentariu…
 	Write a commit message first.	Scrieți mai întâi un mesaj de commit.
 	Write a reply…	Scrieți un răspuns…
 	Write tests for	Scrie teste pentru
 	Write tests for this code	Scrie teste pentru acest cod
 	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Scrieți textul în engleză prin tr() sau trf() și adăugați varianta spaniolă în tabelul SPANISH.
+	Write the commit message with AI	Scrie mesajul de commit cu IA
+	Write with AI	Scrie cu IA
 	Writing {}	Se scrie {}
+	Writing…	Se scrie…
 	You	Dvs.
 	Your question goes to {}.	Întrebarea dvs. este trimisă la {}.
 	Zoom in	Mărește
