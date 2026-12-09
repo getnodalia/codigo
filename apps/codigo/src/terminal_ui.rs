@@ -391,7 +391,7 @@ pub fn output_for_ai(app: &mut App, latest_failure: bool) -> Option<Output> {
     };
     let mut index = app.term.active;
     if latest_failure {
-        if let Some(i) = app.term.tabs.iter_mut().rposition(|t| failed(t)) {
+        if let Some(i) = app.term.tabs.iter_mut().rposition(failed) {
             index = i;
         }
     }

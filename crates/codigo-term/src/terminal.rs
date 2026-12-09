@@ -338,7 +338,12 @@ impl Terminal {
         let mut lines: Vec<String> = Vec::new();
         // The live screen first, then the history above it a screenful at a time.
         s.parser.screen_mut().set_scrollback(0);
-        lines.extend(s.parser.screen().rows(0, cols).map(|l| l.trim_end().to_owned()));
+        lines.extend(
+            s.parser
+                .screen()
+                .rows(0, cols)
+                .map(|l| l.trim_end().to_owned()),
+        );
         let mut taken = 0usize;
         while taken < history && lines.len() < max_lines {
             let off = history.min(taken.saturating_add(rows));
