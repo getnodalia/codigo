@@ -1,0 +1,890 @@
+# Russian (ru) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(отсоединено)
+	(nothing)	(ничего)
+	1 day ago	1 день назад
+	1 hour ago	1 час назад
+	1 minute ago	1 минуту назад
+	1 month ago	1 месяц назад
+	1 year ago	1 год назад
+	A cloud or service token is in the source	В исходном коде есть токен облака или сервиса
+	A code editor for any language, with AI built in, native and fast.	Редактор кода для любого языка со встроенным ИИ — нативный и быстрый.
+	A colour is written in the code	Цвет записан прямо в коде
+	A comment promises work	Комментарий обещает работу
+	A debugging session is already running.	Сеанс отладки уже запущен.
+	A path or a name such as fish or zsh. Empty uses your login shell.	Путь или имя, например fish или zsh. Если пусто, используется оболочка входа.
+	A private key is in the source	В исходном коде есть закрытый ключ
+	A shell command is run from a string	Команда оболочки запускается из строки
+	A weak hash function is used	Используется слабая хеш-функция
+	Abort the merge	Прервать слияние
+	About Código	О программе Código
+	Accounts	Учётные записи
+	Add cursor above	Добавить курсор выше
+	Add cursor below	Добавить курсор ниже
+	Add next occurrence	Добавить следующее вхождение
+	Add the string and its translation to the sorted SPANISH table.	Добавьте строку и её перевод в отсортированную таблицу SPANISH.
+	Add your API key in the assistant settings first.	Сначала добавьте ключ API в настройках ассистента.
+	Address (leave empty for the usual one)	Адрес (оставьте пустым для стандартного)
+	Address, or group/project on GitLab	Адрес или группа/проект на GitLab
+	Address, or owner/name on GitHub	Адрес или владелец/имя на GitHub
+	Advanced	Дополнительно
+	After a delay	Через некоторое время
+	Allow	Разрешить
+	Allow this step?	Разрешить этот шаг?
+	Already formatted.	Уже отформатировано.
+	An API key is saved.	Ключ API сохранён.
+	An http:// address sends data in the clear	Адрес http:// передаёт данные в открытом виде
+	An overview of the whole file beside the editor.	Обзор всего файла рядом с редактором.
+	Analyze	Анализировать
+	Analyze the code quality and security	Проанализировать качество и безопасность кода
+	Analyzing…	Анализ…
+	Another program changed this file while you were editing it.	Другая программа изменила этот файл, пока вы его редактировали.
+	Any font installed on this computer. Fixed-width ones are the best for code.	Любой шрифт, установленный на этом компьютере. Для кода лучше всего подходят моноширинные.
+	Appearance	Оформление
+	Applied. Undo brings the old code back.	Применено. Отмена вернёт прежний код.
+	Apply	Применить
+	Apply all {} changes	Применить все изменения ({})
+	Apply the latest stash and remove it	Применить последние спрятанные изменения и удалить их
+	Apply the stash and keep it	Применить спрятанные изменения и оставить их
+	Apply to {}	Применить к {}
+	Approve	Одобрить
+	Approved.	Одобрено.
+	Arguments	Аргументы
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Задайте вопрос о вашем коде или воспользуйтесь меню «Ассистент» для выделенного фрагмента. Ассистент видит открытый файл и предлагает изменения, которые вы принимаете или отклоняете. Упомяните файл через @имя. Ничего не отправляется, пока вы не спросите.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Задайте вопрос о вашем коде или воспользуйтесь меню «Ассистент» для выделенного фрагмента. Ничего не отправляется, пока вы не спросите.
+	Ask before	Спрашивать перед
+	Ask the assistant…	Спросите ассистента…
+	Assistant	Ассистент
+	Assistant provider and key	Поставщик и ключ ассистента
+	Assistant settings	Настройки ассистента
+	Assistant settings…	Настройки ассистента…
+	Attributes	Атрибуты
+	Auto save	Автосохранение
+	Auto save delay	Задержка автосохранения
+	Avoid eval and exec: parse the data, or call the function directly.	Избегайте eval и exec: разбирайте данные или вызывайте функцию напрямую.
+	Background	Фон
+	Blinking cursor	Мигающий курсор
+	Block	Блок
+	Blocker	Блокирующая
+	Booleans	Логические значения
+	Brackets	Скобки
+	Branch name	Название ветки
+	Break the branches into smaller functions or simplify the conditions.	Разбейте ветви на более мелкие функции или упростите условия.
+	Breakpoint on line {}	Точка останова на строке {}
+	Breakpoints	Точки останова
+	Browse…	Обзор…
+	Bug	Ошибка
+	Build command	Команда сборки
+	Build the project	Собрать проект
+	Building and starting the debugger…	Сборка и запуск отладчика…
+	Built-in	Встроенное
+	Built-in types	Встроенные типы
+	Call stack	Стек вызовов
+	Cancel	Отмена
+	Certificate checks are turned off	Проверка сертификатов отключена
+	Change	Изменить
+	Change language mode…	Сменить язык…
+	Change the language of this file	Изменить язык этого файла
+	Changed {} places in {} files.	Изменено мест: {} в файлах: {}.
+	Changes ({})	Изменения ({})
+	Changes requested.	Запрошены изменения.
+	Check for updates when Código starts	Проверять обновления при запуске Código
+	Check for updates…	Проверить обновления…
+	Check out the branch	Переключиться на ветку
+	Check the code	Проверить код
+	Checked out the pull request	Переключились на запрос на вытягивание
+	Checks	Проверки
+	Chevrons in the gutter to collapse blocks of code.	Стрелки в поле номеров строк для сворачивания блоков кода.
+	Choose	Выбрать
+	Choose a file…	Выбрать файл…
+	Choose…	Выбрать…
+	Clear the conversation	Очистить беседу
+	Click again to discard	Нажмите ещё раз, чтобы отменить изменения
+	Click again to discard this file's changes	Нажмите ещё раз, чтобы отменить изменения в этом файле
+	Click again to drop this stash	Нажмите ещё раз, чтобы удалить эти спрятанные изменения
+	Click again to reset everything	Нажмите ещё раз, чтобы сбросить всё
+	Click to comment on this line	Нажмите, чтобы прокомментировать эту строку
+	Click to type	Нажмите, чтобы ввести
+	Clone	Клонировать
+	Clone a GitLab project…	Клонировать проект GitLab…
+	Clone a repository	Клонировать репозиторий
+	Clone a repository…	Клонировать репозиторий…
+	Clone repository…	Клонировать репозиторий…
+	Cloned. The project is open.	Клонировано. Проект открыт.
+	Cloning…	Клонирование…
+	Close	Закрыть
+	Close all tabs	Закрыть все вкладки
+	Close brackets and quotes automatically	Закрыть другие вкладки
+	Close folder	Закрыть вкладку
+	Close other tabs	Закрыть терминал
+	Close tab	Автоматически закрывать скобки и кавычки
+	Close the terminal	Закрыть папку
+	Code colours	Цвета кода
+	Code folding	Сворачивание кода
+	Code font	Шрифт кода
+	Code in any language, with AI beside you.	Код на любом языке, ИИ рядом с вами.
+	Code is run from a string	Код запускается из строки
+	Code smell	Дурной запах кода
+	Colour	Цвет
+	Colour theme	Цветовая тема
+	Columns where a thin line is drawn, such as 80, 100.	Столбцы, в которых рисуется тонкая линия, например 80, 100.
+	Command	Команда
+	Command palette…	Палитра команд…
+	Comment	Комментарий
+	Comment on the line	Комментарий к строке
+	Comment on this line…	Прокомментировать эту строку…
+	Comment posted.	Комментарий опубликован.
+	Comments	Комментарии
+	Commit	Закоммитить
+	Commit ({})	Закоммитить ({})
+	Commit the staged changes	Закоммитить добавленные в индекс изменения
+	Committed	Закоммичено
+	Configure…	Настроить…
+	Conflict {} of {}	Конфликт {} из {}
+	Connecting to GitHub…	Подключение к GitHub…
+	Connecting to GitLab…	Подключение к GitLab…
+	Constants	Константы
+	Continue	Продолжить
+	Control flow	Управление потоком
+	Conversation	Беседа
+	Conversation ({})	Беседа ({})
+	Convert indentation to spaces	Преобразовать отступы в пробелы
+	Convert indentation to tabs	Преобразовать отступы в табуляции
+	Convert line endings to CRLF	Преобразовать концы строк в CRLF
+	Convert line endings to LF	Преобразовать концы строк в LF
+	Copied.	Скопировано.
+	Copy	Копировать
+	Copy code	Копировать код
+	Copy the code	Скопировать код
+	Copy the command	Скопировать команду
+	Copy the file's path	Скопировать путь к файлу
+	Copy the file's path in the project	Скопировать путь к файлу в проекте
+	Could not create the app: {}	Не удалось создать приложение: {}
+	Could not save the preferences.	Не удалось сохранить настройки.
+	Could not start the debugger.	Не удалось запустить отладчик.
+	Create	Создать
+	Create a merge request	Создать запрос на слияние
+	Create a merge request…	Создать запрос на слияние…
+	Create a pull request	Создать запрос на вытягивание
+	Create a pull request…	Создать запрос на вытягивание…
+	Create a token on the server	Создать токен на сервере
+	Create branch “{}”	Создать ветку «{}»
+	Create merge request	Создать запрос на слияние
+	Create pull request	Создать запрос на вытягивание
+	Created pull request #{}.	Создан запрос на вытягивание #{}.
+	Created the branch	Ветка создана
+	Created the merge request.	Запрос на слияние создан.
+	Created {}	Создано: {}
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	Создаёт приложение egui на языке Nodalia Design Language с общей темой, окном «О программе», испанским и английским языками, линтерами и CI, как у остальных приложений.
+	Creating…	Создание…
+	Critical	Критическая
+	Current	Текущий
+	Current line	Текущая строка
+	Cursor	Курсор
+	Cursor style	Стиль курсора
+	Customize keyboard shortcuts…	Настроить сочетания клавиш…
+	Cut	Вырезать
+	Código can debug Rust, C, C++, Python and Go so far.	Пока что Código умеет отлаживать Rust, C, C++, Python и Go.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código не распознал этот проект. Введите команду один раз: она сохранится в папке .codigo проекта и будет использоваться дальше.
+	Dangerous things	Опасные действия
+	Dark	Тёмная
+	Data is loaded in a way that can run code	Данные загружаются способом, который может выполнить код
+	Debug	Отладка
+	Debug output left in the code	В коде остался отладочный вывод
+	Delete line	Удалить строку
+	Describe the change	Опишите изменение
+	Discard changes	Отменить изменения
+	Discard hunk	Отменить фрагмент
+	Display	Отображение
+	Do it now, or track it as an issue and remove the comment.	Сделайте это сейчас или заведите задачу и удалите комментарий.
+	Document	Документ
+	Document this code	Задокументировать этот код
+	Documentation comments	Документирующие комментарии
+	Don't allow	Не разрешать
+	Don't save	Не сохранять
+	Drop the stash	Удалить спрятанные изменения
+	Drop to open	Перетащите, чтобы открыть
+	Duplicate line down	Дублировать строку вниз
+	Duplicate line up	Дублировать строку вверх
+	Edit	Правка
+	Edit breakpoint (condition or log message)…	Изменить точку останова (условие или сообщение журнала)…
+	Edit user snippets	Изменить пользовательские сниппеты
+	Editing {}	Редактирование: {}
+	Editor	Редактор
+	Editor colours	Цвета редактора
+	Emphasis	Выделение
+	Enter this code on github.com:	Введите этот код на github.com:
+	Errors, completions and go to definition.	Ошибки, автодополнение и переход к определению.
+	Escape sequences	Экранированные последовательности
+	Evaluate	Вычислить
+	Everything	Всё
+	Everything here is saved in this file. You can also edit it by hand.	Всё здесь сохраняется в этом файле. Его можно также править вручную.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Всё: перед каждым изменением и командой. Опасные действия: перед удалением файлов, отправкой изменений, sudo или выходом за пределы проекта. Ничего: никогда не спрашивает, но команды, способные стереть ваши файлы, всё равно отклоняются.
+	Expand selection	Расширить выделение
+	Explain	Объяснить
+	Explain this code	Объяснить этот код
+	Expression, then Enter	Выражение, затем Enter
+	Failed	Не удалось
+	Fetch	Получить
+	Fetched	Получено
+	File	Файл
+	Files	Файлы
+	Files ({})	Файлы ({})
+	Files and saving	Файлы и сохранение
+	Filter commands…	Фильтр команд…
+	Find	Найти
+	Find all references	Найти все ссылки
+	Find next	Найти далее
+	Find previous	Найти ранее
+	Finished	Завершено
+	Fix	Исправить
+	Fix this code	Исправить этот код
+	Fixed-width only	Только моноширинные
+	Focus editor	Фокус на редактор
+	Focus explorer	Фокус на проводник
+	Fold	Свернуть
+	Fold all	Свернуть все
+	Folder	Папка
+	Follow the system, or always light or dark.	Следовать системной теме или всегда использовать светлую или тёмную.
+	Font	Шрифт
+	Font size	Размер шрифта
+	Format document	Форматировать документ
+	Formatted.	Отформатировано.
+	Function {} is too complex	Функция {} слишком сложная
+	Function {} is too long	Функция {} слишком длинная
+	Function {} takes too many parameters	У функции {} слишком много параметров
+	Functions	Функции
+	Git	Git
+	Git is busy; wait for it to finish.	Git занят; дождитесь завершения.
+	Git is working…	Git работает…
+	GitHub	GitHub
+	GitHub account	Учётная запись GitHub
+	GitHub has no diff to show for this file.	GitHub не показывает различия для этого файла.
+	GitLab	GitLab
+	GitLab account	Учётная запись GitLab
+	GitLab server	Сервер GitLab
+	Go	Перейти
+	Go back	Назад
+	Go forward	Вперёд
+	Go to definition	Перейти к определению
+	Go to file…	Перейти к файлу…
+	Go to implementations	Перейти к реализациям
+	Go to line…	Перейти к строке…
+	Go to matching bracket	Перейти к парной скобке
+	Go to symbol in file…	Перейти к символу в файле…
+	Go to the next problem	Перейти к следующей проблеме
+	Go to the previous problem	Перейти к предыдущей проблеме
+	Go to type definition	Перейти к определению типа
+	Goes back to how Código was when it was installed. Your recent projects are kept.	Возвращает Código к состоянию на момент установки. Недавние проекты сохраняются.
+	Goes back to the colours of the theme.	Возвращает цвета темы.
+	Group related parameters into a struct.	Сгруппируйте связанные параметры в структуру.
+	HTML is written from a string	HTML формируется из строки
+	Has merge conflicts	Есть конфликты слияния
+	Headings	Заголовки
+	Help	Справка
+	Hide the terminal	Скрыть терминал
+	High contrast	Высокая контрастность
+	Highlight occurrences	Подсвечивать вхождения
+	Highlight the current line	Подсвечивать текущую строку
+	Highlighting	Подсветка синтаксиса
+	History	История
+	How do you build this project?	Как собирается этот проект?
+	How do you check this project?	Как проверяется этот проект?
+	How do you run this project?	Как запускается этот проект?
+	How do you test this project?	Как тестируется этот проект?
+	How long after the last edit.	Через сколько после последней правки.
+	How much room each line takes, as a multiple of the font size.	Сколько места занимает каждая строка, в долях размера шрифта.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Значок: Алан Тьюринг по паспортной фотографии в 16 лет (общественное достояние).
+	Import	Импорт
+	Import a VS Code theme…	Импортировать тему VS Code…
+	Imported the theme {}.	Тема {} импортирована.
+	Include the selected code	Включить выделенный код
+	Incoming	Входящее
+	Indent	Увеличить отступ
+	Indent guides	Направляющие отступов
+	Info	Информация
+	Initialise repository	Инициализировать репозиторий
+	Initialised	Инициализировано
+	Insert a final newline on save	Добавлять перевод строки в конце файла при сохранении
+	Insert line above	Вставить строку выше
+	Insert line below	Вставить строку ниже
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	Установите средства разработчика Apple: в них есть отладчик. Затем снова нажмите F6.
+	Install Python, then its debugger, and press F6 again.	Установите Python, затем его отладчик и снова нажмите F6.
+	Install it with: {}	Установите командой: {}
+	Install the debugger from a terminal, then press F6 again.	Установите отладчик из терминала, затем снова нажмите F6.
+	Install the developer tools	Установить средства разработчика
+	Instead of the round Nodalia ones. Takes effect when Código restarts.	Вместо круглых кнопок Nodalia. Вступит в силу после перезапуска Código.
+	Interface text does not go through tr()	Текст интерфейса не проходит через tr()
+	Interface zoom	Масштаб интерфейса
+	Into this folder	В эту папку
+	Issues	Задачи
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	Он сам читает файлы, редактирует их и запускает команды в проекте, а вы видите каждый шаг. Выключено: он только отвечает и предлагает изменения, которые вы применяете.
+	It will be cloned to {}	Будет клонировано в {}
+	Join lines	Объединить строки
+	Keep TLS verification on; trust a private authority instead.	Не отключайте проверку TLS; лучше доверьтесь частному центру сертификации.
+	Keep both	Оставить оба
+	Keep current	Оставить текущее
+	Keep incoming	Оставить входящее
+	Keep the lines that open the blocks you are inside pinned to the top.	Закреплять вверху строки, открывающие блоки, внутри которых вы находитесь.
+	Key removed.	Ключ удалён.
+	Key saved in the system keyring.	Ключ сохранён в системной связке ключей.
+	Keyboard shortcuts	Сочетания клавиш
+	Keywords	Ключевые слова
+	Labels	Метки
+	Language	Язык
+	Language servers	Языковые серверы
+	Language servers are turned off. Turn them on in Preferences to see errors here.	Языковые серверы отключены. Включите их в настройках, чтобы видеть здесь ошибки.
+	Leave a comment	Оставить комментарий
+	Let the assistant see the open file and the project	Разрешить ассистенту видеть открытый файл и проект
+	Let the assistant work on its own	Разрешить ассистенту работать самостоятельно
+	Light	Светлая
+	Line	Линия
+	Line height	Высота строки
+	Line number (1–{})	Номер строки (1–{})
+	Line numbers	Номера строк
+	Line {}	Строка {}
+	Line {} (before the change)	Строка {} (до изменения)
+	Line {}, column {}	Строка {}, столбец {}
+	Links	Связи
+	Listing the project	Просмотр списка файлов проекта
+	Listing {}	Просмотр {}
+	Loading…	Загрузка…
+	Login shell	Оболочка входа
+	Logs: {}	Журналы: {}
+	Long lines continue on the next row instead of scrolling sideways.	Длинные строки переносятся на следующую вместо горизонтальной прокрутки.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Поиск зашитых в код секретов, небезопасного кода, сложных функций и скопированного кода.
+	Looking for a saved key…	Поиск сохранённого ключа…
+	Looking for the installed fonts…	Поиск установленных шрифтов…
+	Macros	Макросы
+	Main menu	Главное меню
+	Major	Значительная
+	Makes the whole window bigger or smaller.	Делает всё окно крупнее или мельче.
+	Mark as resolved	Отметить как решённое
+	Mark the bracket beside the cursor and the one it pairs with.	Отмечать скобку рядом с курсором и парную к ней.
+	Match brackets	Подсвечивать парные скобки
+	Match case	Учитывать регистр
+	Maximize	Развернуть
+	Merge a branch into this one	Влить ветку в текущую
+	Merge a branch into this one…	Влить ветку в текущую…
+	Merge requests	Запросы на слияние
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	Запросы на слияние, задачи и клонирование. Токен хранится в системной связке ключей.
+	Merging: all conflicts are resolved. Commit to finish.	Слияние: все конфликты разрешены. Сделайте коммит, чтобы завершить.
+	Merging: {} files still have conflicts.	Слияние: конфликты остались в файлах: {}.
+	Message	Сообщение
+	Methods	Методы
+	Mine	Мои
+	Minimize	Свернуть
+	Minor	Незначительная
+	Model	Модель
+	More panels	Другие панели
+	Move line down	Переместить строку вниз
+	Move line up	Переместить строку вверх
+	Move the shared code into one function.	Вынесите общий код в одну функцию.
+	My app	Моё приложение
+	Name	Имя
+	Namespaces	Пространства имён
+	New Nodalia app	Новое приложение Nodalia
+	New Nodalia app…	Новое приложение Nodalia…
+	New file	Новый файл
+	New name	Новое имя
+	New terminal	Новый терминал
+	Next match	Следующее совпадение
+	Next tab	Следующая вкладка
+	No API key is saved yet.	Ключ API пока не сохранён.
+	No branches match.	Подходящих веток нет.
+	No changes to show.	Нет изменений для показа.
+	No command matches.	Подходящих команд нет.
+	No conflicts are left in this file.	В этом файле не осталось конфликтов.
+	No debugger found for {}.	Не найдено отладчика для {}.
+	No definition found.	Определение не найдено.
+	No encoding matches.	Подходящих кодировок нет.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	Окно выбора файла не открылось. Установите xdg-desktop-portal или zenity либо введите путь здесь.
+	No file chooser opened. Type the folder in the field instead.	Окно выбора файла не открылось. Введите папку в поле.
+	No file matches.	Подходящих файлов нет.
+	No folder is open.	Папка не открыта.
+	No font matches.	Подходящих шрифтов нет.
+	No implementation found.	Реализация не найдена.
+	No information here.	Здесь нет информации.
+	No keyring is available: the key is kept until Código closes.	Связка ключей недоступна: ключ хранится до закрытия Código.
+	No language matches.	Подходящих языков нет.
+	No merge is in progress.	Слияние не выполняется.
+	No open issues.	Открытых задач нет.
+	No open merge requests.	Открытых запросов на слияние нет.
+	No open pull requests.	Открытых запросов на вытягивание нет.
+	No parameter hints here.	Здесь нет подсказок по параметрам.
+	No problems in the files a language server has looked at.	Проблем в файлах, которые просмотрел языковой сервер, нет.
+	No problems in this file.	В этом файле нет проблем.
+	No projects.	Проектов нет.
+	No quick fixes here.	Быстрых исправлений здесь нет.
+	No recent folder matches.	Подходящих недавних папок нет.
+	No references found.	Ссылки не найдены.
+	No repositories.	Репозиториев нет.
+	No results	Ничего не найдено
+	No results.	Нет результатов.
+	No settings match “{}”.	Нет настроек, соответствующих «{}».
+	No symbol matches.	Подходящих символов нет.
+	No symbols found.	Символы не найдены.
+	No text changes to show.	Нет текстовых изменений для показа.
+	No type definition found.	Определение типа не найдено.
+	No way to run this project was found. Use the terminal.	Способ запуска этого проекта не найден. Воспользуйтесь терминалом.
+	Nodalia	Nodalia
+	Nodalia rule	Правило Nodalia
+	None. Click a line number's margin, or press F9.	Нет. Щёлкните в поле номеров строк или нажмите F9.
+	Not committed yet	Ещё не закоммичено
+	Nothing	Ничего
+	Nothing is waiting for your review.	Ничто не ожидает вашей проверки.
+	Nothing to change.	Нечего менять.
+	Nothing to commit. The working tree is clean.	Коммитить нечего. Рабочее дерево чистое.
+	Nothing to go back to.	Некуда возвращаться.
+	Nothing to go forward to.	Некуда переходить вперёд.
+	Nothing to report.	Сообщать не о чем.
+	Nothing to stash. The working tree is clean.	Нечего прятать. Рабочее дерево чистое.
+	Numbers	Числа
+	Off	Выкл.
+	Ollama runs on this computer: nothing leaves it.	Ollama работает на этом компьютере: ничего не покидает его.
+	Only the worst findings are shown.	Показаны только самые серьёзные находки.
+	Only what you type is sent.	Отправляется только то, что вы вводите.
+	Open a file and the assistant can see it.	Откройте файл, и ассистент его увидит.
+	Open a file first.	Сначала откройте файл.
+	Open a folder first.	Сначала откройте папку.
+	Open a folder to run its tasks.	Откройте папку, чтобы запускать её задачи.
+	Open a folder to see its changes.	Откройте папку, чтобы увидеть её изменения.
+	Open a recent folder…	Открыть недавнюю папку…
+	Open as a draft	Открыть как черновик
+	Open file	Открыть файл
+	Open file…	Открыть файл…
+	Open folder	Открыть папку
+	Open folder…	Открыть папку…
+	Open github.com	Открыть github.com
+	Open on GitHub	Открыть на GitHub
+	Open on GitLab	Открыть на GitLab
+	Open recent folder…	Открыть недавнюю папку…
+	Opening {}…	Открытие {}…
+	Operators	Операторы
+	Or log this message and keep running; {expression} prints a value:	Или записать это сообщение в журнал и продолжить; {expression} выводит значение:
+	Or paste a personal access token	Или вставьте персональный токен доступа
+	Other literals	Прочие литералы
+	Outdent	Уменьшить отступ
+	Output	Вывод
+	Overwrite	Перезаписать
+	Parameters	Параметры
+	Part of Nodalia · Engineering	Часть Nodalia · Инженерия
+	Pass the program and its arguments as a list and skip the shell.	Передайте программу и её аргументы списком и обойдитесь без оболочки.
+	Paste	Вставить
+	Paste an API key	Вставить ключ API
+	Path copied.	Путь скопирован.
+	Paused: {}	Приостановлено: {}
+	Personal access token	Персональный токен доступа
+	Pipeline {}	Конвейер {}
+	Plain text	Простой текст
+	Possible hard-coded password or key	Возможный зашитый в код пароль или ключ
+	Preferences	Настройки
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Нажмите F6 или кнопку с жуком, чтобы запустить проект под отладчиком. Щёлкните в поле редактора, чтобы поставить точки останова.
+	Preview	Предпросмотр
+	Previous match	Предыдущее совпадение
+	Previous tab	Предыдущая вкладка
+	Problem	Проблема
+	Problems	Проблемы
+	Program	Программа
+	Projects	Проекты
+	Properties	Свойства
+	Provider	Поставщик
+	Pull	Получить изменения
+	Pull requests	Запросы на вытягивание
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	Запросы на вытягивание, задачи и клонирование. Токен хранится в системной связке ключей.
+	Pulled	Изменения получены
+	Punctuation	Пунктуация
+	Push	Отправить изменения
+	Pushed	Изменения отправлены
+	Put the caret on a name to rename it.	Поставьте курсор на имя, чтобы переименовать его.
+	Quality	Качество
+	Quality gate failed	Контроль качества не пройден
+	Quality gate passed	Контроль качества пройден
+	Quality gate: needs attention	Контроль качества: требуется внимание
+	Quick fix	Быстрое исправление
+	Quick fix…	Быстрое исправление…
+	Quit	Выход
+	Read secrets from the environment or a secret store, never from the source.	Читайте секреты из окружения или хранилища секретов, но не из исходного кода.
+	Reading the changes…	Чтение изменений…
+	Reading the file…	Чтение файла…
+	Reading the project…	Чтение проекта…
+	Reading the repository…	Чтение репозитория…
+	Reading {}	Чтение {}
+	Reads a theme file (.json) and uses its colours for the editor.	Читает файл темы (.json) и использует его цвета для редактора.
+	Reason: {}	Причина: {}
+	Recent folders	Недавние папки
+	Redo	Повторить
+	Reduce motion	Уменьшить анимацию
+	Refactor	Рефакторинг
+	Refactor this code	Выполнить рефакторинг этого кода
+	Refresh	Обновить
+	Refresh GitHub	Обновить GitHub
+	Refresh GitLab	Обновить GitLab
+	Regular expression	Регулярное выражение
+	Reject	Отклонить
+	Rejected	Отклонено
+	Reload from disk	Перезагрузить с диска
+	Remove breakpoint	Удалить точку останова
+	Remove duplicate lines	Удалить повторяющиеся строки
+	Remove it, or use the project's logging.	Удалите это или используйте журналирование проекта.
+	Remove key	Удалить ключ
+	Remove the key, rotate it, and load it from a file or a secret store.	Удалите ключ, замените его и загружайте из файла или хранилища секретов.
+	Rename symbol	Переименовать символ
+	Rename symbol…	Переименовать символ…
+	Reopen closed tab	Открыть закрытую вкладку снова
+	Reopen with encoding…	Открыть снова в кодировке…
+	Reopened as {}.	Открыто снова в кодировке {}.
+	Replace	Заменить
+	Replace all	Заменить все
+	Replace with	Заменить на
+	Replace {} matches in {} files? Press again	Заменить совпадения ({}) в файлах ({})? Нажмите ещё раз
+	Replaced {} matches in {} files.	Заменено совпадений: {} в файлах: {}.
+	Replaced {} matches.	Заменено совпадений: {}.
+	Reply	Ответить
+	Report a problem	Сообщить о проблеме
+	Repositories	Репозитории
+	Request changes	Запросить изменения
+	Reset	Сбросить
+	Reset all preferences	Сбросить все настройки
+	Reset colours	Сбросить цвета
+	Reset zoom	Сбросить масштаб
+	Resolve the conflicts	Разрешить конфликты
+	Resolve…	Разрешить…
+	Restore	Восстановить
+	Return an error with ? or handle the None and Err cases.	Возвращайте ошибку через ? или обрабатывайте случаи None и Err.
+	Reverse lines	Обратить порядок строк
+	Review posted.	Рецензия опубликована.
+	Revoke the token, create a new one and keep it out of the repository.	Отзовите токен, создайте новый и не храните его в репозитории.
+	Rulers	Линейки
+	Run	Запустить
+	Run the project	Запустить проект
+	Run the tests	Запустить тесты
+	Running	Выполняется
+	Running {}	Выполняется {}
+	Running…	Выполнение…
+	SQL built by joining strings	SQL-запрос собирается склейкой строк
+	Save	Сохранить
+	Save all	Сохранить все
+	Save and debug	Сохранить и отладить
+	Save and run	Сохранить и запустить
+	Save as	Сохранить как
+	Save as…	Сохранить как…
+	Save key	Сохранить ключ
+	Save the file first to choose its encoding.	Сначала сохраните файл, чтобы выбрать его кодировку.
+	Save the file first to copy its path.	Сначала сохраните файл, чтобы скопировать его путь.
+	Save the file first to set a breakpoint in it.	Сначала сохраните файл, чтобы поставить в нём точку останова.
+	Save the file, or close it without saving, to reopen it in another encoding.	Сохраните файл или закройте его без сохранения, чтобы открыть в другой кодировке.
+	Save with encoding…	Сохранить в кодировке…
+	Saved as {}.	Сохранено как {}.
+	Saves changed files by itself.	Сам сохраняет изменённые файлы.
+	Saving	Сохранение
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Укажите, какую программу отлаживать. Código запомнит её в папке .codigo проекта. Подойдёт нативный исполняемый файл, скрипт Python или файл Go.
+	Search	Поиск
+	Search files and commands	Поиск файлов и команд
+	Search fonts	Поиск шрифтов
+	Search in project	Поиск в проекте
+	Search in the folder	Поиск в папке
+	Search settings	Поиск настроек
+	Searching for {}	Поиск {}
+	Searching…	Поиск…
+	Secret	Секрет
+	Security hotspot	Горячая точка безопасности
+	Select a language…	Выбрать язык…
+	Select all	Выделить всё
+	Select all occurrences	Выделить все вхождения
+	Select line	Выделить строку
+	Selection	Выделение
+	Send	Отправить
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	С каждым вопросом отправляет файл из редактора, ваше выделение и список файлов папки, чтобы ассистент мог отвечать о вашем коде и предлагать изменения. Выключено: отправляется только то, что вы вводите.
+	Server	Сервер
+	Set textContent, or sanitise the markup before it reaches the page.	Задайте textContent или очистите разметку, прежде чем она попадёт на страницу.
+	Settings file	Файл настроек
+	Shade the other places the word under the cursor appears.	Затенять другие места, где встречается слово под курсором.
+	Shell	Оболочка
+	Shell program	Программа оболочки
+	Show GitHub pull requests and issues	Показывать запросы на вытягивание и задачи GitHub
+	Show GitLab merge requests and issues	Показывать запросы на слияние и задачи GitLab
+	Show in file manager	Показать в файловом менеджере
+	Show information about the symbol	Показать сведения о символе
+	Show minimap	Показывать миникарту
+	Show or hide the sidebar	Показать или скрыть боковую панель
+	Show or hide the terminal	Показать или скрыть терминал
+	Show parameter hints	Показать подсказки по параметрам
+	Show replace	Показать замену
+	Show source control	Показать систему управления версиями
+	Show the assistant	Показать ассистента
+	Show the debugger	Показать отладчик
+	Show the minimap	Показать миникарту
+	Show the problems	Показать проблемы
+	Show whitespace	Показывать пробельные символы
+	Show who changed each line	Показывать, кто изменил каждую строку
+	Show who changed the line	Показать, кто изменил строку
+	Shrink selection	Сжать выделение
+	Sign in	Войти
+	Sign in to GitHub first.	Сначала войдите в GitHub.
+	Sign in to GitHub…	Войти в GitHub…
+	Sign in to GitLab first.	Сначала войдите в GitLab.
+	Sign in to GitLab…	Войти в GitLab…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	Войдите, чтобы клонировать проекты, а также просматривать и рецензировать запросы на слияние и задачи, не выходя из Código. Работает с gitlab.com и с вашим собственным сервером GitLab.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	Войдите, чтобы клонировать репозитории, а также просматривать и рецензировать запросы на вытягивание и задачи, не выходя из Código.
+	Sign in with GitHub	Войти через GitHub
+	Sign in with the GitHub CLI	Войти через GitHub CLI
+	Sign in…	Войти…
+	Sign out of GitHub	Выйти из GitHub
+	Sign out of GitLab	Выйти из GitLab
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	Вход через браузер требует приложения GitHub OAuth. Используйте вместо этого GitHub CLI или токен.
+	Signed in as {}	Вы вошли как {}
+	Signed in as {} on {}	Вы вошли как {} на {}
+	Signed in to GitHub as {}.	Выполнен вход в GitHub как {}.
+	Signed in to GitLab as {}.	Выполнен вход в GitLab как {}.
+	Signed out of GitHub.	Выполнен выход из GitHub.
+	Signed out of GitLab.	Выполнен выход из GitLab.
+	Single cursor	Один курсор
+	Some of what you dropped could not be opened.	Часть перетащенного не удалось открыть.
+	Sort lines ascending	Сортировать строки по возрастанию
+	Sort lines descending	Сортировать строки по убыванию
+	Source code	Исходный код
+	Source control	Система управления версиями
+	Spaces and tabs as dots and arrows.	Пробелы и табуляции в виде точек и стрелок.
+	Spaces: {}	Пробелов: {}
+	Split it into smaller functions that each do one thing.	Разделите её на более мелкие функции, каждая из которых делает одно дело.
+	Split the editor	Разделить редактор
+	Stage	Добавить в индекс
+	Stage all	Добавить всё в индекс
+	Stage all changes	Добавить все изменения в индекс
+	Stage hunk	Добавить фрагмент в индекс
+	Stage the changes to commit first.	Сначала добавьте в индекс изменения для коммита.
+	Staged changes ({})	Изменения в индексе ({})
+	Staged everything	Всё добавлено в индекс
+	Start a new thread	Начать новую тему
+	Start debugging	Начать отладку
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Начните файл со строки // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Stash the changes	Спрятать изменения
+	Stashes ({})	Спрятанные изменения ({})
+	Step into	Шаг с заходом
+	Step out	Шаг с выходом
+	Step over	Шаг с обходом
+	Sticky scroll	Закреплённая прокрутка
+	Still reading the project; try again in a moment.	Проект ещё читается; повторите через мгновение.
+	Stop	Остановить
+	Stop debugging	Остановить отладку
+	Stop only when this expression is true:	Останавливаться, только когда это выражение истинно:
+	Stop the running program	Остановить запущенную программу
+	Stopped.	Остановлено.
+	Strings	Строки
+	Stronger borders and text, for easier reading.	Более чёткие границы и текст для удобного чтения.
+	Suggest completions	Предлагать автодополнение
+	Switch branch	Переключить ветку
+	Switch or create a branch	Переключить или создать ветку
+	Switch or create a branch…	Переключить или создать ветку…
+	Switch to a branch first.	Сначала переключитесь на ветку.
+	Switched branch	Ветка переключена
+	System	Система
+	Tabs	Табуляции
+	Tags	Теги
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	Берите его из токенов темы (look.palette), чтобы работали все темы и режимы контрастности.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	Скажите ассистенту, что делать, и он возьмётся за дело: прочитает ваш проект, отредактирует файлы и выполнит команды, а вы увидите каждый шаг. Остановить его можно в любой момент. Упомяните файл через @имя. Ничего не отправляется, пока вы не спросите.
+	Terminal	Терминал
+	Terminal {}	Терминал {}
+	Text	Текст
+	Text without Spanish: {}	Текст без испанского перевода: {}
+	That file already exists.	Этот файл уже существует.
+	That file does not exist.	Этого файла не существует.
+	That file is closed.	Этот файл закрыт.
+	That file is not a theme: {}	Этот файл не является темой: {}
+	That folder no longer exists.	Этой папки больше нет.
+	That is not a server address such as gitlab.com.	Это не адрес сервера, такой как gitlab.com.
+	That path is outside the project.	Этот путь находится за пределами проекта.
+	The assistant is asking before it goes on.	Ассистент спрашивает, прежде чем продолжить.
+	The assistant is still answering.	Ассистент ещё отвечает.
+	The assistant sees: {}.	Ассистент видит: {}.
+	The branch is pushed to GitHub first.	Сначала ветка отправляется на GitHub.
+	The branch is pushed to GitLab first.	Сначала ветка отправляется на GitLab.
+	The change could not be applied.	Не удалось применить изменение.
+	The change has no text to replace.	В изменении нет заменяемого текста.
+	The debugging session ended.	Сеанс отладки завершён.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Установленные здесь средства разработчика слишком старые для отладчика. Обновите их до Xcode 16 или новее либо установите LLVM через Homebrew.
+	The file already uses {}.	Файл уже использует {}.
+	The file changed on disk	Файл изменился на диске
+	The file changed on disk and was reloaded.	Файл изменился на диске и был перезагружен.
+	The file changed since you asked. Ask again to get an up-to-date answer.	Файл изменился после вашего вопроса. Спросите снова, чтобы получить актуальный ответ.
+	The file could not be read.	Не удалось прочитать файл.
+	The file could not be saved.	Не удалось сохранить файл.
+	The file has no licence header	В файле нет заголовка лицензии
+	The file is still opening. Try again in a moment.	Файл ещё открывается. Повторите через мгновение.
+	The file is too big to be a theme.	Файл слишком велик для темы.
+	The file is too large to open (the limit is 64 MB).	Файл слишком велик для открытия (предел — 64 МБ).
+	The folder of {} does not exist.	Папка {} не существует.
+	The font {} could not be loaded.	Не удалось загрузить шрифт {}.
+	The key is kept in the system keyring and is sent only to the provider.	Ключ хранится в системной связке ключей и отправляется только поставщику.
+	The language of the interface.	Язык интерфейса.
+	The language server could not answer.	Языковой сервер не смог ответить.
+	The language server is not ready yet.	Языковой сервер ещё не готов.
+	The program exited with code {}.	Программа завершилась с кодом {}.
+	The project folder cannot be read.	Папку проекта не удаётся прочитать.
+	The rest of this diff is on GitLab.	Остальная часть этого diff — на GitLab.
+	The server's changes could not be applied.	Изменения сервера не удалось применить.
+	The settings folder could not be found.	Папка настроек не найдена.
+	The shortcuts file could not be created.	Не удалось создать файл сочетаний клавиш.
+	The size of the code, in points.	Размер кода в пунктах.
+	The snippets file could not be created.	Не удалось создать файл сниппетов.
+	The system file chooser is not available, so type the path.	Системное окно выбора файла недоступно, поэтому введите путь.
+	The terminal could not be started.	Не удалось запустить терминал.
+	The terminal could not be started: {}	Не удалось запустить терминал: {}
+	The text changed while the server was working. Try again.	Текст изменился, пока сервер работал. Повторите попытку.
+	The text to replace is in the file {} times, so it is not clear which one.	Заменяемый текст встречается в файле {} раз, поэтому неясно, какой из них имеется в виду.
+	The text to replace is not in the file any more. Ask again.	Заменяемого текста в файле больше нет. Спросите снова.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Токен хранится в системной связке ключей, а не в файле, и отправляется только на этот сервер. Нужна область api.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Токен хранится в системной связке ключей, а не в файле. Нужна область repo.
+	Theme	Тема
+	There are no recent folders yet.	Недавних папок пока нет.
+	There is no code to ask about.	Нет кода, о котором можно спросить.
+	There is no language server for this file.	Для этого файла нет языкового сервера.
+	There is nothing stashed.	Нет спрятанных изменений.
+	These files have changes that are not saved.	В этих файлах есть несохранённые изменения.
+	Thin vertical lines at each level of indentation.	Тонкие вертикальные линии на каждом уровне отступа.
+	Thinking…	Думаю…
+	This block is copied from {}	Этот блок скопирован из {}
+	This can panic and stop the program	Это может вызвать панику и остановить программу
+	This could lose work or reach outside the project. Allow it?	Это может привести к потере работы или выйти за пределы проекта. Разрешить?
+	This document has no file yet.	У этого документа пока нет файла.
+	This encoding cannot write the character {}. Nothing was saved.	Эта кодировка не может записать символ {}. Ничего не сохранено.
+	This file changed on disk while you had unsaved edits.	Этот файл изменился на диске, пока в нём были несохранённые правки.
+	This file is not UTF-8 text.	Этот файл не является текстом в UTF-8.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	В этой папке нет удалённого репозитория GitHub. Откройте клонированный репозиторий или посмотрите свои запросы на вытягивание.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	В этой папке нет удалённого репозитория на {}. Откройте клонированный проект или посмотрите свои запросы на слияние.
+	This folder is not a GitHub repository.	Эта папка не является репозиторием GitHub.
+	This folder is not a GitLab project.	Эта папка не является проектом GitLab.
+	This folder is not a git repository.	Эта папка не является репозиторием git.
+	This language has no line comments.	В этом языке нет строчных комментариев.
+	This looks like a binary file, so it was not opened.	Похоже, это двоичный файл, поэтому он не открыт.
+	Title	Заголовок
+	To review	На рецензию
+	Toggle breakpoint	Переключить точку останова
+	Toggle line comment	Закомментировать или раскомментировать строку
+	Tools and assistant	Инструменты и ассистент
+	Transform to lower case	Преобразовать в нижний регистр
+	Transform to title case	Преобразовать в заглавные начала слов
+	Transform to upper case	Преобразовать в верхний регистр
+	Transpose characters	Поменять символы местами
+	Trim trailing whitespace	Удалить пробелы в конце строк
+	Trim trailing whitespace on save	Удалять пробелы в конце строк при сохранении
+	Try again	Повторить попытку
+	Turns the animations off.	Отключает анимацию.
+	Type a command…	Введите команду…
+	Type a path.	Введите путь.
+	Types	Типы
+	Typing	Ввод текста
+	Underline	Подчёркивание
+	Undo	Отменить
+	Unfold	Развернуть
+	Unfold all	Развернуть все
+	Unsafe C function {}	Небезопасная функция C {}
+	Unsafe code	Небезопасный код
+	Unsaved changes	Несохранённые изменения
+	Unstage	Убрать из индекса
+	Unstage hunk	Убрать фрагмент из индекса
+	Untitled	Без названия
+	Updates	Обновления
+	Use	Использовать
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Используйте SHA-256 или лучше, а для паролей — хеш паролей (argon2, bcrypt).
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Используйте ограниченный вариант (snprintf, strncpy, fgets) и проверяйте размеры.
+	Use bound parameters so input can never become part of the query.	Используйте связанные параметры, чтобы ввод никогда не становился частью запроса.
+	Use https:// unless this really is a local address.	Используйте https://, если только это действительно не локальный адрес.
+	Use language servers for diagnostics when one is installed	Использовать языковые серверы для диагностики, если они установлены
+	Use letters, digits and spaces, starting with a letter.	Используйте буквы, цифры и пробелы, начиная с буквы.
+	Use the GitHub CLI session	Использовать сеанс GitHub CLI
+	Use the built-in font	Использовать встроенный шрифт
+	Use the desktop's own window buttons	Использовать собственные кнопки окна рабочего стола
+	Use yaml.safe_load, JSON or another format that cannot run code.	Используйте yaml.safe_load, JSON или другой формат, не способный выполнять код.
+	Variables	Переменные
+	Version {}	Версия {}
+	View	Вид
+	Vulnerability	Уязвимость
+	Waiting for you to authorise…	Ожидание вашей авторизации…
+	Website	Сайт
+	What is listed above goes to {} with your question.	Всё перечисленное выше отправляется в {} вместе с вашим вопросом.
+	What should the debugger start?	Что должен запустить отладчик?
+	When the window loses focus	При потере окном фокуса
+	When: {}	Когда: {}
+	Which model answers, and where. Keys are kept in the system's keyring.	Какая модель отвечает и где. Ключи хранятся в системной связке ключей.
+	Who last changed the line the cursor is on, at the end of the line.	Кто последним изменил строку с курсором, — в конце строки.
+	Whole word	Целое слово
+	Window theme	Тема окна
+	Word wrap	Перенос строк
+	Working…	Выполняется…
+	Wrap the unsafe part in a small safe function and say why it is sound.	Заключите небезопасную часть в небольшую безопасную функцию и объясните, почему она корректна.
+	Write a comment…	Напишите комментарий…
+	Write a commit message first.	Сначала напишите сообщение коммита.
+	Write a reply…	Напишите ответ…
+	Write tests for	Написать тесты для
+	Write tests for this code	Написать тесты для этого кода
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Напишите английский текст через tr() или trf() и добавьте его испанский перевод в таблицу SPANISH.
+	Writing {}	Запись {}
+	You	Вы
+	Your question goes to {}.	Ваш вопрос отправляется в {}.
+	Zoom in	Увеличить
+	Zoom out	Уменьшить
+	approved	одобрено
+	build/app, main.py…	build/app, main.py…
+	by {}	от {}
+	class	класс
+	constant	константа
+	constructor	конструктор
+	detached	отсоединено
+	dismissed	отклонено
+	draft	черновик
+	enum	перечисление
+	enum member	элемент перечисления
+	event	событие
+	field	поле
+	for example i > 3	например, i > 3
+	for example i is {i}	например, i равно {i}
+	function	функция
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com или адрес вашего собственного сервера GitLab. Токен работает только на том сервере, для которого создан.
+	interface	интерфейс
+	internal	внутренний
+	just now	только что
+	keybindings.json: {}	keybindings.json: {}
+	method	метод
+	module	модуль
+	namespace	пространство имён
+	not published yet	ещё не опубликовано
+	npm run dev, python3 app.py, make run…	npm run dev, python3 app.py, make run…
+	optional	необязательно
+	optional, run before debugging	необязательно, запускается перед отладкой
+	private	закрытый
+	property	свойство
+	requested changes	запрошены изменения
+	reviewed	рецензировано
+	staged	в индексе
+	struct	структура
+	the project's file list	список файлов проекта
+	the selection	выделение
+	type parameter	параметр типа
+	variable	переменная
+	{} already exists.	{} уже существует.
+	{} cursors	Курсоров: {}
+	{} days ago	{} дн. назад
+	{} errors, {} warnings	Ошибок: {}, предупреждений: {}
+	{} files changed, +{} −{}	Изменено файлов: {}, +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	Файлов оставлено без изменений: {}: в них есть несохранённые правки или они не в UTF-8.
+	{} files, {} lines	Файлов: {}, строк: {}
+	{} hours ago	{} ч назад
+	{} into {}	{} в {}
+	{} is a folder.	{} — это папка.
+	{} is not a file.	{} — не файл.
+	{} is not a folder.	{} — не папка.
+	{} is not installed	{} не установлен
+	{} is starting…	{} запускается…
+	{} matches	Совпадений: {}
+	{} minutes ago	{} мин. назад
+	{} months ago	{} мес. назад
+	{} of {}	{} из {}
+	{} references to “{}”	Ссылок: {} (на «{}»)
+	{} results	Результатов: {}
+	{} stopped	{} остановлен
+	{} to pull	Получить: {}
+	{} to push	Отправить: {}
+	{} years ago	{} г. назад

@@ -57,7 +57,7 @@ mod tests {
 
     #[test]
     fn ages_pick_the_unit() {
-        crate::i18n::set(crate::i18n::Lang::En);
+        crate::i18n::set(crate::i18n::Lang::EN);
         assert_eq!(age(5), "just now");
         assert_eq!(age(60), "1 minute ago");
         assert_eq!(age(3 * 3_600), "3 hours ago");
@@ -68,7 +68,7 @@ mod tests {
 
     #[test]
     fn labels_name_author_age_and_summary() {
-        crate::i18n::set(crate::i18n::Lang::En);
+        crate::i18n::set(crate::i18n::Lang::EN);
         let l = line("abc1234", "Ana", 0, "Fix the parser");
         assert_eq!(label(&l, 2 * 86_400), "Ana, 2 days ago · Fix the parser");
         assert_eq!(label(&line("0000000", "x", 0, ""), 10), "Not committed yet");

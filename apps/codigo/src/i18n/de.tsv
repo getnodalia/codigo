@@ -1,0 +1,890 @@
+# German (de) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(losgelöst)
+	(nothing)	(nichts)
+	1 day ago	vor 1 Tag
+	1 hour ago	vor 1 Stunde
+	1 minute ago	vor 1 Minute
+	1 month ago	vor 1 Monat
+	1 year ago	vor 1 Jahr
+	A cloud or service token is in the source	Ein Cloud- oder Dienst-Token steht im Quellcode
+	A code editor for any language, with AI built in, native and fast.	Ein Code-Editor für jede Sprache, mit integrierter KI, nativ und schnell.
+	A colour is written in the code	Eine Farbe ist im Code festgeschrieben
+	A comment promises work	Ein Kommentar verspricht Arbeit
+	A debugging session is already running.	Eine Debugging-Sitzung läuft bereits.
+	A path or a name such as fish or zsh. Empty uses your login shell.	Ein Pfad oder ein Name wie fish oder zsh. Leer verwendet Ihre Login-Shell.
+	A private key is in the source	Ein privater Schlüssel steht im Quellcode
+	A shell command is run from a string	Ein Shell-Befehl wird aus einer Zeichenkette ausgeführt
+	A weak hash function is used	Eine schwache Hashfunktion wird verwendet
+	Abort the merge	Merge abbrechen
+	About Código	Über Código
+	Accounts	Konten
+	Add cursor above	Cursor oberhalb hinzufügen
+	Add cursor below	Cursor unterhalb hinzufügen
+	Add next occurrence	Nächstes Vorkommen hinzufügen
+	Add the string and its translation to the sorted SPANISH table.	Fügen Sie die Zeichenkette und ihre Übersetzung der sortierten Tabelle SPANISH hinzu.
+	Add your API key in the assistant settings first.	Tragen Sie zuerst Ihren API-Schlüssel in den Assistenten-Einstellungen ein.
+	Address (leave empty for the usual one)	Adresse (leer lassen für die übliche)
+	Address, or group/project on GitLab	Adresse oder Gruppe/Projekt auf GitLab
+	Address, or owner/name on GitHub	Adresse oder Eigentümer/Name auf GitHub
+	Advanced	Erweitert
+	After a delay	Nach einer Verzögerung
+	Allow	Zulassen
+	Allow this step?	Diesen Schritt zulassen?
+	Already formatted.	Bereits formatiert.
+	An API key is saved.	Ein API-Schlüssel ist gespeichert.
+	An http:// address sends data in the clear	Eine http://-Adresse sendet Daten unverschlüsselt
+	An overview of the whole file beside the editor.	Eine Übersicht der gesamten Datei neben dem Editor.
+	Analyze	Analysieren
+	Analyze the code quality and security	Codequalität und Sicherheit analysieren
+	Analyzing…	Analyse läuft…
+	Another program changed this file while you were editing it.	Ein anderes Programm hat diese Datei geändert, während Sie sie bearbeitet haben.
+	Any font installed on this computer. Fixed-width ones are the best for code.	Jede auf diesem Computer installierte Schriftart. Schriftarten mit fester Breite eignen sich am besten für Code.
+	Appearance	Darstellung
+	Applied. Undo brings the old code back.	Angewendet. „Rückgängig“ stellt den alten Code wieder her.
+	Apply	Anwenden
+	Apply all {} changes	Alle {} Änderungen anwenden
+	Apply the latest stash and remove it	Den neuesten Stash anwenden und entfernen
+	Apply the stash and keep it	Den Stash anwenden und behalten
+	Apply to {}	Auf {} anwenden
+	Approve	Genehmigen
+	Approved.	Genehmigt.
+	Arguments	Argumente
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Fragen Sie nach Ihrem Code oder nutzen Sie das Assistenten-Menü für eine Auswahl. Der Assistent sieht die geöffnete Datei und kann Änderungen vorschlagen, die Sie annehmen oder ablehnen. Erwähnen Sie eine Datei mit @Name. Nichts wird gesendet, bevor Sie fragen.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Fragen Sie nach Ihrem Code oder nutzen Sie das Assistenten-Menü für eine Auswahl. Nichts wird gesendet, bevor Sie fragen.
+	Ask before	Vorher fragen
+	Ask the assistant…	Den Assistenten fragen…
+	Assistant	Assistent
+	Assistant provider and key	Anbieter und Schlüssel des Assistenten
+	Assistant settings	Assistenten-Einstellungen
+	Assistant settings…	Assistenten-Einstellungen…
+	Attributes	Attribute
+	Auto save	Automatisch speichern
+	Auto save delay	Verzögerung beim automatischen Speichern
+	Avoid eval and exec: parse the data, or call the function directly.	Vermeiden Sie eval und exec: Parsen Sie die Daten oder rufen Sie die Funktion direkt auf.
+	Background	Hintergrund
+	Blinking cursor	Blinkender Cursor
+	Block	Block
+	Blocker	Blocker
+	Booleans	Boolesche Werte
+	Brackets	Klammern
+	Branch name	Branch-Name
+	Break the branches into smaller functions or simplify the conditions.	Teilen Sie die Verzweigungen in kleinere Funktionen auf oder vereinfachen Sie die Bedingungen.
+	Breakpoint on line {}	Haltepunkt in Zeile {}
+	Breakpoints	Haltepunkte
+	Browse…	Durchsuchen…
+	Bug	Bug
+	Build command	Build-Befehl
+	Build the project	Projekt bauen
+	Building and starting the debugger…	Debugger wird gebaut und gestartet…
+	Built-in	Integriert
+	Built-in types	Eingebaute Typen
+	Call stack	Aufrufliste
+	Cancel	Abbrechen
+	Certificate checks are turned off	Zertifikatsprüfungen sind deaktiviert
+	Change	Ändern
+	Change language mode…	Sprachmodus ändern…
+	Change the language of this file	Sprache dieser Datei ändern
+	Changed {} places in {} files.	{} Stellen in {} Dateien geändert.
+	Changes ({})	Änderungen ({})
+	Changes requested.	Änderungen angefordert.
+	Check for updates when Código starts	Beim Start von Código nach Updates suchen
+	Check for updates…	Nach Updates suchen…
+	Check out the branch	Branch auschecken
+	Check the code	Code prüfen
+	Checked out the pull request	Pull Request ausgecheckt
+	Checks	Prüfungen
+	Chevrons in the gutter to collapse blocks of code.	Pfeile in der Randspalte zum Ein- und Ausklappen von Codeblöcken.
+	Choose	Auswählen
+	Choose a file…	Datei auswählen…
+	Choose…	Auswählen…
+	Clear the conversation	Unterhaltung löschen
+	Click again to discard	Nochmals klicken zum Verwerfen
+	Click again to discard this file's changes	Nochmals klicken, um die Änderungen dieser Datei zu verwerfen
+	Click again to drop this stash	Nochmals klicken, um diesen Stash zu verwerfen
+	Click again to reset everything	Nochmals klicken, um alles zurückzusetzen
+	Click to comment on this line	Klicken, um diese Zeile zu kommentieren
+	Click to type	Zum Tippen klicken
+	Clone	Klonen
+	Clone a GitLab project…	GitLab-Projekt klonen…
+	Clone a repository	Repository klonen
+	Clone a repository…	Repository klonen…
+	Clone repository…	Repository klonen…
+	Cloned. The project is open.	Geklont. Das Projekt ist geöffnet.
+	Cloning…	Wird geklont…
+	Close	Schließen
+	Close all tabs	Alle Tabs schließen
+	Close brackets and quotes automatically	Klammern und Anführungszeichen automatisch schließen
+	Close folder	Ordner schließen
+	Close other tabs	Andere Tabs schließen
+	Close tab	Tab schließen
+	Close the terminal	Terminal schließen
+	Code colours	Codefarben
+	Code folding	Code-Faltung
+	Code font	Code-Schriftart
+	Code in any language, with AI beside you.	Code in jeder Sprache, mit KI an Ihrer Seite.
+	Code is run from a string	Code wird aus einer Zeichenkette ausgeführt
+	Code smell	Code Smell
+	Colour	Farbe
+	Colour theme	Farbschema
+	Columns where a thin line is drawn, such as 80, 100.	Spalten, an denen eine dünne Linie gezeichnet wird, etwa 80, 100.
+	Command	Befehl
+	Command palette…	Befehlspalette…
+	Comment	Kommentar
+	Comment on the line	Die Zeile kommentieren
+	Comment on this line…	Diese Zeile kommentieren…
+	Comment posted.	Kommentar veröffentlicht.
+	Comments	Kommentare
+	Commit	Commit
+	Commit ({})	Commit ({})
+	Commit the staged changes	Bereitgestellte Änderungen committen
+	Committed	Committet
+	Configure…	Konfigurieren…
+	Conflict {} of {}	Konflikt {} von {}
+	Connecting to GitHub…	Verbindung zu GitHub wird hergestellt…
+	Connecting to GitLab…	Verbindung zu GitLab wird hergestellt…
+	Constants	Konstanten
+	Continue	Fortsetzen
+	Control flow	Kontrollfluss
+	Conversation	Unterhaltung
+	Conversation ({})	Unterhaltung ({})
+	Convert indentation to spaces	Einrückung in Leerzeichen umwandeln
+	Convert indentation to tabs	Einrückung in Tabs umwandeln
+	Convert line endings to CRLF	Zeilenenden in CRLF umwandeln
+	Convert line endings to LF	Zeilenenden in LF umwandeln
+	Copied.	Kopiert.
+	Copy	Kopieren
+	Copy code	Code kopieren
+	Copy the code	Den Code kopieren
+	Copy the command	Den Befehl kopieren
+	Copy the file's path	Den Pfad der Datei kopieren
+	Copy the file's path in the project	Den Pfad der Datei im Projekt kopieren
+	Could not create the app: {}	Die App konnte nicht erstellt werden: {}
+	Could not save the preferences.	Die Einstellungen konnten nicht gespeichert werden.
+	Could not start the debugger.	Der Debugger konnte nicht gestartet werden.
+	Create	Erstellen
+	Create a merge request	Merge Request erstellen
+	Create a merge request…	Merge Request erstellen…
+	Create a pull request	Pull Request erstellen
+	Create a pull request…	Pull Request erstellen…
+	Create a token on the server	Ein Token auf dem Server erstellen
+	Create branch “{}”	Branch „{}“ erstellen
+	Create merge request	Merge Request erstellen
+	Create pull request	Pull Request erstellen
+	Created pull request #{}.	Pull Request #{} erstellt.
+	Created the branch	Branch erstellt
+	Created the merge request.	Merge Request erstellt.
+	Created {}	{} erstellt
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	Erstellt eine egui-App in der Nodalia Design Language mit dem gemeinsamen Theme, einem Über-Fenster, Spanisch und Englisch, den Lints und der CI der anderen Apps.
+	Creating…	Wird erstellt…
+	Critical	Kritisch
+	Current	Aktuell
+	Current line	Aktuelle Zeile
+	Cursor	Cursor
+	Cursor style	Cursor-Stil
+	Customize keyboard shortcuts…	Tastenkürzel anpassen…
+	Cut	Ausschneiden
+	Código can debug Rust, C, C++, Python and Go so far.	Código kann bisher Rust, C, C++, Python und Go debuggen.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código hat dieses Projekt nicht erkannt. Geben Sie den Befehl einmal ein; er wird im .codigo-Ordner des Projekts gespeichert und künftig verwendet.
+	Dangerous things	Gefährliche Aktionen
+	Dark	Dunkel
+	Data is loaded in a way that can run code	Daten werden so geladen, dass Code ausgeführt werden kann
+	Debug	Debuggen
+	Debug output left in the code	Debug-Ausgabe im Code zurückgelassen
+	Delete line	Zeile löschen
+	Describe the change	Beschreiben Sie die Änderung
+	Discard changes	Änderungen verwerfen
+	Discard hunk	Änderungsblock verwerfen
+	Display	Anzeige
+	Do it now, or track it as an issue and remove the comment.	Erledigen Sie es jetzt oder verfolgen Sie es als Issue und entfernen Sie den Kommentar.
+	Document	Dokument
+	Document this code	Diesen Code dokumentieren
+	Documentation comments	Dokumentationskommentare
+	Don't allow	Nicht zulassen
+	Don't save	Nicht speichern
+	Drop the stash	Stash verwerfen
+	Drop to open	Zum Öffnen hierher ziehen
+	Duplicate line down	Zeile nach unten duplizieren
+	Duplicate line up	Zeile nach oben duplizieren
+	Edit	Bearbeiten
+	Edit breakpoint (condition or log message)…	Haltepunkt bearbeiten (Bedingung oder Protokollnachricht)…
+	Edit user snippets	Benutzer-Snippets bearbeiten
+	Editing {}	{} wird bearbeitet
+	Editor	Editor
+	Editor colours	Editorfarben
+	Emphasis	Hervorhebung
+	Enter this code on github.com:	Geben Sie diesen Code auf github.com ein:
+	Errors, completions and go to definition.	Fehler, Vervollständigungen und „Zur Definition gehen“.
+	Escape sequences	Escape-Sequenzen
+	Evaluate	Auswerten
+	Everything	Alles
+	Everything here is saved in this file. You can also edit it by hand.	Alles hier wird in dieser Datei gespeichert. Sie können sie auch von Hand bearbeiten.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Alles: vor jeder Änderung und jedem Befehl. Gefährliche Aktionen: vor dem Löschen von Dateien, dem Pushen, sudo oder Zugriffen außerhalb des Projekts. Nichts: fragt nie, doch Befehle, die Ihre Dateien löschen könnten, werden weiterhin abgelehnt.
+	Expand selection	Auswahl erweitern
+	Explain	Erklären
+	Explain this code	Diesen Code erklären
+	Expression, then Enter	Ausdruck, dann Eingabetaste
+	Failed	Fehlgeschlagen
+	Fetch	Abrufen
+	Fetched	Abgerufen
+	File	Datei
+	Files	Dateien
+	Files ({})	Dateien ({})
+	Files and saving	Dateien und Speichern
+	Filter commands…	Befehle filtern…
+	Find	Suchen
+	Find all references	Alle Verweise suchen
+	Find next	Weitersuchen
+	Find previous	Rückwärts suchen
+	Finished	Abgeschlossen
+	Fix	Beheben
+	Fix this code	Diesen Code reparieren
+	Fixed-width only	Nur feste Breite
+	Focus editor	Editor fokussieren
+	Focus explorer	Explorer fokussieren
+	Fold	Falten
+	Fold all	Alle falten
+	Folder	Ordner
+	Follow the system, or always light or dark.	Dem System folgen oder immer hell oder dunkel.
+	Font	Schriftart
+	Font size	Schriftgröße
+	Format document	Dokument formatieren
+	Formatted.	Formatiert.
+	Function {} is too complex	Funktion {} ist zu komplex
+	Function {} is too long	Funktion {} ist zu lang
+	Function {} takes too many parameters	Funktion {} hat zu viele Parameter
+	Functions	Funktionen
+	Git	Git
+	Git is busy; wait for it to finish.	Git ist beschäftigt; warten Sie, bis es fertig ist.
+	Git is working…	Git arbeitet…
+	GitHub	GitHub
+	GitHub account	GitHub-Konto
+	GitHub has no diff to show for this file.	GitHub hat für diese Datei keinen Diff anzuzeigen.
+	GitLab	GitLab
+	GitLab account	GitLab-Konto
+	GitLab server	GitLab-Server
+	Go	Gehe zu
+	Go back	Zurück
+	Go forward	Vor
+	Go to definition	Zur Definition gehen
+	Go to file…	Zu Datei gehen…
+	Go to implementations	Zu Implementierungen gehen
+	Go to line…	Zu Zeile gehen…
+	Go to matching bracket	Zur passenden Klammer gehen
+	Go to symbol in file…	Zu Symbol in Datei gehen…
+	Go to the next problem	Zum nächsten Problem gehen
+	Go to the previous problem	Zum vorherigen Problem gehen
+	Go to type definition	Zur Typdefinition gehen
+	Goes back to how Código was when it was installed. Your recent projects are kept.	Setzt Código in den Zustand bei der Installation zurück. Ihre zuletzt verwendeten Projekte bleiben erhalten.
+	Goes back to the colours of the theme.	Setzt auf die Farben des Themes zurück.
+	Group related parameters into a struct.	Fassen Sie zusammengehörige Parameter in einem Struct zusammen.
+	HTML is written from a string	HTML wird aus einer Zeichenkette geschrieben
+	Has merge conflicts	Hat Merge-Konflikte
+	Headings	Überschriften
+	Help	Hilfe
+	Hide the terminal	Terminal ausblenden
+	High contrast	Hoher Kontrast
+	Highlight occurrences	Vorkommen hervorheben
+	Highlight the current line	Aktuelle Zeile hervorheben
+	Highlighting	Hervorhebung
+	History	Verlauf
+	How do you build this project?	Wie bauen Sie dieses Projekt?
+	How do you check this project?	Wie prüfen Sie dieses Projekt?
+	How do you run this project?	Wie führen Sie dieses Projekt aus?
+	How do you test this project?	Wie testen Sie dieses Projekt?
+	How long after the last edit.	Wie lange nach der letzten Bearbeitung.
+	How much room each line takes, as a multiple of the font size.	Wie viel Platz jede Zeile einnimmt, als Vielfaches der Schriftgröße.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Symbol: Alan Turing, nach seinem Passfoto im Alter von 16 Jahren (gemeinfrei).
+	Import	Importieren
+	Import a VS Code theme…	VS-Code-Theme importieren…
+	Imported the theme {}.	Theme {} importiert.
+	Include the selected code	Ausgewählten Code einbeziehen
+	Incoming	Eingehend
+	Indent	Einrücken
+	Indent guides	Einrückungslinien
+	Info	Info
+	Initialise repository	Repository initialisieren
+	Initialised	Initialisiert
+	Insert a final newline on save	Beim Speichern einen abschließenden Zeilenumbruch einfügen
+	Insert line above	Zeile oberhalb einfügen
+	Insert line below	Zeile unterhalb einfügen
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	Installieren Sie die Entwicklerwerkzeuge von Apple: Sie bringen den Debugger mit. Drücken Sie danach erneut F6.
+	Install Python, then its debugger, and press F6 again.	Installieren Sie Python und dann dessen Debugger und drücken Sie erneut F6.
+	Install it with: {}	Installieren Sie ihn mit: {}
+	Install the debugger from a terminal, then press F6 again.	Installieren Sie den Debugger in einem Terminal und drücken Sie danach erneut F6.
+	Install the developer tools	Entwicklerwerkzeuge installieren
+	Instead of the round Nodalia ones. Takes effect when Código restarts.	Anstelle der runden Nodalia-Schaltflächen. Wird beim Neustart von Código wirksam.
+	Interface text does not go through tr()	Oberflächentext läuft nicht über tr()
+	Interface zoom	Oberflächenzoom
+	Into this folder	In diesen Ordner
+	Issues	Issues
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	Es liest Dateien, bearbeitet sie und führt Befehle im Projekt selbstständig aus, und Sie sehen jeden Schritt. Aus: Es antwortet nur und schlägt Änderungen vor, die Sie anwenden.
+	It will be cloned to {}	Wird nach {} geklont
+	Join lines	Zeilen verbinden
+	Keep TLS verification on; trust a private authority instead.	Lassen Sie die TLS-Überprüfung eingeschaltet; vertrauen Sie stattdessen einer privaten Zertifizierungsstelle.
+	Keep both	Beide behalten
+	Keep current	Aktuelle behalten
+	Keep incoming	Eingehende behalten
+	Keep the lines that open the blocks you are inside pinned to the top.	Die Zeilen, die die umgebenden Blöcke öffnen, bleiben oben angeheftet.
+	Key removed.	Schlüssel entfernt.
+	Key saved in the system keyring.	Schlüssel im System-Schlüsselbund gespeichert.
+	Keyboard shortcuts	Tastenkürzel
+	Keywords	Stichwörter
+	Labels	Beschriftungen
+	Language	Sprache
+	Language servers	Language Server
+	Language servers are turned off. Turn them on in Preferences to see errors here.	Language Server sind ausgeschaltet. Schalten Sie sie in den Einstellungen ein, um hier Fehler zu sehen.
+	Leave a comment	Kommentar hinterlassen
+	Let the assistant see the open file and the project	Den Assistenten die geöffnete Datei und das Projekt sehen lassen
+	Let the assistant work on its own	Den Assistenten selbstständig arbeiten lassen
+	Light	Hell
+	Line	Linie
+	Line height	Zeilenhöhe
+	Line number (1–{})	Zeilennummer (1–{})
+	Line numbers	Zeilennummern
+	Line {}	Zeile {}
+	Line {} (before the change)	Zeile {} (vor der Änderung)
+	Line {}, column {}	Zeile {}, Spalte {}
+	Links	Verknüpfungen
+	Listing the project	Projekt wird aufgelistet
+	Listing {}	{} wird aufgelistet
+	Loading…	Wird geladen…
+	Login shell	Login-Shell
+	Logs: {}	Protokolle: {}
+	Long lines continue on the next row instead of scrolling sideways.	Lange Zeilen werden in der nächsten Zeile fortgesetzt, statt seitlich zu scrollen.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Sucht nach fest eingebauten Geheimnissen, unsicherem Code, komplexen Funktionen und kopiertem Code.
+	Looking for a saved key…	Gespeicherter Schlüssel wird gesucht…
+	Looking for the installed fonts…	Installierte Schriftarten werden gesucht…
+	Macros	Makros
+	Main menu	Hauptmenü
+	Major	Schwerwiegend
+	Makes the whole window bigger or smaller.	Macht das ganze Fenster größer oder kleiner.
+	Mark as resolved	Als erledigt markieren
+	Mark the bracket beside the cursor and the one it pairs with.	Die Klammer neben dem Cursor und ihr Gegenstück markieren.
+	Match brackets	Klammern abgleichen
+	Match case	Groß-/Kleinschreibung beachten
+	Maximize	Maximieren
+	Merge a branch into this one	Einen Branch in diesen mergen
+	Merge a branch into this one…	Einen Branch in diesen mergen…
+	Merge requests	Merge Requests
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	Merge Requests, Issues und Klonen. Das Token wird im Schlüsselbund des Systems gespeichert.
+	Merging: all conflicts are resolved. Commit to finish.	Merge: Alle Konflikte sind gelöst. Committen Sie zum Abschließen.
+	Merging: {} files still have conflicts.	Merge: {} Dateien haben noch Konflikte.
+	Message	Nachricht
+	Methods	Methoden
+	Mine	Meine
+	Minimize	Minimieren
+	Minor	Geringfügig
+	Model	Modell
+	More panels	Weitere Bereiche
+	Move line down	Zeile nach unten verschieben
+	Move line up	Zeile nach oben verschieben
+	Move the shared code into one function.	Verschieben Sie den gemeinsamen Code in eine einzige Funktion.
+	My app	Meine App
+	Name	Name
+	Namespaces	Namespaces
+	New Nodalia app	Neue Nodalia-App
+	New Nodalia app…	Neue Nodalia-App…
+	New file	Neue Datei
+	New name	Neuer Name
+	New terminal	Neues Terminal
+	Next match	Nächster Treffer
+	Next tab	Nächster Tab
+	No API key is saved yet.	Es ist noch kein API-Schlüssel gespeichert.
+	No branches match.	Keine passenden Branches.
+	No changes to show.	Keine Änderungen anzuzeigen.
+	No command matches.	Kein passender Befehl.
+	No conflicts are left in this file.	In dieser Datei sind keine Konflikte mehr übrig.
+	No debugger found for {}.	Für {} wurde kein Debugger gefunden.
+	No definition found.	Keine Definition gefunden.
+	No encoding matches.	Keine passende Kodierung.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	Es wurde kein Dateiauswahldialog geöffnet. Installieren Sie xdg-desktop-portal oder zenity oder geben Sie den Pfad hier ein.
+	No file chooser opened. Type the folder in the field instead.	Es wurde kein Dateiauswahldialog geöffnet. Geben Sie stattdessen den Ordner im Feld ein.
+	No file matches.	Keine passende Datei.
+	No folder is open.	Es ist kein Ordner geöffnet.
+	No font matches.	Keine passende Schriftart.
+	No implementation found.	Keine Implementierung gefunden.
+	No information here.	Hier gibt es keine Informationen.
+	No keyring is available: the key is kept until Código closes.	Kein Schlüsselbund verfügbar: Der Schlüssel wird behalten, bis Código geschlossen wird.
+	No language matches.	Keine passende Sprache.
+	No merge is in progress.	Es läuft kein Merge.
+	No open issues.	Keine offenen Issues.
+	No open merge requests.	Keine offenen Merge Requests.
+	No open pull requests.	Keine offenen Pull Requests.
+	No parameter hints here.	Hier gibt es keine Parameterhinweise.
+	No problems in the files a language server has looked at.	Keine Probleme in den Dateien, die ein Language Server angesehen hat.
+	No problems in this file.	Keine Probleme in dieser Datei.
+	No projects.	Keine Projekte.
+	No quick fixes here.	Hier gibt es keine Schnellkorrekturen.
+	No recent folder matches.	Kein passender zuletzt verwendeter Ordner.
+	No references found.	Keine Verweise gefunden.
+	No repositories.	Keine Repositorys.
+	No results	Keine Ergebnisse
+	No results.	Keine Ergebnisse.
+	No settings match “{}”.	Keine Einstellungen passen zu „{}“.
+	No symbol matches.	Kein passendes Symbol.
+	No symbols found.	Keine Symbole gefunden.
+	No text changes to show.	Keine Textänderungen anzuzeigen.
+	No type definition found.	Keine Typdefinition gefunden.
+	No way to run this project was found. Use the terminal.	Es wurde kein Weg gefunden, dieses Projekt auszuführen. Verwenden Sie das Terminal.
+	Nodalia	Nodalia
+	Nodalia rule	Nodalia-Regel
+	None. Click a line number's margin, or press F9.	Keine. Klicken Sie auf den Rand neben den Zeilennummern oder drücken Sie F9.
+	Not committed yet	Noch nicht committet
+	Nothing	Nichts
+	Nothing is waiting for your review.	Nichts wartet auf Ihre Prüfung.
+	Nothing to change.	Nichts zu ändern.
+	Nothing to commit. The working tree is clean.	Nichts zu committen. Das Arbeitsverzeichnis ist sauber.
+	Nothing to go back to.	Es gibt nichts, wohin man zurückgehen könnte.
+	Nothing to go forward to.	Es gibt nichts, wohin man vorgehen könnte.
+	Nothing to report.	Nichts zu melden.
+	Nothing to stash. The working tree is clean.	Nichts zu stashen. Das Arbeitsverzeichnis ist sauber.
+	Numbers	Zahlen
+	Off	Aus
+	Ollama runs on this computer: nothing leaves it.	Ollama läuft auf diesem Computer: Nichts verlässt ihn.
+	Only the worst findings are shown.	Nur die schwerwiegendsten Funde werden angezeigt.
+	Only what you type is sent.	Nur was Sie eintippen, wird gesendet.
+	Open a file and the assistant can see it.	Öffnen Sie eine Datei, dann kann der Assistent sie sehen.
+	Open a file first.	Öffnen Sie zuerst eine Datei.
+	Open a folder first.	Öffnen Sie zuerst einen Ordner.
+	Open a folder to run its tasks.	Öffnen Sie einen Ordner, um seine Aufgaben auszuführen.
+	Open a folder to see its changes.	Öffnen Sie einen Ordner, um seine Änderungen zu sehen.
+	Open a recent folder…	Zuletzt verwendeten Ordner öffnen…
+	Open as a draft	Als Entwurf öffnen
+	Open file	Datei öffnen
+	Open file…	Datei öffnen…
+	Open folder	Ordner öffnen
+	Open folder…	Ordner öffnen…
+	Open github.com	github.com öffnen
+	Open on GitHub	Auf GitHub öffnen
+	Open on GitLab	Auf GitLab öffnen
+	Open recent folder…	Zuletzt verwendeten Ordner öffnen…
+	Opening {}…	{} wird geöffnet…
+	Operators	Operatoren
+	Or log this message and keep running; {expression} prints a value:	Oder diese Nachricht protokollieren und weiterlaufen; {expression} gibt einen Wert aus:
+	Or paste a personal access token	Oder ein persönliches Zugriffstoken einfügen
+	Other literals	Andere Literale
+	Outdent	Ausrücken
+	Output	Ausgabe
+	Overwrite	Überschreiben
+	Parameters	Parameter
+	Part of Nodalia · Engineering	Teil von Nodalia · Engineering
+	Pass the program and its arguments as a list and skip the shell.	Übergeben Sie das Programm und seine Argumente als Liste und verzichten Sie auf die Shell.
+	Paste	Einfügen
+	Paste an API key	API-Schlüssel einfügen
+	Path copied.	Pfad kopiert.
+	Paused: {}	Angehalten: {}
+	Personal access token	Persönliches Zugriffstoken
+	Pipeline {}	Pipeline {}
+	Plain text	Nur Text
+	Possible hard-coded password or key	Mögliches fest eingebautes Passwort oder möglicher Schlüssel
+	Preferences	Einstellungen
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Drücken Sie F6 oder die Bug-Schaltfläche, um das Projekt im Debugger auszuführen. Klicken Sie auf den Rand des Editors, um Haltepunkte zu setzen.
+	Preview	Vorschau
+	Previous match	Vorheriger Treffer
+	Previous tab	Vorheriger Tab
+	Problem	Problem
+	Problems	Probleme
+	Program	Programm
+	Projects	Projekte
+	Properties	Eigenschaften
+	Provider	Anbieter
+	Pull	Pullen
+	Pull requests	Pull Requests
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	Pull Requests, Issues und Klonen. Das Token wird im Schlüsselbund des Systems gespeichert.
+	Pulled	Gepullt
+	Punctuation	Satzzeichen
+	Push	Pushen
+	Pushed	Gepusht
+	Put the caret on a name to rename it.	Setzen Sie den Cursor auf einen Namen, um ihn umzubenennen.
+	Quality	Qualität
+	Quality gate failed	Quality Gate nicht bestanden
+	Quality gate passed	Quality Gate bestanden
+	Quality gate: needs attention	Quality Gate: Handlungsbedarf
+	Quick fix	Schnellkorrektur
+	Quick fix…	Schnellkorrektur…
+	Quit	Beenden
+	Read secrets from the environment or a secret store, never from the source.	Lesen Sie Geheimnisse aus der Umgebung oder einem Secret Store, niemals aus dem Quellcode.
+	Reading the changes…	Änderungen werden gelesen…
+	Reading the file…	Datei wird gelesen…
+	Reading the project…	Projekt wird gelesen…
+	Reading the repository…	Repository wird gelesen…
+	Reading {}	{} wird gelesen
+	Reads a theme file (.json) and uses its colours for the editor.	Liest eine Theme-Datei (.json) und verwendet deren Farben für den Editor.
+	Reason: {}	Grund: {}
+	Recent folders	Zuletzt verwendete Ordner
+	Redo	Wiederholen
+	Reduce motion	Bewegung reduzieren
+	Refactor	Refactoring
+	Refactor this code	Diesen Code refaktorieren
+	Refresh	Aktualisieren
+	Refresh GitHub	GitHub aktualisieren
+	Refresh GitLab	GitLab aktualisieren
+	Regular expression	Regulärer Ausdruck
+	Reject	Ablehnen
+	Rejected	Abgelehnt
+	Reload from disk	Von der Festplatte neu laden
+	Remove breakpoint	Haltepunkt entfernen
+	Remove duplicate lines	Doppelte Zeilen entfernen
+	Remove it, or use the project's logging.	Entfernen Sie es oder verwenden Sie das Logging des Projekts.
+	Remove key	Schlüssel entfernen
+	Remove the key, rotate it, and load it from a file or a secret store.	Entfernen Sie den Schlüssel, rotieren Sie ihn und laden Sie ihn aus einer Datei oder einem Secret Store.
+	Rename symbol	Symbol umbenennen
+	Rename symbol…	Symbol umbenennen…
+	Reopen closed tab	Geschlossenen Tab wieder öffnen
+	Reopen with encoding…	Mit Kodierung erneut öffnen…
+	Reopened as {}.	Als {} erneut geöffnet.
+	Replace	Ersetzen
+	Replace all	Alle ersetzen
+	Replace with	Ersetzen durch
+	Replace {} matches in {} files? Press again	{} Treffer in {} Dateien ersetzen? Erneut drücken
+	Replaced {} matches in {} files.	{} Treffer in {} Dateien ersetzt.
+	Replaced {} matches.	{} Treffer ersetzt.
+	Reply	Antworten
+	Report a problem	Problem melden
+	Repositories	Repositorys
+	Request changes	Änderungen anfordern
+	Reset	Zurücksetzen
+	Reset all preferences	Alle Einstellungen zurücksetzen
+	Reset colours	Farben zurücksetzen
+	Reset zoom	Zoom zurücksetzen
+	Resolve the conflicts	Konflikte lösen
+	Resolve…	Lösen…
+	Restore	Wiederherstellen
+	Return an error with ? or handle the None and Err cases.	Geben Sie mit ? einen Fehler zurück oder behandeln Sie die Fälle None und Err.
+	Reverse lines	Zeilen umkehren
+	Review posted.	Review veröffentlicht.
+	Revoke the token, create a new one and keep it out of the repository.	Widerrufen Sie das Token, erstellen Sie ein neues und halten Sie es aus dem Repository heraus.
+	Rulers	Lineale
+	Run	Ausführen
+	Run the project	Projekt ausführen
+	Run the tests	Tests ausführen
+	Running	Läuft
+	Running {}	{} läuft
+	Running…	Läuft…
+	SQL built by joining strings	SQL durch Verkettung von Zeichenketten gebaut
+	Save	Speichern
+	Save all	Alle speichern
+	Save and debug	Speichern und debuggen
+	Save and run	Speichern und ausführen
+	Save as	Speichern unter
+	Save as…	Speichern unter…
+	Save key	Schlüssel speichern
+	Save the file first to choose its encoding.	Speichern Sie die Datei zuerst, um ihre Kodierung zu wählen.
+	Save the file first to copy its path.	Speichern Sie die Datei zuerst, um ihren Pfad zu kopieren.
+	Save the file first to set a breakpoint in it.	Speichern Sie die Datei zuerst, um darin einen Haltepunkt zu setzen.
+	Save the file, or close it without saving, to reopen it in another encoding.	Speichern Sie die Datei oder schließen Sie sie ohne Speichern, um sie in einer anderen Kodierung erneut zu öffnen.
+	Save with encoding…	Mit Kodierung speichern…
+	Saved as {}.	Als {} gespeichert.
+	Saves changed files by itself.	Speichert geänderte Dateien selbstständig.
+	Saving	Speichern
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Geben Sie an, welches Programm debuggt werden soll. Código merkt es sich im .codigo-Ordner des Projekts. Eine native ausführbare Datei, ein Python-Skript oder eine Go-Datei funktionieren.
+	Search	Suchen
+	Search files and commands	Dateien und Befehle durchsuchen
+	Search fonts	Schriften suchen
+	Search in project	Im Projekt suchen
+	Search in the folder	Im Ordner suchen
+	Search settings	Einstellungen durchsuchen
+	Searching for {}	Suche nach {}
+	Searching…	Suche läuft…
+	Secret	Geheimnis
+	Security hotspot	Security Hotspot
+	Select a language…	Sprache auswählen…
+	Select all	Alles auswählen
+	Select all occurrences	Alle Vorkommen auswählen
+	Select line	Zeile auswählen
+	Selection	Auswahl
+	Send	Senden
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	Sendet mit jeder Frage die Datei im Editor, Ihre Auswahl und die Dateiliste des Ordners, damit der Assistent Fragen zu Ihrem Code beantworten und Änderungen vorschlagen kann. Aus: Es wird nur gesendet, was Sie eintippen.
+	Server	Server
+	Set textContent, or sanitise the markup before it reaches the page.	Setzen Sie textContent oder bereinigen Sie das Markup, bevor es die Seite erreicht.
+	Settings file	Einstellungsdatei
+	Shade the other places the word under the cursor appears.	Die anderen Stellen abtönen, an denen das Wort unter dem Cursor vorkommt.
+	Shell	Shell
+	Shell program	Shell-Programm
+	Show GitHub pull requests and issues	GitHub-Pull-Requests und -Issues anzeigen
+	Show GitLab merge requests and issues	GitLab-Merge-Requests und -Issues anzeigen
+	Show in file manager	Im Dateimanager anzeigen
+	Show information about the symbol	Informationen zum Symbol anzeigen
+	Show minimap	Minimap anzeigen
+	Show or hide the sidebar	Seitenleiste ein- oder ausblenden
+	Show or hide the terminal	Terminal ein- oder ausblenden
+	Show parameter hints	Parameterhinweise anzeigen
+	Show replace	Ersetzen anzeigen
+	Show source control	Quellcodeverwaltung anzeigen
+	Show the assistant	Assistenten anzeigen
+	Show the debugger	Debugger anzeigen
+	Show the minimap	Minimap anzeigen
+	Show the problems	Probleme anzeigen
+	Show whitespace	Leerraumzeichen anzeigen
+	Show who changed each line	Anzeigen, wer jede Zeile geändert hat
+	Show who changed the line	Anzeigen, wer die Zeile geändert hat
+	Shrink selection	Auswahl verkleinern
+	Sign in	Anmelden
+	Sign in to GitHub first.	Melden Sie sich zuerst bei GitHub an.
+	Sign in to GitHub…	Bei GitHub anmelden…
+	Sign in to GitLab first.	Melden Sie sich zuerst bei GitLab an.
+	Sign in to GitLab…	Bei GitLab anmelden…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	Melden Sie sich an, um Projekte zu klonen sowie Merge Requests und Issues zu sehen und zu prüfen, ohne Código zu verlassen. Funktioniert mit gitlab.com und mit Ihrem eigenen GitLab-Server.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	Melden Sie sich an, um Repositorys zu klonen sowie Pull Requests und Issues zu sehen und zu prüfen, ohne Código zu verlassen.
+	Sign in with GitHub	Mit GitHub anmelden
+	Sign in with the GitHub CLI	Mit der GitHub-CLI anmelden
+	Sign in…	Anmelden…
+	Sign out of GitHub	Von GitHub abmelden
+	Sign out of GitLab	Von GitLab abmelden
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	Die Anmeldung über den Browser erfordert eine GitHub-OAuth-App. Verwenden Sie stattdessen die GitHub-CLI oder ein Token.
+	Signed in as {}	Angemeldet als {}
+	Signed in as {} on {}	Angemeldet als {} auf {}
+	Signed in to GitHub as {}.	Bei GitHub als {} angemeldet.
+	Signed in to GitLab as {}.	Bei GitLab als {} angemeldet.
+	Signed out of GitHub.	Von GitHub abgemeldet.
+	Signed out of GitLab.	Von GitLab abgemeldet.
+	Single cursor	Einzelner Cursor
+	Some of what you dropped could not be opened.	Einige der abgelegten Dateien konnten nicht geöffnet werden.
+	Sort lines ascending	Zeilen aufsteigend sortieren
+	Sort lines descending	Zeilen absteigend sortieren
+	Source code	Quellcode
+	Source control	Quellcodeverwaltung
+	Spaces and tabs as dots and arrows.	Leerzeichen und Tabs als Punkte und Pfeile.
+	Spaces: {}	Leerzeichen: {}
+	Split it into smaller functions that each do one thing.	Teilen Sie sie in kleinere Funktionen auf, die jeweils eine Sache erledigen.
+	Split the editor	Editor teilen
+	Stage	Bereitstellen
+	Stage all	Alle bereitstellen
+	Stage all changes	Alle Änderungen bereitstellen
+	Stage hunk	Änderungsblock bereitstellen
+	Stage the changes to commit first.	Stellen Sie zuerst die Änderungen für den Commit bereit.
+	Staged changes ({})	Bereitgestellte Änderungen ({})
+	Staged everything	Alles bereitgestellt
+	Start a new thread	Neuen Thread beginnen
+	Start debugging	Debugging starten
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Beginnen Sie die Datei mit // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Stash the changes	Änderungen stashen
+	Stashes ({})	Stashes ({})
+	Step into	Hineinspringen
+	Step out	Herausspringen
+	Step over	Überspringen
+	Sticky scroll	Fixierter Bereich beim Scrollen
+	Still reading the project; try again in a moment.	Das Projekt wird noch gelesen; versuchen Sie es gleich noch einmal.
+	Stop	Stopp
+	Stop debugging	Debugging beenden
+	Stop only when this expression is true:	Nur anhalten, wenn dieser Ausdruck wahr ist:
+	Stop the running program	Das laufende Programm beenden
+	Stopped.	Angehalten.
+	Strings	Zeichenketten
+	Stronger borders and text, for easier reading.	Stärkere Rahmen und stärkerer Text für bessere Lesbarkeit.
+	Suggest completions	Vervollständigungen vorschlagen
+	Switch branch	Branch wechseln
+	Switch or create a branch	Branch wechseln oder erstellen
+	Switch or create a branch…	Branch wechseln oder erstellen…
+	Switch to a branch first.	Wechseln Sie zuerst zu einem Branch.
+	Switched branch	Branch gewechselt
+	System	System
+	Tabs	Tabulatoren
+	Tags	Tags
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	Übernehmen Sie sie aus den Theme-Tokens (look.palette), damit jedes Theme und jeder Kontrastmodus funktioniert.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	Sagen Sie dem Assistenten, was zu tun ist, und er legt los: Er liest Ihr Projekt, bearbeitet Dateien und führt Befehle aus, und Sie sehen jeden Schritt. Sie können ihn jederzeit stoppen. Erwähnen Sie eine Datei mit @Name. Nichts wird gesendet, bevor Sie fragen.
+	Terminal	Terminal
+	Terminal {}	Terminal {}
+	Text	Text
+	Text without Spanish: {}	Text ohne Spanisch: {}
+	That file already exists.	Diese Datei existiert bereits.
+	That file does not exist.	Diese Datei existiert nicht.
+	That file is closed.	Diese Datei ist geschlossen.
+	That file is not a theme: {}	Diese Datei ist kein Theme: {}
+	That folder no longer exists.	Dieser Ordner existiert nicht mehr.
+	That is not a server address such as gitlab.com.	Das ist keine Serveradresse wie gitlab.com.
+	That path is outside the project.	Dieser Pfad liegt außerhalb des Projekts.
+	The assistant is asking before it goes on.	Der Assistent fragt nach, bevor er fortfährt.
+	The assistant is still answering.	Der Assistent antwortet noch.
+	The assistant sees: {}.	Der Assistent sieht: {}.
+	The branch is pushed to GitHub first.	Der Branch wird zuerst nach GitHub gepusht.
+	The branch is pushed to GitLab first.	Der Branch wird zuerst nach GitLab gepusht.
+	The change could not be applied.	Die Änderung konnte nicht angewendet werden.
+	The change has no text to replace.	Die Änderung enthält keinen zu ersetzenden Text.
+	The debugging session ended.	Die Debugging-Sitzung wurde beendet.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Die Entwicklerwerkzeuge sind hier zu alt, um den Debugger mitzubringen. Aktualisieren Sie sie auf Xcode 16 oder neuer oder installieren Sie LLVM mit Homebrew.
+	The file already uses {}.	Die Datei verwendet bereits {}.
+	The file changed on disk	Die Datei hat sich auf der Festplatte geändert
+	The file changed on disk and was reloaded.	Die Datei hat sich auf der Festplatte geändert und wurde neu geladen.
+	The file changed since you asked. Ask again to get an up-to-date answer.	Die Datei hat sich geändert, seit Sie gefragt haben. Fragen Sie erneut, um eine aktuelle Antwort zu erhalten.
+	The file could not be read.	Die Datei konnte nicht gelesen werden.
+	The file could not be saved.	Die Datei konnte nicht gespeichert werden.
+	The file has no licence header	Der Datei fehlt der Lizenzheader
+	The file is still opening. Try again in a moment.	Die Datei wird noch geöffnet. Versuchen Sie es gleich noch einmal.
+	The file is too big to be a theme.	Die Datei ist zu groß für ein Theme.
+	The file is too large to open (the limit is 64 MB).	Die Datei ist zu groß zum Öffnen (das Limit liegt bei 64 MB).
+	The folder of {} does not exist.	Der Ordner von {} existiert nicht.
+	The font {} could not be loaded.	Die Schriftart {} konnte nicht geladen werden.
+	The key is kept in the system keyring and is sent only to the provider.	Der Schlüssel wird im Schlüsselbund des Systems gespeichert und nur an den Anbieter gesendet.
+	The language of the interface.	Die Sprache der Oberfläche.
+	The language server could not answer.	Der Language Server konnte nicht antworten.
+	The language server is not ready yet.	Der Language Server ist noch nicht bereit.
+	The program exited with code {}.	Das Programm wurde mit Code {} beendet.
+	The project folder cannot be read.	Der Projektordner kann nicht gelesen werden.
+	The rest of this diff is on GitLab.	Der Rest dieses Diffs befindet sich auf GitLab.
+	The server's changes could not be applied.	Die Änderungen des Servers konnten nicht angewendet werden.
+	The settings folder could not be found.	Der Einstellungsordner wurde nicht gefunden.
+	The shortcuts file could not be created.	Die Tastenkürzel-Datei konnte nicht erstellt werden.
+	The size of the code, in points.	Die Größe des Codes in Punkt.
+	The snippets file could not be created.	Die Snippets-Datei konnte nicht erstellt werden.
+	The system file chooser is not available, so type the path.	Der Dateiauswahldialog des Systems ist nicht verfügbar; geben Sie den Pfad daher ein.
+	The terminal could not be started.	Das Terminal konnte nicht gestartet werden.
+	The terminal could not be started: {}	Das Terminal konnte nicht gestartet werden: {}
+	The text changed while the server was working. Try again.	Der Text hat sich geändert, während der Server arbeitete. Versuchen Sie es erneut.
+	The text to replace is in the file {} times, so it is not clear which one.	Der zu ersetzende Text kommt {}-mal in der Datei vor, daher ist unklar, welcher gemeint ist.
+	The text to replace is not in the file any more. Ask again.	Der zu ersetzende Text steht nicht mehr in der Datei. Fragen Sie erneut.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Das Token wird im Schlüsselbund Ihres Systems gespeichert, niemals in einer Datei, und nur an diesen Server gesendet. Es benötigt den Scope api.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Das Token wird im Schlüsselbund Ihres Systems gespeichert, niemals in einer Datei. Es benötigt den Scope repo.
+	Theme	Design
+	There are no recent folders yet.	Es gibt noch keine zuletzt verwendeten Ordner.
+	There is no code to ask about.	Es gibt keinen Code, zu dem man fragen könnte.
+	There is no language server for this file.	Für diese Datei gibt es keinen Language Server.
+	There is nothing stashed.	Es ist nichts gestasht.
+	These files have changes that are not saved.	Diese Dateien haben nicht gespeicherte Änderungen.
+	Thin vertical lines at each level of indentation.	Dünne senkrechte Linien bei jeder Einrückungsebene.
+	Thinking…	Denkt nach…
+	This block is copied from {}	Dieser Block wurde aus {} kopiert
+	This can panic and stop the program	Das kann einen Panic auslösen und das Programm beenden
+	This could lose work or reach outside the project. Allow it?	Das könnte Arbeit verloren gehen lassen oder außerhalb des Projekts zugreifen. Zulassen?
+	This document has no file yet.	Dieses Dokument hat noch keine Datei.
+	This encoding cannot write the character {}. Nothing was saved.	Diese Kodierung kann das Zeichen {} nicht schreiben. Es wurde nichts gespeichert.
+	This file changed on disk while you had unsaved edits.	Diese Datei hat sich auf der Festplatte geändert, während Sie nicht gespeicherte Bearbeitungen hatten.
+	This file is not UTF-8 text.	Diese Datei ist kein UTF-8-Text.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Dieser Ordner hat kein GitHub-Remote. Öffnen Sie ein geklontes Repository oder sehen Sie sich Ihre eigenen Pull Requests an.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Dieser Ordner hat kein Remote auf {}. Öffnen Sie ein geklontes Projekt oder sehen Sie sich Ihre eigenen Merge Requests an.
+	This folder is not a GitHub repository.	Dieser Ordner ist kein GitHub-Repository.
+	This folder is not a GitLab project.	Dieser Ordner ist kein GitLab-Projekt.
+	This folder is not a git repository.	Dieser Ordner ist kein Git-Repository.
+	This language has no line comments.	Diese Sprache hat keine Zeilenkommentare.
+	This looks like a binary file, so it was not opened.	Das sieht nach einer Binärdatei aus und wurde daher nicht geöffnet.
+	Title	Titel
+	To review	Zu prüfen
+	Toggle breakpoint	Haltepunkt umschalten
+	Toggle line comment	Zeilenkommentar umschalten
+	Tools and assistant	Werkzeuge und Assistent
+	Transform to lower case	In Kleinbuchstaben umwandeln
+	Transform to title case	In Titelschreibweise umwandeln
+	Transform to upper case	In Großbuchstaben umwandeln
+	Transpose characters	Zeichen vertauschen
+	Trim trailing whitespace	Nachgestellte Leerzeichen entfernen
+	Trim trailing whitespace on save	Beim Speichern nachgestellte Leerzeichen entfernen
+	Try again	Erneut versuchen
+	Turns the animations off.	Schaltet die Animationen aus.
+	Type a command…	Befehl eingeben…
+	Type a path.	Geben Sie einen Pfad ein.
+	Types	Typen
+	Typing	Texteingabe
+	Underline	Unterstrichen
+	Undo	Rückgängig
+	Unfold	Entfalten
+	Unfold all	Alle entfalten
+	Unsafe C function {}	Unsichere C-Funktion {}
+	Unsafe code	Unsicherer Code
+	Unsaved changes	Nicht gespeicherte Änderungen
+	Unstage	Bereitstellung aufheben
+	Unstage hunk	Bereitstellung des Änderungsblocks aufheben
+	Untitled	Unbenannt
+	Updates	Updates
+	Use	Verwenden
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Verwenden Sie SHA-256 oder besser und für Passwörter einen Passwort-Hash (argon2, bcrypt).
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Verwenden Sie eine begrenzte Variante (snprintf, strncpy, fgets) und prüfen Sie die Größen.
+	Use bound parameters so input can never become part of the query.	Verwenden Sie gebundene Parameter, damit Eingaben nie Teil der Abfrage werden können.
+	Use https:// unless this really is a local address.	Verwenden Sie https://, außer es handelt sich wirklich um eine lokale Adresse.
+	Use language servers for diagnostics when one is installed	Language Server für Diagnosen verwenden, wenn einer installiert ist
+	Use letters, digits and spaces, starting with a letter.	Verwenden Sie Buchstaben, Ziffern und Leerzeichen, beginnend mit einem Buchstaben.
+	Use the GitHub CLI session	Die Sitzung der GitHub-CLI verwenden
+	Use the built-in font	Die integrierte Schriftart verwenden
+	Use the desktop's own window buttons	Die eigenen Fensterschaltflächen des Desktops verwenden
+	Use yaml.safe_load, JSON or another format that cannot run code.	Verwenden Sie yaml.safe_load, JSON oder ein anderes Format, das keinen Code ausführen kann.
+	Variables	Variablen
+	Version {}	Version {}
+	View	Ansicht
+	Vulnerability	Schwachstelle
+	Waiting for you to authorise…	Warten auf Ihre Autorisierung…
+	Website	Website
+	What is listed above goes to {} with your question.	Was oben aufgelistet ist, geht mit Ihrer Frage an {}.
+	What should the debugger start?	Was soll der Debugger starten?
+	When the window loses focus	Wenn das Fenster den Fokus verliert
+	When: {}	Wann: {}
+	Which model answers, and where. Keys are kept in the system's keyring.	Welches Modell antwortet und wo. Schlüssel werden im Schlüsselbund des Systems gespeichert.
+	Who last changed the line the cursor is on, at the end of the line.	Wer die Zeile mit dem Cursor zuletzt geändert hat, am Zeilenende.
+	Whole word	Ganzes Wort
+	Window theme	Fenster-Theme
+	Word wrap	Zeilenumbruch
+	Working…	Arbeitet…
+	Wrap the unsafe part in a small safe function and say why it is sound.	Kapseln Sie den unsicheren Teil in einer kleinen sicheren Funktion und begründen Sie, warum er korrekt ist.
+	Write a comment…	Kommentar schreiben…
+	Write a commit message first.	Schreiben Sie zuerst eine Commit-Nachricht.
+	Write a reply…	Antwort schreiben…
+	Write tests for	Tests schreiben für
+	Write tests for this code	Tests für diesen Code schreiben
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Schreiben Sie den englischen Text mit tr() oder trf() und fügen Sie sein Spanisch zur Tabelle SPANISH hinzu.
+	Writing {}	{} wird geschrieben
+	You	Sie
+	Your question goes to {}.	Ihre Frage geht an {}.
+	Zoom in	Vergrößern
+	Zoom out	Verkleinern
+	approved	genehmigt
+	build/app, main.py…	build/app, main.py…
+	by {}	von {}
+	class	Klasse
+	constant	Konstante
+	constructor	Konstruktor
+	detached	losgelöst
+	dismissed	verworfen
+	draft	Entwurf
+	enum	Enum
+	enum member	Enum-Member
+	event	Ereignis
+	field	Feld
+	for example i > 3	zum Beispiel i > 3
+	for example i is {i}	zum Beispiel i ist {i}
+	function	Funktion
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com oder die Adresse Ihres eigenen GitLab-Servers. Ein Token funktioniert nur auf dem Server, für den es erstellt wurde.
+	interface	Interface
+	internal	intern
+	just now	gerade eben
+	keybindings.json: {}	keybindings.json: {}
+	method	Methode
+	module	Modul
+	namespace	Namespace
+	not published yet	noch nicht veröffentlicht
+	npm run dev, python3 app.py, make run…	npm run dev, python3 app.py, make run…
+	optional	optional
+	optional, run before debugging	optional, vor dem Debuggen ausführen
+	private	privat
+	property	Eigenschaft
+	requested changes	Änderungen angefordert
+	reviewed	geprüft
+	staged	bereitgestellt
+	struct	Struct
+	the project's file list	die Dateiliste des Projekts
+	the selection	die Auswahl
+	type parameter	Typparameter
+	variable	Variable
+	{} already exists.	{} existiert bereits.
+	{} cursors	{} Cursor
+	{} days ago	vor {} Tagen
+	{} errors, {} warnings	{} Fehler, {} Warnungen
+	{} files changed, +{} −{}	{} Dateien geändert, +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} Dateien wurden übersprungen: Sie haben nicht gespeicherte Änderungen oder sind kein UTF-8.
+	{} files, {} lines	{} Dateien, {} Zeilen
+	{} hours ago	vor {} Stunden
+	{} into {}	{} in {}
+	{} is a folder.	{} ist ein Ordner.
+	{} is not a file.	{} ist keine Datei.
+	{} is not a folder.	{} ist kein Ordner.
+	{} is not installed	{} ist nicht installiert
+	{} is starting…	{} startet…
+	{} matches	{} Treffer
+	{} minutes ago	vor {} Minuten
+	{} months ago	vor {} Monaten
+	{} of {}	{} von {}
+	{} references to “{}”	{} Verweise auf „{}“
+	{} results	{} Ergebnisse
+	{} stopped	{} angehalten
+	{} to pull	{} zu pullen
+	{} to push	{} zu pushen
+	{} years ago	vor {} Jahren

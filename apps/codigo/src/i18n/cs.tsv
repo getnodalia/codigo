@@ -1,0 +1,890 @@
+# Czech (cs) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(odpojeno)
+	(nothing)	(nic)
+	1 day ago	před 1 dnem
+	1 hour ago	před 1 hodinou
+	1 minute ago	před 1 minutou
+	1 month ago	před 1 měsícem
+	1 year ago	před 1 rokem
+	A cloud or service token is in the source	Ve zdrojovém kódu je token cloudu nebo služby
+	A code editor for any language, with AI built in, native and fast.	Editor kódu pro libovolný jazyk s vestavěnou umělou inteligencí, nativní a rychlý.
+	A colour is written in the code	Barva je zapsána přímo v kódu
+	A comment promises work	Komentář slibuje práci
+	A debugging session is already running.	Ladicí relace již běží.
+	A path or a name such as fish or zsh. Empty uses your login shell.	Cesta nebo název, například fish nebo zsh. Prázdné pole použije váš přihlašovací shell.
+	A private key is in the source	Ve zdrojovém kódu je soukromý klíč
+	A shell command is run from a string	Příkaz shellu se spouští z řetězce
+	A weak hash function is used	Používá se slabá hashovací funkce
+	Abort the merge	Přerušit slučování
+	About Código	O aplikaci Código
+	Accounts	Účty
+	Add cursor above	Přidat kurzor výše
+	Add cursor below	Přidat kurzor níže
+	Add next occurrence	Přidat další výskyt
+	Add the string and its translation to the sorted SPANISH table.	Přidejte řetězec a jeho překlad do seřazené tabulky SPANISH.
+	Add your API key in the assistant settings first.	Nejprve přidejte svůj klíč API v nastavení asistenta.
+	Address (leave empty for the usual one)	Adresa (nechte prázdné pro výchozí)
+	Address, or group/project on GitLab	Adresa nebo skupina/projekt na GitLabu
+	Address, or owner/name on GitHub	Adresa nebo vlastník/název na GitHubu
+	Advanced	Pokročilé
+	After a delay	Po prodlevě
+	Allow	Povolit
+	Allow this step?	Povolit tento krok?
+	Already formatted.	Již naformátováno.
+	An API key is saved.	Klíč API je uložen.
+	An http:// address sends data in the clear	Adresa http:// posílá data nezašifrovaně
+	An overview of the whole file beside the editor.	Přehled celého souboru vedle editoru.
+	Analyze	Analyzovat
+	Analyze the code quality and security	Analyzovat kvalitu a bezpečnost kódu
+	Analyzing…	Analyzuji…
+	Another program changed this file while you were editing it.	Jiný program změnil tento soubor, zatímco jste jej upravovali.
+	Any font installed on this computer. Fixed-width ones are the best for code.	Libovolné písmo nainstalované v tomto počítači. Pro kód jsou nejlepší neproporcionální.
+	Appearance	Vzhled
+	Applied. Undo brings the old code back.	Použito. Zpět vrátí původní kód.
+	Apply	Použít
+	Apply all {} changes	Použít všechny změny ({})
+	Apply the latest stash and remove it	Použít poslední stash a odebrat jej
+	Apply the stash and keep it	Použít stash a ponechat jej
+	Apply to {}	Použít na {}
+	Approve	Schválit
+	Approved.	Schváleno.
+	Arguments	Argumenty
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Zeptejte se na svůj kód nebo použijte nabídku Asistent na výběru. Asistent vidí otevřený soubor a může navrhnout změny, které přijmete nebo odmítnete. Soubor zmíníte pomocí @název. Nic se neodešle, dokud se nezeptáte.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Zeptejte se na svůj kód nebo použijte nabídku Asistent na výběru. Nic se neodešle, dokud se nezeptáte.
+	Ask before	Ptát se před
+	Ask the assistant…	Zeptejte se asistenta…
+	Assistant	Asistent
+	Assistant provider and key	Poskytovatel a klíč asistenta
+	Assistant settings	Nastavení asistenta
+	Assistant settings…	Nastavení asistenta…
+	Attributes	Atributy
+	Auto save	Automatické ukládání
+	Auto save delay	Prodleva automatického ukládání
+	Avoid eval and exec: parse the data, or call the function directly.	Nepoužívejte eval a exec: zpracujte data nebo zavolejte funkci přímo.
+	Background	Pozadí
+	Blinking cursor	Blikající kurzor
+	Block	Blok
+	Blocker	Blokující
+	Booleans	Booleovské hodnoty
+	Brackets	Závorky
+	Branch name	Název větve
+	Break the branches into smaller functions or simplify the conditions.	Rozdělte větve do menších funkcí nebo zjednodušte podmínky.
+	Breakpoint on line {}	Zarážka na řádku {}
+	Breakpoints	Zarážky
+	Browse…	Procházet…
+	Bug	Chyba
+	Build command	Příkaz sestavení
+	Build the project	Sestavit projekt
+	Building and starting the debugger…	Sestavuji a spouštím ladicí program…
+	Built-in	Vestavěné
+	Built-in types	Vestavěné typy
+	Call stack	Zásobník volání
+	Cancel	Zrušit
+	Certificate checks are turned off	Kontrola certifikátů je vypnutá
+	Change	Změnit
+	Change language mode…	Změnit jazykový režim…
+	Change the language of this file	Změnit jazyk tohoto souboru
+	Changed {} places in {} files.	Změněná místa: {}, soubory: {}.
+	Changes ({})	Změny ({})
+	Changes requested.	Požadovány změny.
+	Check for updates when Código starts	Při spuštění Código hledat aktualizace
+	Check for updates…	Zkontrolovat aktualizace…
+	Check out the branch	Přepnout na větev
+	Check the code	Zkontrolovat kód
+	Checked out the pull request	Pull request byl přepnut
+	Checks	Kontroly
+	Chevrons in the gutter to collapse blocks of code.	Šipky na okraji pro sbalení bloků kódu.
+	Choose	Vybrat
+	Choose a file…	Vybrat soubor…
+	Choose…	Vybrat…
+	Clear the conversation	Vymazat konverzaci
+	Click again to discard	Kliknutím znovu zahodíte
+	Click again to discard this file's changes	Kliknutím znovu zahodíte změny v tomto souboru
+	Click again to drop this stash	Kliknutím znovu zahodíte tento stash
+	Click again to reset everything	Kliknutím znovu vše obnovíte
+	Click to comment on this line	Kliknutím okomentujete tento řádek
+	Click to type	Kliknutím začnete psát
+	Clone	Klonovat
+	Clone a GitLab project…	Klonovat projekt z GitLabu…
+	Clone a repository	Klonovat repozitář
+	Clone a repository…	Klonovat repozitář…
+	Clone repository…	Klonovat repozitář…
+	Cloned. The project is open.	Naklonováno. Projekt je otevřen.
+	Cloning…	Klonuji…
+	Close	Zavřít
+	Close all tabs	Zavřít všechny karty
+	Close brackets and quotes automatically	Automaticky zavírat závorky a uvozovky
+	Close folder	Zavřít složku
+	Close other tabs	Zavřít ostatní karty
+	Close tab	Zavřít kartu
+	Close the terminal	Zavřít terminál
+	Code colours	Barvy kódu
+	Code folding	Sbalování kódu
+	Code font	Písmo kódu
+	Code in any language, with AI beside you.	Kód v libovolném jazyce s umělou inteligencí po boku.
+	Code is run from a string	Kód se spouští z řetězce
+	Code smell	Zápach kódu
+	Colour	Barva
+	Colour theme	Barevný motiv
+	Columns where a thin line is drawn, such as 80, 100.	Sloupce, ve kterých se vykreslí tenká čára, například 80, 100.
+	Command	Příkaz
+	Command palette…	Paleta příkazů…
+	Comment	Komentář
+	Comment on the line	Okomentovat řádek
+	Comment on this line…	Okomentovat tento řádek…
+	Comment posted.	Komentář byl odeslán.
+	Comments	Komentáře
+	Commit	Potvrdit
+	Commit ({})	Potvrdit ({})
+	Commit the staged changes	Potvrdit připravené změny
+	Committed	Potvrzeno
+	Configure…	Nastavit…
+	Conflict {} of {}	Konflikt {} z {}
+	Connecting to GitHub…	Připojuji se ke GitHubu…
+	Connecting to GitLab…	Připojuji se ke GitLabu…
+	Constants	Konstanty
+	Continue	Pokračovat
+	Control flow	Řízení toku
+	Conversation	Konverzace
+	Conversation ({})	Konverzace ({})
+	Convert indentation to spaces	Převést odsazení na mezery
+	Convert indentation to tabs	Převést odsazení na tabulátory
+	Convert line endings to CRLF	Převést konce řádků na CRLF
+	Convert line endings to LF	Převést konce řádků na LF
+	Copied.	Zkopírováno.
+	Copy	Kopírovat
+	Copy code	Kopírovat kód
+	Copy the code	Zkopírovat kód
+	Copy the command	Zkopírovat příkaz
+	Copy the file's path	Zkopírovat cestu k souboru
+	Copy the file's path in the project	Zkopírovat cestu k souboru v projektu
+	Could not create the app: {}	Aplikaci se nepodařilo vytvořit: {}
+	Could not save the preferences.	Předvolby se nepodařilo uložit.
+	Could not start the debugger.	Ladicí program se nepodařilo spustit.
+	Create	Vytvořit
+	Create a merge request	Vytvořit merge request
+	Create a merge request…	Vytvořit merge request…
+	Create a pull request	Vytvořit pull request
+	Create a pull request…	Vytvořit pull request…
+	Create a token on the server	Vytvořit token na serveru
+	Create branch “{}”	Vytvořit větev „{}“
+	Create merge request	Vytvořit merge request
+	Create pull request	Vytvořit pull request
+	Created pull request #{}.	Pull request #{} byl vytvořen.
+	Created the branch	Větev byla vytvořena
+	Created the merge request.	Merge request byl vytvořen.
+	Created {}	Vytvořeno: {}
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	Vytvoří aplikaci egui v jazyce Nodalia Design Language se sdíleným motivem, oknem O aplikaci, španělštinou a angličtinou, lintery a CI jako ostatní aplikace.
+	Creating…	Vytvářím…
+	Critical	Kritická
+	Current	Aktuální
+	Current line	Aktuální řádek
+	Cursor	Kurzor
+	Cursor style	Styl kurzoru
+	Customize keyboard shortcuts…	Přizpůsobit klávesové zkratky…
+	Cut	Vyjmout
+	Código can debug Rust, C, C++, Python and Go so far.	Código zatím umí ladit Rust, C, C++, Python a Go.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código tento projekt nerozpoznal. Zadejte příkaz jednou; uloží se do složky .codigo v projektu a bude se používat napříště.
+	Dangerous things	Nebezpečné akce
+	Dark	Tmavý
+	Data is loaded in a way that can run code	Data se načítají způsobem, který může spustit kód
+	Debug	Ladit
+	Debug output left in the code	Ladicí výstup ponechaný v kódu
+	Delete line	Odstranit řádek
+	Describe the change	Popište změnu
+	Discard changes	Zahodit změny
+	Discard hunk	Zahodit blok změn
+	Display	Zobrazení
+	Do it now, or track it as an issue and remove the comment.	Udělejte to hned, nebo to sledujte jako problém a komentář odstraňte.
+	Document	Dokument
+	Document this code	Zdokumentovat tento kód
+	Documentation comments	Dokumentační komentáře
+	Don't allow	Nepovolit
+	Don't save	Neukládat
+	Drop the stash	Zahodit stash
+	Drop to open	Přetažením otevřete
+	Duplicate line down	Duplikovat řádek dolů
+	Duplicate line up	Duplikovat řádek nahoru
+	Edit	Úpravy
+	Edit breakpoint (condition or log message)…	Upravit zarážku (podmínka nebo zpráva do protokolu)…
+	Edit user snippets	Upravit uživatelské fragmenty kódu
+	Editing {}	Úpravy: {}
+	Editor	Editor
+	Editor colours	Barvy editoru
+	Emphasis	Zvýraznění
+	Enter this code on github.com:	Zadejte tento kód na github.com:
+	Errors, completions and go to definition.	Chyby, doplňování a přechod na definici.
+	Escape sequences	Escape sekvence
+	Evaluate	Vyhodnotit
+	Everything	Vše
+	Everything here is saved in this file. You can also edit it by hand.	Vše zde je uloženo v tomto souboru. Můžete jej upravit také ručně.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Vše: před každou změnou a příkazem. Nebezpečné akce: před mazáním souborů, odesláním změn (push), sudo nebo zásahem mimo projekt. Nic: nikdy se neptá, příkazy, které by mohly smazat vaše soubory, se však stále odmítají.
+	Expand selection	Rozšířit výběr
+	Explain	Vysvětlit
+	Explain this code	Vysvětlit tento kód
+	Expression, then Enter	Výraz a poté Enter
+	Failed	Nezdařilo se
+	Fetch	Načíst
+	Fetched	Načteno
+	File	Soubor
+	Files	Soubory
+	Files ({})	Soubory ({})
+	Files and saving	Soubory a ukládání
+	Filter commands…	Filtrovat příkazy…
+	Find	Najít
+	Find all references	Najít všechny odkazy
+	Find next	Najít další
+	Find previous	Najít předchozí
+	Finished	Dokončeno
+	Fix	Opravit
+	Fix this code	Opravit tento kód
+	Fixed-width only	Pouze neproporcionální
+	Focus editor	Přejít do editoru
+	Focus explorer	Přejít do průzkumníka
+	Fold	Sbalit
+	Fold all	Sbalit vše
+	Folder	Složka
+	Follow the system, or always light or dark.	Řídit se systémem, nebo vždy světlý či tmavý.
+	Font	Písmo
+	Font size	Velikost písma
+	Format document	Formátovat dokument
+	Formatted.	Naformátováno.
+	Function {} is too complex	Funkce {} je příliš složitá
+	Function {} is too long	Funkce {} je příliš dlouhá
+	Function {} takes too many parameters	Funkce {} má příliš mnoho parametrů
+	Functions	Funkce
+	Git	Git
+	Git is busy; wait for it to finish.	Git je zaneprázdněn; počkejte, až skončí.
+	Git is working…	Git pracuje…
+	GitHub	GitHub
+	GitHub account	Účet GitHub
+	GitHub has no diff to show for this file.	GitHub nemá pro tento soubor žádný rozdíl k zobrazení.
+	GitLab	GitLab
+	GitLab account	Účet GitLab
+	GitLab server	Server GitLab
+	Go	Přejít
+	Go back	Zpět
+	Go forward	Vpřed
+	Go to definition	Přejít na definici
+	Go to file…	Přejít na soubor…
+	Go to implementations	Přejít na implementace
+	Go to line…	Přejít na řádek…
+	Go to matching bracket	Přejít na odpovídající závorku
+	Go to symbol in file…	Přejít na symbol v souboru…
+	Go to the next problem	Přejít na další problém
+	Go to the previous problem	Přejít na předchozí problém
+	Go to type definition	Přejít na definici typu
+	Goes back to how Código was when it was installed. Your recent projects are kept.	Vrátí Código do stavu po instalaci. Poslední projekty zůstanou zachovány.
+	Goes back to the colours of the theme.	Vrátí barvy motivu.
+	Group related parameters into a struct.	Seskupte související parametry do struktury.
+	HTML is written from a string	HTML se zapisuje z řetězce
+	Has merge conflicts	Obsahuje konflikty sloučení
+	Headings	Nadpisy
+	Help	Nápověda
+	Hide the terminal	Skrýt terminál
+	High contrast	Vysoký kontrast
+	Highlight occurrences	Zvýrazňovat výskyty
+	Highlight the current line	Zvýraznit aktuální řádek
+	Highlighting	Zvýrazňování
+	History	Historie
+	How do you build this project?	Jak tento projekt sestavujete?
+	How do you check this project?	Jak tento projekt kontrolujete?
+	How do you run this project?	Jak tento projekt spouštíte?
+	How do you test this project?	Jak tento projekt testujete?
+	How long after the last edit.	Jak dlouho po poslední úpravě.
+	How much room each line takes, as a multiple of the font size.	Kolik místa zabírá každý řádek, jako násobek velikosti písma.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Ikona: Alan Turing, z jeho pasové fotografie v 16 letech (volné dílo).
+	Import	Importovat
+	Import a VS Code theme…	Importovat motiv VS Code…
+	Imported the theme {}.	Motiv {} byl importován.
+	Include the selected code	Zahrnout vybraný kód
+	Incoming	Příchozí
+	Indent	Odsadit
+	Indent guides	Vodítka odsazení
+	Info	Informace
+	Initialise repository	Inicializovat repozitář
+	Initialised	Inicializováno
+	Insert a final newline on save	Vložit na konec souboru při uložení nový řádek
+	Insert line above	Vložit řádek nad
+	Insert line below	Vložit řádek pod
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	Nainstalujte vývojářské nástroje Apple: obsahují ladicí program. Poté znovu stiskněte F6.
+	Install Python, then its debugger, and press F6 again.	Nainstalujte Python a poté jeho ladicí program a znovu stiskněte F6.
+	Install it with: {}	Nainstalujte jej příkazem: {}
+	Install the debugger from a terminal, then press F6 again.	Nainstalujte ladicí program z terminálu a poté znovu stiskněte F6.
+	Install the developer tools	Nainstalovat vývojářské nástroje
+	Instead of the round Nodalia ones. Takes effect when Código restarts.	Místo kulatých tlačítek Nodalia. Projeví se po restartu Código.
+	Interface text does not go through tr()	Text rozhraní neprochází funkcí tr()
+	Interface zoom	Přiblížení rozhraní
+	Into this folder	Do této složky
+	Issues	Problémy
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	Čte soubory, upravuje je a spouští příkazy v projektu samostatně a vy vidíte každý krok. Vypnuto: pouze odpovídá a navrhuje změny, které použijete sami.
+	It will be cloned to {}	Bude naklonován do {}
+	Join lines	Spojit řádky
+	Keep TLS verification on; trust a private authority instead.	Ponechte zapnuté ověřování TLS; místo toho důvěřujte soukromé certifikační autoritě.
+	Keep both	Ponechat obě
+	Keep current	Ponechat aktuální
+	Keep incoming	Ponechat příchozí
+	Keep the lines that open the blocks you are inside pinned to the top.	Ponechat řádky, které otevírají bloky, ve kterých se nacházíte, připnuté nahoře.
+	Key removed.	Klíč byl odebrán.
+	Key saved in the system keyring.	Klíč byl uložen v systémovém úložišti klíčů.
+	Keyboard shortcuts	Klávesové zkratky
+	Keywords	Klíčová slova
+	Labels	Návěští
+	Language	Jazyk
+	Language servers	Jazykové servery
+	Language servers are turned off. Turn them on in Preferences to see errors here.	Jazykové servery jsou vypnuty. Zapněte je v Předvolbách, aby se zde zobrazovaly chyby.
+	Leave a comment	Přidat komentář
+	Let the assistant see the open file and the project	Nechat asistenta vidět otevřený soubor a projekt
+	Let the assistant work on its own	Nechat asistenta pracovat samostatně
+	Light	Světlý
+	Line	Čára
+	Line height	Výška řádku
+	Line number (1–{})	Číslo řádku (1–{})
+	Line numbers	Čísla řádků
+	Line {}	Řádek {}
+	Line {} (before the change)	Řádek {} (před změnou)
+	Line {}, column {}	Řádek {}, sloupec {}
+	Links	Propojení
+	Listing the project	Vypisuji projekt
+	Listing {}	Vypisuji {}
+	Loading…	Načítání…
+	Login shell	Přihlašovací shell
+	Logs: {}	Protokoly: {}
+	Long lines continue on the next row instead of scrolling sideways.	Dlouhé řádky pokračují na dalším řádku místo posouvání do stran.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Hledat pevně zapsaná tajemství, nebezpečný kód, složité funkce a zkopírovaný kód.
+	Looking for a saved key…	Hledám uložený klíč…
+	Looking for the installed fonts…	Hledám nainstalovaná písma…
+	Macros	Makra
+	Main menu	Hlavní nabídka
+	Major	Závažná
+	Makes the whole window bigger or smaller.	Velikost celého okna.
+	Mark as resolved	Označit jako vyřešené
+	Mark the bracket beside the cursor and the one it pairs with.	Označit závorku vedle kurzoru a závorku, se kterou tvoří pár.
+	Match brackets	Zvýrazňovat párové závorky
+	Match case	Rozlišovat velikost písmen
+	Maximize	Maximalizovat
+	Merge a branch into this one	Sloučit větev do této
+	Merge a branch into this one…	Sloučit větev do této…
+	Merge requests	Merge requesty
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	Merge requesty, problémy a klonování. Token je uložen v systémovém úložišti klíčů.
+	Merging: all conflicts are resolved. Commit to finish.	Slučování: všechny konflikty jsou vyřešeny. Dokončete potvrzením.
+	Merging: {} files still have conflicts.	Slučování: počet souborů s konflikty: {}.
+	Message	Zpráva
+	Methods	Metody
+	Mine	Moje
+	Minimize	Minimalizovat
+	Minor	Drobná
+	Model	Model
+	More panels	Další panely
+	Move line down	Přesunout řádek dolů
+	Move line up	Přesunout řádek nahoru
+	Move the shared code into one function.	Přesuňte sdílený kód do jedné funkce.
+	My app	Moje aplikace
+	Name	Název
+	Namespaces	Jmenné prostory
+	New Nodalia app	Nová aplikace Nodalia
+	New Nodalia app…	Nová aplikace Nodalia…
+	New file	Nový soubor
+	New name	Nový název
+	New terminal	Nový terminál
+	Next match	Další shoda
+	Next tab	Další karta
+	No API key is saved yet.	Klíč API zatím není uložen.
+	No branches match.	Žádné větve neodpovídají.
+	No changes to show.	Žádné změny k zobrazení.
+	No command matches.	Žádný příkaz neodpovídá.
+	No conflicts are left in this file.	V tomto souboru nezůstaly žádné konflikty.
+	No debugger found for {}.	Pro {} nebyl nalezen žádný ladicí program.
+	No definition found.	Definice nebyla nalezena.
+	No encoding matches.	Žádné kódování neodpovídá.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	Nepodařilo se otevřít výběr souboru. Nainstalujte xdg-desktop-portal nebo zenity, nebo zde zadejte cestu.
+	No file chooser opened. Type the folder in the field instead.	Nepodařilo se otevřít výběr souboru. Zadejte místo toho složku do pole.
+	No file matches.	Žádný soubor neodpovídá.
+	No folder is open.	Není otevřena žádná složka.
+	No font matches.	Žádné písmo neodpovídá.
+	No implementation found.	Implementace nebyla nalezena.
+	No information here.	Zde nejsou žádné informace.
+	No keyring is available: the key is kept until Código closes.	Úložiště klíčů není k dispozici: klíč se uchová, dokud se Código nezavře.
+	No language matches.	Žádný jazyk neodpovídá.
+	No merge is in progress.	Neprobíhá žádné slučování.
+	No open issues.	Žádné otevřené problémy.
+	No open merge requests.	Žádné otevřené merge requesty.
+	No open pull requests.	Žádné otevřené pull requesty.
+	No parameter hints here.	Zde nejsou žádné nápovědy k parametrům.
+	No problems in the files a language server has looked at.	V souborech, které jazykový server prověřil, nejsou žádné problémy.
+	No problems in this file.	V tomto souboru nejsou žádné problémy.
+	No projects.	Žádné projekty.
+	No quick fixes here.	Zde nejsou žádné rychlé opravy.
+	No recent folder matches.	Žádná nedávná složka neodpovídá.
+	No references found.	Odkazy nebyly nalezeny.
+	No repositories.	Žádné repozitáře.
+	No results	Žádné výsledky
+	No results.	Žádné výsledky.
+	No settings match “{}”.	Žádné nastavení neodpovídá „{}“.
+	No symbol matches.	Žádný symbol neodpovídá.
+	No symbols found.	Nebyly nalezeny žádné symboly.
+	No text changes to show.	Žádné změny textu k zobrazení.
+	No type definition found.	Definice typu nebyla nalezena.
+	No way to run this project was found. Use the terminal.	Nebyl nalezen žádný způsob spuštění tohoto projektu. Použijte terminál.
+	Nodalia	Nodalia
+	Nodalia rule	Pravidlo Nodalia
+	None. Click a line number's margin, or press F9.	Žádné. Klikněte na okraj s čísly řádků nebo stiskněte F9.
+	Not committed yet	Zatím nepotvrzeno
+	Nothing	Nic
+	Nothing is waiting for your review.	Nic nečeká na vaši kontrolu.
+	Nothing to change.	Není co měnit.
+	Nothing to commit. The working tree is clean.	Není co potvrdit. Pracovní strom je čistý.
+	Nothing to go back to.	Není kam se vrátit.
+	Nothing to go forward to.	Není kam pokračovat.
+	Nothing to report.	Není co hlásit.
+	Nothing to stash. The working tree is clean.	Není co odložit do stashe. Pracovní strom je čistý.
+	Numbers	Čísla
+	Off	Vypnuto
+	Ollama runs on this computer: nothing leaves it.	Ollama běží na tomto počítači: nic jej neopouští.
+	Only the worst findings are shown.	Zobrazují se jen nejzávažnější nálezy.
+	Only what you type is sent.	Odesílá se pouze to, co napíšete.
+	Open a file and the assistant can see it.	Otevřete soubor a asistent jej uvidí.
+	Open a file first.	Nejprve otevřete soubor.
+	Open a folder first.	Nejprve otevřete složku.
+	Open a folder to run its tasks.	Otevřete složku, abyste mohli spouštět její úlohy.
+	Open a folder to see its changes.	Otevřete složku, abyste viděli její změny.
+	Open a recent folder…	Otevřít nedávnou složku…
+	Open as a draft	Otevřít jako koncept
+	Open file	Otevřít soubor
+	Open file…	Otevřít soubor…
+	Open folder	Otevřít složku
+	Open folder…	Otevřít složku…
+	Open github.com	Otevřít github.com
+	Open on GitHub	Otevřít na GitHubu
+	Open on GitLab	Otevřít na GitLabu
+	Open recent folder…	Otevřít nedávnou složku…
+	Opening {}…	Otevírání {}…
+	Operators	Operátory
+	Or log this message and keep running; {expression} prints a value:	Nebo zapsat tuto zprávu do protokolu a pokračovat; {expression} vypíše hodnotu:
+	Or paste a personal access token	Nebo vložte osobní přístupový token
+	Other literals	Ostatní literály
+	Outdent	Zrušit odsazení
+	Output	Výstup
+	Overwrite	Přepsat
+	Parameters	Parametry
+	Part of Nodalia · Engineering	Součást Nodalia · Inženýrství
+	Pass the program and its arguments as a list and skip the shell.	Předejte program a jeho argumenty jako seznam a vynechte shell.
+	Paste	Vložit
+	Paste an API key	Vložit klíč API
+	Path copied.	Cesta byla zkopírována.
+	Paused: {}	Pozastaveno: {}
+	Personal access token	Osobní přístupový token
+	Pipeline {}	Pipeline {}
+	Plain text	Prostý text
+	Possible hard-coded password or key	Možné pevně zapsané heslo nebo klíč
+	Preferences	Předvolby
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Stisknutím F6 nebo tlačítka s broučkem spustíte projekt v ladicím programu. Kliknutím na okraj editoru nastavíte zarážky.
+	Preview	Náhled
+	Previous match	Předchozí shoda
+	Previous tab	Předchozí karta
+	Problem	Problém
+	Problems	Problémy
+	Program	Program
+	Projects	Projekty
+	Properties	Vlastnosti
+	Provider	Poskytovatel
+	Pull	Stáhnout
+	Pull requests	Pull requesty
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	Pull requesty, problémy a klonování. Token je uložen v systémovém úložišti klíčů.
+	Pulled	Staženo
+	Punctuation	Interpunkce
+	Push	Odeslat
+	Pushed	Odesláno
+	Put the caret on a name to rename it.	Umístěte kurzor na název, který chcete přejmenovat.
+	Quality	Kvalita
+	Quality gate failed	Brána kvality nesplněna
+	Quality gate passed	Brána kvality splněna
+	Quality gate: needs attention	Brána kvality: vyžaduje pozornost
+	Quick fix	Rychlá oprava
+	Quick fix…	Rychlá oprava…
+	Quit	Ukončit
+	Read secrets from the environment or a secret store, never from the source.	Tajné údaje čtěte z prostředí nebo z úložiště tajných údajů, nikdy ze zdrojového kódu.
+	Reading the changes…	Čtu změny…
+	Reading the file…	Čtení souboru…
+	Reading the project…	Čtu projekt…
+	Reading the repository…	Čtu repozitář…
+	Reading {}	Čtu {}
+	Reads a theme file (.json) and uses its colours for the editor.	Načte soubor motivu (.json) a použije jeho barvy pro editor.
+	Reason: {}	Důvod: {}
+	Recent folders	Nedávné složky
+	Redo	Znovu
+	Reduce motion	Omezit pohyb
+	Refactor	Refaktorovat
+	Refactor this code	Refaktorovat tento kód
+	Refresh	Obnovit
+	Refresh GitHub	Obnovit GitHub
+	Refresh GitLab	Obnovit GitLab
+	Regular expression	Regulární výraz
+	Reject	Odmítnout
+	Rejected	Odmítnuto
+	Reload from disk	Znovu načíst z disku
+	Remove breakpoint	Odebrat zarážku
+	Remove duplicate lines	Odebrat duplicitní řádky
+	Remove it, or use the project's logging.	Odstraňte jej, nebo použijte protokolování projektu.
+	Remove key	Odebrat klíč
+	Remove the key, rotate it, and load it from a file or a secret store.	Odeberte klíč, změňte jej a načítejte jej ze souboru nebo z úložiště tajných údajů.
+	Rename symbol	Přejmenovat symbol
+	Rename symbol…	Přejmenovat symbol…
+	Reopen closed tab	Znovu otevřít zavřenou kartu
+	Reopen with encoding…	Znovu otevřít s kódováním…
+	Reopened as {}.	Znovu otevřeno jako {}.
+	Replace	Nahradit
+	Replace all	Nahradit vše
+	Replace with	Nahradit za
+	Replace {} matches in {} files? Press again	Nahradit shody ({}) v souborech ({})? Stiskněte znovu
+	Replaced {} matches in {} files.	Nahrazeno shod: {}, souborů: {}.
+	Replaced {} matches.	Nahrazeno shod: {}.
+	Reply	Odpovědět
+	Report a problem	Nahlásit problém
+	Repositories	Repozitáře
+	Request changes	Požádat o změny
+	Reset	Obnovit
+	Reset all preferences	Obnovit všechny předvolby
+	Reset colours	Obnovit barvy
+	Reset zoom	Obnovit přiblížení
+	Resolve the conflicts	Vyřešit konflikty
+	Resolve…	Vyřešit…
+	Restore	Obnovit
+	Return an error with ? or handle the None and Err cases.	Vraťte chybu pomocí ? nebo ošetřete případy None a Err.
+	Reverse lines	Obrátit pořadí řádků
+	Review posted.	Recenze byla odeslána.
+	Revoke the token, create a new one and keep it out of the repository.	Zrušte platnost tokenu, vytvořte nový a nechte jej mimo repozitář.
+	Rulers	Pravítka
+	Run	Spustit
+	Run the project	Spustit projekt
+	Run the tests	Spustit testy
+	Running	Běží
+	Running {}	Spouštím {}
+	Running…	Spouštění…
+	SQL built by joining strings	SQL sestavené spojováním řetězců
+	Save	Uložit
+	Save all	Uložit vše
+	Save and debug	Uložit a ladit
+	Save and run	Uložit a spustit
+	Save as	Uložit jako
+	Save as…	Uložit jako…
+	Save key	Uložit klíč
+	Save the file first to choose its encoding.	Nejprve soubor uložte, abyste mohli zvolit jeho kódování.
+	Save the file first to copy its path.	Nejprve soubor uložte, abyste mohli zkopírovat jeho cestu.
+	Save the file first to set a breakpoint in it.	Nejprve soubor uložte, abyste v něm mohli nastavit zarážku.
+	Save the file, or close it without saving, to reopen it in another encoding.	Uložte soubor, nebo jej zavřete bez uložení, a poté jej otevřete v jiném kódování.
+	Save with encoding…	Uložit s kódováním…
+	Saved as {}.	Uloženo jako {}.
+	Saves changed files by itself.	Ukládá změněné soubory automaticky.
+	Saving	Ukládání
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Řekněte, který program ladit. Código si jej zapamatuje ve složce .codigo v projektu. Funguje nativní spustitelný soubor, skript Pythonu nebo soubor Go.
+	Search	Hledat
+	Search files and commands	Hledat soubory a příkazy
+	Search fonts	Hledat písma
+	Search in project	Hledat v projektu
+	Search in the folder	Hledat ve složce
+	Search settings	Hledat v nastavení
+	Searching for {}	Hledám {}
+	Searching…	Hledání…
+	Secret	Tajný údaj
+	Security hotspot	Bezpečnostní hotspot
+	Select a language…	Vybrat jazyk…
+	Select all	Vybrat vše
+	Select all occurrences	Vybrat všechny výskyty
+	Select line	Vybrat řádek
+	Selection	Výběr
+	Send	Odeslat
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	Odešle soubor v editoru, váš výběr a seznam souborů ve složce s každým dotazem, aby mohl odpovídat na dotazy o vašem kódu a navrhovat změny. Vypnuto: odesílá se pouze to, co napíšete.
+	Server	Server
+	Set textContent, or sanitise the markup before it reaches the page.	Nastavte textContent, nebo označení vyčistěte, než se dostane na stránku.
+	Settings file	Soubor nastavení
+	Shade the other places the word under the cursor appears.	Zvýraznit další místa, kde se slovo pod kurzorem vyskytuje.
+	Shell	Shell
+	Shell program	Program shellu
+	Show GitHub pull requests and issues	Zobrazit pull requesty a problémy z GitHubu
+	Show GitLab merge requests and issues	Zobrazit merge requesty a problémy z GitLabu
+	Show in file manager	Zobrazit ve správci souborů
+	Show information about the symbol	Zobrazit informace o symbolu
+	Show minimap	Zobrazit minimapu
+	Show or hide the sidebar	Zobrazit nebo skrýt postranní panel
+	Show or hide the terminal	Zobrazit nebo skrýt terminál
+	Show parameter hints	Zobrazit nápovědu k parametrům
+	Show replace	Zobrazit nahrazování
+	Show source control	Zobrazit správu zdrojového kódu
+	Show the assistant	Zobrazit asistenta
+	Show the debugger	Zobrazit ladění
+	Show the minimap	Zobrazit minimapu
+	Show the problems	Zobrazit problémy
+	Show whitespace	Zobrazit bílé znaky
+	Show who changed each line	Zobrazit, kdo změnil jednotlivé řádky
+	Show who changed the line	Zobrazit, kdo změnil řádek
+	Shrink selection	Zmenšit výběr
+	Sign in	Přihlásit se
+	Sign in to GitHub first.	Nejprve se přihlaste ke GitHubu.
+	Sign in to GitHub…	Přihlásit se ke GitHubu…
+	Sign in to GitLab first.	Nejprve se přihlaste ke GitLabu.
+	Sign in to GitLab…	Přihlásit se ke GitLabu…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	Přihlaste se, abyste mohli klonovat projekty a zobrazovat a kontrolovat merge requesty a problémy, aniž byste opustili Código. Funguje s gitlab.com i s vaším vlastním serverem GitLab.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	Přihlaste se, abyste mohli klonovat repozitáře a zobrazovat a kontrolovat pull requesty a problémy, aniž byste opustili Código.
+	Sign in with GitHub	Přihlásit se přes GitHub
+	Sign in with the GitHub CLI	Přihlásit se přes GitHub CLI
+	Sign in…	Přihlásit se…
+	Sign out of GitHub	Odhlásit se z GitHubu
+	Sign out of GitLab	Odhlásit se z GitLabu
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	Přihlášení z prohlížeče vyžaduje aplikaci GitHub OAuth. Použijte místo toho GitHub CLI nebo token.
+	Signed in as {}	Přihlášen jako {}
+	Signed in as {} on {}	Přihlášen jako {} na {}
+	Signed in to GitHub as {}.	Přihlášen ke GitHubu jako {}.
+	Signed in to GitLab as {}.	Přihlášen ke GitLabu jako {}.
+	Signed out of GitHub.	Odhlášeno z GitHubu.
+	Signed out of GitLab.	Odhlášeno z GitLabu.
+	Single cursor	Jediný kurzor
+	Some of what you dropped could not be opened.	Něco z toho, co jste přetáhli, se nepodařilo otevřít.
+	Sort lines ascending	Seřadit řádky vzestupně
+	Sort lines descending	Seřadit řádky sestupně
+	Source code	Zdrojový kód
+	Source control	Správa zdrojového kódu
+	Spaces and tabs as dots and arrows.	Mezery a tabulátory jako tečky a šipky.
+	Spaces: {}	Mezery: {}
+	Split it into smaller functions that each do one thing.	Rozdělte ji na menší funkce, z nichž každá dělá jednu věc.
+	Split the editor	Rozdělit editor
+	Stage	Připravit
+	Stage all	Připravit vše
+	Stage all changes	Připravit všechny změny
+	Stage hunk	Připravit blok změn
+	Stage the changes to commit first.	Nejprve připravte změny k potvrzení.
+	Staged changes ({})	Připravené změny ({})
+	Staged everything	Vše připraveno
+	Start a new thread	Zahájit nové vlákno
+	Start debugging	Spustit ladění
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Začněte soubor řádkem // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Stash the changes	Odložit změny do stashe
+	Stashes ({})	Stashe ({})
+	Step into	Vstoupit do
+	Step out	Vystoupit
+	Step over	Překročit
+	Sticky scroll	Ukotvené posouvání
+	Still reading the project; try again in a moment.	Projekt se stále načítá; zkuste to za chvíli znovu.
+	Stop	Zastavit
+	Stop debugging	Zastavit ladění
+	Stop only when this expression is true:	Zastavit, pouze když je tento výraz pravdivý:
+	Stop the running program	Zastavit spuštěný program
+	Stopped.	Zastaveno.
+	Strings	Řetězce
+	Stronger borders and text, for easier reading.	Výraznější ohraničení a text pro snazší čtení.
+	Suggest completions	Navrhovat doplnění
+	Switch branch	Přepnout větev
+	Switch or create a branch	Přepnout nebo vytvořit větev
+	Switch or create a branch…	Přepnout nebo vytvořit větev…
+	Switch to a branch first.	Nejprve přepněte na větev.
+	Switched branch	Větev byla přepnuta
+	System	Systém
+	Tabs	Tabulátory
+	Tags	Značky
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	Převezměte ji z tokenů motivu (look.palette), aby fungoval každý motiv i kontrastní režim.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	Řekněte asistentovi, co má dělat, a on se do toho pustí: čte váš projekt, upravuje soubory a spouští příkazy a vy vidíte každý krok. Můžete jej kdykoli zastavit. Soubor zmíníte pomocí @název. Nic se neodešle, dokud o to nepožádáte.
+	Terminal	Terminál
+	Terminal {}	Terminál {}
+	Text	Text
+	Text without Spanish: {}	Text bez španělštiny: {}
+	That file already exists.	Tento soubor již existuje.
+	That file does not exist.	Tento soubor neexistuje.
+	That file is closed.	Tento soubor je zavřený.
+	That file is not a theme: {}	Tento soubor není motiv: {}
+	That folder no longer exists.	Tato složka již neexistuje.
+	That is not a server address such as gitlab.com.	To není adresa serveru, například gitlab.com.
+	That path is outside the project.	Tato cesta je mimo projekt.
+	The assistant is asking before it goes on.	Asistent se ptá, než bude pokračovat.
+	The assistant is still answering.	Asistent stále odpovídá.
+	The assistant sees: {}.	Asistent vidí: {}.
+	The branch is pushed to GitHub first.	Větev je nejprve odeslána na GitHub.
+	The branch is pushed to GitLab first.	Větev je nejprve odeslána na GitLab.
+	The change could not be applied.	Změnu se nepodařilo použít.
+	The change has no text to replace.	Změna neobsahuje žádný text k nahrazení.
+	The debugging session ended.	Ladicí relace skončila.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Zdejší vývojářské nástroje jsou příliš staré na to, aby obsahovaly ladicí program. Aktualizujte je na Xcode 16 nebo novější, nebo nainstalujte LLVM přes Homebrew.
+	The file already uses {}.	Soubor již používá {}.
+	The file changed on disk	Soubor se změnil na disku
+	The file changed on disk and was reloaded.	Soubor se změnil na disku a byl znovu načten.
+	The file changed since you asked. Ask again to get an up-to-date answer.	Soubor se změnil od vašeho dotazu. Zeptejte se znovu, abyste dostali aktuální odpověď.
+	The file could not be read.	Soubor se nepodařilo přečíst.
+	The file could not be saved.	Soubor se nepodařilo uložit.
+	The file has no licence header	Soubor nemá hlavičku licence
+	The file is still opening. Try again in a moment.	Soubor se stále otevírá. Zkuste to za chvíli znovu.
+	The file is too big to be a theme.	Soubor je příliš velký na to, aby byl motivem.
+	The file is too large to open (the limit is 64 MB).	Soubor je příliš velký na otevření (limit je 64 MB).
+	The folder of {} does not exist.	Složka pro {} neexistuje.
+	The font {} could not be loaded.	Písmo {} se nepodařilo načíst.
+	The key is kept in the system keyring and is sent only to the provider.	Klíč je uložen v systémovém úložišti klíčů a odesílá se pouze poskytovateli.
+	The language of the interface.	Jazyk rozhraní.
+	The language server could not answer.	Jazykový server nemohl odpovědět.
+	The language server is not ready yet.	Jazykový server ještě není připraven.
+	The program exited with code {}.	Program skončil s kódem {}.
+	The project folder cannot be read.	Složku projektu nelze přečíst.
+	The rest of this diff is on GitLab.	Zbytek tohoto rozdílu je na GitLabu.
+	The server's changes could not be applied.	Změny ze serveru se nepodařilo použít.
+	The settings folder could not be found.	Složku nastavení se nepodařilo najít.
+	The shortcuts file could not be created.	Soubor zkratek se nepodařilo vytvořit.
+	The size of the code, in points.	Velikost kódu v bodech.
+	The snippets file could not be created.	Soubor fragmentů kódu se nepodařilo vytvořit.
+	The system file chooser is not available, so type the path.	Systémový výběr souboru není k dispozici, zadejte tedy cestu.
+	The terminal could not be started.	Terminál se nepodařilo spustit.
+	The terminal could not be started: {}	Terminál se nepodařilo spustit: {}
+	The text changed while the server was working. Try again.	Text se změnil, zatímco server pracoval. Zkuste to znovu.
+	The text to replace is in the file {} times, so it is not clear which one.	Text k nahrazení se v souboru vyskytuje {}×, takže není jasné, který z nich se má použít.
+	The text to replace is not in the file any more. Ask again.	Text k nahrazení už v souboru není. Zeptejte se znovu.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Token je uložen v systémovém úložišti klíčů, nikdy v souboru, a odesílá se pouze na tento server. Potřebuje rozsah api.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Token je uložen v systémovém úložišti klíčů, nikdy v souboru. Potřebuje rozsah repo.
+	Theme	Motiv
+	There are no recent folders yet.	Zatím nejsou žádné nedávné složky.
+	There is no code to ask about.	Není žádný kód, na který by se šlo ptát.
+	There is no language server for this file.	Pro tento soubor neexistuje žádný jazykový server.
+	There is nothing stashed.	Nic není odloženo ve stashi.
+	These files have changes that are not saved.	Tyto soubory mají neuložené změny.
+	Thin vertical lines at each level of indentation.	Tenké svislé čáry na každé úrovni odsazení.
+	Thinking…	Přemýšlím…
+	This block is copied from {}	Tento blok je zkopírován z {}
+	This can panic and stop the program	To může způsobit pád a zastavit program
+	This could lose work or reach outside the project. Allow it?	Tím byste mohli přijít o práci nebo zasáhnout mimo projekt. Povolit?
+	This document has no file yet.	Tento dokument zatím nemá žádný soubor.
+	This encoding cannot write the character {}. Nothing was saved.	Toto kódování neumí zapsat znak {}. Nic nebylo uloženo.
+	This file changed on disk while you had unsaved edits.	Tento soubor se změnil na disku, zatímco jste měli neuložené úpravy.
+	This file is not UTF-8 text.	Tento soubor není text v UTF-8.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Tato složka nemá vzdálený repozitář na GitHubu. Otevřete naklonovaný repozitář, nebo se podívejte na své vlastní pull requesty.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Tato složka nemá vzdálený repozitář na {}. Otevřete naklonovaný projekt, nebo se podívejte na své vlastní merge requesty.
+	This folder is not a GitHub repository.	Tato složka není repozitář GitHub.
+	This folder is not a GitLab project.	Tato složka není projekt GitLab.
+	This folder is not a git repository.	Tato složka není repozitář git.
+	This language has no line comments.	Tento jazyk nemá řádkové komentáře.
+	This looks like a binary file, so it was not opened.	Vypadá to jako binární soubor, proto nebyl otevřen.
+	Title	Název
+	To review	Ke kontrole
+	Toggle breakpoint	Přepnout zarážku
+	Toggle line comment	Přepnout řádkový komentář
+	Tools and assistant	Nástroje a asistent
+	Transform to lower case	Převést na malá písmena
+	Transform to title case	Převést na velká počáteční písmena
+	Transform to upper case	Převést na velká písmena
+	Transpose characters	Prohodit znaky
+	Trim trailing whitespace	Odstranit koncové mezery
+	Trim trailing whitespace on save	Odstranit koncové mezery při uložení
+	Try again	Zkusit znovu
+	Turns the animations off.	Vypne animace.
+	Type a command…	Zadejte příkaz…
+	Type a path.	Zadejte cestu.
+	Types	Typy
+	Typing	Psaní
+	Underline	Podtržení
+	Undo	Zpět
+	Unfold	Rozbalit
+	Unfold all	Rozbalit vše
+	Unsafe C function {}	Nebezpečná funkce jazyka C: {}
+	Unsafe code	Nebezpečný kód
+	Unsaved changes	Neuložené změny
+	Unstage	Zrušit přípravu
+	Unstage hunk	Zrušit přípravu bloku změn
+	Untitled	Bez názvu
+	Updates	Aktualizace
+	Use	Použít
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Použijte SHA-256 nebo lepší a pro hesla hashovací funkci určenou pro hesla (argon2, bcrypt).
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Použijte omezenou verzi (snprintf, strncpy, fgets) a kontrolujte velikosti.
+	Use bound parameters so input can never become part of the query.	Použijte vázané parametry, aby se vstup nikdy nemohl stát součástí dotazu.
+	Use https:// unless this really is a local address.	Použijte https://, pokud nejde skutečně o místní adresu.
+	Use language servers for diagnostics when one is installed	Používat jazykové servery pro diagnostiku, pokud je některý nainstalován
+	Use letters, digits and spaces, starting with a letter.	Použijte písmena, číslice a mezery, počínaje písmenem.
+	Use the GitHub CLI session	Použít relaci GitHub CLI
+	Use the built-in font	Použít vestavěné písmo
+	Use the desktop's own window buttons	Použít vlastní tlačítka oken systému
+	Use yaml.safe_load, JSON or another format that cannot run code.	Použijte yaml.safe_load, JSON nebo jiný formát, který nemůže spustit kód.
+	Variables	Proměnné
+	Version {}	Verze {}
+	View	Zobrazení
+	Vulnerability	Zranitelnost
+	Waiting for you to authorise…	Čekám na vaše povolení…
+	Website	Web
+	What is listed above goes to {} with your question.	Vše uvedené výše se odešle poskytovateli {} spolu s vaším dotazem.
+	What should the debugger start?	Co má ladicí program spustit?
+	When the window loses focus	Při ztrátě fokusu okna
+	When: {}	Kdy: {}
+	Which model answers, and where. Keys are kept in the system's keyring.	Který model odpovídá a kde. Klíče jsou uloženy v systémovém úložišti klíčů.
+	Who last changed the line the cursor is on, at the end of the line.	Kdo naposledy změnil řádek, na kterém je kurzor, zobrazeno na konci řádku.
+	Whole word	Celá slova
+	Window theme	Motiv okna
+	Word wrap	Zalamování řádků
+	Working…	Pracuji…
+	Wrap the unsafe part in a small safe function and say why it is sound.	Zabalte nebezpečnou část do malé bezpečné funkce a uveďte, proč je správná.
+	Write a comment…	Napsat komentář…
+	Write a commit message first.	Nejprve napište zprávu commitu.
+	Write a reply…	Napsat odpověď…
+	Write tests for	Napsat testy pro
+	Write tests for this code	Napsat testy pro tento kód
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Napište anglický text přes tr() nebo trf() a jeho španělský překlad přidejte do tabulky SPANISH.
+	Writing {}	Zapisuji {}
+	You	Vy
+	Your question goes to {}.	Váš dotaz se odešle poskytovateli {}.
+	Zoom in	Přiblížit
+	Zoom out	Oddálit
+	approved	schváleno
+	build/app, main.py…	build/app, main.py…
+	by {}	od {}
+	class	třída
+	constant	konstanta
+	constructor	konstruktor
+	detached	odpojeno
+	dismissed	zamítnuto
+	draft	koncept
+	enum	výčet
+	enum member	člen výčtu
+	event	událost
+	field	pole
+	for example i > 3	například i > 3
+	for example i is {i}	například i je {i}
+	function	funkce
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com, nebo adresa vašeho vlastního serveru GitLab. Token funguje jen na serveru, pro který byl vytvořen.
+	interface	rozhraní
+	internal	interní
+	just now	právě teď
+	keybindings.json: {}	keybindings.json: {}
+	method	metoda
+	module	modul
+	namespace	jmenný prostor
+	not published yet	zatím nepublikováno
+	npm run dev, python3 app.py, make run…	npm run dev, python3 app.py, make run…
+	optional	volitelné
+	optional, run before debugging	volitelné, spustí se před laděním
+	private	soukromé
+	property	vlastnost
+	requested changes	požadovány změny
+	reviewed	zkontrolováno
+	staged	připraveno
+	struct	struktura
+	the project's file list	seznam souborů projektu
+	the selection	výběr
+	type parameter	parametr typu
+	variable	proměnná
+	{} already exists.	{} již existuje.
+	{} cursors	Kurzorů: {}
+	{} days ago	před {} dny
+	{} errors, {} warnings	Chyb: {}, upozornění: {}
+	{} files changed, +{} −{}	Změněné soubory: {}, +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	Soubory, které byly ponechány beze změny: {}. Mají neuložené změny nebo nejsou v UTF-8.
+	{} files, {} lines	Soubory: {}, řádky: {}
+	{} hours ago	před {} hodinami
+	{} into {}	{} do {}
+	{} is a folder.	{} je složka.
+	{} is not a file.	{} není soubor.
+	{} is not a folder.	{} není složka.
+	{} is not installed	Nástroj {} není nainstalován
+	{} is starting…	{} se spouští…
+	{} matches	Shod: {}
+	{} minutes ago	před {} minutami
+	{} months ago	před {} měsíci
+	{} of {}	{} z {}
+	{} references to “{}”	Odkazy ({}) na „{}“
+	{} results	Výsledků: {}
+	{} stopped	Zastaveno: {}
+	{} to pull	Ke stažení: {}
+	{} to push	K odeslání: {}
+	{} years ago	před {} lety

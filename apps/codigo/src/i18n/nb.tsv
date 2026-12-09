@@ -1,0 +1,890 @@
+# Norwegian Bokmål (nb) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(frakoblet)
+	(nothing)	(ingenting)
+	1 day ago	for 1 dag siden
+	1 hour ago	for 1 time siden
+	1 minute ago	for 1 minutt siden
+	1 month ago	for 1 måned siden
+	1 year ago	for 1 år siden
+	A cloud or service token is in the source	Et sky- eller tjenestetoken ligger i kildekoden
+	A code editor for any language, with AI built in, native and fast.	Et kodeeditor for alle språk, med innebygd KI, nativ og rask.
+	A colour is written in the code	En farge er skrevet direkte i koden
+	A comment promises work	En kommentar lover arbeid
+	A debugging session is already running.	En feilsøkingsøkt kjører allerede.
+	A path or a name such as fish or zsh. Empty uses your login shell.	En sti eller et navn som fish eller zsh. Tomt bruker innloggingsskallet ditt.
+	A private key is in the source	En privat nøkkel ligger i kildekoden
+	A shell command is run from a string	En skallkommando kjøres fra en streng
+	A weak hash function is used	En svak hashfunksjon brukes
+	Abort the merge	Avbryt sammenslåingen
+	About Código	Om Código
+	Accounts	Kontoer
+	Add cursor above	Legg til markør ovenfor
+	Add cursor below	Legg til markør nedenfor
+	Add next occurrence	Legg til neste forekomst
+	Add the string and its translation to the sorted SPANISH table.	Legg til strengen og oversettelsen i den sorterte SPANISH-tabellen.
+	Add your API key in the assistant settings first.	Legg først til API-nøkkelen din i assistentinnstillingene.
+	Address (leave empty for the usual one)	Adresse (la stå tom for den vanlige)
+	Address, or group/project on GitLab	Adresse, eller gruppe/prosjekt på GitLab
+	Address, or owner/name on GitHub	Adresse, eller eier/navn på GitHub
+	Advanced	Avansert
+	After a delay	Etter en forsinkelse
+	Allow	Tillat
+	Allow this step?	Tillate dette trinnet?
+	Already formatted.	Allerede formatert.
+	An API key is saved.	En API-nøkkel er lagret.
+	An http:// address sends data in the clear	En http://-adresse sender data i klartekst
+	An overview of the whole file beside the editor.	En oversikt over hele filen ved siden av editoren.
+	Analyze	Analyser
+	Analyze the code quality and security	Analyser kodekvaliteten og sikkerheten
+	Analyzing…	Analyserer…
+	Another program changed this file while you were editing it.	Et annet program endret denne filen mens du redigerte den.
+	Any font installed on this computer. Fixed-width ones are the best for code.	Alle skrifttyper som er installert på denne datamaskinen. Skrifttyper med fast bredde egner seg best for kode.
+	Appearance	Utseende
+	Applied. Undo brings the old code back.	Brukt. Angre gir den gamle koden tilbake.
+	Apply	Bruk
+	Apply all {} changes	Bruk alle {} endringer
+	Apply the latest stash and remove it	Bruk den nyeste stashen og fjern den
+	Apply the stash and keep it	Bruk stashen og behold den
+	Apply to {}	Bruk på {}
+	Approve	Godkjenn
+	Approved.	Godkjent.
+	Arguments	Argumenter
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Spør om koden din, eller bruk Assistent-menyen på et utvalg. Den kan se den åpne filen og foreslå endringer som du godtar eller avviser. Nevn en fil med @navn. Ingenting sendes før du spør.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Spør om koden din, eller bruk Assistent-menyen på et utvalg. Ingenting sendes før du spør.
+	Ask before	Spør før
+	Ask the assistant…	Spør assistenten…
+	Assistant	Assistent
+	Assistant provider and key	Assistentleverandør og nøkkel
+	Assistant settings	Assistentinnstillinger
+	Assistant settings…	Assistentinnstillinger…
+	Attributes	Attributter
+	Auto save	Lagre automatisk
+	Auto save delay	Forsinkelse for automatisk lagring
+	Avoid eval and exec: parse the data, or call the function directly.	Unngå eval og exec: tolk dataene, eller kall funksjonen direkte.
+	Background	Bakgrunn
+	Blinking cursor	Blinkende markør
+	Block	Blokk
+	Blocker	Blokkerende
+	Booleans	Boolske verdier
+	Brackets	Parenteser
+	Branch name	Grennavn
+	Break the branches into smaller functions or simplify the conditions.	Del opp grenene i mindre funksjoner eller forenkle vilkårene.
+	Breakpoint on line {}	Bruddpunkt på linje {}
+	Breakpoints	Bruddpunkter
+	Browse…	Bla gjennom…
+	Bug	Feil
+	Build command	Byggekommando
+	Build the project	Bygg prosjektet
+	Building and starting the debugger…	Bygger og starter feilsøkeren…
+	Built-in	Innebygd
+	Built-in types	Innebygde typer
+	Call stack	Kallstakk
+	Cancel	Avbryt
+	Certificate checks are turned off	Sertifikatkontroll er slått av
+	Change	Endre
+	Change language mode…	Endre språkmodus…
+	Change the language of this file	Endre språket for denne filen
+	Changed {} places in {} files.	Endret {} steder i {} filer.
+	Changes ({})	Endringer ({})
+	Changes requested.	Endringer forespurt.
+	Check for updates when Código starts	Se etter oppdateringer når Código starter
+	Check for updates…	Se etter oppdateringer…
+	Check out the branch	Sjekk ut grenen
+	Check the code	Kontroller koden
+	Checked out the pull request	Sjekket ut pull requesten
+	Checks	Kontroller
+	Chevrons in the gutter to collapse blocks of code.	Piler i marginen for å skjule kodeblokker.
+	Choose	Velg
+	Choose a file…	Velg en fil…
+	Choose…	Velg…
+	Clear the conversation	Tøm samtalen
+	Click again to discard	Klikk igjen for å forkaste
+	Click again to discard this file's changes	Klikk igjen for å forkaste endringene i denne filen
+	Click again to drop this stash	Klikk igjen for å fjerne denne stashen
+	Click again to reset everything	Klikk igjen for å tilbakestille alt
+	Click to comment on this line	Klikk for å kommentere denne linjen
+	Click to type	Klikk for å skrive
+	Clone	Klon
+	Clone a GitLab project…	Klon et GitLab-prosjekt…
+	Clone a repository	Klon et repositorium
+	Clone a repository…	Klon et repositorium…
+	Clone repository…	Klon repositorium…
+	Cloned. The project is open.	Klonet. Prosjektet er åpent.
+	Cloning…	Kloner…
+	Close	Lukk
+	Close all tabs	Lukk alle faner
+	Close brackets and quotes automatically	Lukk parenteser og anførselstegn automatisk
+	Close folder	Lukk mappen
+	Close other tabs	Lukk andre faner
+	Close tab	Lukk fane
+	Close the terminal	Lukk terminalen
+	Code colours	Kodefarger
+	Code folding	Kodefolding
+	Code font	Kodeskrift
+	Code in any language, with AI beside you.	Kode i alle språk, med KI ved siden av deg.
+	Code is run from a string	Kode kjøres fra en streng
+	Code smell	Kodelukt
+	Colour	Farge
+	Colour theme	Fargetema
+	Columns where a thin line is drawn, such as 80, 100.	Kolonner der det tegnes en tynn linje, for eksempel 80, 100.
+	Command	Kommando
+	Command palette…	Kommandopalett…
+	Comment	Kommentar
+	Comment on the line	Kommenter linjen
+	Comment on this line…	Kommenter denne linjen…
+	Comment posted.	Kommentar publisert.
+	Comments	Kommentarer
+	Commit	Commit
+	Commit ({})	Commit ({})
+	Commit the staged changes	Commit de stagede endringene
+	Committed	Committet
+	Configure…	Konfigurer…
+	Conflict {} of {}	Konflikt {} av {}
+	Connecting to GitHub…	Kobler til GitHub…
+	Connecting to GitLab…	Kobler til GitLab…
+	Constants	Konstanter
+	Continue	Fortsett
+	Control flow	Kontrollflyt
+	Conversation	Samtale
+	Conversation ({})	Samtale ({})
+	Convert indentation to spaces	Konverter innrykk til mellomrom
+	Convert indentation to tabs	Konverter innrykk til tabulatorer
+	Convert line endings to CRLF	Konverter linjeskift til CRLF
+	Convert line endings to LF	Konverter linjeskift til LF
+	Copied.	Kopiert.
+	Copy	Kopier
+	Copy code	Kopier kode
+	Copy the code	Kopier koden
+	Copy the command	Kopier kommandoen
+	Copy the file's path	Kopier filens sti
+	Copy the file's path in the project	Kopier filens sti i prosjektet
+	Could not create the app: {}	Kunne ikke opprette appen: {}
+	Could not save the preferences.	Kunne ikke lagre innstillingene.
+	Could not start the debugger.	Kunne ikke starte feilsøkeren.
+	Create	Opprett
+	Create a merge request	Opprett en merge request
+	Create a merge request…	Opprett en merge request…
+	Create a pull request	Opprett en pull request
+	Create a pull request…	Opprett en pull request…
+	Create a token on the server	Opprett et token på serveren
+	Create branch “{}”	Opprett grenen «{}»
+	Create merge request	Opprett merge request
+	Create pull request	Opprett pull request
+	Created pull request #{}.	Opprettet pull request #{}.
+	Created the branch	Opprettet grenen
+	Created the merge request.	Opprettet merge requesten.
+	Created {}	Opprettet {}
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	Oppretter en egui-app i Nodalia Design Language med det delte temaet, et Om-vindu, spansk og engelsk, lintreglene og CI-en til de andre appene.
+	Creating…	Oppretter…
+	Critical	Kritisk
+	Current	Gjeldende
+	Current line	Gjeldende linje
+	Cursor	Markør
+	Cursor style	Markørstil
+	Customize keyboard shortcuts…	Tilpass hurtigtaster…
+	Cut	Klipp ut
+	Código can debug Rust, C, C++, Python and Go so far.	Código kan foreløpig feilsøke Rust, C, C++, Python og Go.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código gjenkjente ikke dette prosjektet. Skriv kommandoen én gang. Den lagres i prosjektets .codigo-mappe og brukes fra nå av.
+	Dangerous things	Farlige ting
+	Dark	Mørk
+	Data is loaded in a way that can run code	Data lastes på en måte som kan kjøre kode
+	Debug	Feilsøk
+	Debug output left in the code	Feilsøkingsutdata igjen i koden
+	Delete line	Slett linje
+	Describe the change	Beskriv endringen
+	Discard changes	Forkast endringer
+	Discard hunk	Forkast hunk
+	Display	Visning
+	Do it now, or track it as an issue and remove the comment.	Gjør det nå, eller spor det som en sak og fjern kommentaren.
+	Document	Dokument
+	Document this code	Dokumenter denne koden
+	Documentation comments	Dokumentasjonskommentarer
+	Don't allow	Ikke tillat
+	Don't save	Ikke lagre
+	Drop the stash	Fjern stashen
+	Drop to open	Slipp for å åpne
+	Duplicate line down	Dupliser linje nedover
+	Duplicate line up	Dupliser linje oppover
+	Edit	Rediger
+	Edit breakpoint (condition or log message)…	Rediger bruddpunkt (betingelse eller loggmelding)…
+	Edit user snippets	Rediger brukerutdrag
+	Editing {}	Redigerer {}
+	Editor	Editor
+	Editor colours	Editorfarger
+	Emphasis	Utheving
+	Enter this code on github.com:	Skriv inn denne koden på github.com:
+	Errors, completions and go to definition.	Feil, fullføringer og gå til definisjon.
+	Escape sequences	Escape-sekvenser
+	Evaluate	Evaluer
+	Everything	Alt
+	Everything here is saved in this file. You can also edit it by hand.	Alt her lagres i denne filen. Du kan også redigere den for hånd.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Alt: før hver endring og kommando. Farlige ting: før sletting av filer, push, sudo eller tilgang utenfor prosjektet. Ingenting: spør aldri, men kommandoer som kan slette filene dine blir fortsatt avvist.
+	Expand selection	Utvid utvalg
+	Explain	Forklar
+	Explain this code	Forklar denne koden
+	Expression, then Enter	Uttrykk, deretter Enter
+	Failed	Mislyktes
+	Fetch	Hent
+	Fetched	Hentet
+	File	Fil
+	Files	Filer
+	Files ({})	Filer ({})
+	Files and saving	Filer og lagring
+	Filter commands…	Filtrer kommandoer…
+	Find	Søk
+	Find all references	Finn alle referanser
+	Find next	Finn neste
+	Find previous	Finn forrige
+	Finished	Fullført
+	Fix	Rett
+	Fix this code	Rett denne koden
+	Fixed-width only	Bare fast bredde
+	Focus editor	Fokuser editoren
+	Focus explorer	Fokuser utforskeren
+	Fold	Fold sammen
+	Fold all	Fold sammen alt
+	Folder	Mappe
+	Follow the system, or always light or dark.	Følg systemet, eller alltid lys eller mørk.
+	Font	Skrift
+	Font size	Skriftstørrelse
+	Format document	Formater dokumentet
+	Formatted.	Formatert.
+	Function {} is too complex	Funksjonen {} er for kompleks
+	Function {} is too long	Funksjonen {} er for lang
+	Function {} takes too many parameters	Funksjonen {} har for mange parametere
+	Functions	Funksjoner
+	Git	Git
+	Git is busy; wait for it to finish.	Git er opptatt. Vent til det er ferdig.
+	Git is working…	Git jobber…
+	GitHub	GitHub
+	GitHub account	GitHub-konto
+	GitHub has no diff to show for this file.	GitHub har ingen diff å vise for denne filen.
+	GitLab	GitLab
+	GitLab account	GitLab-konto
+	GitLab server	GitLab-server
+	Go	Gå
+	Go back	Gå tilbake
+	Go forward	Gå fremover
+	Go to definition	Gå til definisjon
+	Go to file…	Gå til fil…
+	Go to implementations	Gå til implementasjoner
+	Go to line…	Gå til linje…
+	Go to matching bracket	Gå til tilhørende parentes
+	Go to symbol in file…	Gå til symbol i filen…
+	Go to the next problem	Gå til neste problem
+	Go to the previous problem	Gå til forrige problem
+	Go to type definition	Gå til typedefinisjon
+	Goes back to how Código was when it was installed. Your recent projects are kept.	Går tilbake til slik Código var da det ble installert. De nylige prosjektene dine beholdes.
+	Goes back to the colours of the theme.	Går tilbake til fargene i temaet.
+	Group related parameters into a struct.	Grupper beslektede parametere i en struct.
+	HTML is written from a string	HTML skrives fra en streng
+	Has merge conflicts	Har flettekonflikter
+	Headings	Overskrifter
+	Help	Hjelp
+	Hide the terminal	Skjul terminalen
+	High contrast	Høy kontrast
+	Highlight occurrences	Utheve forekomster
+	Highlight the current line	Utheve gjeldende linje
+	Highlighting	Utheving
+	History	Historikk
+	How do you build this project?	Hvordan bygger du dette prosjektet?
+	How do you check this project?	Hvordan kontrollerer du dette prosjektet?
+	How do you run this project?	Hvordan kjører du dette prosjektet?
+	How do you test this project?	Hvordan tester du dette prosjektet?
+	How long after the last edit.	Hvor lenge etter siste redigering.
+	How much room each line takes, as a multiple of the font size.	Hvor mye plass hver linje tar, som et multiplum av skriftstørrelsen.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Ikon: Alan Turing, fra passfotografiet hans som 16-åring (offentlig eiendom).
+	Import	Importer
+	Import a VS Code theme…	Importer et VS Code-tema…
+	Imported the theme {}.	Importerte temaet {}.
+	Include the selected code	Ta med den valgte koden
+	Incoming	Innkommende
+	Indent	Rykk inn
+	Indent guides	Innrykkslinjer
+	Info	Info
+	Initialise repository	Initialiser repositorium
+	Initialised	Initialisert
+	Insert a final newline on save	Sett inn et avsluttende linjeskift ved lagring
+	Insert line above	Sett inn linje ovenfor
+	Insert line below	Sett inn linje nedenfor
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	Installer Apples utviklerverktøy: de inneholder feilsøkeren. Trykk deretter F6 igjen.
+	Install Python, then its debugger, and press F6 again.	Installer Python og deretter feilsøkeren for det, og trykk F6 igjen.
+	Install it with: {}	Installer det med: {}
+	Install the debugger from a terminal, then press F6 again.	Installer feilsøkeren fra en terminal, og trykk deretter F6 igjen.
+	Install the developer tools	Installer utviklerverktøyene
+	Instead of the round Nodalia ones. Takes effect when Código restarts.	I stedet for de runde fra Nodalia. Trer i kraft når Código startes på nytt.
+	Interface text does not go through tr()	Grensesnitttekst går ikke gjennom tr()
+	Interface zoom	Grensesnittzoom
+	Into this folder	Inn i denne mappen
+	Issues	Saker
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	Den leser filer, redigerer dem og kjører kommandoer i prosjektet på egen hånd, og du ser hvert trinn. Av: den svarer bare og foreslår endringer som du bruker.
+	It will be cloned to {}	Det blir klonet til {}
+	Join lines	Slå sammen linjer
+	Keep TLS verification on; trust a private authority instead.	Behold TLS-verifiseringen på. Stol heller på en privat sertifiseringsinstans.
+	Keep both	Behold begge
+	Keep current	Behold gjeldende
+	Keep incoming	Behold innkommende
+	Keep the lines that open the blocks you are inside pinned to the top.	Hold linjene som åpner blokkene du er inne i, festet øverst.
+	Key removed.	Nøkkelen er fjernet.
+	Key saved in the system keyring.	Nøkkelen er lagret i systemets nøkkelring.
+	Keyboard shortcuts	Hurtigtaster
+	Keywords	Nøkkelord
+	Labels	Etiketter
+	Language	Språk
+	Language servers	Språkservere
+	Language servers are turned off. Turn them on in Preferences to see errors here.	Språkserverne er slått av. Slå dem på i Innstillinger for å se feil her.
+	Leave a comment	Legg igjen en kommentar
+	Let the assistant see the open file and the project	La assistenten se den åpne filen og prosjektet
+	Let the assistant work on its own	La assistenten jobbe på egen hånd
+	Light	Lys
+	Line	Linje
+	Line height	Linjehøyde
+	Line number (1–{})	Linjenummer (1–{})
+	Line numbers	Linjenumre
+	Line {}	Linje {}
+	Line {} (before the change)	Linje {} (før endringen)
+	Line {}, column {}	Linje {}, kolonne {}
+	Links	Lenker
+	Listing the project	Viser prosjektet
+	Listing {}	Viser {}
+	Loading…	Laster…
+	Login shell	Innloggingsskall
+	Logs: {}	Logger: {}
+	Long lines continue on the next row instead of scrolling sideways.	Lange linjer fortsetter på neste rad i stedet for å rulle sideveis.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Se etter hardkodede hemmeligheter, utrygg kode, komplekse funksjoner og kopiert kode.
+	Looking for a saved key…	Ser etter en lagret nøkkel…
+	Looking for the installed fonts…	Ser etter de installerte skrifttypene…
+	Macros	Makroer
+	Main menu	Hovedmeny
+	Major	Alvorlig
+	Makes the whole window bigger or smaller.	Gjør hele vinduet større eller mindre.
+	Mark as resolved	Merk som løst
+	Mark the bracket beside the cursor and the one it pairs with.	Marker parentesen ved siden av markøren og den den hører sammen med.
+	Match brackets	Match parenteser
+	Match case	Skill mellom store og små bokstaver
+	Maximize	Maksimer
+	Merge a branch into this one	Slå sammen en gren inn i denne
+	Merge a branch into this one…	Slå sammen en gren inn i denne…
+	Merge requests	Merge requests
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	Merge requests, saker og kloning. Tokenet lagres i systemets nøkkelring.
+	Merging: all conflicts are resolved. Commit to finish.	Sammenslåing: alle konflikter er løst. Commit for å fullføre.
+	Merging: {} files still have conflicts.	Sammenslåing: {} filer har fortsatt konflikter.
+	Message	Melding
+	Methods	Metoder
+	Mine	Mine
+	Minimize	Minimer
+	Minor	Mindre
+	Model	Modell
+	More panels	Flere paneler
+	Move line down	Flytt linje ned
+	Move line up	Flytt linje opp
+	Move the shared code into one function.	Flytt den delte koden inn i én funksjon.
+	My app	Appen min
+	Name	Navn
+	Namespaces	Navnerom
+	New Nodalia app	Ny Nodalia-app
+	New Nodalia app…	Ny Nodalia-app…
+	New file	Ny fil
+	New name	Nytt navn
+	New terminal	Ny terminal
+	Next match	Neste treff
+	Next tab	Neste fane
+	No API key is saved yet.	Ingen API-nøkkel er lagret ennå.
+	No branches match.	Ingen grener samsvarer.
+	No changes to show.	Ingen endringer å vise.
+	No command matches.	Ingen kommando samsvarer.
+	No conflicts are left in this file.	Ingen konflikter igjen i denne filen.
+	No debugger found for {}.	Fant ingen feilsøker for {}.
+	No definition found.	Fant ingen definisjon.
+	No encoding matches.	Ingen koding samsvarer.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	Ingen filvelger ble åpnet. Installer xdg-desktop-portal eller zenity, eller skriv inn stien her.
+	No file chooser opened. Type the folder in the field instead.	Ingen filvelger ble åpnet. Skriv inn mappen i feltet i stedet.
+	No file matches.	Ingen fil samsvarer.
+	No folder is open.	Ingen mappe er åpen.
+	No font matches.	Ingen skrifttype samsvarer.
+	No implementation found.	Fant ingen implementasjon.
+	No information here.	Ingen informasjon her.
+	No keyring is available: the key is kept until Código closes.	Ingen nøkkelring er tilgjengelig: nøkkelen beholdes til Código lukkes.
+	No language matches.	Ingen språk samsvarer.
+	No merge is in progress.	Ingen sammenslåing pågår.
+	No open issues.	Ingen åpne saker.
+	No open merge requests.	Ingen åpne merge requests.
+	No open pull requests.	Ingen åpne pull requests.
+	No parameter hints here.	Ingen parameterhint her.
+	No problems in the files a language server has looked at.	Ingen problemer i filene en språkserver har sett på.
+	No problems in this file.	Ingen problemer i denne filen.
+	No projects.	Ingen prosjekter.
+	No quick fixes here.	Ingen hurtigrettinger her.
+	No recent folder matches.	Ingen nylig brukt mappe samsvarer.
+	No references found.	Fant ingen referanser.
+	No repositories.	Ingen repositorier.
+	No results	Ingen resultater
+	No results.	Ingen resultater.
+	No settings match “{}”.	Ingen innstillinger samsvarer med «{}».
+	No symbol matches.	Ingen symbol samsvarer.
+	No symbols found.	Fant ingen symboler.
+	No text changes to show.	Ingen tekstendringer å vise.
+	No type definition found.	Fant ingen typedefinisjon.
+	No way to run this project was found. Use the terminal.	Fant ingen måte å kjøre dette prosjektet på. Bruk terminalen.
+	Nodalia	Nodalia
+	Nodalia rule	Nodalia-regel
+	None. Click a line number's margin, or press F9.	Ingen. Klikk i marginen ved et linjenummer, eller trykk F9.
+	Not committed yet	Ikke committet ennå
+	Nothing	Ingenting
+	Nothing is waiting for your review.	Ingenting venter på gjennomgangen din.
+	Nothing to change.	Ingenting å endre.
+	Nothing to commit. The working tree is clean.	Ingenting å committe. Arbeidskopien er ren.
+	Nothing to go back to.	Ingenting å gå tilbake til.
+	Nothing to go forward to.	Ingenting å gå fremover til.
+	Nothing to report.	Ingenting å rapportere.
+	Nothing to stash. The working tree is clean.	Ingenting å stashe. Arbeidskopien er ren.
+	Numbers	Tall
+	Off	Av
+	Ollama runs on this computer: nothing leaves it.	Ollama kjører på denne datamaskinen: ingenting forlater den.
+	Only the worst findings are shown.	Bare de verste funnene vises.
+	Only what you type is sent.	Bare det du skriver, sendes.
+	Open a file and the assistant can see it.	Åpne en fil, så kan assistenten se den.
+	Open a file first.	Åpne en fil først.
+	Open a folder first.	Åpne en mappe først.
+	Open a folder to run its tasks.	Åpne en mappe for å kjøre oppgavene i den.
+	Open a folder to see its changes.	Åpne en mappe for å se endringene i den.
+	Open a recent folder…	Åpne en nylig brukt mappe…
+	Open as a draft	Åpne som utkast
+	Open file	Åpne fil
+	Open file…	Åpne fil…
+	Open folder	Åpne mappe
+	Open folder…	Åpne mappe…
+	Open github.com	Åpne github.com
+	Open on GitHub	Åpne på GitHub
+	Open on GitLab	Åpne på GitLab
+	Open recent folder…	Åpne nylig brukt mappe…
+	Opening {}…	Åpner {}…
+	Operators	Operatorer
+	Or log this message and keep running; {expression} prints a value:	Eller logg denne meldingen og fortsett å kjøre. {expression} skriver ut en verdi:
+	Or paste a personal access token	Eller lim inn et personlig tilgangstoken
+	Other literals	Andre litteraler
+	Outdent	Rykk ut
+	Output	Utdata
+	Overwrite	Overskriv
+	Parameters	Parametere
+	Part of Nodalia · Engineering	En del av Nodalia · Engineering
+	Pass the program and its arguments as a list and skip the shell.	Send programmet og argumentene som en liste og hopp over skallet.
+	Paste	Lim inn
+	Paste an API key	Lim inn en API-nøkkel
+	Path copied.	Stien er kopiert.
+	Paused: {}	Satt på pause: {}
+	Personal access token	Personlig tilgangstoken
+	Pipeline {}	Pipeline {}
+	Plain text	Ren tekst
+	Possible hard-coded password or key	Mulig hardkodet passord eller nøkkel
+	Preferences	Innstillinger
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Trykk F6 eller feilsøkingsknappen for å kjøre prosjektet under feilsøkeren. Klikk i margen i editoren for å sette bruddpunkter.
+	Preview	Forhåndsvisning
+	Previous match	Forrige treff
+	Previous tab	Forrige fane
+	Problem	Problem
+	Problems	Problemer
+	Program	Program
+	Projects	Prosjekter
+	Properties	Egenskaper
+	Provider	Leverandør
+	Pull	Pull
+	Pull requests	Pull requests
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	Pull requests, saker og kloning. Tokenet lagres i systemets nøkkelring.
+	Pulled	Pullet
+	Punctuation	Tegnsetting
+	Push	Push
+	Pushed	Pushet
+	Put the caret on a name to rename it.	Sett markøren på et navn for å endre det.
+	Quality	Kvalitet
+	Quality gate failed	Kvalitetsporten mislyktes
+	Quality gate passed	Kvalitetsporten ble bestått
+	Quality gate: needs attention	Kvalitetsport: krever oppmerksomhet
+	Quick fix	Hurtigretting
+	Quick fix…	Hurtigretting…
+	Quit	Avslutt
+	Read secrets from the environment or a secret store, never from the source.	Les hemmeligheter fra miljøet eller et hemmelighetslager, aldri fra kildekoden.
+	Reading the changes…	Leser endringene…
+	Reading the file…	Leser filen…
+	Reading the project…	Leser prosjektet…
+	Reading the repository…	Leser repositoriet…
+	Reading {}	Leser {}
+	Reads a theme file (.json) and uses its colours for the editor.	Leser en temafil (.json) og bruker fargene til editoren.
+	Reason: {}	Årsak: {}
+	Recent folders	Nylige mapper
+	Redo	Gjør om
+	Reduce motion	Reduser bevegelse
+	Refactor	Refaktorer
+	Refactor this code	Refaktorer denne koden
+	Refresh	Oppdater
+	Refresh GitHub	Oppdater GitHub
+	Refresh GitLab	Oppdater GitLab
+	Regular expression	Regulært uttrykk
+	Reject	Avvis
+	Rejected	Avvist
+	Reload from disk	Last inn på nytt fra disk
+	Remove breakpoint	Fjern bruddpunkt
+	Remove duplicate lines	Fjern dupliserte linjer
+	Remove it, or use the project's logging.	Fjern det, eller bruk prosjektets logging.
+	Remove key	Fjern nøkkel
+	Remove the key, rotate it, and load it from a file or a secret store.	Fjern nøkkelen, roter den og last den fra en fil eller et hemmelighetslager.
+	Rename symbol	Gi symbolet nytt navn
+	Rename symbol…	Gi symbolet nytt navn…
+	Reopen closed tab	Åpne lukket fane på nytt
+	Reopen with encoding…	Åpne på nytt med koding…
+	Reopened as {}.	Åpnet på nytt som {}.
+	Replace	Erstatt
+	Replace all	Erstatt alle
+	Replace with	Erstatt med
+	Replace {} matches in {} files? Press again	Erstatte {} treff i {} filer? Trykk igjen
+	Replaced {} matches in {} files.	Erstattet {} treff i {} filer.
+	Replaced {} matches.	Erstattet {} treff.
+	Reply	Svar
+	Report a problem	Rapporter et problem
+	Repositories	Repositorier
+	Request changes	Be om endringer
+	Reset	Tilbakestill
+	Reset all preferences	Tilbakestill alle innstillinger
+	Reset colours	Tilbakestill farger
+	Reset zoom	Tilbakestill zoom
+	Resolve the conflicts	Løs konfliktene
+	Resolve…	Løs…
+	Restore	Gjenopprett
+	Return an error with ? or handle the None and Err cases.	Returner en feil med ? eller håndter tilfellene None og Err.
+	Reverse lines	Snu linjerekkefølgen
+	Review posted.	Gjennomgangen er publisert.
+	Revoke the token, create a new one and keep it out of the repository.	Tilbakekall tokenet, opprett et nytt og hold det utenfor repositoriet.
+	Rulers	Linjaler
+	Run	Kjør
+	Run the project	Kjør prosjektet
+	Run the tests	Kjør testene
+	Running	Kjører
+	Running {}	Kjører {}
+	Running…	Kjører…
+	SQL built by joining strings	SQL bygget ved å slå sammen strenger
+	Save	Lagre
+	Save all	Lagre alle
+	Save and debug	Lagre og feilsøk
+	Save and run	Lagre og kjør
+	Save as	Lagre som
+	Save as…	Lagre som…
+	Save key	Lagre nøkkel
+	Save the file first to choose its encoding.	Lagre filen først for å velge kodingen.
+	Save the file first to copy its path.	Lagre filen først for å kopiere stien.
+	Save the file first to set a breakpoint in it.	Lagre filen først for å sette et bruddpunkt i den.
+	Save the file, or close it without saving, to reopen it in another encoding.	Lagre filen, eller lukk den uten å lagre, for å åpne den på nytt med en annen koding.
+	Save with encoding…	Lagre med koding…
+	Saved as {}.	Lagret som {}.
+	Saves changed files by itself.	Lagrer endrede filer automatisk.
+	Saving	Lagring
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Si hvilket program som skal feilsøkes. Código husker det i prosjektets .codigo-mappe. En nativ kjørbar fil, et Python-skript eller en Go-fil fungerer.
+	Search	Søk
+	Search files and commands	Søk i filer og kommandoer
+	Search fonts	Søk etter skrifttyper
+	Search in project	Søk i prosjektet
+	Search in the folder	Søk i mappen
+	Search settings	Søk i innstillinger
+	Searching for {}	Søker etter {}
+	Searching…	Søker…
+	Secret	Hemmelighet
+	Security hotspot	Sikkerhetsrisikopunkt
+	Select a language…	Velg et språk…
+	Select all	Velg alt
+	Select all occurrences	Velg alle forekomster
+	Select line	Velg linje
+	Selection	Utvalg
+	Send	Send
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	Sender filen i editoren, utvalget ditt og mappens filliste med hvert spørsmål, slik at den kan svare om koden din og foreslå endringer. Av: bare det du skriver, sendes.
+	Server	Server
+	Set textContent, or sanitise the markup before it reaches the page.	Sett textContent, eller sanitér markeringen før den når siden.
+	Settings file	Innstillingsfil
+	Shade the other places the word under the cursor appears.	Skyg de andre stedene der ordet under markøren forekommer.
+	Shell	Skall
+	Shell program	Skallprogram
+	Show GitHub pull requests and issues	Vis GitHub-pull requests og -saker
+	Show GitLab merge requests and issues	Vis GitLab-merge requests og -saker
+	Show in file manager	Vis i filbehandler
+	Show information about the symbol	Vis informasjon om symbolet
+	Show minimap	Vis minikart
+	Show or hide the sidebar	Vis eller skjul sidefeltet
+	Show or hide the terminal	Vis eller skjul terminalen
+	Show parameter hints	Vis parameterhint
+	Show replace	Vis erstatning
+	Show source control	Vis kildekontroll
+	Show the assistant	Vis assistenten
+	Show the debugger	Vis feilsøkeren
+	Show the minimap	Vis minikartet
+	Show the problems	Vis problemene
+	Show whitespace	Vis blanktegn
+	Show who changed each line	Vis hvem som endret hver linje
+	Show who changed the line	Vis hvem som endret linjen
+	Shrink selection	Krymp utvalg
+	Sign in	Logg inn
+	Sign in to GitHub first.	Logg først inn på GitHub.
+	Sign in to GitHub…	Logg inn på GitHub…
+	Sign in to GitLab first.	Logg først inn på GitLab.
+	Sign in to GitLab…	Logg inn på GitLab…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	Logg inn for å klone prosjekter og for å se og gjennomgå merge requests og saker uten å forlate Código. Fungerer med gitlab.com og med din egen GitLab-server.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	Logg inn for å klone repositorier og for å se og gjennomgå pull requests og saker uten å forlate Código.
+	Sign in with GitHub	Logg inn med GitHub
+	Sign in with the GitHub CLI	Logg inn med GitHub CLI
+	Sign in…	Logg inn…
+	Sign out of GitHub	Logg ut av GitHub
+	Sign out of GitLab	Logg ut av GitLab
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	Pålogging fra nettleseren krever en GitHub OAuth-app. Bruk GitHub CLI eller et token i stedet.
+	Signed in as {}	Logget inn som {}
+	Signed in as {} on {}	Logget inn som {} på {}
+	Signed in to GitHub as {}.	Logget inn på GitHub som {}.
+	Signed in to GitLab as {}.	Logget inn på GitLab som {}.
+	Signed out of GitHub.	Logget ut av GitHub.
+	Signed out of GitLab.	Logget ut av GitLab.
+	Single cursor	Én markør
+	Some of what you dropped could not be opened.	Noe av det du slapp, kunne ikke åpnes.
+	Sort lines ascending	Sorter linjer stigende
+	Sort lines descending	Sorter linjer synkende
+	Source code	Kildekode
+	Source control	Kildekontroll
+	Spaces and tabs as dots and arrows.	Mellomrom og tabulatorer som prikker og piler.
+	Spaces: {}	Mellomrom: {}
+	Split it into smaller functions that each do one thing.	Del det opp i mindre funksjoner som hver gjør én ting.
+	Split the editor	Del editoren
+	Stage	Stage
+	Stage all	Stage alle
+	Stage all changes	Stage alle endringer
+	Stage hunk	Stage hunk
+	Stage the changes to commit first.	Stage endringene som skal committes først.
+	Staged changes ({})	Stagede endringer ({})
+	Staged everything	Staget alt
+	Start a new thread	Start en ny tråd
+	Start debugging	Start feilsøking
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Start filen med // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Stash the changes	Stash endringene
+	Stashes ({})	Stasher ({})
+	Step into	Gå inn i
+	Step out	Gå ut av
+	Step over	Gå over
+	Sticky scroll	Klebrig rulling
+	Still reading the project; try again in a moment.	Leser fortsatt prosjektet. Prøv igjen om et øyeblikk.
+	Stop	Stopp
+	Stop debugging	Stopp feilsøking
+	Stop only when this expression is true:	Stopp bare når dette uttrykket er sant:
+	Stop the running program	Stopp programmet som kjører
+	Stopped.	Stoppet.
+	Strings	Strenger
+	Stronger borders and text, for easier reading.	Sterkere kanter og tekst, for enklere lesing.
+	Suggest completions	Foreslå fullføringer
+	Switch branch	Bytt gren
+	Switch or create a branch	Bytt eller opprett en gren
+	Switch or create a branch…	Bytt eller opprett en gren…
+	Switch to a branch first.	Bytt til en gren først.
+	Switched branch	Byttet gren
+	System	System
+	Tabs	Faner
+	Tags	Tagger
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	Hent den fra temaverdiene (look.palette) slik at alle temaer og kontrastmoduser fungerer.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	Fortell assistenten hva den skal gjøre, så går den i gang: den leser prosjektet ditt, redigerer filer og kjører kommandoer, og du ser hvert trinn. Stopp den når som helst. Nevn en fil med @navn. Ingenting sendes før du spør.
+	Terminal	Terminal
+	Terminal {}	Terminal {}
+	Text	Tekst
+	Text without Spanish: {}	Tekst uten spansk: {}
+	That file already exists.	Den filen finnes allerede.
+	That file does not exist.	Den filen finnes ikke.
+	That file is closed.	Den filen er lukket.
+	That file is not a theme: {}	Den filen er ikke et tema: {}
+	That folder no longer exists.	Den mappen finnes ikke lenger.
+	That is not a server address such as gitlab.com.	Det er ikke en serveradresse som gitlab.com.
+	That path is outside the project.	Den stien ligger utenfor prosjektet.
+	The assistant is asking before it goes on.	Assistenten spør før den fortsetter.
+	The assistant is still answering.	Assistenten svarer fortsatt.
+	The assistant sees: {}.	Assistenten ser: {}.
+	The branch is pushed to GitHub first.	Grenen pushes til GitHub først.
+	The branch is pushed to GitLab first.	Grenen pushes til GitLab først.
+	The change could not be applied.	Endringen kunne ikke brukes.
+	The change has no text to replace.	Endringen har ingen tekst å erstatte.
+	The debugging session ended.	Feilsøkingsøkten er avsluttet.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Utviklerverktøyene her er for gamle til å inneholde feilsøkeren. Oppdater dem til Xcode 16 eller nyere, eller installer LLVM med Homebrew.
+	The file already uses {}.	Filen bruker allerede {}.
+	The file changed on disk	Filen ble endret på disk
+	The file changed on disk and was reloaded.	Filen ble endret på disk og lastet inn på nytt.
+	The file changed since you asked. Ask again to get an up-to-date answer.	Filen er endret siden du spurte. Spør på nytt for å få et oppdatert svar.
+	The file could not be read.	Filen kunne ikke leses.
+	The file could not be saved.	Filen kunne ikke lagres.
+	The file has no licence header	Filen har ingen lisensheader
+	The file is still opening. Try again in a moment.	Filen åpnes fortsatt. Prøv igjen om et øyeblikk.
+	The file is too big to be a theme.	Filen er for stor til å være et tema.
+	The file is too large to open (the limit is 64 MB).	Filen er for stor til å åpnes (grensen er 64 MB).
+	The folder of {} does not exist.	Mappen til {} finnes ikke.
+	The font {} could not be loaded.	Skrifttypen {} kunne ikke lastes.
+	The key is kept in the system keyring and is sent only to the provider.	Nøkkelen lagres i systemets nøkkelring og sendes bare til leverandøren.
+	The language of the interface.	Språket i grensesnittet.
+	The language server could not answer.	Språkserveren kunne ikke svare.
+	The language server is not ready yet.	Språkserveren er ikke klar ennå.
+	The program exited with code {}.	Programmet avsluttet med kode {}.
+	The project folder cannot be read.	Prosjektmappen kan ikke leses.
+	The rest of this diff is on GitLab.	Resten av denne diffen ligger på GitLab.
+	The server's changes could not be applied.	Serverens endringer kunne ikke brukes.
+	The settings folder could not be found.	Fant ikke innstillingsmappen.
+	The shortcuts file could not be created.	Hurtigtastfilen kunne ikke opprettes.
+	The size of the code, in points.	Størrelsen på koden, i punkter.
+	The snippets file could not be created.	Utdragsfilen kunne ikke opprettes.
+	The system file chooser is not available, so type the path.	Systemets filvelger er ikke tilgjengelig, så skriv inn stien.
+	The terminal could not be started.	Terminalen kunne ikke startes.
+	The terminal could not be started: {}	Terminalen kunne ikke startes: {}
+	The text changed while the server was working. Try again.	Teksten ble endret mens serveren jobbet. Prøv igjen.
+	The text to replace is in the file {} times, so it is not clear which one.	Teksten som skal erstattes, finnes {} ganger i filen, så det er uklart hvilken som menes.
+	The text to replace is not in the file any more. Ask again.	Teksten som skal erstattes, finnes ikke lenger i filen. Spør på nytt.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Tokenet lagres i systemets nøkkelring, aldri i en fil, og sendes bare til den serveren. Det trenger api-scope.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Tokenet lagres i systemets nøkkelring, aldri i en fil. Det trenger repo-scope.
+	Theme	Tema
+	There are no recent folders yet.	Det finnes ingen nylige mapper ennå.
+	There is no code to ask about.	Det er ingen kode å spørre om.
+	There is no language server for this file.	Det finnes ingen språkserver for denne filen.
+	There is nothing stashed.	Ingenting er stashet.
+	These files have changes that are not saved.	Disse filene har endringer som ikke er lagret.
+	Thin vertical lines at each level of indentation.	Tynne loddrette linjer ved hvert innrykksnivå.
+	Thinking…	Tenker…
+	This block is copied from {}	Denne blokken er kopiert fra {}
+	This can panic and stop the program	Dette kan panikke og stoppe programmet
+	This could lose work or reach outside the project. Allow it?	Dette kan føre til tap av arbeid eller nå utenfor prosjektet. Tillate det?
+	This document has no file yet.	Dette dokumentet har ingen fil ennå.
+	This encoding cannot write the character {}. Nothing was saved.	Denne kodingen kan ikke skrive tegnet {}. Ingenting ble lagret.
+	This file changed on disk while you had unsaved edits.	Denne filen ble endret på disk mens du hadde ulagrede endringer.
+	This file is not UTF-8 text.	Denne filen er ikke UTF-8-tekst.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Denne mappen har ingen GitHub-remote. Åpne et klonet repositorium, eller se på dine egne pull requests.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Denne mappen har ingen remote på {}. Åpne et klonet prosjekt, eller se på dine egne merge requests.
+	This folder is not a GitHub repository.	Denne mappen er ikke et GitHub-repositorium.
+	This folder is not a GitLab project.	Denne mappen er ikke et GitLab-prosjekt.
+	This folder is not a git repository.	Denne mappen er ikke et git-repositorium.
+	This language has no line comments.	Dette språket har ingen linjekommentarer.
+	This looks like a binary file, so it was not opened.	Dette ser ut som en binærfil, så den ble ikke åpnet.
+	Title	Tittel
+	To review	Til gjennomgang
+	Toggle breakpoint	Slå bruddpunkt av/på
+	Toggle line comment	Slå linjekommentar av/på
+	Tools and assistant	Verktøy og assistent
+	Transform to lower case	Gjør om til små bokstaver
+	Transform to title case	Gjør om til store forbokstaver
+	Transform to upper case	Gjør om til store bokstaver
+	Transpose characters	Bytt om tegn
+	Trim trailing whitespace	Fjern etterfølgende blanktegn
+	Trim trailing whitespace on save	Fjern etterfølgende blanktegn ved lagring
+	Try again	Prøv igjen
+	Turns the animations off.	Slår animasjonene av.
+	Type a command…	Skriv en kommando…
+	Type a path.	Skriv inn en sti.
+	Types	Typer
+	Typing	Skriving
+	Underline	Understreking
+	Undo	Angre
+	Unfold	Utvid
+	Unfold all	Utvid alt
+	Unsafe C function {}	Utrygg C-funksjon {}
+	Unsafe code	Utrygg kode
+	Unsaved changes	Ulagrede endringer
+	Unstage	Fjern fra stage
+	Unstage hunk	Fjern hunk fra stage
+	Untitled	Uten navn
+	Updates	Oppdateringer
+	Use	Bruk
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Bruk SHA-256 eller bedre, og en passordhash (argon2, bcrypt) for passord.
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Bruk en begrenset versjon (snprintf, strncpy, fgets) og kontroller størrelsene.
+	Use bound parameters so input can never become part of the query.	Bruk bundne parametere slik at inndata aldri kan bli en del av spørringen.
+	Use https:// unless this really is a local address.	Bruk https:// med mindre dette virkelig er en lokal adresse.
+	Use language servers for diagnostics when one is installed	Bruk språkservere for diagnostikk når en er installert
+	Use letters, digits and spaces, starting with a letter.	Bruk bokstaver, sifre og mellomrom, og start med en bokstav.
+	Use the GitHub CLI session	Bruk GitHub CLI-økten
+	Use the built-in font	Bruk den innebygde skrifttypen
+	Use the desktop's own window buttons	Bruk skrivebordets egne vindusknapper
+	Use yaml.safe_load, JSON or another format that cannot run code.	Bruk yaml.safe_load, JSON eller et annet format som ikke kan kjøre kode.
+	Variables	Variabler
+	Version {}	Versjon {}
+	View	Vis
+	Vulnerability	Sårbarhet
+	Waiting for you to authorise…	Venter på at du godkjenner…
+	Website	Nettsted
+	What is listed above goes to {} with your question.	Det som er oppført ovenfor, sendes til {} sammen med spørsmålet ditt.
+	What should the debugger start?	Hva skal feilsøkeren starte?
+	When the window loses focus	Når vinduet mister fokus
+	When: {}	Når: {}
+	Which model answers, and where. Keys are kept in the system's keyring.	Hvilken modell som svarer, og hvor. Nøklene lagres i systemets nøkkelring.
+	Who last changed the line the cursor is on, at the end of the line.	Hvem som sist endret linjen markøren står på, vist på slutten av linjen.
+	Whole word	Helt ord
+	Window theme	Vindustema
+	Word wrap	Linjebryting
+	Working…	Jobber…
+	Wrap the unsafe part in a small safe function and say why it is sound.	Pakk den utrygge delen inn i en liten trygg funksjon og forklar hvorfor den er korrekt.
+	Write a comment…	Skriv en kommentar…
+	Write a commit message first.	Skriv først en commit-melding.
+	Write a reply…	Skriv et svar…
+	Write tests for	Skriv tester for
+	Write tests for this code	Skriv tester for denne koden
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Skriv den engelske teksten via tr() eller trf() og legg den spanske til i SPANISH-tabellen.
+	Writing {}	Skriver {}
+	You	Du
+	Your question goes to {}.	Spørsmålet ditt sendes til {}.
+	Zoom in	Zoom inn
+	Zoom out	Zoom ut
+	approved	godkjent
+	build/app, main.py…	build/app, main.py…
+	by {}	av {}
+	class	klasse
+	constant	konstant
+	constructor	konstruktør
+	detached	frakoblet
+	dismissed	avvist
+	draft	utkast
+	enum	enum
+	enum member	enum-medlem
+	event	hendelse
+	field	felt
+	for example i > 3	for eksempel i > 3
+	for example i is {i}	for eksempel i er {i}
+	function	funksjon
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com, eller adressen til din egen GitLab-server. Et token fungerer bare på serveren det ble laget for.
+	interface	grensesnitt
+	internal	intern
+	just now	akkurat nå
+	keybindings.json: {}	keybindings.json: {}
+	method	metode
+	module	modul
+	namespace	navnerom
+	not published yet	ikke publisert ennå
+	npm run dev, python3 app.py, make run…	npm run dev, python3 app.py, make run…
+	optional	valgfritt
+	optional, run before debugging	valgfritt, kjøres før feilsøking
+	private	privat
+	property	egenskap
+	requested changes	ba om endringer
+	reviewed	gjennomgått
+	staged	staget
+	struct	struct
+	the project's file list	prosjektets filliste
+	the selection	utvalget
+	type parameter	typeparameter
+	variable	variabel
+	{} already exists.	{} finnes allerede.
+	{} cursors	{} markører
+	{} days ago	for {} dager siden
+	{} errors, {} warnings	{} feil, {} advarsler
+	{} files changed, +{} −{}	{} filer endret, +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} filer ble latt være: de har ulagrede endringer eller er ikke UTF-8.
+	{} files, {} lines	{} filer, {} linjer
+	{} hours ago	for {} timer siden
+	{} into {}	{} inn i {}
+	{} is a folder.	{} er en mappe.
+	{} is not a file.	{} er ikke en fil.
+	{} is not a folder.	{} er ikke en mappe.
+	{} is not installed	{} er ikke installert
+	{} is starting…	{} starter…
+	{} matches	{} treff
+	{} minutes ago	for {} minutter siden
+	{} months ago	for {} måneder siden
+	{} of {}	{} av {}
+	{} references to “{}”	{} referanser til «{}»
+	{} results	{} resultater
+	{} stopped	{} stoppet
+	{} to pull	{} å pulle
+	{} to push	{} å pushe
+	{} years ago	for {} år siden

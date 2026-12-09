@@ -1,0 +1,890 @@
+# Swedish (sv) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(frånkopplad)
+	(nothing)	(ingenting)
+	1 day ago	för 1 dag sedan
+	1 hour ago	för 1 timme sedan
+	1 minute ago	för 1 minut sedan
+	1 month ago	för 1 månad sedan
+	1 year ago	för 1 år sedan
+	A cloud or service token is in the source	En moln- eller tjänsttoken finns i källkoden
+	A code editor for any language, with AI built in, native and fast.	En kodredigerare för alla språk, med inbyggd AI, nativ och snabb.
+	A colour is written in the code	En färg är skriven i koden
+	A comment promises work	En kommentar utlovar arbete
+	A debugging session is already running.	En felsökningssession pågår redan.
+	A path or a name such as fish or zsh. Empty uses your login shell.	En sökväg eller ett namn som fish eller zsh. Tomt använder ditt inloggningsskal.
+	A private key is in the source	En privat nyckel finns i källkoden
+	A shell command is run from a string	Ett skalkommando körs från en sträng
+	A weak hash function is used	En svag hashfunktion används
+	Abort the merge	Avbryt sammanslagningen
+	About Código	Om Código
+	Accounts	Konton
+	Add cursor above	Lägg till markör ovanför
+	Add cursor below	Lägg till markör nedanför
+	Add next occurrence	Lägg till nästa förekomst
+	Add the string and its translation to the sorted SPANISH table.	Lägg till strängen och dess översättning i den sorterade SPANISH-tabellen.
+	Add your API key in the assistant settings first.	Lägg först till din API-nyckel i assistentens inställningar.
+	Address (leave empty for the usual one)	Adress (lämna tomt för den vanliga)
+	Address, or group/project on GitLab	Adress, eller grupp/projekt på GitLab
+	Address, or owner/name on GitHub	Adress, eller ägare/namn på GitHub
+	Advanced	Avancerat
+	After a delay	Efter en fördröjning
+	Allow	Tillåt
+	Allow this step?	Tillåta det här steget?
+	Already formatted.	Redan formaterad.
+	An API key is saved.	En API-nyckel är sparad.
+	An http:// address sends data in the clear	En http://-adress skickar data i klartext
+	An overview of the whole file beside the editor.	En överblick över hela filen bredvid redigeraren.
+	Analyze	Analysera
+	Analyze the code quality and security	Analysera kodkvalitet och säkerhet
+	Analyzing…	Analyserar…
+	Another program changed this file while you were editing it.	Ett annat program ändrade den här filen medan du redigerade den.
+	Any font installed on this computer. Fixed-width ones are the best for code.	Valfritt typsnitt som är installerat på den här datorn. Typsnitt med fast breddsteg passar bäst för kod.
+	Appearance	Utseende
+	Applied. Undo brings the old code back.	Tillämpat. Ångra återställer den gamla koden.
+	Apply	Använd
+	Apply all {} changes	Tillämpa alla {} ändringar
+	Apply the latest stash and remove it	Tillämpa senaste stash och ta bort den
+	Apply the stash and keep it	Tillämpa stashen och behåll den
+	Apply to {}	Tillämpa på {}
+	Approve	Godkänn
+	Approved.	Godkänd.
+	Arguments	Argument
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Fråga om din kod, eller använd Assistent-menyn på en markering. Den kan se den öppna filen och föreslå ändringar som du godkänner eller avvisar. Nämn en fil med @namn. Inget skickas förrän du frågar.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Fråga om din kod, eller använd Assistent-menyn på en markering. Inget skickas förrän du frågar.
+	Ask before	Fråga före
+	Ask the assistant…	Fråga assistenten…
+	Assistant	Assistent
+	Assistant provider and key	Assistentens leverantör och nyckel
+	Assistant settings	Assistentinställningar
+	Assistant settings…	Assistentinställningar…
+	Attributes	Attribut
+	Auto save	Spara automatiskt
+	Auto save delay	Fördröjning för automatisk sparning
+	Avoid eval and exec: parse the data, or call the function directly.	Undvik eval och exec: tolka datan eller anropa funktionen direkt.
+	Background	Bakgrund
+	Blinking cursor	Blinkande markör
+	Block	Block
+	Blocker	Blockerande
+	Booleans	Booleska värden
+	Brackets	Parenteser
+	Branch name	Grennamn
+	Break the branches into smaller functions or simplify the conditions.	Dela upp grenarna i mindre funktioner eller förenkla villkoren.
+	Breakpoint on line {}	Brytpunkt på rad {}
+	Breakpoints	Brytpunkter
+	Browse…	Bläddra…
+	Bug	Bugg
+	Build command	Byggkommando
+	Build the project	Bygg projektet
+	Building and starting the debugger…	Bygger och startar felsökaren…
+	Built-in	Inbyggd
+	Built-in types	Inbyggda typer
+	Call stack	Anropsstack
+	Cancel	Avbryt
+	Certificate checks are turned off	Certifikatkontroller är avstängda
+	Change	Ändra
+	Change language mode…	Ändra språkläge…
+	Change the language of this file	Ändra språket för den här filen
+	Changed {} places in {} files.	Ändrade {} ställen i {} filer.
+	Changes ({})	Ändringar ({})
+	Changes requested.	Ändringar begärda.
+	Check for updates when Código starts	Sök efter uppdateringar när Código startar
+	Check for updates…	Sök efter uppdateringar…
+	Check out the branch	Checka ut grenen
+	Check the code	Kontrollera koden
+	Checked out the pull request	Checkade ut pull requesten
+	Checks	Kontroller
+	Chevrons in the gutter to collapse blocks of code.	Vinklar i marginalen för att fälla ihop kodblock.
+	Choose	Välj
+	Choose a file…	Välj en fil…
+	Choose…	Välj…
+	Clear the conversation	Rensa konversationen
+	Click again to discard	Klicka igen för att förkasta
+	Click again to discard this file's changes	Klicka igen för att förkasta ändringarna i den här filen
+	Click again to drop this stash	Klicka igen för att ta bort den här stashen
+	Click again to reset everything	Klicka igen för att återställa allt
+	Click to comment on this line	Klicka för att kommentera den här raden
+	Click to type	Klicka för att skriva
+	Clone	Klona
+	Clone a GitLab project…	Klona ett GitLab-projekt…
+	Clone a repository	Klona ett repository
+	Clone a repository…	Klona ett repository…
+	Clone repository…	Klona repository…
+	Cloned. The project is open.	Klonat. Projektet är öppet.
+	Cloning…	Klonar…
+	Close	Stäng
+	Close all tabs	Stäng alla flikar
+	Close brackets and quotes automatically	Stäng parenteser och citattecken automatiskt
+	Close folder	Stäng mappen
+	Close other tabs	Stäng andra flikar
+	Close tab	Stäng fliken
+	Close the terminal	Stäng terminalen
+	Code colours	Kodfärger
+	Code folding	Kodvikning
+	Code font	Kodtypsnitt
+	Code in any language, with AI beside you.	Kod i alla språk, med AI vid din sida.
+	Code is run from a string	Kod körs från en sträng
+	Code smell	Kodlukt
+	Colour	Färg
+	Colour theme	Färgtema
+	Columns where a thin line is drawn, such as 80, 100.	Kolumner där en tunn linje ritas, till exempel 80, 100.
+	Command	Kommando
+	Command palette…	Kommandopalett…
+	Comment	Kommentar
+	Comment on the line	Kommentera raden
+	Comment on this line…	Kommentera den här raden…
+	Comment posted.	Kommentaren har skickats.
+	Comments	Kommentarer
+	Commit	Checka in
+	Commit ({})	Checka in ({})
+	Commit the staged changes	Checka in de köade ändringarna
+	Committed	Incheckad
+	Configure…	Konfigurera…
+	Conflict {} of {}	Konflikt {} av {}
+	Connecting to GitHub…	Ansluter till GitHub…
+	Connecting to GitLab…	Ansluter till GitLab…
+	Constants	Konstanter
+	Continue	Fortsätt
+	Control flow	Kontrollflöde
+	Conversation	Konversation
+	Conversation ({})	Konversation ({})
+	Convert indentation to spaces	Konvertera indrag till blanksteg
+	Convert indentation to tabs	Konvertera indrag till tabbar
+	Convert line endings to CRLF	Konvertera radslut till CRLF
+	Convert line endings to LF	Konvertera radslut till LF
+	Copied.	Kopierat.
+	Copy	Kopiera
+	Copy code	Kopiera kod
+	Copy the code	Kopiera koden
+	Copy the command	Kopiera kommandot
+	Copy the file's path	Kopiera filens sökväg
+	Copy the file's path in the project	Kopiera filens sökväg i projektet
+	Could not create the app: {}	Det gick inte att skapa appen: {}
+	Could not save the preferences.	Det gick inte att spara inställningarna.
+	Could not start the debugger.	Det gick inte att starta felsökaren.
+	Create	Skapa
+	Create a merge request	Skapa en merge request
+	Create a merge request…	Skapa en merge request…
+	Create a pull request	Skapa en pull request
+	Create a pull request…	Skapa en pull request…
+	Create a token on the server	Skapa en token på servern
+	Create branch “{}”	Skapa grenen ”{}”
+	Create merge request	Skapa merge request
+	Create pull request	Skapa pull request
+	Created pull request #{}.	Skapade pull request #{}.
+	Created the branch	Skapade grenen
+	Created the merge request.	Skapade merge requesten.
+	Created {}	Skapade {}
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	Skapar en egui-app i Nodalia Design Language med det delade temat, ett Om-fönster, spanska och engelska, lintreglerna och CI:n från de andra apparna.
+	Creating…	Skapar…
+	Critical	Kritisk
+	Current	Aktuell
+	Current line	Aktuell rad
+	Cursor	Markör
+	Cursor style	Markörstil
+	Customize keyboard shortcuts…	Anpassa kortkommandon…
+	Cut	Klipp ut
+	Código can debug Rust, C, C++, Python and Go so far.	Código kan än så länge felsöka Rust, C, C++, Python och Go.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código kände inte igen det här projektet. Skriv kommandot en gång; det sparas i projektets .codigo-mapp och används från och med nu.
+	Dangerous things	Farliga saker
+	Dark	Mörkt
+	Data is loaded in a way that can run code	Data läses in på ett sätt som kan köra kod
+	Debug	Felsök
+	Debug output left in the code	Felsökningsutskrift kvar i koden
+	Delete line	Ta bort rad
+	Describe the change	Beskriv ändringen
+	Discard changes	Förkasta ändringar
+	Discard hunk	Förkasta hunk
+	Display	Visning
+	Do it now, or track it as an issue and remove the comment.	Gör det nu, eller spåra det som ett ärende och ta bort kommentaren.
+	Document	Dokument
+	Document this code	Dokumentera den här koden
+	Documentation comments	Dokumentationskommentarer
+	Don't allow	Tillåt inte
+	Don't save	Spara inte
+	Drop the stash	Ta bort stashen
+	Drop to open	Släpp för att öppna
+	Duplicate line down	Duplicera rad nedåt
+	Duplicate line up	Duplicera rad uppåt
+	Edit	Redigera
+	Edit breakpoint (condition or log message)…	Redigera brytpunkt (villkor eller loggmeddelande)…
+	Edit user snippets	Redigera användarsnuttar
+	Editing {}	Redigerar {}
+	Editor	Redigerare
+	Editor colours	Redigerarfärger
+	Emphasis	Betoning
+	Enter this code on github.com:	Ange den här koden på github.com:
+	Errors, completions and go to definition.	Fel, komplettering och gå till definition.
+	Escape sequences	Escape-sekvenser
+	Evaluate	Utvärdera
+	Everything	Allt
+	Everything here is saved in this file. You can also edit it by hand.	Allt här sparas i den här filen. Du kan också redigera den för hand.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Allt: före varje ändring och kommando. Farliga saker: före borttagning av filer, push, sudo eller åtgärder utanför projektet. Ingenting: frågar aldrig, men kommandon som kan radera dina filer nekas ändå.
+	Expand selection	Utöka markeringen
+	Explain	Förklara
+	Explain this code	Förklara den här koden
+	Expression, then Enter	Uttryck, sedan Enter
+	Failed	Misslyckades
+	Fetch	Hämta
+	Fetched	Hämtat
+	File	Fil
+	Files	Filer
+	Files ({})	Filer ({})
+	Files and saving	Filer och sparande
+	Filter commands…	Filtrera kommandon…
+	Find	Sök
+	Find all references	Hitta alla referenser
+	Find next	Sök nästa
+	Find previous	Sök föregående
+	Finished	Klart
+	Fix	Åtgärda
+	Fix this code	Åtgärda den här koden
+	Fixed-width only	Endast fast breddsteg
+	Focus editor	Fokusera redigeraren
+	Focus explorer	Fokusera utforskaren
+	Fold	Fäll ihop
+	Fold all	Fäll ihop alla
+	Folder	Mapp
+	Follow the system, or always light or dark.	Följ systemet, eller alltid ljust eller mörkt.
+	Font	Typsnitt
+	Font size	Teckenstorlek
+	Format document	Formatera dokument
+	Formatted.	Formaterat.
+	Function {} is too complex	Funktionen {} är för komplex
+	Function {} is too long	Funktionen {} är för lång
+	Function {} takes too many parameters	Funktionen {} har för många parametrar
+	Functions	Funktioner
+	Git	Git
+	Git is busy; wait for it to finish.	Git är upptaget; vänta tills det är klart.
+	Git is working…	Git arbetar…
+	GitHub	GitHub
+	GitHub account	GitHub-konto
+	GitHub has no diff to show for this file.	GitHub har ingen diff att visa för den här filen.
+	GitLab	GitLab
+	GitLab account	GitLab-konto
+	GitLab server	GitLab-server
+	Go	Gå
+	Go back	Gå bakåt
+	Go forward	Gå framåt
+	Go to definition	Gå till definition
+	Go to file…	Gå till fil…
+	Go to implementations	Gå till implementeringar
+	Go to line…	Gå till rad…
+	Go to matching bracket	Gå till motsvarande parentes
+	Go to symbol in file…	Gå till symbol i filen…
+	Go to the next problem	Gå till nästa problem
+	Go to the previous problem	Gå till föregående problem
+	Go to type definition	Gå till typdefinition
+	Goes back to how Código was when it was installed. Your recent projects are kept.	Återställer Código till hur det var vid installationen. Dina senaste projekt behålls.
+	Goes back to the colours of the theme.	Återställer temats färger.
+	Group related parameters into a struct.	Gruppera relaterade parametrar i en struct.
+	HTML is written from a string	HTML skrivs från en sträng
+	Has merge conflicts	Har sammanslagningskonflikter
+	Headings	Rubriker
+	Help	Hjälp
+	Hide the terminal	Dölj terminalen
+	High contrast	Hög kontrast
+	Highlight occurrences	Markera förekomster
+	Highlight the current line	Markera aktuell rad
+	Highlighting	Markering
+	History	Historik
+	How do you build this project?	Hur bygger du det här projektet?
+	How do you check this project?	Hur kontrollerar du det här projektet?
+	How do you run this project?	Hur kör du det här projektet?
+	How do you test this project?	Hur testar du det här projektet?
+	How long after the last edit.	Hur länge efter den senaste redigeringen.
+	How much room each line takes, as a multiple of the font size.	Hur mycket utrymme varje rad tar, som en multipel av teckenstorleken.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Ikon: Alan Turing, från hans passfoto vid 16 års ålder (allmän egendom).
+	Import	Importera
+	Import a VS Code theme…	Importera ett VS Code-tema…
+	Imported the theme {}.	Importerade temat {}.
+	Include the selected code	Inkludera den markerade koden
+	Incoming	Inkommande
+	Indent	Indrag
+	Indent guides	Indragsguider
+	Info	Info
+	Initialise repository	Initiera repository
+	Initialised	Initierat
+	Insert a final newline on save	Infoga ett avslutande radbrytningstecken vid sparande
+	Insert line above	Infoga rad ovanför
+	Insert line below	Infoga rad nedanför
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	Installera Apples utvecklarverktyg: de innehåller felsökaren. Tryck sedan på F6 igen.
+	Install Python, then its debugger, and press F6 again.	Installera Python, sedan dess felsökare, och tryck på F6 igen.
+	Install it with: {}	Installera det med: {}
+	Install the debugger from a terminal, then press F6 again.	Installera felsökaren från en terminal och tryck sedan på F6 igen.
+	Install the developer tools	Installera utvecklarverktygen
+	Instead of the round Nodalia ones. Takes effect when Código restarts.	I stället för de runda Nodalia-knapparna. Träder i kraft när Código startas om.
+	Interface text does not go through tr()	Gränssnittstexten går inte genom tr()
+	Interface zoom	Gränssnittszoom
+	Into this folder	In i den här mappen
+	Issues	Ärenden
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	Den läser filer, redigerar dem och kör kommandon i projektet på egen hand, och du ser varje steg. Av: den svarar bara och föreslår ändringar som du tillämpar.
+	It will be cloned to {}	Det klonas till {}
+	Join lines	Slå ihop rader
+	Keep TLS verification on; trust a private authority instead.	Behåll TLS-verifieringen på; lita i stället på en privat certifikatutfärdare.
+	Keep both	Behåll båda
+	Keep current	Behåll nuvarande
+	Keep incoming	Behåll inkommande
+	Keep the lines that open the blocks you are inside pinned to the top.	Håll raderna som öppnar de block du befinner dig i fästa högst upp.
+	Key removed.	Nyckeln togs bort.
+	Key saved in the system keyring.	Nyckeln sparades i systemets nyckelring.
+	Keyboard shortcuts	Kortkommandon
+	Keywords	Nyckelord
+	Labels	Etiketter
+	Language	Språk
+	Language servers	Språkservrar
+	Language servers are turned off. Turn them on in Preferences to see errors here.	Språkservrar är avstängda. Slå på dem i Inställningar för att se fel här.
+	Leave a comment	Lämna en kommentar
+	Let the assistant see the open file and the project	Låt assistenten se den öppna filen och projektet
+	Let the assistant work on its own	Låt assistenten arbeta på egen hand
+	Light	Ljust
+	Line	Linje
+	Line height	Radhöjd
+	Line number (1–{})	Radnummer (1–{})
+	Line numbers	Radnummer
+	Line {}	Rad {}
+	Line {} (before the change)	Rad {} (före ändringen)
+	Line {}, column {}	Rad {}, kolumn {}
+	Links	Länkar
+	Listing the project	Listar projektet
+	Listing {}	Listar {}
+	Loading…	Läser in…
+	Login shell	Inloggningsskal
+	Logs: {}	Loggar: {}
+	Long lines continue on the next row instead of scrolling sideways.	Långa rader fortsätter på nästa rad i stället för att rulla i sidled.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Leta efter hårdkodade hemligheter, osäker kod, komplexa funktioner och kopierad kod.
+	Looking for a saved key…	Letar efter en sparad nyckel…
+	Looking for the installed fonts…	Letar efter de installerade typsnitten…
+	Macros	Makron
+	Main menu	Huvudmeny
+	Major	Större
+	Makes the whole window bigger or smaller.	Gör hela fönstret större eller mindre.
+	Mark as resolved	Märk som löst
+	Mark the bracket beside the cursor and the one it pairs with.	Markera parentesen bredvid markören och den som hör ihop med den.
+	Match brackets	Matcha parenteser
+	Match case	Matcha skiftläge
+	Maximize	Maximera
+	Merge a branch into this one	Slå ihop en gren med den här
+	Merge a branch into this one…	Slå ihop en gren med den här…
+	Merge requests	Merge requests
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	Merge requests, ärenden och kloning. Token sparas i systemets nyckelring.
+	Merging: all conflicts are resolved. Commit to finish.	Sammanslagning: alla konflikter är lösta. Checka in för att slutföra.
+	Merging: {} files still have conflicts.	Sammanslagning: {} filer har fortfarande konflikter.
+	Message	Meddelande
+	Methods	Metoder
+	Mine	Mina
+	Minimize	Minimera
+	Minor	Mindre
+	Model	Modell
+	More panels	Fler paneler
+	Move line down	Flytta raden nedåt
+	Move line up	Flytta raden uppåt
+	Move the shared code into one function.	Flytta den delade koden till en funktion.
+	My app	Min app
+	Name	Namn
+	Namespaces	Namnrymder
+	New Nodalia app	Ny Nodalia-app
+	New Nodalia app…	Ny Nodalia-app…
+	New file	Ny fil
+	New name	Nytt namn
+	New terminal	Ny terminal
+	Next match	Nästa träff
+	Next tab	Nästa flik
+	No API key is saved yet.	Ingen API-nyckel är sparad ännu.
+	No branches match.	Inga grenar matchar.
+	No changes to show.	Inga ändringar att visa.
+	No command matches.	Inget kommando matchar.
+	No conflicts are left in this file.	Inga konflikter finns kvar i den här filen.
+	No debugger found for {}.	Ingen felsökare hittades för {}.
+	No definition found.	Ingen definition hittades.
+	No encoding matches.	Ingen teckenkodning matchar.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	Ingen filväljare öppnades. Installera xdg-desktop-portal eller zenity, eller skriv sökvägen här.
+	No file chooser opened. Type the folder in the field instead.	Ingen filväljare öppnades. Skriv mappen i fältet i stället.
+	No file matches.	Ingen fil matchar.
+	No folder is open.	Ingen mapp är öppen.
+	No font matches.	Inget typsnitt matchar.
+	No implementation found.	Ingen implementering hittades.
+	No information here.	Ingen information här.
+	No keyring is available: the key is kept until Código closes.	Ingen nyckelring finns tillgänglig: nyckeln behålls tills Código stängs.
+	No language matches.	Inget språk matchar.
+	No merge is in progress.	Ingen sammanslagning pågår.
+	No open issues.	Inga öppna ärenden.
+	No open merge requests.	Inga öppna merge requests.
+	No open pull requests.	Inga öppna pull requests.
+	No parameter hints here.	Inga parametertips här.
+	No problems in the files a language server has looked at.	Inga problem i de filer som en språkserver har tittat på.
+	No problems in this file.	Inga problem i den här filen.
+	No projects.	Inga projekt.
+	No quick fixes here.	Inga snabbåtgärder här.
+	No recent folder matches.	Ingen senaste mapp matchar.
+	No references found.	Inga referenser hittades.
+	No repositories.	Inga repositorier.
+	No results	Inga resultat
+	No results.	Inga resultat.
+	No settings match “{}”.	Inga inställningar matchar ”{}”.
+	No symbol matches.	Ingen symbol matchar.
+	No symbols found.	Inga symboler hittades.
+	No text changes to show.	Inga textändringar att visa.
+	No type definition found.	Ingen typdefinition hittades.
+	No way to run this project was found. Use the terminal.	Inget sätt att köra det här projektet hittades. Använd terminalen.
+	Nodalia	Nodalia
+	Nodalia rule	Nodalia-regel
+	None. Click a line number's margin, or press F9.	Inga. Klicka i marginalen vid ett radnummer eller tryck på F9.
+	Not committed yet	Inte incheckad ännu
+	Nothing	Ingenting
+	Nothing is waiting for your review.	Inget väntar på din granskning.
+	Nothing to change.	Inget att ändra.
+	Nothing to commit. The working tree is clean.	Inget att checka in. Arbetskatalogen är ren.
+	Nothing to go back to.	Inget att gå tillbaka till.
+	Nothing to go forward to.	Inget att gå framåt till.
+	Nothing to report.	Inget att rapportera.
+	Nothing to stash. The working tree is clean.	Inget att stasha. Arbetskatalogen är ren.
+	Numbers	Tal
+	Off	Av
+	Ollama runs on this computer: nothing leaves it.	Ollama körs på den här datorn: ingenting lämnar den.
+	Only the worst findings are shown.	Endast de värsta fynden visas.
+	Only what you type is sent.	Endast det du skriver skickas.
+	Open a file and the assistant can see it.	Öppna en fil så kan assistenten se den.
+	Open a file first.	Öppna en fil först.
+	Open a folder first.	Öppna en mapp först.
+	Open a folder to run its tasks.	Öppna en mapp för att köra dess uppgifter.
+	Open a folder to see its changes.	Öppna en mapp för att se dess ändringar.
+	Open a recent folder…	Öppna en senaste mapp…
+	Open as a draft	Öppna som utkast
+	Open file	Öppna fil
+	Open file…	Öppna fil…
+	Open folder	Öppna mapp
+	Open folder…	Öppna mapp…
+	Open github.com	Öppna github.com
+	Open on GitHub	Öppna på GitHub
+	Open on GitLab	Öppna på GitLab
+	Open recent folder…	Öppna senaste mapp…
+	Opening {}…	Öppnar {}…
+	Operators	Operatorer
+	Or log this message and keep running; {expression} prints a value:	Eller logga det här meddelandet och fortsätt köra; {expression} skriver ut ett värde:
+	Or paste a personal access token	Eller klistra in en personlig åtkomsttoken
+	Other literals	Andra litteraler
+	Outdent	Minska indrag
+	Output	Utgång
+	Overwrite	Skriv över
+	Parameters	Parametrar
+	Part of Nodalia · Engineering	En del av Nodalia · Engineering
+	Pass the program and its arguments as a list and skip the shell.	Ange programmet och dess argument som en lista och hoppa över skalet.
+	Paste	Klistra in
+	Paste an API key	Klistra in en API-nyckel
+	Path copied.	Sökvägen kopierades.
+	Paused: {}	Pausad: {}
+	Personal access token	Personlig åtkomsttoken
+	Pipeline {}	Pipeline {}
+	Plain text	Vanlig text
+	Possible hard-coded password or key	Möjligt hårdkodat lösenord eller möjlig nyckel
+	Preferences	Inställningar
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Tryck på F6 eller bugg-knappen för att köra projektet under felsökaren. Klicka i redigerarens marginal för att sätta brytpunkter.
+	Preview	Förhandsgranska
+	Previous match	Föregående träff
+	Previous tab	Föregående flik
+	Problem	Problem
+	Problems	Problem
+	Program	Program
+	Projects	Projekt
+	Properties	Egenskaper
+	Provider	Leverantör
+	Pull	Pulla
+	Pull requests	Pull requests
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	Pull requests, ärenden och kloning. Token sparas i systemets nyckelring.
+	Pulled	Pullat
+	Punctuation	Skiljetecken
+	Push	Skjut
+	Pushed	Pushat
+	Put the caret on a name to rename it.	Placera markören på ett namn för att byta namn på det.
+	Quality	Kvalitet
+	Quality gate failed	Kvalitetsgrinden misslyckades
+	Quality gate passed	Kvalitetsgrinden godkändes
+	Quality gate: needs attention	Kvalitetsgrind: kräver uppmärksamhet
+	Quick fix	Snabbåtgärd
+	Quick fix…	Snabbåtgärd…
+	Quit	Avsluta
+	Read secrets from the environment or a secret store, never from the source.	Läs hemligheter från miljön eller ett hemlighetsförråd, aldrig från källkoden.
+	Reading the changes…	Läser ändringarna…
+	Reading the file…	Läser filen…
+	Reading the project…	Läser projektet…
+	Reading the repository…	Läser repositoryt…
+	Reading {}	Läser {}
+	Reads a theme file (.json) and uses its colours for the editor.	Läser en temafil (.json) och använder dess färger för redigeraren.
+	Reason: {}	Orsak: {}
+	Recent folders	Senaste mappar
+	Redo	Gör om
+	Reduce motion	Minska rörelse
+	Refactor	Refaktorisera
+	Refactor this code	Refaktorisera den här koden
+	Refresh	Uppdatera
+	Refresh GitHub	Uppdatera GitHub
+	Refresh GitLab	Uppdatera GitLab
+	Regular expression	Reguljärt uttryck
+	Reject	Avvisa
+	Rejected	Avvisad
+	Reload from disk	Läs om från disk
+	Remove breakpoint	Ta bort brytpunkt
+	Remove duplicate lines	Ta bort dubblettrader
+	Remove it, or use the project's logging.	Ta bort den, eller använd projektets loggning.
+	Remove key	Ta bort nyckeln
+	Remove the key, rotate it, and load it from a file or a secret store.	Ta bort nyckeln, byt ut den och läs in den från en fil eller ett hemlighetsförråd.
+	Rename symbol	Byt namn på symbol
+	Rename symbol…	Byt namn på symbol…
+	Reopen closed tab	Öppna stängd flik igen
+	Reopen with encoding…	Öppna igen med teckenkodning…
+	Reopened as {}.	Öppnades igen som {}.
+	Replace	Ersätt
+	Replace all	Ersätt alla
+	Replace with	Ersätt med
+	Replace {} matches in {} files? Press again	Ersätta {} träffar i {} filer? Tryck igen
+	Replaced {} matches in {} files.	Ersatte {} träffar i {} filer.
+	Replaced {} matches.	Ersatte {} träffar.
+	Reply	Svara
+	Report a problem	Rapportera ett problem
+	Repositories	Repositorier
+	Request changes	Begär ändringar
+	Reset	Återställ
+	Reset all preferences	Återställ alla inställningar
+	Reset colours	Återställ färger
+	Reset zoom	Återställ zoom
+	Resolve the conflicts	Lös konflikterna
+	Resolve…	Lös…
+	Restore	Återställ
+	Return an error with ? or handle the None and Err cases.	Returnera ett fel med ? eller hantera fallen None och Err.
+	Reverse lines	Vänd ordningen på raderna
+	Review posted.	Granskningen har skickats.
+	Revoke the token, create a new one and keep it out of the repository.	Återkalla token, skapa en ny och håll den utanför repositoryt.
+	Rulers	Linjaler
+	Run	Kör
+	Run the project	Kör projektet
+	Run the tests	Kör testerna
+	Running	Körs
+	Running {}	Kör {}
+	Running…	Kör…
+	SQL built by joining strings	SQL som byggs genom att foga ihop strängar
+	Save	Spara
+	Save all	Spara alla
+	Save and debug	Spara och felsök
+	Save and run	Spara och kör
+	Save as	Spara som
+	Save as…	Spara som…
+	Save key	Spara nyckel
+	Save the file first to choose its encoding.	Spara filen först för att välja dess teckenkodning.
+	Save the file first to copy its path.	Spara filen först för att kopiera dess sökväg.
+	Save the file first to set a breakpoint in it.	Spara filen först för att sätta en brytpunkt i den.
+	Save the file, or close it without saving, to reopen it in another encoding.	Spara filen, eller stäng den utan att spara, för att öppna den igen med en annan teckenkodning.
+	Save with encoding…	Spara med teckenkodning…
+	Saved as {}.	Sparad som {}.
+	Saves changed files by itself.	Sparar ändrade filer automatiskt.
+	Saving	Sparar
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Ange vilket program som ska felsökas. Código kommer ihåg det i projektets .codigo-mapp. En nativ körbar fil, ett Python-skript eller en Go-fil fungerar.
+	Search	Sök
+	Search files and commands	Sök bland filer och kommandon
+	Search fonts	Sök typsnitt
+	Search in project	Sök i projektet
+	Search in the folder	Sök i mappen
+	Search settings	Sök inställningar
+	Searching for {}	Söker efter {}
+	Searching…	Söker…
+	Secret	Hemlighet
+	Security hotspot	Säkerhetshotspot
+	Select a language…	Välj ett språk…
+	Select all	Markera alla
+	Select all occurrences	Markera alla förekomster
+	Select line	Markera rad
+	Selection	Markering
+	Send	Skicka
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	Skickar filen i redigeraren, din markering och mappens fillista med varje fråga, så att den kan svara om din kod och föreslå ändringar. Av: endast det du skriver skickas.
+	Server	Server
+	Set textContent, or sanitise the markup before it reaches the page.	Sätt textContent, eller sanera markupen innan den når sidan.
+	Settings file	Inställningsfil
+	Shade the other places the word under the cursor appears.	Skugga de andra ställen där ordet under markören förekommer.
+	Shell	Skal
+	Shell program	Skalprogram
+	Show GitHub pull requests and issues	Visa GitHub-pull requests och ärenden
+	Show GitLab merge requests and issues	Visa GitLab-merge requests och ärenden
+	Show in file manager	Visa i filhanteraren
+	Show information about the symbol	Visa information om symbolen
+	Show minimap	Visa minikarta
+	Show or hide the sidebar	Visa eller dölj sidofältet
+	Show or hide the terminal	Visa eller dölj terminalen
+	Show parameter hints	Visa parametertips
+	Show replace	Visa ersätt
+	Show source control	Visa versionshantering
+	Show the assistant	Visa assistenten
+	Show the debugger	Visa felsökaren
+	Show the minimap	Visa minikartan
+	Show the problems	Visa problemen
+	Show whitespace	Visa blanktecken
+	Show who changed each line	Visa vem som ändrade varje rad
+	Show who changed the line	Visa vem som ändrade raden
+	Shrink selection	Krymp markeringen
+	Sign in	Logga in
+	Sign in to GitHub first.	Logga först in på GitHub.
+	Sign in to GitHub…	Logga in på GitHub…
+	Sign in to GitLab first.	Logga först in på GitLab.
+	Sign in to GitLab…	Logga in på GitLab…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	Logga in för att klona projekt och för att se och granska merge requests och ärenden utan att lämna Código. Fungerar med gitlab.com och med din egen GitLab-server.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	Logga in för att klona repositorier och för att se och granska pull requests och ärenden utan att lämna Código.
+	Sign in with GitHub	Logga in med GitHub
+	Sign in with the GitHub CLI	Logga in med GitHub CLI
+	Sign in…	Logga in…
+	Sign out of GitHub	Logga ut från GitHub
+	Sign out of GitLab	Logga ut från GitLab
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	Inloggning från webbläsaren kräver en GitHub OAuth-app. Använd GitHub CLI eller en token i stället.
+	Signed in as {}	Inloggad som {}
+	Signed in as {} on {}	Inloggad som {} på {}
+	Signed in to GitHub as {}.	Inloggad på GitHub som {}.
+	Signed in to GitLab as {}.	Inloggad på GitLab som {}.
+	Signed out of GitHub.	Utloggad från GitHub.
+	Signed out of GitLab.	Utloggad från GitLab.
+	Single cursor	Enkel markör
+	Some of what you dropped could not be opened.	En del av det du släppte kunde inte öppnas.
+	Sort lines ascending	Sortera rader stigande
+	Sort lines descending	Sortera rader fallande
+	Source code	Källkod
+	Source control	Versionshantering
+	Spaces and tabs as dots and arrows.	Blanksteg och tabbar som punkter och pilar.
+	Spaces: {}	Blanksteg: {}
+	Split it into smaller functions that each do one thing.	Dela upp den i mindre funktioner som var och en gör en sak.
+	Split the editor	Dela redigeraren
+	Stage	Köa
+	Stage all	Köa alla
+	Stage all changes	Köa alla ändringar
+	Stage hunk	Köa hunk
+	Stage the changes to commit first.	Köa först ändringarna som ska checkas in.
+	Staged changes ({})	Köade ändringar ({})
+	Staged everything	Köade allt
+	Start a new thread	Starta en ny tråd
+	Start debugging	Starta felsökning
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Börja filen med // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Stash the changes	Stasha ändringarna
+	Stashes ({})	Stashar ({})
+	Step into	Kliv in
+	Step out	Kliv ut
+	Step over	Kliv över
+	Sticky scroll	Fastklistrad rullning
+	Still reading the project; try again in a moment.	Läser fortfarande projektet; försök igen om ett ögonblick.
+	Stop	Stoppa
+	Stop debugging	Stoppa felsökning
+	Stop only when this expression is true:	Stoppa endast när det här uttrycket är sant:
+	Stop the running program	Stoppa det program som körs
+	Stopped.	Stoppad.
+	Strings	Strängar
+	Stronger borders and text, for easier reading.	Kraftigare kanter och text, för enklare läsning.
+	Suggest completions	Föreslå komplettering
+	Switch branch	Byt gren
+	Switch or create a branch	Byt eller skapa en gren
+	Switch or create a branch…	Byt eller skapa en gren…
+	Switch to a branch first.	Byt först till en gren.
+	Switched branch	Bytte gren
+	System	System
+	Tabs	Tabbstopp
+	Tags	Taggar
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	Hämta den från temats tokens (look.palette) så att alla teman och kontrastlägen fungerar.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	Tala om för assistenten vad den ska göra så sätter den igång: den läser ditt projekt, redigerar filer och kör kommandon, och du ser varje steg. Stoppa den när som helst. Nämn en fil med @namn. Inget skickas förrän du frågar.
+	Terminal	Terminal
+	Terminal {}	Terminal {}
+	Text	Text
+	Text without Spanish: {}	Text utan spanska: {}
+	That file already exists.	Den filen finns redan.
+	That file does not exist.	Den filen finns inte.
+	That file is closed.	Den filen är stängd.
+	That file is not a theme: {}	Den filen är inte ett tema: {}
+	That folder no longer exists.	Den mappen finns inte längre.
+	That is not a server address such as gitlab.com.	Det är inte en serveradress som gitlab.com.
+	That path is outside the project.	Den sökvägen ligger utanför projektet.
+	The assistant is asking before it goes on.	Assistenten frågar innan den fortsätter.
+	The assistant is still answering.	Assistenten svarar fortfarande.
+	The assistant sees: {}.	Assistenten ser: {}.
+	The branch is pushed to GitHub first.	Grenen pushas först till GitHub.
+	The branch is pushed to GitLab first.	Grenen pushas först till GitLab.
+	The change could not be applied.	Ändringen kunde inte tillämpas.
+	The change has no text to replace.	Ändringen har ingen text att ersätta.
+	The debugging session ended.	Felsökningssessionen avslutades.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Utvecklarverktygen här är för gamla för att innehålla felsökaren. Uppdatera dem till Xcode 16 eller senare, eller installera LLVM med Homebrew.
+	The file already uses {}.	Filen använder redan {}.
+	The file changed on disk	Filen ändrades på disk
+	The file changed on disk and was reloaded.	Filen ändrades på disk och lästes in på nytt.
+	The file changed since you asked. Ask again to get an up-to-date answer.	Filen ändrades sedan du frågade. Fråga igen för att få ett uppdaterat svar.
+	The file could not be read.	Filen kunde inte läsas.
+	The file could not be saved.	Det gick inte att spara filen.
+	The file has no licence header	Filen saknar licenshuvud
+	The file is still opening. Try again in a moment.	Filen öppnas fortfarande. Försök igen om ett ögonblick.
+	The file is too big to be a theme.	Filen är för stor för att vara ett tema.
+	The file is too large to open (the limit is 64 MB).	Filen är för stor för att öppnas (gränsen är 64 MB).
+	The folder of {} does not exist.	Mappen för {} finns inte.
+	The font {} could not be loaded.	Typsnittet {} kunde inte läsas in.
+	The key is kept in the system keyring and is sent only to the provider.	Nyckeln sparas i systemets nyckelring och skickas bara till leverantören.
+	The language of the interface.	Gränssnittets språk.
+	The language server could not answer.	Språkservern kunde inte svara.
+	The language server is not ready yet.	Språkservern är inte redo ännu.
+	The program exited with code {}.	Programmet avslutades med kod {}.
+	The project folder cannot be read.	Projektmappen kan inte läsas.
+	The rest of this diff is on GitLab.	Resten av den här diffen finns på GitLab.
+	The server's changes could not be applied.	Serverns ändringar kunde inte tillämpas.
+	The settings folder could not be found.	Inställningsmappen hittades inte.
+	The shortcuts file could not be created.	Kortkommandofilen kunde inte skapas.
+	The size of the code, in points.	Kodens storlek, i punkter.
+	The snippets file could not be created.	Snuttfilen kunde inte skapas.
+	The system file chooser is not available, so type the path.	Systemets filväljare är inte tillgänglig, så skriv sökvägen.
+	The terminal could not be started.	Terminalen kunde inte startas.
+	The terminal could not be started: {}	Terminalen kunde inte startas: {}
+	The text changed while the server was working. Try again.	Texten ändrades medan servern arbetade. Försök igen.
+	The text to replace is in the file {} times, so it is not clear which one.	Texten som ska ersättas finns {} gånger i filen, så det är oklart vilken som avses.
+	The text to replace is not in the file any more. Ask again.	Texten som ska ersättas finns inte längre i filen. Fråga igen.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Token sparas i systemets nyckelring, aldrig i en fil, och skickas bara till den servern. Den behöver api-behörigheten.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Token sparas i systemets nyckelring, aldrig i en fil. Den behöver repo-behörigheten.
+	Theme	Tema
+	There are no recent folders yet.	Det finns inga senaste mappar ännu.
+	There is no code to ask about.	Det finns ingen kod att fråga om.
+	There is no language server for this file.	Det finns ingen språkserver för den här filen.
+	There is nothing stashed.	Det finns inget stashat.
+	These files have changes that are not saved.	De här filerna har ändringar som inte är sparade.
+	Thin vertical lines at each level of indentation.	Tunna lodräta linjer vid varje indragsnivå.
+	Thinking…	Tänker…
+	This block is copied from {}	Det här blocket är kopierat från {}
+	This can panic and stop the program	Det här kan ge panik och stoppa programmet
+	This could lose work or reach outside the project. Allow it?	Det här kan leda till förlorat arbete eller nå utanför projektet. Tillåta det?
+	This document has no file yet.	Det här dokumentet har ingen fil ännu.
+	This encoding cannot write the character {}. Nothing was saved.	Den här teckenkodningen kan inte skriva tecknet {}. Inget sparades.
+	This file changed on disk while you had unsaved edits.	Den här filen ändrades på disk medan du hade osparade ändringar.
+	This file is not UTF-8 text.	Den här filen är inte UTF-8-text.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Den här mappen har ingen GitHub-remote. Öppna ett klonat repository, eller titta på dina egna pull requests.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Den här mappen har ingen remote på {}. Öppna ett klonat projekt, eller titta på dina egna merge requests.
+	This folder is not a GitHub repository.	Den här mappen är inte ett GitHub-repository.
+	This folder is not a GitLab project.	Den här mappen är inte ett GitLab-projekt.
+	This folder is not a git repository.	Den här mappen är inte ett git-repository.
+	This language has no line comments.	Det här språket har inga radkommentarer.
+	This looks like a binary file, so it was not opened.	Det här ser ut som en binärfil, så den öppnades inte.
+	Title	Titel
+	To review	Att granska
+	Toggle breakpoint	Växla brytpunkt
+	Toggle line comment	Växla radkommentar
+	Tools and assistant	Verktyg och assistent
+	Transform to lower case	Omvandla till gemener
+	Transform to title case	Omvandla till inledande versaler
+	Transform to upper case	Omvandla till versaler
+	Transpose characters	Växla plats på tecken
+	Trim trailing whitespace	Ta bort avslutande blanksteg
+	Trim trailing whitespace on save	Ta bort avslutande blanksteg vid sparande
+	Try again	Försök igen
+	Turns the animations off.	Stänger av animationerna.
+	Type a command…	Skriv ett kommando…
+	Type a path.	Skriv en sökväg.
+	Types	Typer
+	Typing	Skrivning
+	Underline	Understrykning
+	Undo	Ångra
+	Unfold	Fäll ut
+	Unfold all	Fäll ut alla
+	Unsafe C function {}	Osäker C-funktion {}
+	Unsafe code	Osäker kod
+	Unsaved changes	Osparade ändringar
+	Unstage	Ta bort från kön
+	Unstage hunk	Ta bort hunk från kön
+	Untitled	Namnlös
+	Updates	Uppdateringar
+	Use	Använd
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Använd SHA-256 eller bättre, och en lösenordshash (argon2, bcrypt) för lösenord.
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Använd en begränsad version (snprintf, strncpy, fgets) och kontrollera storlekarna.
+	Use bound parameters so input can never become part of the query.	Använd bundna parametrar så att indata aldrig kan bli en del av frågan.
+	Use https:// unless this really is a local address.	Använd https:// om det här inte verkligen är en lokal adress.
+	Use language servers for diagnostics when one is installed	Använd språkservrar för diagnostik när en är installerad
+	Use letters, digits and spaces, starting with a letter.	Använd bokstäver, siffror och blanksteg, och börja med en bokstav.
+	Use the GitHub CLI session	Använd GitHub CLI-sessionen
+	Use the built-in font	Använd det inbyggda typsnittet
+	Use the desktop's own window buttons	Använd skrivbordets egna fönsterknappar
+	Use yaml.safe_load, JSON or another format that cannot run code.	Använd yaml.safe_load, JSON eller ett annat format som inte kan köra kod.
+	Variables	Variabler
+	Version {}	Version {}
+	View	Visa
+	Vulnerability	Sårbarhet
+	Waiting for you to authorise…	Väntar på att du ska godkänna…
+	Website	Webbplats
+	What is listed above goes to {} with your question.	Det som listas ovan skickas till {} tillsammans med din fråga.
+	What should the debugger start?	Vad ska felsökaren starta?
+	When the window loses focus	När fönstret förlorar fokus
+	When: {}	När: {}
+	Which model answers, and where. Keys are kept in the system's keyring.	Vilken modell som svarar, och var. Nycklar sparas i systemets nyckelring.
+	Who last changed the line the cursor is on, at the end of the line.	Vem som senast ändrade raden där markören står, i slutet av raden.
+	Whole word	Helt ord
+	Window theme	Fönstertema
+	Word wrap	Radbrytning
+	Working…	Arbetar…
+	Wrap the unsafe part in a small safe function and say why it is sound.	Kapsla in den osäkra delen i en liten säker funktion och förklara varför den är sund.
+	Write a comment…	Skriv en kommentar…
+	Write a commit message first.	Skriv först ett incheckningsmeddelande.
+	Write a reply…	Skriv ett svar…
+	Write tests for	Skriv tester för
+	Write tests for this code	Skriv tester för den här koden
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Skriv den engelska texten via tr() eller trf() och lägg till dess spanska i SPANISH-tabellen.
+	Writing {}	Skriver {}
+	You	Du
+	Your question goes to {}.	Din fråga skickas till {}.
+	Zoom in	Zooma in
+	Zoom out	Zooma ut
+	approved	godkänd
+	build/app, main.py…	build/app, main.py…
+	by {}	av {}
+	class	klass
+	constant	konstant
+	constructor	konstruktor
+	detached	frånkopplad
+	dismissed	avfärdad
+	draft	utkast
+	enum	enum
+	enum member	enum-medlem
+	event	händelse
+	field	fält
+	for example i > 3	till exempel i > 3
+	for example i is {i}	till exempel i är {i}
+	function	funktion
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com, eller adressen till din egen GitLab-server. En token fungerar bara på den server den skapades för.
+	interface	gränssnitt
+	internal	intern
+	just now	nyss
+	keybindings.json: {}	keybindings.json: {}
+	method	metod
+	module	modul
+	namespace	namnrymd
+	not published yet	inte publicerad ännu
+	npm run dev, python3 app.py, make run…	npm run dev, python3 app.py, make run…
+	optional	valfritt
+	optional, run before debugging	valfritt, körs före felsökning
+	private	privat
+	property	egenskap
+	requested changes	begärde ändringar
+	reviewed	granskad
+	staged	köad
+	struct	struct
+	the project's file list	projektets fillista
+	the selection	markeringen
+	type parameter	typparameter
+	variable	variabel
+	{} already exists.	{} finns redan.
+	{} cursors	{} markörer
+	{} days ago	för {} dagar sedan
+	{} errors, {} warnings	{} fel, {} varningar
+	{} files changed, +{} −{}	{} filer ändrade, +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} filer lämnades orörda: de har osparade ändringar eller är inte UTF-8.
+	{} files, {} lines	{} filer, {} rader
+	{} hours ago	för {} timmar sedan
+	{} into {}	{} i {}
+	{} is a folder.	{} är en mapp.
+	{} is not a file.	{} är inte en fil.
+	{} is not a folder.	{} är inte en mapp.
+	{} is not installed	{} är inte installerat
+	{} is starting…	{} startar…
+	{} matches	{} träffar
+	{} minutes ago	för {} minuter sedan
+	{} months ago	för {} månader sedan
+	{} of {}	{} av {}
+	{} references to “{}”	{} referenser till ”{}”
+	{} results	{} resultat
+	{} stopped	{} stoppades
+	{} to pull	{} att pulla
+	{} to push	{} att pusha
+	{} years ago	för {} år sedan

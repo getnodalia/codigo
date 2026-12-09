@@ -1,0 +1,890 @@
+# Dutch (nl) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(losgekoppeld)
+	(nothing)	(niets)
+	1 day ago	1 dag geleden
+	1 hour ago	1 uur geleden
+	1 minute ago	1 minuut geleden
+	1 month ago	1 maand geleden
+	1 year ago	1 jaar geleden
+	A cloud or service token is in the source	Een cloud- of servicetoken staat in de broncode
+	A code editor for any language, with AI built in, native and fast.	Een code-editor voor elke taal, met ingebouwde AI, native en snel.
+	A colour is written in the code	Een kleur is in de code geschreven
+	A comment promises work	Een opmerking belooft werk
+	A debugging session is already running.	Er draait al een foutopsporingssessie.
+	A path or a name such as fish or zsh. Empty uses your login shell.	Een pad of een naam zoals fish of zsh. Leeg gebruikt je inlogshell.
+	A private key is in the source	Een privésleutel staat in de broncode
+	A shell command is run from a string	Een shell-opdracht wordt uitgevoerd vanuit een string
+	A weak hash function is used	Een zwakke hashfunctie wordt gebruikt
+	Abort the merge	Samenvoegen afbreken
+	About Código	Over Código
+	Accounts	Accounts
+	Add cursor above	Cursor erboven toevoegen
+	Add cursor below	Cursor eronder toevoegen
+	Add next occurrence	Volgende overeenkomst toevoegen
+	Add the string and its translation to the sorted SPANISH table.	Voeg de string en de vertaling ervan toe aan de gesorteerde SPANISH-tabel.
+	Add your API key in the assistant settings first.	Voeg eerst je API-sleutel toe in de assistentinstellingen.
+	Address (leave empty for the usual one)	Adres (leeg laten voor het standaardadres)
+	Address, or group/project on GitLab	Adres, of groep/project op GitLab
+	Address, or owner/name on GitHub	Adres, of eigenaar/naam op GitHub
+	Advanced	Geavanceerd
+	After a delay	Na een vertraging
+	Allow	Toestaan
+	Allow this step?	Deze stap toestaan?
+	Already formatted.	Al opgemaakt.
+	An API key is saved.	Er is een API-sleutel opgeslagen.
+	An http:// address sends data in the clear	Een http://-adres verstuurt gegevens onversleuteld
+	An overview of the whole file beside the editor.	Een overzicht van het hele bestand naast de editor.
+	Analyze	Analyseren
+	Analyze the code quality and security	Codekwaliteit en beveiliging analyseren
+	Analyzing…	Analyseren…
+	Another program changed this file while you were editing it.	Een ander programma heeft dit bestand gewijzigd terwijl je het bewerkte.
+	Any font installed on this computer. Fixed-width ones are the best for code.	Elk op deze computer geïnstalleerd lettertype. Lettertypen met vaste breedte zijn het best voor code.
+	Appearance	Weergave
+	Applied. Undo brings the old code back.	Toegepast. Met Ongedaan maken komt de oude code terug.
+	Apply	Toepassen
+	Apply all {} changes	Alle {} wijzigingen toepassen
+	Apply the latest stash and remove it	De laatste stash toepassen en verwijderen
+	Apply the stash and keep it	De stash toepassen en behouden
+	Apply to {}	Toepassen op {}
+	Approve	Goedkeuren
+	Approved.	Goedgekeurd.
+	Arguments	Argumenten
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Stel een vraag over je code, of gebruik het menu Assistent op een selectie. De assistent kan het geopende bestand zien en wijzigingen voorstellen die je accepteert of afwijst. Noem een bestand met @naam. Er wordt niets verstuurd totdat je het vraagt.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Stel een vraag over je code, of gebruik het menu Assistent op een selectie. Er wordt niets verstuurd totdat je het vraagt.
+	Ask before	Vragen vóór
+	Ask the assistant…	Vraag de assistent…
+	Assistant	Assistent
+	Assistant provider and key	Provider en sleutel van de assistent
+	Assistant settings	Instellingen van de assistent
+	Assistant settings…	Instellingen van de assistent…
+	Attributes	Attributen
+	Auto save	Automatisch opslaan
+	Auto save delay	Vertraging voor automatisch opslaan
+	Avoid eval and exec: parse the data, or call the function directly.	Vermijd eval en exec: parseer de gegevens, of roep de functie rechtstreeks aan.
+	Background	Achtergrond
+	Blinking cursor	Knipperende cursor
+	Block	Blok
+	Blocker	Blokkerend
+	Booleans	Booleans
+	Brackets	Haakjes
+	Branch name	Branchnaam
+	Break the branches into smaller functions or simplify the conditions.	Splits de takken op in kleinere functies of vereenvoudig de voorwaarden.
+	Breakpoint on line {}	Breakpoint op regel {}
+	Breakpoints	Breakpoints
+	Browse…	Bladeren…
+	Bug	Bug
+	Build command	Buildopdracht
+	Build the project	Het project bouwen
+	Building and starting the debugger…	Bouwen en de debugger starten…
+	Built-in	Ingebouwd
+	Built-in types	Ingebouwde typen
+	Call stack	Aanroepstack
+	Cancel	Annuleren
+	Certificate checks are turned off	Certificaatcontroles staan uit
+	Change	Wijzigen
+	Change language mode…	Taalmodus wijzigen…
+	Change the language of this file	De taal van dit bestand wijzigen
+	Changed {} places in {} files.	{} plaatsen gewijzigd in {} bestanden.
+	Changes ({})	Wijzigingen ({})
+	Changes requested.	Wijzigingen aangevraagd.
+	Check for updates when Código starts	Bij het starten van Código controleren op updates
+	Check for updates…	Controleren op updates…
+	Check out the branch	De branch uitchecken
+	Check the code	De code controleren
+	Checked out the pull request	De pull request is uitgecheckt
+	Checks	Controles
+	Chevrons in the gutter to collapse blocks of code.	Pijltjes in de marge om codeblokken samen te vouwen.
+	Choose	Kiezen
+	Choose a file…	Kies een bestand…
+	Choose…	Kiezen…
+	Clear the conversation	Het gesprek wissen
+	Click again to discard	Klik nogmaals om te verwerpen
+	Click again to discard this file's changes	Klik nogmaals om de wijzigingen van dit bestand te verwerpen
+	Click again to drop this stash	Klik nogmaals om deze stash te verwijderen
+	Click again to reset everything	Klik nogmaals om alles terug te zetten
+	Click to comment on this line	Klik om commentaar op deze regel te geven
+	Click to type	Klik om te typen
+	Clone	Klonen
+	Clone a GitLab project…	Een GitLab-project klonen…
+	Clone a repository	Een repository klonen
+	Clone a repository…	Een repository klonen…
+	Clone repository…	Repository klonen…
+	Cloned. The project is open.	Gekloond. Het project is geopend.
+	Cloning…	Klonen…
+	Close	Sluiten
+	Close all tabs	Alle tabbladen sluiten
+	Close brackets and quotes automatically	Haakjes en aanhalingstekens automatisch sluiten
+	Close folder	Map sluiten
+	Close other tabs	Andere tabbladen sluiten
+	Close tab	Tabblad sluiten
+	Close the terminal	De terminal sluiten
+	Code colours	Codekleuren
+	Code folding	Code inklappen
+	Code font	Codelettertype
+	Code in any language, with AI beside you.	Code in elke taal, met AI naast je.
+	Code is run from a string	Code wordt uitgevoerd vanuit een string
+	Code smell	Code smell
+	Colour	Kleur
+	Colour theme	Kleurthema
+	Columns where a thin line is drawn, such as 80, 100.	Kolommen waar een dunne lijn wordt getekend, zoals 80, 100.
+	Command	Opdracht
+	Command palette…	Opdrachtenpalet…
+	Comment	Opmerking
+	Comment on the line	Commentaar op de regel
+	Comment on this line…	Commentaar op deze regel…
+	Comment posted.	Commentaar geplaatst.
+	Comments	Opmerkingen
+	Commit	Committen
+	Commit ({})	Committen ({})
+	Commit the staged changes	De gestagede wijzigingen committen
+	Committed	Gecommit
+	Configure…	Configureren…
+	Conflict {} of {}	Conflict {} van {}
+	Connecting to GitHub…	Verbinding maken met GitHub…
+	Connecting to GitLab…	Verbinding maken met GitLab…
+	Constants	Constanten
+	Continue	Doorgaan
+	Control flow	Control flow
+	Conversation	Gesprek
+	Conversation ({})	Gesprek ({})
+	Convert indentation to spaces	Inspringing omzetten naar spaties
+	Convert indentation to tabs	Inspringing omzetten naar tabs
+	Convert line endings to CRLF	Regeleinden omzetten naar CRLF
+	Convert line endings to LF	Regeleinden omzetten naar LF
+	Copied.	Gekopieerd.
+	Copy	Kopiëren
+	Copy code	Code kopiëren
+	Copy the code	De code kopiëren
+	Copy the command	De opdracht kopiëren
+	Copy the file's path	Het pad van het bestand kopiëren
+	Copy the file's path in the project	Het pad van het bestand in het project kopiëren
+	Could not create the app: {}	De app kon niet worden aangemaakt: {}
+	Could not save the preferences.	De voorkeuren konden niet worden opgeslagen.
+	Could not start the debugger.	De debugger kon niet worden gestart.
+	Create	Maken
+	Create a merge request	Een merge request aanmaken
+	Create a merge request…	Een merge request aanmaken…
+	Create a pull request	Een pull request aanmaken
+	Create a pull request…	Een pull request aanmaken…
+	Create a token on the server	Een token op de server aanmaken
+	Create branch “{}”	Branch “{}” aanmaken
+	Create merge request	Merge request aanmaken
+	Create pull request	Pull request aanmaken
+	Created pull request #{}.	Pull request #{} aangemaakt.
+	Created the branch	De branch is aangemaakt
+	Created the merge request.	De merge request is aangemaakt.
+	Created {}	{} aangemaakt
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	Maakt een egui-app in de Nodalia Design Language met het gedeelde thema, een Over-venster, Spaans en Engels, de lints en de CI van de andere apps.
+	Creating…	Aanmaken…
+	Critical	Kritiek
+	Current	Huidig
+	Current line	Huidige regel
+	Cursor	Cursor
+	Cursor style	Cursorstijl
+	Customize keyboard shortcuts…	Sneltoetsen aanpassen…
+	Cut	Knippen
+	Código can debug Rust, C, C++, Python and Go so far.	Código kan tot nu toe Rust, C, C++, Python en Go debuggen.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código herkende dit project niet. Typ de opdracht één keer; die wordt opgeslagen in de map .codigo van het project en voortaan gebruikt.
+	Dangerous things	Gevaarlijke acties
+	Dark	Donker
+	Data is loaded in a way that can run code	Gegevens worden geladen op een manier waarmee code kan worden uitgevoerd
+	Debug	Debuggen
+	Debug output left in the code	Debuguitvoer in de code achtergelaten
+	Delete line	Regel verwijderen
+	Describe the change	Beschrijf de wijziging
+	Discard changes	Wijzigingen verwerpen
+	Discard hunk	Hunk verwerpen
+	Display	Weergave
+	Do it now, or track it as an issue and remove the comment.	Doe het nu, of volg het als issue op en verwijder de opmerking.
+	Document	Document
+	Document this code	Deze code documenteren
+	Documentation comments	Documentatiecommentaar
+	Don't allow	Niet toestaan
+	Don't save	Niet opslaan
+	Drop the stash	De stash verwijderen
+	Drop to open	Hierheen slepen om te openen
+	Duplicate line down	Regel naar beneden dupliceren
+	Duplicate line up	Regel naar boven dupliceren
+	Edit	Bewerken
+	Edit breakpoint (condition or log message)…	Breakpoint bewerken (voorwaarde of logbericht)…
+	Edit user snippets	Gebruikerssnippets bewerken
+	Editing {}	{} bewerken
+	Editor	Editor
+	Editor colours	Editorkleuren
+	Emphasis	Nadruk
+	Enter this code on github.com:	Voer deze code in op github.com:
+	Errors, completions and go to definition.	Fouten, aanvullingen en naar definitie gaan.
+	Escape sequences	Escape-reeksen
+	Evaluate	Evalueren
+	Everything	Alles
+	Everything here is saved in this file. You can also edit it by hand.	Alles hier wordt in dit bestand opgeslagen. Je kunt het ook met de hand bewerken.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Alles: vóór elke wijziging en opdracht. Gevaarlijke acties: vóór het verwijderen van bestanden, pushen, sudo of handelingen buiten het project. Niets: vraagt nooit, al worden opdrachten die je bestanden kunnen wissen nog steeds geweigerd.
+	Expand selection	Selectie uitbreiden
+	Explain	Uitleggen
+	Explain this code	Deze code uitleggen
+	Expression, then Enter	Expressie, daarna Enter
+	Failed	Mislukt
+	Fetch	Fetchen
+	Fetched	Gefetcht
+	File	Bestand
+	Files	Bestanden
+	Files ({})	Bestanden ({})
+	Files and saving	Bestanden en opslaan
+	Filter commands…	Opdrachten filteren…
+	Find	Zoeken
+	Find all references	Alle verwijzingen zoeken
+	Find next	Volgende zoeken
+	Find previous	Vorige zoeken
+	Finished	Voltooid
+	Fix	Herstellen
+	Fix this code	Deze code herstellen
+	Fixed-width only	Alleen vaste breedte
+	Focus editor	Focus op editor
+	Focus explorer	Focus op verkenner
+	Fold	Samenvouwen
+	Fold all	Alles samenvouwen
+	Folder	Map
+	Follow the system, or always light or dark.	Volg het systeem, of altijd licht of donker.
+	Font	Lettertype
+	Font size	Lettergrootte
+	Format document	Document opmaken
+	Formatted.	Opgemaakt.
+	Function {} is too complex	Functie {} is te complex
+	Function {} is too long	Functie {} is te lang
+	Function {} takes too many parameters	Functie {} heeft te veel parameters
+	Functions	Functies
+	Git	Git
+	Git is busy; wait for it to finish.	Git is bezig; wacht tot het klaar is.
+	Git is working…	Git is bezig…
+	GitHub	GitHub
+	GitHub account	GitHub-account
+	GitHub has no diff to show for this file.	GitHub heeft geen diff om voor dit bestand te tonen.
+	GitLab	GitLab
+	GitLab account	GitLab-account
+	GitLab server	GitLab-server
+	Go	Go
+	Go back	Terug
+	Go forward	Vooruit
+	Go to definition	Naar definitie gaan
+	Go to file…	Naar bestand gaan…
+	Go to implementations	Naar implementaties gaan
+	Go to line…	Naar regel gaan…
+	Go to matching bracket	Naar bijbehorend haakje gaan
+	Go to symbol in file…	Naar symbool in bestand gaan…
+	Go to the next problem	Naar het volgende probleem gaan
+	Go to the previous problem	Naar het vorige probleem gaan
+	Go to type definition	Naar typedefinitie gaan
+	Goes back to how Código was when it was installed. Your recent projects are kept.	Zet Código terug naar de staat bij de installatie. Je recente projecten blijven behouden.
+	Goes back to the colours of the theme.	Zet de kleuren van het thema terug.
+	Group related parameters into a struct.	Groepeer gerelateerde parameters in een struct.
+	HTML is written from a string	HTML wordt geschreven vanuit een string
+	Has merge conflicts	Heeft mergeconflicten
+	Headings	Koppen
+	Help	Help
+	Hide the terminal	De terminal verbergen
+	High contrast	Hoog contrast
+	Highlight occurrences	Voorkomens markeren
+	Highlight the current line	De huidige regel markeren
+	Highlighting	Markering
+	History	Geschiedenis
+	How do you build this project?	Hoe bouw je dit project?
+	How do you check this project?	Hoe controleer je dit project?
+	How do you run this project?	Hoe voer je dit project uit?
+	How do you test this project?	Hoe test je dit project?
+	How long after the last edit.	Hoelang na de laatste bewerking.
+	How much room each line takes, as a multiple of the font size.	Hoeveel ruimte elke regel inneemt, als veelvoud van de lettergrootte.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Pictogram: Alan Turing, naar zijn paspoortfoto op 16-jarige leeftijd (publiek domein).
+	Import	Importeren
+	Import a VS Code theme…	Een VS Code-thema importeren…
+	Imported the theme {}.	Thema {} geïmporteerd.
+	Include the selected code	De geselecteerde code opnemen
+	Incoming	Inkomend
+	Indent	Inspringen
+	Indent guides	Inspringhulplijnen
+	Info	Info
+	Initialise repository	Repository initialiseren
+	Initialised	Geïnitialiseerd
+	Insert a final newline on save	Een laatste nieuwe regel invoegen bij opslaan
+	Insert line above	Regel erboven invoegen
+	Insert line below	Regel eronder invoegen
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	Installeer de ontwikkelaarstools van Apple: die bevatten de debugger. Druk daarna opnieuw op F6.
+	Install Python, then its debugger, and press F6 again.	Installeer Python en daarna de debugger, en druk opnieuw op F6.
+	Install it with: {}	Installeer het met: {}
+	Install the debugger from a terminal, then press F6 again.	Installeer de debugger vanuit een terminal en druk daarna opnieuw op F6.
+	Install the developer tools	De ontwikkelaarstools installeren
+	Instead of the round Nodalia ones. Takes effect when Código restarts.	In plaats van de ronde Nodalia-knoppen. Wordt van kracht na een herstart van Código.
+	Interface text does not go through tr()	Interfacetekst loopt niet via tr()
+	Interface zoom	Interfacezoom
+	Into this folder	In deze map
+	Issues	Issues
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	Het leest bestanden, bewerkt ze en voert zelfstandig opdrachten uit in het project, en je ziet elke stap. Uit: het geeft alleen antwoord en stelt wijzigingen voor die je zelf toepast.
+	It will be cloned to {}	Het wordt gekloond naar {}
+	Join lines	Regels samenvoegen
+	Keep TLS verification on; trust a private authority instead.	Houd TLS-verificatie ingeschakeld; vertrouw in plaats daarvan een privé-autoriteit.
+	Keep both	Beide behouden
+	Keep current	Huidige behouden
+	Keep incoming	Inkomende behouden
+	Keep the lines that open the blocks you are inside pinned to the top.	Houd de regels die de blokken openen waarin je je bevindt bovenaan vastgemaakt.
+	Key removed.	Sleutel verwijderd.
+	Key saved in the system keyring.	Sleutel opgeslagen in de sleutelhanger van het systeem.
+	Keyboard shortcuts	Sneltoetsen
+	Keywords	Trefwoorden
+	Labels	Labels
+	Language	Taal
+	Language servers	Taalservers
+	Language servers are turned off. Turn them on in Preferences to see errors here.	Taalservers staan uit. Zet ze aan in de voorkeuren om hier fouten te zien.
+	Leave a comment	Een opmerking achterlaten
+	Let the assistant see the open file and the project	De assistent het geopende bestand en het project laten zien
+	Let the assistant work on its own	De assistent zelfstandig laten werken
+	Light	Licht
+	Line	Lijn
+	Line height	Regelhoogte
+	Line number (1–{})	Regelnummer (1–{})
+	Line numbers	Regelnummers
+	Line {}	Regel {}
+	Line {} (before the change)	Regel {} (vóór de wijziging)
+	Line {}, column {}	Regel {}, kolom {}
+	Links	Koppelingen
+	Listing the project	Het project wordt weergegeven
+	Listing {}	{} wordt weergegeven
+	Loading…	Laden…
+	Login shell	Inlogshell
+	Logs: {}	Logs: {}
+	Long lines continue on the next row instead of scrolling sideways.	Lange regels lopen door op de volgende rij in plaats van zijwaarts te scrollen.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Zoek naar hardgecodeerde geheimen, onveilige code, complexe functies en gekopieerde code.
+	Looking for a saved key…	Zoeken naar een opgeslagen sleutel…
+	Looking for the installed fonts…	Zoeken naar de geïnstalleerde lettertypen…
+	Macros	Macro's
+	Main menu	Hoofdmenu
+	Major	Belangrijk
+	Makes the whole window bigger or smaller.	Maakt het hele venster groter of kleiner.
+	Mark as resolved	Markeren als opgelost
+	Mark the bracket beside the cursor and the one it pairs with.	Markeer het haakje naast de cursor en het haakje waarmee het een paar vormt.
+	Match brackets	Haakjes laten overeenkomen
+	Match case	Hoofdlettergevoelig
+	Maximize	Maximaliseren
+	Merge a branch into this one	Een branch in deze samenvoegen
+	Merge a branch into this one…	Een branch in deze samenvoegen…
+	Merge requests	Merge requests
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	Merge requests, issues en klonen. Het token wordt bewaard in de sleutelhanger van het systeem.
+	Merging: all conflicts are resolved. Commit to finish.	Samenvoegen: alle conflicten zijn opgelost. Commit om af te ronden.
+	Merging: {} files still have conflicts.	Samenvoegen: {} bestanden hebben nog conflicten.
+	Message	Bericht
+	Methods	Methoden
+	Mine	Van mij
+	Minimize	Minimaliseren
+	Minor	Klein
+	Model	Model
+	More panels	Meer panelen
+	Move line down	Regel omlaag verplaatsen
+	Move line up	Regel omhoog verplaatsen
+	Move the shared code into one function.	Verplaats de gedeelde code naar één functie.
+	My app	Mijn app
+	Name	Naam
+	Namespaces	Namespaces
+	New Nodalia app	Nieuwe Nodalia-app
+	New Nodalia app…	Nieuwe Nodalia-app…
+	New file	Nieuw bestand
+	New name	Nieuwe naam
+	New terminal	Nieuwe terminal
+	Next match	Volgende overeenkomst
+	Next tab	Volgend tabblad
+	No API key is saved yet.	Er is nog geen API-sleutel opgeslagen.
+	No branches match.	Geen branches gevonden.
+	No changes to show.	Geen wijzigingen om te tonen.
+	No command matches.	Geen opdracht gevonden.
+	No conflicts are left in this file.	Er zijn geen conflicten meer in dit bestand.
+	No debugger found for {}.	Geen foutopsporing gevonden voor {}.
+	No definition found.	Geen definitie gevonden.
+	No encoding matches.	Geen codering gevonden.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	Er is geen bestandskiezer geopend. Installeer xdg-desktop-portal of zenity, of typ hier het pad.
+	No file chooser opened. Type the folder in the field instead.	Er is geen bestandskiezer geopend. Typ in plaats daarvan de map in het veld.
+	No file matches.	Geen bestand gevonden.
+	No folder is open.	Er is geen map geopend.
+	No font matches.	Geen lettertype gevonden.
+	No implementation found.	Geen implementatie gevonden.
+	No information here.	Hier is geen informatie.
+	No keyring is available: the key is kept until Código closes.	Er is geen sleutelhanger beschikbaar: de sleutel wordt bewaard totdat Código wordt gesloten.
+	No language matches.	Geen taal gevonden.
+	No merge is in progress.	Er is geen samenvoeging bezig.
+	No open issues.	Geen openstaande issues.
+	No open merge requests.	Geen openstaande merge requests.
+	No open pull requests.	Geen openstaande pull requests.
+	No parameter hints here.	Hier zijn geen parameterhints.
+	No problems in the files a language server has looked at.	Geen problemen in de bestanden die een taalserver heeft bekeken.
+	No problems in this file.	Geen problemen in dit bestand.
+	No projects.	Geen projecten.
+	No quick fixes here.	Hier zijn geen snelle oplossingen.
+	No recent folder matches.	Geen recente map gevonden.
+	No references found.	Geen verwijzingen gevonden.
+	No repositories.	Geen repositories.
+	No results	Geen resultaten
+	No results.	Geen resultaten.
+	No settings match “{}”.	Geen instellingen gevonden voor “{}”.
+	No symbol matches.	Geen symbool gevonden.
+	No symbols found.	Geen symbolen gevonden.
+	No text changes to show.	Geen tekstwijzigingen om te tonen.
+	No type definition found.	Geen typedefinitie gevonden.
+	No way to run this project was found. Use the terminal.	Er is geen manier gevonden om dit project uit te voeren. Gebruik de terminal.
+	Nodalia	Nodalia
+	Nodalia rule	Nodalia-regel
+	None. Click a line number's margin, or press F9.	Geen. Klik in de marge naast een regelnummer, of druk op F9.
+	Not committed yet	Nog niet gecommit
+	Nothing	Niets
+	Nothing is waiting for your review.	Er wacht niets op je beoordeling.
+	Nothing to change.	Niets te wijzigen.
+	Nothing to commit. The working tree is clean.	Niets te committen. De werkmap is schoon.
+	Nothing to go back to.	Er is niets om naar terug te gaan.
+	Nothing to go forward to.	Er is niets om naar vooruit te gaan.
+	Nothing to report.	Niets te melden.
+	Nothing to stash. The working tree is clean.	Niets om te stashen. De werkmap is schoon.
+	Numbers	Getallen
+	Off	Uit
+	Ollama runs on this computer: nothing leaves it.	Ollama draait op deze computer: er verlaat niets de computer.
+	Only the worst findings are shown.	Alleen de ergste bevindingen worden getoond.
+	Only what you type is sent.	Alleen wat je typt wordt verstuurd.
+	Open a file and the assistant can see it.	Open een bestand en de assistent kan het zien.
+	Open a file first.	Open eerst een bestand.
+	Open a folder first.	Open eerst een map.
+	Open a folder to run its tasks.	Open een map om de taken ervan uit te voeren.
+	Open a folder to see its changes.	Open een map om de wijzigingen te zien.
+	Open a recent folder…	Een recente map openen…
+	Open as a draft	Openen als concept
+	Open file	Bestand openen
+	Open file…	Bestand openen…
+	Open folder	Map openen
+	Open folder…	Map openen…
+	Open github.com	github.com openen
+	Open on GitHub	Openen op GitHub
+	Open on GitLab	Openen op GitLab
+	Open recent folder…	Recente map openen…
+	Opening {}…	{} openen…
+	Operators	Operatoren
+	Or log this message and keep running; {expression} prints a value:	Of log dit bericht en blijf doorgaan; {expression} drukt een waarde af:
+	Or paste a personal access token	Of plak een persoonlijk toegangstoken
+	Other literals	Overige literalen
+	Outdent	Uitspringen
+	Output	Uitvoer
+	Overwrite	Overschrijven
+	Parameters	Parameters
+	Part of Nodalia · Engineering	Onderdeel van Nodalia · Engineering
+	Pass the program and its arguments as a list and skip the shell.	Geef het programma en de argumenten door als lijst en sla de shell over.
+	Paste	Plakken
+	Paste an API key	Een API-sleutel plakken
+	Path copied.	Pad gekopieerd.
+	Paused: {}	Gepauzeerd: {}
+	Personal access token	Persoonlijk toegangstoken
+	Pipeline {}	Pipeline {}
+	Plain text	Platte tekst
+	Possible hard-coded password or key	Mogelijk hardgecodeerd wachtwoord of sleutel
+	Preferences	Voorkeuren
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Druk op F6 of op de bugknop om het project onder de debugger uit te voeren. Klik in de marge van de editor om breakpoints te plaatsen.
+	Preview	Voorbeeld
+	Previous match	Vorige overeenkomst
+	Previous tab	Vorig tabblad
+	Problem	Probleem
+	Problems	Problemen
+	Program	Programma
+	Projects	Projecten
+	Properties	Eigenschappen
+	Provider	Provider
+	Pull	Pullen
+	Pull requests	Pull requests
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	Pull requests, issues en klonen. Het token wordt bewaard in de sleutelhanger van het systeem.
+	Pulled	Gepulld
+	Punctuation	Interpunctie
+	Push	Pushen
+	Pushed	Gepusht
+	Put the caret on a name to rename it.	Zet de cursor op een naam om die te hernoemen.
+	Quality	Kwaliteit
+	Quality gate failed	Quality gate mislukt
+	Quality gate passed	Quality gate geslaagd
+	Quality gate: needs attention	Quality gate: aandacht nodig
+	Quick fix	Snelle oplossing
+	Quick fix…	Snelle oplossing…
+	Quit	Afsluiten
+	Read secrets from the environment or a secret store, never from the source.	Lees geheimen uit de omgeving of een geheimenopslag, nooit uit de broncode.
+	Reading the changes…	De wijzigingen worden gelezen…
+	Reading the file…	Bestand lezen…
+	Reading the project…	Het project wordt gelezen…
+	Reading the repository…	De repository wordt gelezen…
+	Reading {}	{} wordt gelezen
+	Reads a theme file (.json) and uses its colours for the editor.	Leest een themabestand (.json) en gebruikt de kleuren ervan voor de editor.
+	Reason: {}	Reden: {}
+	Recent folders	Recente mappen
+	Redo	Opnieuw
+	Reduce motion	Beweging verminderen
+	Refactor	Refactoren
+	Refactor this code	Deze code refactoren
+	Refresh	Vernieuwen
+	Refresh GitHub	GitHub vernieuwen
+	Refresh GitLab	GitLab vernieuwen
+	Regular expression	Reguliere expressie
+	Reject	Afwijzen
+	Rejected	Afgewezen
+	Reload from disk	Opnieuw laden vanaf schijf
+	Remove breakpoint	Breakpoint verwijderen
+	Remove duplicate lines	Dubbele regels verwijderen
+	Remove it, or use the project's logging.	Verwijder het, of gebruik de logging van het project.
+	Remove key	Sleutel verwijderen
+	Remove the key, rotate it, and load it from a file or a secret store.	Verwijder de sleutel, roteer hem en laad hem uit een bestand of een geheimenopslag.
+	Rename symbol	Symbool hernoemen
+	Rename symbol…	Symbool hernoemen…
+	Reopen closed tab	Gesloten tabblad heropenen
+	Reopen with encoding…	Heropenen met codering…
+	Reopened as {}.	Heropend als {}.
+	Replace	Vervangen
+	Replace all	Alles vervangen
+	Replace with	Vervangen door
+	Replace {} matches in {} files? Press again	{} overeenkomsten in {} bestanden vervangen? Druk nogmaals
+	Replaced {} matches in {} files.	{} overeenkomsten vervangen in {} bestanden.
+	Replaced {} matches.	{} overeenkomsten vervangen.
+	Reply	Beantwoorden
+	Report a problem	Een probleem melden
+	Repositories	Repositories
+	Request changes	Wijzigingen aanvragen
+	Reset	Resetten
+	Reset all preferences	Alle voorkeuren resetten
+	Reset colours	Kleuren resetten
+	Reset zoom	Zoom resetten
+	Resolve the conflicts	De conflicten oplossen
+	Resolve…	Oplossen…
+	Restore	Herstellen
+	Return an error with ? or handle the None and Err cases.	Geef een fout terug met ? of behandel de gevallen None en Err.
+	Reverse lines	Regels omkeren
+	Review posted.	Beoordeling geplaatst.
+	Revoke the token, create a new one and keep it out of the repository.	Trek het token in, maak een nieuw token aan en houd het buiten de repository.
+	Rulers	Linialen
+	Run	Uitvoeren
+	Run the project	Het project uitvoeren
+	Run the tests	De tests uitvoeren
+	Running	Actief
+	Running {}	{} wordt uitgevoerd
+	Running…	Uitvoeren…
+	SQL built by joining strings	SQL samengesteld door strings aan elkaar te plakken
+	Save	Opslaan
+	Save all	Alles opslaan
+	Save and debug	Opslaan en debuggen
+	Save and run	Opslaan en uitvoeren
+	Save as	Opslaan als
+	Save as…	Opslaan als…
+	Save key	Sleutel opslaan
+	Save the file first to choose its encoding.	Sla het bestand eerst op om de codering te kiezen.
+	Save the file first to copy its path.	Sla het bestand eerst op om het pad te kopiëren.
+	Save the file first to set a breakpoint in it.	Sla het bestand eerst op om er een breakpoint in te plaatsen.
+	Save the file, or close it without saving, to reopen it in another encoding.	Sla het bestand op, of sluit het zonder op te slaan, om het met een andere codering te heropenen.
+	Save with encoding…	Opslaan met codering…
+	Saved as {}.	Opgeslagen als {}.
+	Saves changed files by itself.	Slaat gewijzigde bestanden automatisch op.
+	Saving	Opslaan
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Zeg welk programma moet worden gedebugd. Código onthoudt het in de map .codigo van het project. Een native uitvoerbaar bestand, een Python-script of een Go-bestand werkt.
+	Search	Zoeken
+	Search files and commands	Bestanden en opdrachten zoeken
+	Search fonts	Lettertypen zoeken
+	Search in project	Zoeken in project
+	Search in the folder	Zoeken in de map
+	Search settings	Instellingen zoeken
+	Searching for {}	Zoeken naar {}
+	Searching…	Zoeken…
+	Secret	Geheim
+	Security hotspot	Security hotspot
+	Select a language…	Een taal selecteren…
+	Select all	Alles selecteren
+	Select all occurrences	Alle voorkomens selecteren
+	Select line	Regel selecteren
+	Selection	Selectie
+	Send	Verzenden
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	Stuurt het bestand in de editor, je selectie en de bestandslijst van de map mee met elke vraag, zodat de assistent over je code kan antwoorden en wijzigingen kan voorstellen. Uit: alleen wat je typt wordt verstuurd.
+	Server	Server
+	Set textContent, or sanitise the markup before it reaches the page.	Stel textContent in, of saniteer de markup voordat die de pagina bereikt.
+	Settings file	Instellingenbestand
+	Shade the other places the word under the cursor appears.	Markeer de andere plaatsen waar het woord onder de cursor voorkomt.
+	Shell	Shell
+	Shell program	Shellprogramma
+	Show GitHub pull requests and issues	GitHub pull requests en issues tonen
+	Show GitLab merge requests and issues	GitLab merge requests en issues tonen
+	Show in file manager	Tonen in bestandsbeheer
+	Show information about the symbol	Informatie over het symbool tonen
+	Show minimap	Minimap tonen
+	Show or hide the sidebar	De zijbalk tonen of verbergen
+	Show or hide the terminal	De terminal tonen of verbergen
+	Show parameter hints	Parameterhints tonen
+	Show replace	Vervangen tonen
+	Show source control	Broncodebeheer tonen
+	Show the assistant	De assistent tonen
+	Show the debugger	De debugger tonen
+	Show the minimap	De minimap tonen
+	Show the problems	De problemen tonen
+	Show whitespace	Witruimte tonen
+	Show who changed each line	Tonen wie elke regel heeft gewijzigd
+	Show who changed the line	Tonen wie de regel heeft gewijzigd
+	Shrink selection	Selectie verkleinen
+	Sign in	Aanmelden
+	Sign in to GitHub first.	Meld je eerst aan bij GitHub.
+	Sign in to GitHub…	Aanmelden bij GitHub…
+	Sign in to GitLab first.	Meld je eerst aan bij GitLab.
+	Sign in to GitLab…	Aanmelden bij GitLab…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	Meld je aan om projecten te klonen en merge requests en issues te bekijken en te beoordelen zonder Código te verlaten. Werkt met gitlab.com en met je eigen GitLab-server.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	Meld je aan om repositories te klonen en pull requests en issues te bekijken en te beoordelen zonder Código te verlaten.
+	Sign in with GitHub	Aanmelden met GitHub
+	Sign in with the GitHub CLI	Aanmelden met de GitHub CLI
+	Sign in…	Aanmelden…
+	Sign out of GitHub	Afmelden bij GitHub
+	Sign out of GitLab	Afmelden bij GitLab
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	Aanmelden vanuit de browser vereist een GitHub OAuth-app. Gebruik in plaats daarvan de GitHub CLI of een token.
+	Signed in as {}	Aangemeld als {}
+	Signed in as {} on {}	Aangemeld als {} op {}
+	Signed in to GitHub as {}.	Aangemeld bij GitHub als {}.
+	Signed in to GitLab as {}.	Aangemeld bij GitLab als {}.
+	Signed out of GitHub.	Afgemeld bij GitHub.
+	Signed out of GitLab.	Afgemeld bij GitLab.
+	Single cursor	Enkele cursor
+	Some of what you dropped could not be opened.	Sommige van de neergezette items konden niet worden geopend.
+	Sort lines ascending	Regels oplopend sorteren
+	Sort lines descending	Regels aflopend sorteren
+	Source code	Broncode
+	Source control	Broncodebeheer
+	Spaces and tabs as dots and arrows.	Spaties en tabs als punten en pijlen.
+	Spaces: {}	Spaties: {}
+	Split it into smaller functions that each do one thing.	Splits het op in kleinere functies die elk één ding doen.
+	Split the editor	De editor splitsen
+	Stage	Stagen
+	Stage all	Alles stagen
+	Stage all changes	Alle wijzigingen stagen
+	Stage hunk	Hunk stagen
+	Stage the changes to commit first.	Stage eerst de wijzigingen om te committen.
+	Staged changes ({})	Gestagede wijzigingen ({})
+	Staged everything	Alles gestaged
+	Start a new thread	Een nieuwe thread starten
+	Start debugging	Debuggen starten
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Begin het bestand met // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Stash the changes	De wijzigingen stashen
+	Stashes ({})	Stashes ({})
+	Step into	Instappen
+	Step out	Uitstappen
+	Step over	Overstappen
+	Sticky scroll	Sticky scroll
+	Still reading the project; try again in a moment.	Het project wordt nog gelezen; probeer het zo opnieuw.
+	Stop	Stoppen
+	Stop debugging	Debuggen stoppen
+	Stop only when this expression is true:	Alleen stoppen als deze expressie waar is:
+	Stop the running program	Het actieve programma stoppen
+	Stopped.	Gestopt.
+	Strings	Strings
+	Stronger borders and text, for easier reading.	Sterkere randen en tekst, voor beter leesbaarheid.
+	Suggest completions	Aanvullingen voorstellen
+	Switch branch	Van branch wisselen
+	Switch or create a branch	Van branch wisselen of een branch aanmaken
+	Switch or create a branch…	Van branch wisselen of een branch aanmaken…
+	Switch to a branch first.	Wissel eerst naar een branch.
+	Switched branch	Van branch gewisseld
+	System	Systeem
+	Tabs	Tabs
+	Tags	Tags
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	Haal het uit de thematokens (look.palette) zodat elk thema en elke contrastmodus werkt.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	Zeg de assistent wat hij moet doen en hij gaat aan de slag: hij leest je project, bewerkt bestanden en voert opdrachten uit, en je ziet elke stap. Stop hem op elk moment. Noem een bestand met @naam. Er wordt niets verstuurd totdat je het vraagt.
+	Terminal	Terminal
+	Terminal {}	Terminal {}
+	Text	Tekst
+	Text without Spanish: {}	Tekst zonder Spaans: {}
+	That file already exists.	Dat bestand bestaat al.
+	That file does not exist.	Dat bestand bestaat niet.
+	That file is closed.	Dat bestand is gesloten.
+	That file is not a theme: {}	Dat bestand is geen thema: {}
+	That folder no longer exists.	Die map bestaat niet meer.
+	That is not a server address such as gitlab.com.	Dat is geen serveradres zoals gitlab.com.
+	That path is outside the project.	Dat pad ligt buiten het project.
+	The assistant is asking before it goes on.	De assistent vraagt toestemming voordat hij verdergaat.
+	The assistant is still answering.	De assistent is nog aan het antwoorden.
+	The assistant sees: {}.	De assistent ziet: {}.
+	The branch is pushed to GitHub first.	De branch wordt eerst naar GitHub gepusht.
+	The branch is pushed to GitLab first.	De branch wordt eerst naar GitLab gepusht.
+	The change could not be applied.	De wijziging kon niet worden toegepast.
+	The change has no text to replace.	De wijziging bevat geen tekst om te vervangen.
+	The debugging session ended.	De foutopsporingssessie is beëindigd.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	De ontwikkelaarstools hier zijn te oud om de debugger mee te leveren. Werk ze bij naar Xcode 16 of nieuwer, of installeer LLVM met Homebrew.
+	The file already uses {}.	Het bestand gebruikt al {}.
+	The file changed on disk	Het bestand is gewijzigd op schijf
+	The file changed on disk and was reloaded.	Het bestand is gewijzigd op schijf en opnieuw geladen.
+	The file changed since you asked. Ask again to get an up-to-date answer.	Het bestand is gewijzigd sinds je de vraag stelde. Vraag het opnieuw voor een actueel antwoord.
+	The file could not be read.	Het bestand kon niet worden gelezen.
+	The file could not be saved.	Het bestand kan niet worden opgeslagen.
+	The file has no licence header	Het bestand heeft geen licentiekop
+	The file is still opening. Try again in a moment.	Het bestand wordt nog geopend. Probeer het zo opnieuw.
+	The file is too big to be a theme.	Het bestand is te groot om een thema te zijn.
+	The file is too large to open (the limit is 64 MB).	Het bestand is te groot om te openen (de limiet is 64 MB).
+	The folder of {} does not exist.	De map van {} bestaat niet.
+	The font {} could not be loaded.	Het lettertype {} kon niet worden geladen.
+	The key is kept in the system keyring and is sent only to the provider.	De sleutel wordt bewaard in de sleutelhanger van het systeem en alleen naar de provider verstuurd.
+	The language of the interface.	De taal van de interface.
+	The language server could not answer.	De taalserver kon niet antwoorden.
+	The language server is not ready yet.	De taalserver is nog niet gereed.
+	The program exited with code {}.	Het programma is afgesloten met code {}.
+	The project folder cannot be read.	De projectmap kan niet worden gelezen.
+	The rest of this diff is on GitLab.	De rest van deze diff staat op GitLab.
+	The server's changes could not be applied.	De wijzigingen van de server konden niet worden toegepast.
+	The settings folder could not be found.	De instellingenmap kon niet worden gevonden.
+	The shortcuts file could not be created.	Het sneltoetsenbestand kon niet worden aangemaakt.
+	The size of the code, in points.	De grootte van de code, in punten.
+	The snippets file could not be created.	Het snippetsbestand kon niet worden aangemaakt.
+	The system file chooser is not available, so type the path.	De bestandskiezer van het systeem is niet beschikbaar, dus typ het pad.
+	The terminal could not be started.	De terminal kon niet worden gestart.
+	The terminal could not be started: {}	De terminal kon niet worden gestart: {}
+	The text changed while the server was working. Try again.	De tekst is gewijzigd terwijl de server bezig was. Probeer het opnieuw.
+	The text to replace is in the file {} times, so it is not clear which one.	De te vervangen tekst komt {} keer voor in het bestand, dus het is niet duidelijk welke bedoeld is.
+	The text to replace is not in the file any more. Ask again.	De te vervangen tekst staat niet meer in het bestand. Vraag het opnieuw.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Het token wordt bewaard in de sleutelhanger van je systeem, nooit in een bestand, en wordt alleen naar die server verstuurd. Het heeft de scope api nodig.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Het token wordt bewaard in de sleutelhanger van je systeem, nooit in een bestand. Het heeft de scope repo nodig.
+	Theme	Thema
+	There are no recent folders yet.	Er zijn nog geen recente mappen.
+	There is no code to ask about.	Er is geen code om over te vragen.
+	There is no language server for this file.	Er is geen taalserver voor dit bestand.
+	There is nothing stashed.	Er is niets gestasht.
+	These files have changes that are not saved.	Deze bestanden hebben niet-opgeslagen wijzigingen.
+	Thin vertical lines at each level of indentation.	Dunne verticale lijnen bij elk inspringniveau.
+	Thinking…	Denken…
+	This block is copied from {}	Dit blok is gekopieerd van {}
+	This can panic and stop the program	Dit kan een panic veroorzaken en het programma stoppen
+	This could lose work or reach outside the project. Allow it?	Dit kan werk verloren laten gaan of buiten het project reiken. Toestaan?
+	This document has no file yet.	Dit document heeft nog geen bestand.
+	This encoding cannot write the character {}. Nothing was saved.	Deze codering kan het teken {} niet schrijven. Er is niets opgeslagen.
+	This file changed on disk while you had unsaved edits.	Dit bestand is gewijzigd op schijf terwijl je niet-opgeslagen bewerkingen had.
+	This file is not UTF-8 text.	Dit bestand is geen UTF-8-tekst.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Deze map heeft geen GitHub-remote. Open een gekloonde repository, of bekijk je eigen pull requests.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Deze map heeft geen remote op {}. Open een gekloond project, of bekijk je eigen merge requests.
+	This folder is not a GitHub repository.	Deze map is geen GitHub-repository.
+	This folder is not a GitLab project.	Deze map is geen GitLab-project.
+	This folder is not a git repository.	Deze map is geen git-repository.
+	This language has no line comments.	Deze taal heeft geen regelcommentaar.
+	This looks like a binary file, so it was not opened.	Dit lijkt een binair bestand, dus het is niet geopend.
+	Title	Titel
+	To review	Te beoordelen
+	Toggle breakpoint	Breakpoint omschakelen
+	Toggle line comment	Regelcommentaar omschakelen
+	Tools and assistant	Tools en assistent
+	Transform to lower case	Omzetten naar kleine letters
+	Transform to title case	Omzetten naar titelnotatie
+	Transform to upper case	Omzetten naar hoofdletters
+	Transpose characters	Tekens omwisselen
+	Trim trailing whitespace	Witruimte aan het einde verwijderen
+	Trim trailing whitespace on save	Witruimte aan het einde verwijderen bij opslaan
+	Try again	Opnieuw proberen
+	Turns the animations off.	Schakelt de animaties uit.
+	Type a command…	Typ een opdracht…
+	Type a path.	Typ een pad.
+	Types	Typen
+	Typing	Typen
+	Underline	Onderstrepen
+	Undo	Ongedaan maken
+	Unfold	Uitvouwen
+	Unfold all	Alles uitvouwen
+	Unsafe C function {}	Onveilige C-functie {}
+	Unsafe code	Onveilige code
+	Unsaved changes	Niet-opgeslagen wijzigingen
+	Unstage	Unstagen
+	Unstage hunk	Hunk unstagen
+	Untitled	Naamloos
+	Updates	Updates
+	Use	Gebruiken
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Gebruik SHA-256 of beter, en een wachtwoordhash (argon2, bcrypt) voor wachtwoorden.
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Gebruik een begrensde versie (snprintf, strncpy, fgets) en controleer de groottes.
+	Use bound parameters so input can never become part of the query.	Gebruik gebonden parameters zodat invoer nooit deel van de query kan worden.
+	Use https:// unless this really is a local address.	Gebruik https://, tenzij dit echt een lokaal adres is.
+	Use language servers for diagnostics when one is installed	Taalservers voor diagnostiek gebruiken wanneer er een geïnstalleerd is
+	Use letters, digits and spaces, starting with a letter.	Gebruik letters, cijfers en spaties, beginnend met een letter.
+	Use the GitHub CLI session	De GitHub CLI-sessie gebruiken
+	Use the built-in font	Het ingebouwde lettertype gebruiken
+	Use the desktop's own window buttons	De eigen vensterknoppen van het bureaublad gebruiken
+	Use yaml.safe_load, JSON or another format that cannot run code.	Gebruik yaml.safe_load, JSON of een ander formaat dat geen code kan uitvoeren.
+	Variables	Variabelen
+	Version {}	Versie {}
+	View	Beeld
+	Vulnerability	Kwetsbaarheid
+	Waiting for you to authorise…	Wachten tot je toestemming geeft…
+	Website	Website
+	What is listed above goes to {} with your question.	Wat hierboven staat gaat samen met je vraag naar {}.
+	What should the debugger start?	Wat moet de debugger starten?
+	When the window loses focus	Wanneer het venster de focus verliest
+	When: {}	Wanneer: {}
+	Which model answers, and where. Keys are kept in the system's keyring.	Welk model antwoordt, en waar. Sleutels worden bewaard in de sleutelhanger van het systeem.
+	Who last changed the line the cursor is on, at the end of the line.	Wie de regel waarop de cursor staat het laatst heeft gewijzigd, aan het einde van de regel.
+	Whole word	Heel woord
+	Window theme	Venstertheema
+	Word wrap	Regelterugloop
+	Working…	Bezig…
+	Wrap the unsafe part in a small safe function and say why it is sound.	Verpak het onveilige deel in een kleine veilige functie en leg uit waarom het veilig is.
+	Write a comment…	Schrijf een opmerking…
+	Write a commit message first.	Schrijf eerst een commitbericht.
+	Write a reply…	Schrijf een antwoord…
+	Write tests for	Tests schrijven voor
+	Write tests for this code	Tests schrijven voor deze code
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Schrijf de Engelse tekst via tr() of trf() en voeg de Spaanse vertaling toe aan de SPANISH-tabel.
+	Writing {}	{} wordt geschreven
+	You	Jij
+	Your question goes to {}.	Je vraag gaat naar {}.
+	Zoom in	Inzoomen
+	Zoom out	Uitzoomen
+	approved	goedgekeurd
+	build/app, main.py…	build/app, main.py…
+	by {}	door {}
+	class	klasse
+	constant	constante
+	constructor	constructor
+	detached	losgekoppeld
+	dismissed	afgewezen
+	draft	concept
+	enum	enum
+	enum member	enum-lid
+	event	gebeurtenis
+	field	veld
+	for example i > 3	bijvoorbeeld i > 3
+	for example i is {i}	bijvoorbeeld i is {i}
+	function	functie
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com, of het adres van je eigen GitLab-server. Een token werkt alleen op de server waarvoor het is gemaakt.
+	interface	interface
+	internal	intern
+	just now	zojuist
+	keybindings.json: {}	keybindings.json: {}
+	method	methode
+	module	module
+	namespace	namespace
+	not published yet	nog niet gepubliceerd
+	npm run dev, python3 app.py, make run…	npm run dev, python3 app.py, make run…
+	optional	optioneel
+	optional, run before debugging	optioneel, uitvoeren vóór het debuggen
+	private	privé
+	property	eigenschap
+	requested changes	wijzigingen aangevraagd
+	reviewed	beoordeeld
+	staged	gestaged
+	struct	struct
+	the project's file list	de bestandslijst van het project
+	the selection	de selectie
+	type parameter	typeparameter
+	variable	variabele
+	{} already exists.	{} bestaat al.
+	{} cursors	{} cursors
+	{} days ago	{} dagen geleden
+	{} errors, {} warnings	{} fouten, {} waarschuwingen
+	{} files changed, +{} −{}	{} bestanden gewijzigd, +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} bestanden zijn met rust gelaten: ze hebben niet-opgeslagen wijzigingen of zijn geen UTF-8.
+	{} files, {} lines	{} bestanden, {} regels
+	{} hours ago	{} uur geleden
+	{} into {}	{} in {}
+	{} is a folder.	{} is een map.
+	{} is not a file.	{} is geen bestand.
+	{} is not a folder.	{} is geen map.
+	{} is not installed	{} is niet geïnstalleerd
+	{} is starting…	{} wordt gestart…
+	{} matches	{} overeenkomsten
+	{} minutes ago	{} minuten geleden
+	{} months ago	{} maanden geleden
+	{} of {}	{} van {}
+	{} references to “{}”	{} verwijzingen naar “{}”
+	{} results	{} resultaten
+	{} stopped	{} gestopt
+	{} to pull	{} om te pullen
+	{} to push	{} om te pushen
+	{} years ago	{} jaar geleden

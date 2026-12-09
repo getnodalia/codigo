@@ -96,7 +96,7 @@ line icons in Código's green, and the suite's own window controls on Linux.
   your own keyboard shortcuts in `keybindings.json`, and VS Code colour themes you can import.
 - **Nodalia Design.** Light, dark and high-contrast themes, round window controls on Linux (native
   ones on macOS and Windows), a global menu over D-Bus on Linux, a reduced-motion option and an
-  in-app update check, in English and Spanish.
+  in-app update check, in 22 languages.
 
 The full list, with every shortcut and what has and has not been tried against a real service, is
 in [`docs/features.md`](docs/features.md).
