@@ -26,7 +26,7 @@
 </div>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/getnodalia/nodalia-web/main/assets/screens/codigo/codigo-terminal.jpg" width="100%" alt="Código in its dark theme with a Rust project open: the file explorer on the left, the editor with a type error underlined and the run console below it showing the compiler's message">
+  <img src="https://raw.githubusercontent.com/getnodalia/nodalia-web/main/assets/screens/codigo/codigo-editor-dark.jpg" width="100%" alt="Código in its dark theme with a Rust project open: foldable code with the lines that open the block pinned at the top, matching brackets and every occurrence of the word under the cursor highlighted">
 </p>
 
 ---
@@ -40,12 +40,16 @@ web view, with no account and no cloud, and it wears Nodalia Design: rounded isl
 line icons in Código's green, and the suite's own window controls on Linux.
 
 > [!IMPORTANT]
-> **Código is at an early stage (0.6).** This page describes only what runs today; what is planned
+> **Código is at an early stage.** This page describes only what runs today; what is planned
 > is in [`ROADMAP.md`](ROADMAP.md). Expect rough edges, and keep your work under version control.
 
 ## Screenshots
 
 <table>
+<tr>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/getnodalia/nodalia-web/main/assets/screens/codigo/codigo-editor-light.jpg" alt="The same project in the light theme, with the sidebar of nine panels" width="100%"><p align="center"><sub><b>Light and dark</b>, chosen in Preferences.</sub></p></td>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/getnodalia/nodalia-web/main/assets/screens/codigo/codigo-search-dark.jpg" alt="Project-wide search with Replace by and Replace all: seventeen results in two files" width="100%"><p align="center"><sub><b>Search and replace</b> across the whole project, each result with its file and line.</sub></p></td>
+</tr>
 <tr>
 <td width="50%" valign="top"><img src="https://raw.githubusercontent.com/getnodalia/nodalia-web/main/assets/screens/codigo/codigo-quality.jpg" alt="The Quality tab listing a hard-coded password, a shell command built from text and a weak hash, with the offending line highlighted" width="100%"><p align="center"><sub><b>Quality and security</b>, built in: secrets, unsafe patterns and copied code, worst first, under a quality gate.</sub></p></td>
 <td width="50%" valign="top"><img src="https://raw.githubusercontent.com/getnodalia/nodalia-web/main/assets/screens/codigo/codigo-nodalia-app.jpg" alt="A new Nodalia app created from the Nodalia menu, open in the editor" width="100%"><p align="center"><sub><b>New Nodalia app</b>: a Rust egui app in Nodalia Design, with the lints and CI the other apps use.</sub></p></td>
