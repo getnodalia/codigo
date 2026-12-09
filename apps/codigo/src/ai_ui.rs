@@ -122,6 +122,11 @@ pub struct AiPanel {
     pub session_keys: HashMap<Provider, String>,
     pub focus: bool,
     pub scroll_down: bool,
+    /// A commit message is being written.
+    pub writing_commit: bool,
+    /// The answer to this request replaces the code it was about as soon as it arrives (Edit
+    /// with AI); the replacement is one undo step.
+    pub auto_apply: Option<u64>,
     next_uid: u64,
 }
 
@@ -133,6 +138,12 @@ impl AiPanel {
 }
 
 pub enum AiMsg {
+    /// A suggestion for the caret, or why there is none.
+    Inline(crate::inline_ui::Done),
+    /// The message written for the staged changes, or why not.
+    CommitMessage(Result<String, String>),
+    /// The changes to review, ready to go to the assistant.
+    ReviewDiff(Result<(String, String), String>),
     Reply {
         serial: u64,
         target: Option<Target>,
@@ -169,7 +180,7 @@ pub enum AiMsg {
     },
 }
 
-fn config(app: &App) -> Config {
+pub(crate) fn config(app: &App) -> Config {
     let provider = Provider::from_id(&app.settings.ai_provider);
     Config {
         provider,
@@ -201,6 +212,201 @@ pub fn show(app: &mut App) {
     app.sidebar_visible = true;
     app.panel = Panel::Assistant;
     app.ai.focus = true;
+}
+
+/// The key for the provider: the one kept for this session, else the keyring's. Call it on a
+/// worker thread.
+fn key_for(cfg: &Config, session: Option<String>) -> Option<String> {
+    if cfg.provider.needs_key() {
+        session.or_else(|| codigo_ai::secret::load(cfg.provider))
+    } else {
+        None
+    }
+}
+
+// --- Edit with AI -----------------------------------------------------------------------------
+
+/// The box that asks what to change in the selection.
+pub struct EditSetup {
+    instruction: String,
+    focus: bool,
+    target: Target,
+    code: String,
+    language: &'static str,
+}
+
+/// Ask what to change in the selection, or in the line the caret is on.
+pub fn open_edit(app: &mut App) {
+    let Some(tab) = app.tabs.get(app.active) else {
+        app.toast(tr("Open a file first."));
+        return;
+    };
+    let b = tab.doc.buffer();
+    let sel = b.primary();
+    let range = if sel.start() == sel.end() {
+        let line = b.line_of(sel.head);
+        b.line_start(line)..b.line_end(line)
+    } else {
+        sel.start()..sel.end()
+    };
+    if range.len() > 40_000 {
+        app.toast(tr("Select less code to edit at once."));
+        return;
+    }
+    let code = b.slice(range.clone());
+    let file = tab
+        .doc
+        .file_name()
+        .unwrap_or_else(|| tr("Untitled").to_owned());
+    app.overlay = Overlay::AiEdit(EditSetup {
+        instruction: String::new(),
+        focus: true,
+        target: Target {
+            doc: tab.doc.id(),
+            range,
+            revision: b.revision(),
+            file,
+        },
+        code,
+        language: tab.doc.language().id,
+    });
+}
+
+pub fn edit_overlay(
+    ctx: &egui::Context,
+    app: &mut App,
+    look: &Look,
+    mut setup: EditSetup,
+) -> Shown {
+    let p = look.palette;
+    let mut closed = false;
+    let mut go = false;
+    let lines = setup.code.lines().count().max(1);
+    let dismissed = modal(ctx, look, "ai-edit", 560.0, true, |ui| {
+        closed = heading(ui, look, tr("Edit with AI"), "ai-edit");
+        let response = cr::field_frame(look)
+            .inner_margin(egui::Margin::symmetric(10, 4))
+            .show(ui, |ui| {
+                ui.add(
+                    egui::TextEdit::singleline(&mut setup.instruction)
+                        .frame(egui::Frame::NONE)
+                        .hint_text(tr("Describe the change…"))
+                        .align(Align2::LEFT_CENTER)
+                        .desired_width(f32::INFINITY)
+                        .font(egui::FontId::proportional(font_size::LARGE)),
+                )
+            })
+            .inner;
+        if setup.focus {
+            response.request_focus();
+            setup.focus = false;
+        }
+        ui.add_space(4.0);
+        ui.label(
+            RichText::new(trf(
+                "Changes {} line(s) of {}. Undo brings the old code back.",
+                &[&lines.to_string(), &setup.target.file],
+            ))
+            .size(font_size::SMALL)
+            .color(color(p.text_tertiary)),
+        );
+        if ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Enter)) {
+            go = true;
+        }
+    });
+    if closed || dismissed {
+        return (Overlay::None, true);
+    }
+    let text = setup.instruction.trim().to_owned();
+    if go && !text.is_empty() {
+        if app.ai.busy {
+            app.toast(tr("The assistant is still answering."));
+            return (Overlay::AiEdit(setup), false);
+        }
+        let sent = format!(
+            "{text}\n\nFile: {}\n\n{}\n\nReply with only the complete replacement for this code, \
+in one fenced code block and nothing else.",
+            setup.target.file,
+            prompts::fenced(setup.language, &setup.code)
+        );
+        let gathered = gather(app, "");
+        send_chat(app, text, sent, Some(setup.target), gathered);
+        app.ai.auto_apply = Some(app.ai.serial);
+        app.focus_editor = true;
+        return (Overlay::None, true);
+    }
+    (Overlay::AiEdit(setup), false)
+}
+
+/// Write the commit message for what is staged, taking the text already in the box as a draft.
+pub fn commit_message(app: &mut App) {
+    let Some(root) = app.vcs.root.clone() else {
+        app.toast(tr("This folder is not a git repository."));
+        return;
+    };
+    if app.ai.writing_commit {
+        return;
+    }
+    app.ai.writing_commit = true;
+    app.save_all();
+    let cfg = config(app);
+    let draft = app.vcs.message.clone();
+    let session = app.ai.session_keys.get(&cfg.provider).cloned();
+    spawn(app, move || {
+        let result = (|| {
+            let repo = codigo_git::Repo::discover(&root)
+                .ok_or_else(|| tr("This folder is not a git repository.").to_owned())?;
+            let diff = repo.changes_diff(true).map_err(|e| e.to_string())?;
+            if diff.trim().is_empty() {
+                return Err(tr("Stage the changes to commit first.").to_owned());
+            }
+            let recent: Vec<String> = repo
+                .log(12)
+                .map(|log| log.into_iter().map(|c| c.subject).collect())
+                .unwrap_or_default();
+            let key = key_for(&cfg, session);
+            if cfg.provider.needs_key() && key.is_none() {
+                return Err(tr("Add your API key in the assistant settings first.").to_owned());
+            }
+            codigo_ai::changes::commit_message(&cfg, key.as_deref(), &diff, &recent, &draft)
+                .map_err(|e| e.to_string())
+        })();
+        AiMsg::CommitMessage(result)
+    });
+}
+
+/// Ask the assistant to review the staged changes, or all of them when nothing is staged.
+pub fn review_changes(app: &mut App) {
+    let Some(root) = app.vcs.root.clone() else {
+        app.toast(tr("This folder is not a git repository."));
+        return;
+    };
+    let staged = app
+        .vcs
+        .status
+        .as_ref()
+        .is_some_and(|s| s.staged().next().is_some());
+    app.save_all();
+    spawn(app, move || {
+        let result = (|| {
+            let repo = codigo_git::Repo::discover(&root)
+                .ok_or_else(|| tr("This folder is not a git repository.").to_owned())?;
+            let diff = repo.changes_diff(staged).map_err(|e| e.to_string())?;
+            if diff.trim().is_empty() {
+                return Err(tr("There are no changes to review.").to_owned());
+            }
+            let (shown, what) = if staged {
+                (tr("Review the staged changes"), "the staged changes")
+            } else {
+                (tr("Review my changes"), "the changes in the working tree")
+            };
+            Ok((
+                shown.to_owned(),
+                codigo_ai::changes::review_prompt(what, &diff),
+            ))
+        })();
+        AiMsg::ReviewDiff(result)
+    });
 }
 
 /// Ask for a job on the selection (or the whole file when nothing is selected).
@@ -284,6 +490,9 @@ struct Gathered {
     context: Context,
     /// Mentioned files that are not open: read from disk off the UI thread.
     from_disk: Vec<(String, PathBuf)>,
+    /// The project folder and the question, when it asked to look through the project (`@codebase`):
+    /// searched off the UI thread.
+    search: Option<(PathBuf, String)>,
 }
 
 /// The longest file name or path kept in the context line.
@@ -365,8 +574,12 @@ fn gather(app: &App, typed: &str) -> Option<Gathered> {
             open,
             active,
             attached,
+            found: Vec::new(),
         },
         from_disk,
+        search: root
+            .filter(|_| codigo_ai::retrieve::asked(typed))
+            .map(|r| (r, typed.to_owned())),
     })
 }
 
@@ -394,6 +607,8 @@ fn context_line(app: &App) -> String {
         return tr("Open a file and the assistant can see it.").to_owned();
     }
     trf("The assistant sees: {}.", &[&parts.join(" · ")])
+        + " "
+        + tr("Write @codebase to search the whole project.")
 }
 
 /// The first instruction and what the assistant is told about the project.
@@ -405,6 +620,9 @@ fn system_text(base: &str, gathered: Option<Gathered>) -> String {
         if let Ok(text) = std::fs::read_to_string(&abs) {
             g.context.attached.push((rel, text));
         }
+    }
+    if let Some((root, question)) = &g.search {
+        g.context.found = codigo_ai::retrieve::search(root, &g.context.files, question);
     }
     let ctx = g.context.render();
     if ctx.is_empty() {
@@ -608,6 +826,22 @@ fn send_chat(
 
 pub fn on_msg(app: &mut App, msg: AiMsg) {
     match msg {
+        AiMsg::Inline(done) => crate::inline_ui::on_done(app, done),
+        AiMsg::CommitMessage(result) => {
+            app.ai.writing_commit = false;
+            match result {
+                Ok(text) => app.vcs.message = text,
+                Err(e) => app.toast(e),
+            }
+        }
+        AiMsg::ReviewDiff(result) => match result {
+            Ok((shown, sent)) => {
+                show(app);
+                let gathered = gather(app, "");
+                send(app, shown, sent, None, gathered);
+            }
+            Err(e) => app.toast(e),
+        },
         AiMsg::Reply {
             serial,
             target,
@@ -639,6 +873,9 @@ pub fn on_msg(app: &mut App, msg: AiMsg) {
                 normalize::markdown(&edits::strip(&text))
             };
             let uid = app.ai.fresh_uid();
+            let direct = app.ai.auto_apply.take() == Some(serial)
+                && role == Who::Assistant
+                && target.is_some();
             app.ai.turns.push(Turn {
                 uid,
                 edits: proposals,
@@ -648,6 +885,20 @@ pub fn on_msg(app: &mut App, msg: AiMsg) {
                 target,
                 tool: None,
             });
+            if direct {
+                let turn = app.ai.turns.len() - 1;
+                if app
+                    .ai
+                    .turns
+                    .get(turn)
+                    .is_some_and(|t| prompts::first_code_block(&t.sent).is_some())
+                {
+                    apply(app, turn);
+                } else {
+                    app.toast(tr("The answer had no code to put in."));
+                    show(app);
+                }
+            }
         }
         AiMsg::Agent { serial, event } => {
             if serial != app.ai.serial {
@@ -1528,6 +1779,8 @@ pub fn panel(ui: &mut Ui, app: &mut App, look: &Look) -> Outcome {
 pub struct AiSettings {
     pub provider: Provider,
     pub model: String,
+    /// The model for suggestions as you type; empty for the same one.
+    pub inline_model: String,
     pub base_url: String,
     pub key_input: String,
     /// Whether the keyring holds a key for the provider; `None` while it is being asked.
@@ -1539,6 +1792,7 @@ pub fn open_settings(app: &mut App) {
     app.overlay = Overlay::AiSettings(AiSettings {
         provider: cfg.provider,
         model: app.settings.ai_model.clone(),
+        inline_model: app.settings.ai_inline_model.clone(),
         base_url: app.settings.ai_base_url.clone(),
         key_input: String::new(),
         has_key: None,
@@ -1588,6 +1842,14 @@ pub fn settings_overlay(
             tr("Model"),
             &mut state.model,
             state.provider.default_model(),
+        );
+        ui.add_space(6.0);
+        field(
+            ui,
+            look,
+            tr("Model for suggestions as you type (optional)"),
+            &mut state.inline_model,
+            tr("Same as above"),
         );
         ui.add_space(6.0);
         field(
@@ -1681,10 +1943,12 @@ pub fn settings_overlay(
     // Choices apply as they are made.
     let changed = app.settings.ai_provider != state.provider.id()
         || app.settings.ai_model != state.model.trim()
+        || app.settings.ai_inline_model != state.inline_model.trim()
         || app.settings.ai_base_url != state.base_url.trim();
     if changed {
         app.settings.ai_provider = state.provider.id().to_owned();
         app.settings.ai_model = state.model.trim().to_owned();
+        app.settings.ai_inline_model = state.inline_model.trim().to_owned();
         app.settings.ai_base_url = state.base_url.trim().to_owned();
         app.settings.sanitize();
         app.save_settings();

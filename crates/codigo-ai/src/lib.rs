@@ -16,12 +16,15 @@
 )]
 
 pub mod agent;
+pub mod changes;
 mod chat;
 pub mod context;
 pub mod edits;
+pub mod inline;
 pub mod normalize;
 pub mod prompts;
 mod provider;
+pub mod retrieve;
 pub mod run;
 pub mod secret;
 pub mod tools;

@@ -1344,6 +1344,14 @@ fn tools(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
         cx,
         ui,
         look,
+        "Suggest code as you type",
+        "Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.",
+        |ui| switch(ui, &mut s.ai_inline),
+    );
+    env.changed |= row(
+        cx,
+        ui,
+        look,
         "Let the assistant work on its own",
         "It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.",
         |ui| switch(ui, &mut s.ai_agent),

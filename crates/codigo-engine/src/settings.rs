@@ -123,6 +123,12 @@ pub struct Settings {
     pub ai_agent: bool,
     /// How much the agent does before asking (`careful`, `balanced` or `free`).
     pub ai_policy: String,
+    /// Grey code suggestions after the caret while typing. Off by default: they send the code
+    /// around the caret to the provider after every pause.
+    pub ai_inline: bool,
+    /// The model for suggestions as you type; empty for the assistant's model. A small, fast one
+    /// suits it best.
+    pub ai_inline_model: String,
     pub recent_projects: Vec<PathBuf>,
 }
 
@@ -169,6 +175,8 @@ impl Default for Settings {
             ai_context: true,
             ai_agent: true,
             ai_policy: "balanced".into(),
+            ai_inline: false,
+            ai_inline_model: String::new(),
             recent_projects: Vec::new(),
         }
     }
@@ -226,6 +234,7 @@ impl Settings {
         }
         self.recent_projects.truncate(MAX_RECENT);
         self.ai_model.truncate(200);
+        self.ai_inline_model.truncate(200);
         self.ai_base_url.truncate(500);
         if !["careful", "balanced", "free"].contains(&self.ai_policy.as_str()) {
             self.ai_policy = "balanced".into();

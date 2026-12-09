@@ -118,9 +118,31 @@ pub fn paint_breakpoint(
     }
 }
 
+/// A suggestion drawn in grey after the caret, valid for one text and caret only.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Ghost {
+    /// The document revision and caret it was made for.
+    pub revision: u64,
+    pub caret: usize,
+    pub text: String,
+}
+
+/// Where a suggestion is drawn: after the frame's rows, so the text below cannot paint over it.
+struct GhostPaint {
+    /// Left of the text column, and where the caret is, on its row.
+    left: f32,
+    x: f32,
+    y: f32,
+    /// What follows the caret on its row, which moves to the end of the suggestion's first line.
+    rest: String,
+    text: String,
+}
+
 /// Per-tab view state that is not part of the document.
 #[derive(Default)]
 pub struct View {
+    /// The suggestion for the caret, if there is one.
+    pub ghost: Option<Ghost>,
     cache: Cache,
     /// Scroll the caret into view on the next frame.
     pub reveal: bool,
@@ -867,6 +889,18 @@ fn show_text(
                 None
             };
             let accent = color(p.accent_default);
+            let ghost: Option<String> = view
+                .ghost
+                .as_ref()
+                .filter(|g| {
+                    focused
+                        && g.revision == buffer.revision()
+                        && g.caret == head
+                        && selections.len() == 1
+                        && selections.first().is_some_and(|s| s.0 == s.1)
+                })
+                .map(|g| g.text.clone());
+            let mut ghost_paint: Option<GhostPaint> = None;
 
             for line in first_line..last_line {
                 if view.folds.is_hidden(line) {
@@ -1136,6 +1170,21 @@ fn show_text(
                         };
                         if *head == buffer.primary().head {
                             caret_rect = Some(r);
+                            if let Some(text) = &ghost {
+                                let rest = match (bytes.get(c), bytes.get(b)) {
+                                    (Some(from), Some(to)) => {
+                                        laid.text.get(*from..*to).unwrap_or_default().to_owned()
+                                    }
+                                    _ => String::new(),
+                                };
+                                ghost_paint = Some(GhostPaint {
+                                    left: x_of(a),
+                                    x,
+                                    y,
+                                    rest,
+                                    text: text.clone(),
+                                });
+                            }
                         }
                         if focused && blink_on {
                             let fill = color(p.accent_default);
@@ -1161,6 +1210,9 @@ fn show_text(
             }
 
             view.chips = chips;
+            if let Some(g) = ghost_paint {
+                paint_ghost(&painter, look, &m, &g, clip.right());
+            }
             // The gutter stays at the left edge whatever the horizontal scroll.
             let gx = clip.left();
             let gutter_hover = ui.input(|i| i.pointer.hover_pos()).is_some_and(|at| {
@@ -1483,6 +1535,59 @@ fn diagnostic_tooltip(
             }
         }
     });
+}
+
+/// The grey suggestion after the caret. Its first line goes on the caret's row, pushing what
+/// follows the caret (only closing brackets, when there is anything) to its end; the other lines
+/// cover the rows below them.
+fn paint_ghost(painter: &egui::Painter, look: &Look, m: &Metrics, g: &GhostPaint, right: f32) {
+    let p = &look.palette;
+    let ink = color(p.text_tertiary);
+    let plain = color(p.text_primary);
+    let surface = color(p.surface_panel);
+    let tabs = |s: &str| s.replace('\t', "    ");
+    let mut lines = g.text.split('\n');
+    let first = tabs(lines.next().unwrap_or(""));
+    let ty = g.y + m.row_h / 2.0;
+    if !g.rest.is_empty() {
+        painter.rect_filled(
+            Rect::from_min_max(pos2(g.x, g.y), pos2(right, g.y + m.row_h)),
+            0.0,
+            surface,
+        );
+    }
+    painter.text(
+        pos2(g.x, ty),
+        Align2::LEFT_CENTER,
+        &first,
+        m.font.clone(),
+        ink,
+    );
+    if !g.rest.is_empty() {
+        let w = first.chars().count() as f32 * m.cw;
+        painter.text(
+            pos2(g.x + w, ty),
+            Align2::LEFT_CENTER,
+            &g.rest,
+            m.font.clone(),
+            plain,
+        );
+    }
+    for (k, line) in lines.enumerate() {
+        let y = g.y + (k + 1) as f32 * m.row_h;
+        painter.rect_filled(
+            Rect::from_min_max(pos2(g.left, y), pos2(right, y + m.row_h)),
+            0.0,
+            surface,
+        );
+        painter.text(
+            pos2(g.left, y + m.row_h / 2.0),
+            Align2::LEFT_CENTER,
+            tabs(line),
+            m.font.clone(),
+            ink,
+        );
+    }
 }
 
 fn severity_ink(look: &Look, severity: Severity) -> Color32 {

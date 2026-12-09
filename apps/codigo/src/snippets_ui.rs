@@ -30,6 +30,11 @@ pub struct State {
 }
 
 impl State {
+    /// Whether a snippet's placeholders are being filled in, so `Tab` belongs to it.
+    pub fn active(&self) -> bool {
+        self.session.is_some()
+    }
+
     pub fn new() -> State {
         let mut state = State {
             user: UserSnippets::default(),

@@ -237,6 +237,7 @@ pub struct App {
     pub popup: crate::lsp_ui::Popup,
     /// Snippets: the person's own, and the one being filled in.
     pub snippets: crate::snippets_ui::State,
+    pub inline: crate::inline_ui::State,
     pub panel: Panel,
     pub sidebar_visible: bool,
     pub sidebar_width: f32,
@@ -347,6 +348,7 @@ impl App {
             query: None,
             popup: crate::lsp_ui::Popup::None,
             snippets: crate::snippets_ui::State::new(),
+            inline: crate::inline_ui::State::default(),
             panel: Panel::Explorer,
             sidebar_visible: true,
             sidebar_width: 280.0,
@@ -1636,6 +1638,10 @@ impl App {
             AiRefactor => crate::ai_ui::task(self, codigo_ai::prompts::Task::Refactor),
             AiDocument => crate::ai_ui::task(self, codigo_ai::prompts::Task::Document),
             AiTest => crate::ai_ui::task(self, codigo_ai::prompts::Task::Test),
+            AiEdit => crate::ai_ui::open_edit(self),
+            AiCommitMessage => crate::ai_ui::commit_message(self),
+            AiReviewChanges => crate::ai_ui::review_changes(self),
+            AiSuggest => crate::inline_ui::request(self, ctx, true),
             AiSettings => crate::ai_ui::open_settings(self),
             NextTab => {
                 if !self.tabs.is_empty() {
@@ -2272,6 +2278,7 @@ impl App {
         }
         crate::lsp_ui::update(self, out.edited);
         crate::snippets_ui::update(self);
+        crate::inline_ui::update(self, out.edited);
         if let Some(line) = out.gutter_click {
             if let Some(path) = self
                 .tabs
@@ -2410,6 +2417,8 @@ impl eframe::App for App {
             .get(self.active)
             .is_some_and(|t| ctx.memory(|m| m.has_focus(editor::editor_id(t.doc.id().0, pane))));
         crate::lsp_ui::keys(self, &ctx);
+        crate::inline_ui::keys(self, &ctx, editor_focus);
+        crate::inline_ui::poll(self, &ctx);
         crate::snippets_ui::keys(self, &ctx, editor_focus);
         crate::terminal_ui::input(self, &ctx);
         crate::drop_files::handle(self, &ctx);

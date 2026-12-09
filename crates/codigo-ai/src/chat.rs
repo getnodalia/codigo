@@ -94,6 +94,19 @@ pub fn build(
     system: &str,
     messages: &[Message],
 ) -> Result<Request> {
+    build_with(config, key, system, messages, MAX_TOKENS)
+}
+
+/// Like [`build`], with the most tokens the answer may have (Anthropic's API requires one; the
+/// OpenAI-style services are left to their own limit, so a reasoning model cannot spend a small
+/// cap before it writes anything).
+pub fn build_with(
+    config: &Config,
+    key: Option<&str>,
+    system: &str,
+    messages: &[Message],
+    max_tokens: u32,
+) -> Result<Request> {
     let base = config.base()?;
     let model = config.model()?.to_owned();
     let kept = fit(messages);
@@ -121,7 +134,7 @@ pub fn build(
                 headers,
                 body: json!({
                     "model": model,
-                    "max_tokens": MAX_TOKENS,
+                    "max_tokens": max_tokens,
                     "system": system,
                     "messages": list,
                 }),
@@ -213,6 +226,19 @@ pub fn complete(
     messages: &[Message],
 ) -> Result<String> {
     let request = build(config, key, system, messages)?;
+    let value = send(key, &request)?;
+    read_reply(config.provider, &value)
+}
+
+/// Ask for a short answer: at most `max_tokens` long, and with a shorter wait than a chat reply.
+pub fn complete_short(
+    config: &Config,
+    key: Option<&str>,
+    system: &str,
+    messages: &[Message],
+    max_tokens: u32,
+) -> Result<String> {
+    let request = build_with(config, key, system, messages, max_tokens)?;
     let value = send(key, &request)?;
     read_reply(config.provider, &value)
 }

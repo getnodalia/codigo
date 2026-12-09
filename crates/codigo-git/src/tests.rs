@@ -381,3 +381,21 @@ fn a_real_merge_conflict_can_be_resolved_and_aborted() {
         "theirs\n"
     );
 }
+
+#[test]
+fn the_changes_diff_covers_staged_work_or_everything() {
+    let (_d, repo) = repo();
+    write(&repo, "a.txt", "one\n");
+    repo.stage(&["a.txt".into()]).expect("stage");
+    let staged = repo.changes_diff(true).expect("diff");
+    assert!(staged.contains("+one"), "{staged}");
+    repo.commit("first").expect("commit");
+
+    write(&repo, "a.txt", "one\ntwo\n");
+    write(&repo, "b.txt", "new\n");
+    repo.stage(&["b.txt".into()]).expect("stage");
+    let only = repo.changes_diff(true).expect("diff");
+    assert!(only.contains("+new") && !only.contains("+two"), "{only}");
+    let all = repo.changes_diff(false).expect("diff");
+    assert!(all.contains("+two") && all.contains("+new"), "{all}");
+}
