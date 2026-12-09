@@ -157,8 +157,14 @@ service or tool, it says so.
   with *Replace with* and a *Replace all* that asks for a second press: files with unsaved changes
   and non-UTF-8 files are skipped and counted, each file is written atomically, open tabs reload)
   and a command palette (`Ctrl+Shift+P`) that reaches every command.
-- **Pick up where you left off.** Tabs, the folder, the sidebar and recent folders come back at the
-  next launch.
+- **A window that keeps things in one place.** A rail down the left edge opens each panel (files,
+  search, source control, GitHub, GitLab, debug, problems, quality), with a dot on the ones that
+  have something to look at; the assistant stays open in its own island on the right
+  (`Ctrl+Alt+A`) beside the files and the editor; run, debug, the terminal and the assistant sit
+  together in the title bar, and the status bar shows the branch, problems, language server and
+  caret position, each one clickable.
+- **Pick up where you left off.** Tabs, the folder, the sidebar, the assistant and recent folders
+  come back at the next launch.
 - **Nodalia Design.** Light, dark and high-contrast themes, round window controls on Linux (native
   ones on macOS and Windows), a global menu over D-Bus on Linux, a reduced-motion option and an
   in-app update check.

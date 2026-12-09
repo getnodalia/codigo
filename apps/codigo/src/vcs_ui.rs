@@ -758,56 +758,59 @@ fn not_a_repo(ui: &mut Ui, app: &mut App, look: &Look) {
 
 fn toolbar(ui: &mut Ui, app: &mut App, look: &Look, status: &RepoStatus) {
     let p = look.palette;
-    ui.horizontal(|ui| {
-        let name = status
-            .branch
-            .clone()
-            .unwrap_or_else(|| tr("(detached)").to_owned());
-        if ui
-            .add(
-                egui::Button::new(
-                    RichText::new(format!("⎇ {name}"))
-                        .strong()
-                        .color(color(p.text_primary)),
-                )
-                .truncate(),
+    // The branch has a row of its own, so a long name never fights the actions for room.
+    let name = status
+        .branch
+        .clone()
+        .unwrap_or_else(|| tr("(detached)").to_owned());
+    if ui
+        .add(
+            egui::Button::new(
+                RichText::new(format!("⎇ {name}"))
+                    .strong()
+                    .color(color(p.text_primary)),
             )
-            .on_hover_text(tr("Switch or create a branch"))
-            .clicked()
+            .min_size(egui::vec2(ui.available_width(), 28.0))
+            .truncate(),
+        )
+        .on_hover_text(tr("Switch or create a branch"))
+        .clicked()
+    {
+        open_branches(app);
+    }
+    ui.horizontal(|ui| {
+        ui.spacing_mut().item_spacing.x = 4.0;
+        if small_icon_button(ui, look, "arrow-down", tr("Pull"), status.behind > 0).clicked() {
+            pull(app);
+        }
+        if small_icon_button(ui, look, "arrow-up", tr("Push"), status.ahead > 0).clicked() {
+            push(app);
+        }
+        if small_icon_button(
+            ui,
+            look,
+            "archive",
+            tr("Stash the changes"),
+            !app.vcs.stashes.is_empty(),
+        )
+        .clicked()
         {
-            open_branches(app);
+            stash(app);
+        }
+        if small_icon_button(
+            ui,
+            look,
+            "compare",
+            tr("Merge a branch into this one"),
+            false,
+        )
+        .clicked()
+        {
+            open_merge(app);
         }
         crate::widgets::trailing(ui, |ui| {
             if small_icon_button(ui, look, "refresh", tr("Refresh"), false).clicked() {
                 refresh(app);
-            }
-            if small_icon_button(
-                ui,
-                look,
-                "compare",
-                tr("Merge a branch into this one"),
-                false,
-            )
-            .clicked()
-            {
-                open_merge(app);
-            }
-            if small_icon_button(
-                ui,
-                look,
-                "archive",
-                tr("Stash the changes"),
-                !app.vcs.stashes.is_empty(),
-            )
-            .clicked()
-            {
-                stash(app);
-            }
-            if small_icon_button(ui, look, "arrow-up", tr("Push"), status.ahead > 0).clicked() {
-                push(app);
-            }
-            if small_icon_button(ui, look, "arrow-down", tr("Pull"), status.behind > 0).clicked() {
-                pull(app);
             }
         });
     });

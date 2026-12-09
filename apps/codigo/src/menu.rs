@@ -127,6 +127,7 @@ pub fn tree() -> Vec<(&'static str, Vec<Entry>)> {
                 some(CommandPalette),
                 None,
                 some(ToggleSidebar),
+                some(ToggleAssistant),
                 some(ToggleTerminal),
                 some(NewTerminal),
                 some(CloseTerminal),

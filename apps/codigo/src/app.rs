@@ -102,7 +102,6 @@ pub enum Panel {
     Git,
     GitHub,
     GitLab,
-    Assistant,
 }
 
 /// The find bar's state.
@@ -241,6 +240,9 @@ pub struct App {
     pub panel: Panel,
     pub sidebar_visible: bool,
     pub sidebar_width: f32,
+    /// The assistant's island on the right of the editor.
+    pub assistant_open: bool,
+    pub assistant_width: f32,
     pub overlay: Overlay,
     pub find: Find,
     pub psearch: ProjectSearch,
@@ -351,7 +353,9 @@ impl App {
             inline: crate::inline_ui::State::default(),
             panel: Panel::Explorer,
             sidebar_visible: true,
-            sidebar_width: 280.0,
+            sidebar_width: 300.0,
+            assistant_open: false,
+            assistant_width: 380.0,
             overlay: Overlay::None,
             find: Find::default(),
             psearch: ProjectSearch::default(),
@@ -554,6 +558,8 @@ impl App {
     fn restore(&mut self, session: SessionState) {
         self.sidebar_visible = session.sidebar_visible;
         self.sidebar_width = session.sidebar_width;
+        self.assistant_open = session.assistant_open;
+        self.assistant_width = session.assistant_width;
         if let Some(root) = session.project.filter(|p| p.is_dir()) {
             self.open_project(root, false);
         }
@@ -576,6 +582,8 @@ impl App {
             active: self.active,
             sidebar_visible: self.sidebar_visible,
             sidebar_width: self.sidebar_width,
+            assistant_open: self.assistant_open,
+            assistant_width: self.assistant_width,
         }
     }
 
@@ -1469,6 +1477,11 @@ impl App {
             CommandPalette => self.overlay = Overlay::palette(),
             ToggleSidebar => {
                 self.sidebar_visible = !self.sidebar_visible;
+                self.session_dirty = true;
+            }
+            ToggleAssistant => {
+                self.assistant_open = !self.assistant_open;
+                self.ai.focus = self.assistant_open;
                 self.session_dirty = true;
             }
             ToggleWordWrap => {

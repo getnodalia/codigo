@@ -474,6 +474,7 @@ commands! {
 
     CommandPalette => ("view.commandPalette", "Command palette…", View, ctrl_shift(Key::P)),
     ToggleSidebar => ("view.toggleSidebar", "Show or hide the sidebar", View, ctrl(Key::B)),
+    ToggleAssistant => ("view.toggleAssistant", "Show or hide the assistant", View, ctrl_alt(Key::A)),
     ToggleTerminal => ("view.toggleTerminal", "Show or hide the terminal", View, ctrl(Key::Backtick)),
     NewTerminal => ("terminal.new", "New terminal", View, ctrl_shift(Key::Backtick)),
     CloseTerminal => ("terminal.close", "Close the terminal", View, NONE),
