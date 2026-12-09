@@ -373,6 +373,51 @@ pub fn input(app: &mut App, ctx: &egui::Context) {
     }
 }
 
+/// What a console printed, for the assistant.
+pub struct Output {
+    pub title: String,
+    /// The exit code, when the program has ended.
+    pub exit: Option<u32>,
+    pub text: String,
+    /// The person selected these lines.
+    pub selected: bool,
+}
+
+/// The output to ask the assistant about: the selected lines of the active console, or the end of
+/// what it printed. With `latest_failure`, the last task that failed comes first.
+pub fn output_for_ai(app: &mut App, latest_failure: bool) -> Option<Output> {
+    let failed = |tab: &mut TermTab| {
+        tab.task && matches!(tab.term.status(), codigo_term::Status::Exited(c) if c != 0)
+    };
+    let mut index = app.term.active;
+    if latest_failure {
+        if let Some(i) = app.term.tabs.iter_mut().rposition(failed) {
+            index = i;
+        }
+    }
+    let tab = app.term.tabs.get_mut(index)?;
+    let exit = match tab.term.status() {
+        codigo_term::Status::Exited(c) => Some(c),
+        codigo_term::Status::Running => None,
+    };
+    let picked = tab
+        .selection
+        .filter(|(a, b)| a != b)
+        .map(|(a, b)| tab.term.screen(|s| selection_text(s, a, b)))
+        .filter(|t| !t.trim().is_empty());
+    let selected = picked.is_some();
+    let text = picked.unwrap_or_else(|| tab.term.transcript(codigo_ai::output::MAX_LINES * 3));
+    if text.trim().is_empty() {
+        return None;
+    }
+    Some(Output {
+        title: tab.title.clone(),
+        exit,
+        text,
+        selected,
+    })
+}
+
 fn selection_text(screen: &codigo_term::Screen, a: Cell, b: Cell) -> String {
     let (start, end) = if a <= b { (a, b) } else { (b, a) };
     screen.contents_between(start.0, start.1, end.0, end.1.saturating_add(1))
@@ -388,7 +433,18 @@ pub fn show(ui: &mut Ui, app: &mut App, look: &Look) {
     let mut close_tab = None;
     let mut new_shell_clicked = false;
     let mut hide = false;
+    let mut ask_ai = false;
     let mut switch = None;
+    // The assistant can look at a console that failed, or at lines the person picked.
+    let ai_help = app.term.tabs.get_mut(app.term.active).and_then(|tab| {
+        let failed = matches!(tab.term.status(), codigo_term::Status::Exited(c) if c != 0);
+        let picked = tab.selection.is_some_and(|(a, b)| a != b);
+        match (tab.task && failed, picked) {
+            (true, false) => Some(tr("Fix this error with AI")),
+            (_, true) => Some(tr("Ask the assistant about the selected output")),
+            _ => None,
+        }
+    });
     let (header, _) = ui.allocate_exact_size(vec2(ui.available_width(), HEADER_H), Sense::hover());
     ui.painter().line_segment(
         [header.left_bottom(), header.right_bottom()],
@@ -473,6 +529,11 @@ pub fn show(ui: &mut Ui, app: &mut App, look: &Look) {
                 {
                     hide = true;
                 }
+                if let Some(tip) = ai_help {
+                    if small_icon_button(ui, look, "sparkle", tip, true).clicked() {
+                        ask_ai = true;
+                    }
+                }
             });
         },
     );
@@ -489,6 +550,9 @@ pub fn show(ui: &mut Ui, app: &mut App, look: &Look) {
     }
     if hide {
         toggle(app, &ctx);
+    }
+    if ask_ai {
+        crate::ai_ui::fix_output(app, false);
     }
 
     let area = ui.available_rect_before_wrap();

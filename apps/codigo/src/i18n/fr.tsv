@@ -54,6 +54,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Posez une question sur votre code, ou utilisez le menu Assistant sur une sélection. L'assistant voit le fichier ouvert et propose des modifications que vous acceptez ou refusez. Mentionnez un fichier avec @nom. Rien n'est envoyé tant que vous ne le demandez pas.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Posez une question sur votre code, ou utilisez le menu Assistant sur une sélection. Rien n'est envoyé tant que vous ne le demandez pas.
 	Ask before	Demander avant
+	Ask the assistant about the selected output	Interroger l'assistant sur la sortie sélectionnée
 	Ask the assistant…	Demander à l'assistant…
 	Assistant	Assistant
 	Assistant provider and key	Fournisseur et clé de l'assistant
@@ -227,6 +228,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Tout : avant chaque modification et chaque commande. Actions dangereuses : avant de supprimer des fichiers, d'effectuer un push, d'utiliser sudo ou de sortir du projet. Rien : ne demande jamais, mais les commandes susceptibles d'effacer vos fichiers restent refusées.
 	Expand selection	Étendre la sélection
 	Explain	Expliquer
+	Explain the output of {}	Expliquer la sortie de {}
 	Explain this code	Expliquer ce code
 	Expression, then Enter	Expression, puis Entrée
 	Failed	Échec
@@ -243,7 +245,10 @@
 	Find previous	Rechercher le précédent
 	Finished	Terminé
 	Fix	Corriger
+	Fix the error in the console with AI	Corriger l'erreur de la console avec l'IA
+	Fix the error in {}	Corriger l'erreur de {}
 	Fix this code	Corriger ce code
+	Fix this error with AI	Corriger cette erreur avec l'IA
 	Fixed-width only	Chasse fixe uniquement
 	Focus editor	Placer le focus sur l'éditeur
 	Focus explorer	Placer le focus sur l'explorateur
@@ -758,6 +763,7 @@
 	There are no recent folders yet.	Il n'y a pas encore de dossiers récents.
 	There is no code to ask about.	Il n'y a aucun code sur lequel poser une question.
 	There is no language server for this file.	Il n'y a aucun serveur de langage pour ce fichier.
+	There is no output to ask about.	Il n'y a aucune sortie sur laquelle poser la question.
 	There is no suggestion here.	Il n'y a aucune suggestion ici.
 	There is nothing stashed.	Rien n'a été remisé.
 	These files have changes that are not saved.	Ces fichiers contiennent des modifications non enregistrées.

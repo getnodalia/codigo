@@ -54,6 +54,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Tanyakan tentang kode Anda, atau gunakan menu Asisten pada bagian yang dipilih. Asisten dapat melihat file yang terbuka dan mengusulkan perubahan yang dapat Anda terima atau tolak. Sebut file dengan @nama. Tidak ada yang dikirim sampai Anda bertanya.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Tanyakan tentang kode Anda, atau gunakan menu Asisten pada bagian yang dipilih. Tidak ada yang dikirim sampai Anda bertanya.
 	Ask before	Tanya sebelum
+	Ask the assistant about the selected output	Tanya asisten tentang keluaran yang dipilih
 	Ask the assistant…	Tanya asisten…
 	Assistant	Asisten
 	Assistant provider and key	Penyedia dan kunci asisten
@@ -227,6 +228,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Semuanya: sebelum setiap perubahan dan perintah. Hal berbahaya: sebelum menghapus file, push, sudo, atau menjangkau di luar proyek. Tidak ada: tidak pernah bertanya, meskipun perintah yang dapat menghapus file Anda tetap ditolak.
 	Expand selection	Perluas pilihan
 	Explain	Jelaskan
+	Explain the output of {}	Jelaskan keluaran {}
 	Explain this code	Jelaskan kode ini
 	Expression, then Enter	Ekspresi, lalu Enter
 	Failed	Gagal
@@ -243,7 +245,10 @@
 	Find previous	Cari sebelumnya
 	Finished	Selesai
 	Fix	Perbaiki
+	Fix the error in the console with AI	Perbaiki galat di konsol dengan AI
+	Fix the error in {}	Perbaiki galat di {}
 	Fix this code	Perbaiki kode ini
+	Fix this error with AI	Perbaiki galat ini dengan AI
 	Fixed-width only	Hanya lebar tetap
 	Focus editor	Fokus ke editor
 	Focus explorer	Fokus ke explorer
@@ -758,6 +763,7 @@
 	There are no recent folders yet.	Belum ada folder terbaru.
 	There is no code to ask about.	Tidak ada kode untuk ditanyakan.
 	There is no language server for this file.	Tidak ada server bahasa untuk file ini.
+	There is no output to ask about.	Tidak ada keluaran untuk ditanyakan.
 	There is no suggestion here.	Tidak ada saran di sini.
 	There is nothing stashed.	Tidak ada yang di-stash.
 	These files have changes that are not saved.	File ini memiliki perubahan yang belum disimpan.

@@ -324,6 +324,49 @@ impl Terminal {
         s.parser.screen().scrollback()
     }
 
+    /// What the program printed, history included, as plain text: at most `max_lines` of the most
+    /// recent lines, with blank space at the end of each line and at the end of the output removed.
+    /// It leaves the scroll position where the person had it.
+    pub fn transcript(&self, max_lines: usize) -> String {
+        let mut s = lock(&self.shared);
+        let back = s.parser.screen().scrollback();
+        let (rows, cols) = {
+            let (r, c) = s.parser.screen().size();
+            (usize::from(r.get()), c.get())
+        };
+        let history = s.parser.screen().scrollback_len();
+        let mut lines: Vec<String> = Vec::new();
+        // The live screen first, then the history above it a screenful at a time.
+        s.parser.screen_mut().set_scrollback(0);
+        lines.extend(
+            s.parser
+                .screen()
+                .rows(0, cols)
+                .map(|l| l.trim_end().to_owned()),
+        );
+        let mut taken = 0usize;
+        while taken < history && lines.len() < max_lines {
+            let off = history.min(taken.saturating_add(rows));
+            s.parser.screen_mut().set_scrollback(off);
+            let mut chunk: Vec<String> = s
+                .parser
+                .screen()
+                .rows(0, cols)
+                .take(off.saturating_sub(taken))
+                .map(|l| l.trim_end().to_owned())
+                .collect();
+            chunk.append(&mut lines);
+            lines = chunk;
+            taken = off;
+        }
+        s.parser.screen_mut().set_scrollback(back);
+        while lines.last().is_some_and(|l| l.is_empty()) {
+            lines.pop();
+        }
+        let skip = lines.len().saturating_sub(max_lines);
+        lines.get(skip..).unwrap_or_default().join("\n")
+    }
+
     /// Whether the program is still running. Polled, never blocks.
     pub fn status(&mut self) -> Status {
         if self.status == Status::Running {
@@ -376,6 +419,24 @@ mod tests {
             std::thread::sleep(Duration::from_millis(20));
         }
         panic!("timed out");
+    }
+
+    #[test]
+    fn transcript_has_the_history_above_the_screen_in_order() {
+        // 10 rows on screen, 40 lines printed: most of it only exists as history.
+        let mut t = run("i=1; while [ $i -le 40 ]; do echo line$i; i=$((i+1)); done; exit 1");
+        wait_for(&mut t, |t| t.output_done());
+        let all = t.transcript(1000);
+        let want: Vec<String> = (1..=40).map(|i| format!("line{i}")).collect();
+        assert_eq!(all.lines().collect::<Vec<_>>(), want);
+        let tail = t.transcript(5);
+        assert_eq!(
+            tail.lines().collect::<Vec<_>>(),
+            ["line36", "line37", "line38", "line39", "line40"]
+        );
+        // Reading it does not move what the person is looking at.
+        assert_eq!(t.scroll(0), 0);
+        assert_eq!(t.transcript(0), "");
     }
 
     #[test]

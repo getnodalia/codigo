@@ -54,6 +54,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Питајте о свом коду или користите мени Асистент на означеном тексту. Може да види отворену датотеку и предлаже измене које прихватате или одбацујете. Датотеку наведите са @назив. Ништа се не шаље док не питате.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Питајте о свом коду или користите мени Асистент на означеном тексту. Ништа се не шаље док не питате.
 	Ask before	Питај пре
+	Ask the assistant about the selected output	Питај асистента о изабраном излазу
 	Ask the assistant…	Питај асистента…
 	Assistant	Асистент
 	Assistant provider and key	Провајдер и кључ асистента
@@ -227,6 +228,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Све: пре сваке измене и команде. Опасне радње: пре брисања датотека, push-а, sudo-а или рада ван пројекта. Ништа: никад не пита, али команде које би могле да обришу ваше датотеке и даље се одбијају.
 	Expand selection	Прошири избор
 	Explain	Објасни
+	Explain the output of {}	Објасни излаз програма {}
 	Explain this code	Објасни овај код
 	Expression, then Enter	Израз, затим Enter
 	Failed	Неуспешно
@@ -243,7 +245,10 @@
 	Find previous	Нађи претходно
 	Finished	Завршено
 	Fix	Поправи
+	Fix the error in the console with AI	Исправи грешку у конзоли помоћу вештачке интелигенције
+	Fix the error in {}	Исправи грешку у {}
 	Fix this code	Поправи овај код
+	Fix this error with AI	Исправи ову грешку помоћу вештачке интелигенције
 	Fixed-width only	Само сталне ширине
 	Focus editor	Фокусирај уређивач
 	Focus explorer	Фокусирај истраживач
@@ -758,6 +763,7 @@
 	There are no recent folders yet.	Још нема недавних фасцикли.
 	There is no code to ask about.	Нема кода о коме би се питало.
 	There is no language server for this file.	За ову датотеку нема језичког сервера.
+	There is no output to ask about.	Нема излаза о коме би се питало.
 	There is no suggestion here.	Овде нема предлога.
 	There is nothing stashed.	Ништа није у stash-у.
 	These files have changes that are not saved.	Ове датотеке имају несачуване измене.

@@ -54,6 +54,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Питайте за кода си или използвайте менюто „Асистент“ върху селекция. Той вижда отворения файл и може да предлага промени, които приемате или отхвърляте. Споменете файл с @име. Нищо не се изпраща, докато не попитате.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Питайте за кода си или използвайте менюто „Асистент“ върху селекция. Нищо не се изпраща, докато не попитате.
 	Ask before	Питай преди
+	Ask the assistant about the selected output	Попитай асистента за избрания изход
 	Ask the assistant…	Попитайте асистента…
 	Assistant	Асистент
 	Assistant provider and key	Доставчик и ключ на асистента
@@ -227,6 +228,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Всичко: преди всяка промяна и команда. Опасни действия: преди изтриване на файлове, изпращане (push), sudo или излизане извън проекта. Нищо: никога не пита, макар командите, които биха изтрили файловете ви, пак да се отказват.
 	Expand selection	Разширяване на селекцията
 	Explain	Обясни
+	Explain the output of {}	Обясни изхода на {}
 	Explain this code	Обяснение на този код
 	Expression, then Enter	Израз, после Enter
 	Failed	Неуспешно
@@ -243,7 +245,10 @@
 	Find previous	Намиране на предишното
 	Finished	Завършено
 	Fix	Поправи
+	Fix the error in the console with AI	Поправи грешката в конзолата с ИИ
+	Fix the error in {}	Поправи грешката в {}
 	Fix this code	Поправяне на този код
+	Fix this error with AI	Поправи тази грешка с ИИ
 	Fixed-width only	Само с фиксирана ширина
 	Focus editor	Фокус върху редактора
 	Focus explorer	Фокус върху навигатора
@@ -758,6 +763,7 @@
 	There are no recent folders yet.	Все още няма скорошни папки.
 	There is no code to ask about.	Няма код, за който да питате.
 	There is no language server for this file.	Няма езиков сървър за този файл.
+	There is no output to ask about.	Няма изход, за който да попитате.
 	There is no suggestion here.	Тук няма предложение.
 	There is nothing stashed.	Няма отложени промени.
 	These files have changes that are not saved.	Тези файлове имат незапазени промени.

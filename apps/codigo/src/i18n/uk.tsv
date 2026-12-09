@@ -54,6 +54,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Запитуйте про свій код або скористайтеся меню «Асистент» на виділеному фрагменті. Асистент бачить відкритий файл і пропонує зміни, які ви приймаєте чи відхиляєте. Згадайте файл через @назва. Нічого не надсилається, доки ви не запитаєте.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Запитуйте про свій код або скористайтеся меню «Асистент» на виділеному фрагменті. Нічого не надсилається, доки ви не запитаєте.
 	Ask before	Питати перед
+	Ask the assistant about the selected output	Запитати помічника про виділений вивід
 	Ask the assistant…	Запитайте асистента…
 	Assistant	Асистент
 	Assistant provider and key	Постачальник і ключ асистента
@@ -227,6 +228,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Усе: перед кожною зміною та командою. Небезпечні дії: перед видаленням файлів, надсиланням змін, sudo або виходом за межі проєкту. Нічого: ніколи не питає, хоча команди, що можуть стерти ваші файли, усе одно відхиляються.
 	Expand selection	Розширити виділення
 	Explain	Пояснити
+	Explain the output of {}	Пояснити вивід {}
 	Explain this code	Пояснити цей код
 	Expression, then Enter	Вираз, потім Enter
 	Failed	Не вдалося
@@ -243,7 +245,10 @@
 	Find previous	Знайти попереднє
 	Finished	Завершено
 	Fix	Виправити
+	Fix the error in the console with AI	Виправити помилку в консолі за допомогою ШІ
+	Fix the error in {}	Виправити помилку в {}
 	Fix this code	Виправити цей код
+	Fix this error with AI	Виправити цю помилку за допомогою ШІ
 	Fixed-width only	Лише моноширинні
 	Focus editor	Фокус на редактор
 	Focus explorer	Фокус на провідник
@@ -758,6 +763,7 @@
 	There are no recent folders yet.	Нещодавніх тек поки немає.
 	There is no code to ask about.	Немає коду, про який запитати.
 	There is no language server for this file.	Для цього файлу немає мовного сервера.
+	There is no output to ask about.	Немає виводу, про який можна спитати.
 	There is no suggestion here.	Тут немає пропозиції.
 	There is nothing stashed.	Нічого не сховано.
 	These files have changes that are not saved.	Ці файли мають незбережені зміни.

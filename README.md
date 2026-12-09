@@ -85,8 +85,8 @@ line icons in Código's green, and the suite's own window controls on Linux.
   project), which you can change in Preferences. Turn the agent off and it only answers and
   proposes changes as a diff you accept or reject. It can also suggest code as you type (grey text
   that `Tab` accepts, off until you turn it on), edit the selection from a short instruction
-  (`Ctrl+K`), write your commit message, review your changes and search the whole project when you
-  write `@codebase`. Código ships no key and no account, and nothing is sent until you ask (or, for
+  (`Ctrl+K`), write your commit message, review your changes, fix a failed run from the console's output and
+  search the whole project when you write `@codebase`. Código ships no key and no account, and nothing is sent until you ask (or, for
   suggestions as you type, until you turn them on).
 - **Tools for building Nodalia apps.** *New Nodalia app* creates a Rust egui app in Nodalia Design,
   and the Quality tab also checks Nodalia's engineering rules in a folder that uses the theme.

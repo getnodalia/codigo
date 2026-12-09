@@ -54,6 +54,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Hãy hỏi về mã của bạn, hoặc dùng menu Trợ lý trên phần đã chọn. Trợ lý có thể xem tệp đang mở và đề xuất các thay đổi để bạn chấp nhận hoặc từ chối. Nhắc đến tệp bằng @tên. Không có gì được gửi đi cho đến khi bạn hỏi.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Hãy hỏi về mã của bạn, hoặc dùng menu Trợ lý trên phần đã chọn. Không có gì được gửi đi cho đến khi bạn hỏi.
 	Ask before	Hỏi trước khi
+	Ask the assistant about the selected output	Hỏi trợ lý về đầu ra đã chọn
 	Ask the assistant…	Hỏi trợ lý…
 	Assistant	Trợ lý
 	Assistant provider and key	Nhà cung cấp và khóa của trợ lý
@@ -227,6 +228,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Tất cả: trước mỗi thay đổi và lệnh. Thao tác nguy hiểm: trước khi xóa tệp, push, sudo hoặc truy cập ra ngoài dự án. Không có: không bao giờ hỏi, nhưng các lệnh có thể xóa sạch tệp của bạn vẫn bị từ chối.
 	Expand selection	Mở rộng vùng chọn
 	Explain	Giải thích
+	Explain the output of {}	Giải thích đầu ra của {}
 	Explain this code	Giải thích mã này
 	Expression, then Enter	Biểu thức, rồi nhấn Enter
 	Failed	Thất bại
@@ -243,7 +245,10 @@
 	Find previous	Tìm trước đó
 	Finished	Đã hoàn tất
 	Fix	Sửa
+	Fix the error in the console with AI	Sửa lỗi trong bảng điều khiển bằng AI
+	Fix the error in {}	Sửa lỗi trong {}
 	Fix this code	Sửa mã này
+	Fix this error with AI	Sửa lỗi này bằng AI
 	Fixed-width only	Chỉ phông đơn cách
 	Focus editor	Chuyển tiêu điểm đến trình soạn thảo
 	Focus explorer	Chuyển tiêu điểm đến trình khám phá
@@ -758,6 +763,7 @@
 	There are no recent folders yet.	Chưa có thư mục gần đây nào.
 	There is no code to ask about.	Không có mã để hỏi.
 	There is no language server for this file.	Không có máy chủ ngôn ngữ cho tệp này.
+	There is no output to ask about.	Không có đầu ra nào để hỏi.
 	There is no suggestion here.	Ở đây không có gợi ý nào.
 	There is nothing stashed.	Không có gì được stash.
 	These files have changes that are not saved.	Các tệp này có thay đổi chưa lưu.

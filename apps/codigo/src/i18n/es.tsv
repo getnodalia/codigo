@@ -56,6 +56,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Pregunta sobre tu código o usa el menú Asistente sobre una selección. Ve el archivo abierto y propone cambios que tú aceptas o rechazas. Menciona un archivo con @nombre. No se envía nada hasta que preguntes.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Pregunta sobre tu código o usa el menú Asistente sobre una selección. No se envía nada hasta que lo pides.
 	Ask before	Preguntar antes de
+	Ask the assistant about the selected output	Preguntar al asistente por la salida seleccionada
 	Ask the assistant…	Pregunta al asistente…
 	Assistant	Asistente
 	Assistant provider and key	Proveedor y clave del asistente
@@ -229,6 +230,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Todo: antes de cada cambio y comando. Lo peligroso: antes de borrar archivos, hacer push, usar sudo o salirse del proyecto. Nada: no pregunta nunca, aunque los comandos que podrían borrar tus archivos se siguen rechazando.
 	Expand selection	Expandir la selección
 	Explain	Explica
+	Explain the output of {}	Explicar la salida de {}
 	Explain this code	Explicar este código
 	Expression, then Enter	Expresión y Intro
 	Failed	Con error
@@ -245,7 +247,10 @@
 	Find previous	Buscar anterior
 	Finished	Terminado
 	Fix	Corrige
+	Fix the error in the console with AI	Arreglar con IA el error de la consola
+	Fix the error in {}	Arreglar el error de {}
 	Fix this code	Corregir este código
+	Fix this error with AI	Arreglar este error con IA
 	Fixed-width only	Solo ancho fijo
 	Focus editor	Ir al editor
 	Focus explorer	Ir al explorador
@@ -760,6 +765,7 @@
 	There are no recent folders yet.	Todavía no hay carpetas recientes.
 	There is no code to ask about.	No hay código sobre el que preguntar.
 	There is no language server for this file.	No hay servidor de lenguaje para este archivo.
+	There is no output to ask about.	No hay salida sobre la que preguntar.
 	There is no suggestion here.	No hay ninguna sugerencia aquí.
 	There is nothing stashed.	No hay nada guardado en el stash.
 	These files have changes that are not saved.	Estos archivos tienen cambios sin guardar.

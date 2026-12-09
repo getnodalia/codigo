@@ -54,6 +54,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Задайте вопрос о вашем коде или воспользуйтесь меню «Ассистент» для выделенного фрагмента. Ассистент видит открытый файл и предлагает изменения, которые вы принимаете или отклоняете. Упомяните файл через @имя. Ничего не отправляется, пока вы не спросите.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Задайте вопрос о вашем коде или воспользуйтесь меню «Ассистент» для выделенного фрагмента. Ничего не отправляется, пока вы не спросите.
 	Ask before	Спрашивать перед
+	Ask the assistant about the selected output	Спросить помощника о выделенном выводе
 	Ask the assistant…	Спросите ассистента…
 	Assistant	Ассистент
 	Assistant provider and key	Поставщик и ключ ассистента
@@ -227,6 +228,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Всё: перед каждым изменением и командой. Опасные действия: перед удалением файлов, отправкой изменений, sudo или выходом за пределы проекта. Ничего: никогда не спрашивает, но команды, способные стереть ваши файлы, всё равно отклоняются.
 	Expand selection	Расширить выделение
 	Explain	Объяснить
+	Explain the output of {}	Объяснить вывод {}
 	Explain this code	Объяснить этот код
 	Expression, then Enter	Выражение, затем Enter
 	Failed	Не удалось
@@ -243,7 +245,10 @@
 	Find previous	Найти ранее
 	Finished	Завершено
 	Fix	Исправить
+	Fix the error in the console with AI	Исправить ошибку в консоли с помощью ИИ
+	Fix the error in {}	Исправить ошибку в {}
 	Fix this code	Исправить этот код
+	Fix this error with AI	Исправить эту ошибку с помощью ИИ
 	Fixed-width only	Только моноширинные
 	Focus editor	Фокус на редактор
 	Focus explorer	Фокус на проводник
@@ -758,6 +763,7 @@
 	There are no recent folders yet.	Недавних папок пока нет.
 	There is no code to ask about.	Нет кода, о котором можно спросить.
 	There is no language server for this file.	Для этого файла нет языкового сервера.
+	There is no output to ask about.	Нет вывода, о котором можно спросить.
 	There is no suggestion here.	Здесь нет предложения.
 	There is nothing stashed.	Нет спрятанных изменений.
 	These files have changes that are not saved.	В этих файлах есть несохранённые изменения.

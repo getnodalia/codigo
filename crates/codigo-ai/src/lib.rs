@@ -22,6 +22,7 @@ pub mod context;
 pub mod edits;
 pub mod inline;
 pub mod normalize;
+pub mod output;
 pub mod prompts;
 mod provider;
 pub mod retrieve;

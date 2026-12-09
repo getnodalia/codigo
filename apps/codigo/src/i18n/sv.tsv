@@ -54,6 +54,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Fråga om din kod, eller använd Assistent-menyn på en markering. Den kan se den öppna filen och föreslå ändringar som du godkänner eller avvisar. Nämn en fil med @namn. Inget skickas förrän du frågar.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Fråga om din kod, eller använd Assistent-menyn på en markering. Inget skickas förrän du frågar.
 	Ask before	Fråga före
+	Ask the assistant about the selected output	Fråga assistenten om den markerade utdatan
 	Ask the assistant…	Fråga assistenten…
 	Assistant	Assistent
 	Assistant provider and key	Assistentens leverantör och nyckel
@@ -227,6 +228,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Allt: före varje ändring och kommando. Farliga saker: före borttagning av filer, push, sudo eller åtgärder utanför projektet. Ingenting: frågar aldrig, men kommandon som kan radera dina filer nekas ändå.
 	Expand selection	Utöka markeringen
 	Explain	Förklara
+	Explain the output of {}	Förklara utdata från {}
 	Explain this code	Förklara den här koden
 	Expression, then Enter	Uttryck, sedan Enter
 	Failed	Misslyckades
@@ -243,7 +245,10 @@
 	Find previous	Sök föregående
 	Finished	Klart
 	Fix	Åtgärda
+	Fix the error in the console with AI	Åtgärda felet i konsolen med AI
+	Fix the error in {}	Åtgärda felet i {}
 	Fix this code	Åtgärda den här koden
+	Fix this error with AI	Åtgärda det här felet med AI
 	Fixed-width only	Endast fast breddsteg
 	Focus editor	Fokusera redigeraren
 	Focus explorer	Fokusera utforskaren
@@ -758,6 +763,7 @@
 	There are no recent folders yet.	Det finns inga senaste mappar ännu.
 	There is no code to ask about.	Det finns ingen kod att fråga om.
 	There is no language server for this file.	Det finns ingen språkserver för den här filen.
+	There is no output to ask about.	Det finns ingen utdata att fråga om.
 	There is no suggestion here.	Det finns inget förslag här.
 	There is nothing stashed.	Det finns inget stashat.
 	These files have changes that are not saved.	De här filerna har ändringar som inte är sparade.
