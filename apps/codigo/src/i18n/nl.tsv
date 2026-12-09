@@ -54,6 +54,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Stel een vraag over je code, of gebruik het menu Assistent op een selectie. De assistent kan het geopende bestand zien en wijzigingen voorstellen die je accepteert of afwijst. Noem een bestand met @naam. Er wordt niets verstuurd totdat je het vraagt.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Stel een vraag over je code, of gebruik het menu Assistent op een selectie. Er wordt niets verstuurd totdat je het vraagt.
 	Ask before	Vragen vóór
+	Ask the assistant about the selected output	De assistent vragen naar de geselecteerde uitvoer
 	Ask the assistant…	Vraag de assistent…
 	Assistant	Assistent
 	Assistant provider and key	Provider en sleutel van de assistent
@@ -227,6 +228,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Alles: vóór elke wijziging en opdracht. Gevaarlijke acties: vóór het verwijderen van bestanden, pushen, sudo of handelingen buiten het project. Niets: vraagt nooit, al worden opdrachten die je bestanden kunnen wissen nog steeds geweigerd.
 	Expand selection	Selectie uitbreiden
 	Explain	Uitleggen
+	Explain the output of {}	De uitvoer van {} uitleggen
 	Explain this code	Deze code uitleggen
 	Expression, then Enter	Expressie, daarna Enter
 	Failed	Mislukt
@@ -243,7 +245,10 @@
 	Find previous	Vorige zoeken
 	Finished	Voltooid
 	Fix	Herstellen
+	Fix the error in the console with AI	De fout in de console oplossen met AI
+	Fix the error in {}	De fout in {} oplossen
 	Fix this code	Deze code herstellen
+	Fix this error with AI	Deze fout oplossen met AI
 	Fixed-width only	Alleen vaste breedte
 	Focus editor	Focus op editor
 	Focus explorer	Focus op verkenner
@@ -757,6 +762,7 @@
 	There are no recent folders yet.	Er zijn nog geen recente mappen.
 	There is no code to ask about.	Er is geen code om over te vragen.
 	There is no language server for this file.	Er is geen taalserver voor dit bestand.
+	There is no output to ask about.	Er is geen uitvoer om naar te vragen.
 	There is no suggestion here.	Hier is geen suggestie.
 	There is nothing stashed.	Er is niets gestasht.
 	These files have changes that are not saved.	Deze bestanden hebben niet-opgeslagen wijzigingen.

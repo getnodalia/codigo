@@ -545,6 +545,7 @@ commands! {
     AiEdit => ("ai.edit", "Edit with AI…", Assistant, ctrl(Key::K)),
     AiCommitMessage => ("ai.commitMessage", "Write the commit message with AI", Assistant, NONE),
     AiReviewChanges => ("ai.reviewChanges", "Review my changes with AI", Assistant, NONE),
+    AiFixOutput => ("ai.fixOutput", "Fix the error in the console with AI", Assistant, NONE),
     AiSuggest => ("ai.suggest", "Suggest code at the caret", Assistant, ctrl_alt(Key::Space)),
     AiSettings => ("ai.settings", "Assistant settings…", Assistant, NONE),
 

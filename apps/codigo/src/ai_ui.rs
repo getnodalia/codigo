@@ -409,6 +409,24 @@ pub fn review_changes(app: &mut App) {
     });
 }
 
+/// Ask the assistant about what the console printed: the selected lines of the active console,
+/// else the end of its output. With `latest_failure`, a task that failed wins over the active
+/// console, so the command finds the error wherever it is.
+pub fn fix_output(app: &mut App, latest_failure: bool) {
+    let Some(out) = crate::terminal_ui::output_for_ai(app, latest_failure) else {
+        app.toast(tr("There is no output to ask about."));
+        return;
+    };
+    let shown = match out.exit {
+        Some(code) if code != 0 => trf("Fix the error in {}", &[&out.title]),
+        _ => trf("Explain the output of {}", &[&out.title]),
+    };
+    let sent = codigo_ai::output::prompt(&out.title, out.exit, &out.text, out.selected);
+    show(app);
+    let gathered = gather(app, "");
+    send(app, shown, sent, None, gathered);
+}
+
 /// Ask for a job on the selection (or the whole file when nothing is selected).
 pub fn task(app: &mut App, task: Task) {
     let Some(tab) = app.tabs.get(app.active) else {

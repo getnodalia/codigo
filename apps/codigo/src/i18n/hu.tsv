@@ -54,6 +54,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Kérdezz a kódodról, vagy használd az Asszisztens menüt egy kijelölésen. Látja a megnyitott fájlt, és olyan módosításokat javasol, amelyeket elfogadhatsz vagy elvethetsz. Fájlra a @név beírásával hivatkozhatsz. Semmi sem kerül elküldésre, amíg nem kérdezel.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Kérdezz a kódodról, vagy használd az Asszisztens menüt egy kijelölésen. Semmi sem kerül elküldésre, amíg nem kérdezel.
 	Ask before	Kérdezzen előtte
+	Ask the assistant about the selected output	Kérdés az asszisztenstől a kijelölt kimenetről
 	Ask the assistant…	Kérdezd az asszisztenst…
 	Assistant	Asszisztens
 	Assistant provider and key	Asszisztens szolgáltatója és kulcsa
@@ -227,6 +228,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Minden: minden módosítás és parancs előtt. Veszélyes műveletek: fájlok törlése, push, sudo vagy a projekten kívüli hozzáférés előtt. Semmi: soha nem kérdez, bár a fájljaidat törölni képes parancsokat így is megtagadja.
 	Expand selection	Kijelölés bővítése
 	Explain	Magyarázat
+	Explain the output of {}	{} kimenetének magyarázata
 	Explain this code	A kód magyarázata
 	Expression, then Enter	Kifejezés, majd Enter
 	Failed	Sikertelen
@@ -243,7 +245,10 @@
 	Find previous	Előző keresése
 	Finished	Befejezve
 	Fix	Javítás
+	Fix the error in the console with AI	A konzol hibájának javítása MI-vel
+	Fix the error in {}	{} hibájának javítása
 	Fix this code	A kód javítása
+	Fix this error with AI	E hiba javítása MI-vel
 	Fixed-width only	Csak fix szélességű
 	Focus editor	Fókusz a szerkesztőre
 	Focus explorer	Fókusz a fájlkezelőre
@@ -757,6 +762,7 @@
 	There are no recent folders yet.	Még nincsenek legutóbbi mappák.
 	There is no code to ask about.	Nincs kód, amiről kérdezhetnél.
 	There is no language server for this file.	Ehhez a fájlhoz nincs nyelvi kiszolgáló.
+	There is no output to ask about.	Nincs kimenet, amiről kérdezni lehetne.
 	There is no suggestion here.	Itt nincs javaslat.
 	There is nothing stashed.	Nincs semmi félretéve.
 	These files have changes that are not saved.	Ezekben a fájlokban nem mentett módosítások vannak.

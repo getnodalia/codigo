@@ -1641,6 +1641,7 @@ impl App {
             AiEdit => crate::ai_ui::open_edit(self),
             AiCommitMessage => crate::ai_ui::commit_message(self),
             AiReviewChanges => crate::ai_ui::review_changes(self),
+            AiFixOutput => crate::ai_ui::fix_output(self, true),
             AiSuggest => crate::inline_ui::request(self, ctx, true),
             AiSettings => crate::ai_ui::open_settings(self),
             NextTab => {

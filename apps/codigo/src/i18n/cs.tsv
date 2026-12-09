@@ -54,6 +54,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Zeptejte se na svůj kód nebo použijte nabídku Asistent na výběru. Asistent vidí otevřený soubor a může navrhnout změny, které přijmete nebo odmítnete. Soubor zmíníte pomocí @název. Nic se neodešle, dokud se nezeptáte.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Zeptejte se na svůj kód nebo použijte nabídku Asistent na výběru. Nic se neodešle, dokud se nezeptáte.
 	Ask before	Ptát se před
+	Ask the assistant about the selected output	Zeptat se asistenta na vybraný výstup
 	Ask the assistant…	Zeptejte se asistenta…
 	Assistant	Asistent
 	Assistant provider and key	Poskytovatel a klíč asistenta
@@ -227,6 +228,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Vše: před každou změnou a příkazem. Nebezpečné akce: před mazáním souborů, odesláním změn (push), sudo nebo zásahem mimo projekt. Nic: nikdy se neptá, příkazy, které by mohly smazat vaše soubory, se však stále odmítají.
 	Expand selection	Rozšířit výběr
 	Explain	Vysvětlit
+	Explain the output of {}	Vysvětlit výstup {}
 	Explain this code	Vysvětlit tento kód
 	Expression, then Enter	Výraz a poté Enter
 	Failed	Nezdařilo se
@@ -243,7 +245,10 @@
 	Find previous	Najít předchozí
 	Finished	Dokončeno
 	Fix	Opravit
+	Fix the error in the console with AI	Opravit chybu v konzoli pomocí AI
+	Fix the error in {}	Opravit chybu v {}
 	Fix this code	Opravit tento kód
+	Fix this error with AI	Opravit tuto chybu pomocí AI
 	Fixed-width only	Pouze neproporcionální
 	Focus editor	Přejít do editoru
 	Focus explorer	Přejít do průzkumníka
@@ -757,6 +762,7 @@
 	There are no recent folders yet.	Zatím nejsou žádné nedávné složky.
 	There is no code to ask about.	Není žádný kód, na který by se šlo ptát.
 	There is no language server for this file.	Pro tento soubor neexistuje žádný jazykový server.
+	There is no output to ask about.	Není tu žádný výstup, na který by se šlo zeptat.
 	There is no suggestion here.	Tady není žádný návrh.
 	There is nothing stashed.	Nic není odloženo ve stashi.
 	These files have changes that are not saved.	Tyto soubory mají neuložené změny.
