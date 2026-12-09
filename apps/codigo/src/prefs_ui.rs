@@ -491,16 +491,26 @@ fn appearance(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
         "Language",
         "The language of the interface.",
         |ui| {
-            let mut code: &'static str = match s.language.as_str() {
-                "es" => "es",
-                "en" => "en",
-                _ => "auto",
+            // `auto` follows the system; a code a later version no longer has does too.
+            let mut code: &'static str =
+                i18n::Lang::from_code(&s.language).map_or("auto", i18n::Lang::code);
+            let before = code;
+            let selected = if code == "auto" {
+                tr("System")
+            } else {
+                i18n::Lang::from_code(code).map_or("", |l| l.info().name)
             };
-            let changed = choice(
-                ui,
-                &mut code,
-                &[("auto", tr("System")), ("es", "Español"), ("en", "English")],
-            );
+            egui::ComboBox::from_id_salt("interface-language")
+                .selected_text(selected)
+                .width(180.0)
+                .height(420.0)
+                .show_ui(ui, |ui| {
+                    ui.selectable_value(&mut code, "auto", tr("System"));
+                    for l in i18n::LANGUAGES {
+                        ui.selectable_value(&mut code, l.code, l.name);
+                    }
+                });
+            let changed = code != before;
             if changed {
                 i18n::set(Lang::from_setting(code));
                 s.language = code.to_owned();

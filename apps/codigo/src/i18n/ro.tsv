@@ -1,0 +1,890 @@
+# Romanian (ro) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(detașat)
+	(nothing)	(nimic)
+	1 day ago	acum o zi
+	1 hour ago	acum o oră
+	1 minute ago	acum un minut
+	1 month ago	acum o lună
+	1 year ago	acum un an
+	A cloud or service token is in the source	Un token de cloud sau de serviciu se află în codul sursă
+	A code editor for any language, with AI built in, native and fast.	Un editor de cod pentru orice limbaj, cu IA integrată, nativ și rapid.
+	A colour is written in the code	O culoare este scrisă direct în cod
+	A comment promises work	Un comentariu promite lucru de făcut
+	A debugging session is already running.	O sesiune de depanare rulează deja.
+	A path or a name such as fish or zsh. Empty uses your login shell.	O cale sau un nume precum fish sau zsh. Dacă rămâne gol, se folosește shellul de autentificare.
+	A private key is in the source	O cheie privată se află în codul sursă
+	A shell command is run from a string	O comandă shell este executată dintr-un șir
+	A weak hash function is used	Se folosește o funcție hash slabă
+	Abort the merge	Renunță la îmbinare
+	About Código	Despre Código
+	Accounts	Conturi
+	Add cursor above	Adaugă cursor deasupra
+	Add cursor below	Adaugă cursor dedesubt
+	Add next occurrence	Adaugă următoarea apariție
+	Add the string and its translation to the sorted SPANISH table.	Adăugați șirul și traducerea lui în tabelul sortat SPANISH.
+	Add your API key in the assistant settings first.	Adăugați mai întâi cheia API în setările asistentului.
+	Address (leave empty for the usual one)	Adresă (lăsați gol pentru cea obișnuită)
+	Address, or group/project on GitLab	Adresă sau grup/proiect pe GitLab
+	Address, or owner/name on GitHub	Adresă sau proprietar/nume pe GitHub
+	Advanced	Avansat
+	After a delay	După o întârziere
+	Allow	Permite
+	Allow this step?	Permiteți acest pas?
+	Already formatted.	Deja formatat.
+	An API key is saved.	O cheie API este salvată.
+	An http:// address sends data in the clear	O adresă http:// trimite datele necriptat
+	An overview of the whole file beside the editor.	O privire de ansamblu asupra întregului fișier, lângă editor.
+	Analyze	Analizează
+	Analyze the code quality and security	Analizează calitatea și securitatea codului
+	Analyzing…	Se analizează…
+	Another program changed this file while you were editing it.	Un alt program a modificat acest fișier în timp ce îl editați.
+	Any font installed on this computer. Fixed-width ones are the best for code.	Orice font instalat pe acest computer. Cele cu lățime fixă sunt cele mai bune pentru cod.
+	Appearance	Aspect
+	Applied. Undo brings the old code back.	Aplicat. Anularea readuce codul vechi.
+	Apply	Aplică
+	Apply all {} changes	Aplică toate cele {} modificări
+	Apply the latest stash and remove it	Aplică ultimul stash și șterge-l
+	Apply the stash and keep it	Aplică stash-ul și păstrează-l
+	Apply to {}	Aplică la {}
+	Approve	Aprobă
+	Approved.	Aprobat.
+	Arguments	Argumente
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Întrebați despre codul dvs. sau folosiți meniul Asistent pe o selecție. Poate vedea fișierul deschis și poate propune modificări pe care le acceptați sau le respingeți. Menționați un fișier cu @nume. Nu se trimite nimic până nu întrebați.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Întrebați despre codul dvs. sau folosiți meniul Asistent pe o selecție. Nu se trimite nimic până nu întrebați.
+	Ask before	Întreabă înainte
+	Ask the assistant…	Întrebați asistentul…
+	Assistant	Asistent
+	Assistant provider and key	Furnizorul și cheia asistentului
+	Assistant settings	Setările asistentului
+	Assistant settings…	Setările asistentului…
+	Attributes	Atribute
+	Auto save	Salvare automată
+	Auto save delay	Întârzierea salvării automate
+	Avoid eval and exec: parse the data, or call the function directly.	Evitați eval și exec: analizați datele sau apelați direct funcția.
+	Background	Fundal
+	Blinking cursor	Cursor intermitent
+	Block	Bloc
+	Blocker	Blocant
+	Booleans	Valori booleene
+	Brackets	Paranteze
+	Branch name	Numele ramurii
+	Break the branches into smaller functions or simplify the conditions.	Împărțiți ramurile în funcții mai mici sau simplificați condițiile.
+	Breakpoint on line {}	Punct de întrerupere la linia {}
+	Breakpoints	Puncte de întrerupere
+	Browse…	Răsfoiește…
+	Bug	Eroare
+	Build command	Comandă de compilare
+	Build the project	Compilează proiectul
+	Building and starting the debugger…	Se compilează și se pornește depanatorul…
+	Built-in	Încorporat
+	Built-in types	Tipuri încorporate
+	Call stack	Stivă de apeluri
+	Cancel	Anulează
+	Certificate checks are turned off	Verificarea certificatelor este dezactivată
+	Change	Schimbă
+	Change language mode…	Schimbă modul limbajului…
+	Change the language of this file	Schimbă limbajul acestui fișier
+	Changed {} places in {} files.	Au fost modificate {} locuri în {} fișiere.
+	Changes ({})	Modificări ({})
+	Changes requested.	Modificări solicitate.
+	Check for updates when Código starts	Verifică actualizările la pornirea Código
+	Check for updates…	Verifică actualizările…
+	Check out the branch	Treci pe ramură
+	Check the code	Verifică codul
+	Checked out the pull request	S-a trecut pe pull request
+	Checks	Verificări
+	Chevrons in the gutter to collapse blocks of code.	Săgeți în margine pentru restrângerea blocurilor de cod.
+	Choose	Alege
+	Choose a file…	Alegeți un fișier…
+	Choose…	Alege…
+	Clear the conversation	Șterge conversația
+	Click again to discard	Faceți clic din nou pentru a renunța
+	Click again to discard this file's changes	Faceți clic din nou pentru a renunța la modificările acestui fișier
+	Click again to drop this stash	Faceți clic din nou pentru a elimina acest stash
+	Click again to reset everything	Faceți clic din nou pentru a reseta tot
+	Click to comment on this line	Faceți clic pentru a comenta această linie
+	Click to type	Faceți clic pentru a scrie
+	Clone	Clonează
+	Clone a GitLab project…	Clonează un proiect GitLab…
+	Clone a repository	Clonează un depozit
+	Clone a repository…	Clonează un depozit…
+	Clone repository…	Clonează depozitul…
+	Cloned. The project is open.	Clonat. Proiectul este deschis.
+	Cloning…	Se clonează…
+	Close	Închide
+	Close all tabs	Închide toate filele
+	Close brackets and quotes automatically	Închide automat parantezele și ghilimelele
+	Close folder	Închide folderul
+	Close other tabs	Închide celelalte file
+	Close tab	Închide fila
+	Close the terminal	Închide terminalul
+	Code colours	Culorile codului
+	Code folding	Restrângerea codului
+	Code font	Fontul codului
+	Code in any language, with AI beside you.	Cod în orice limbaj, cu IA alături de dvs.
+	Code is run from a string	Codul este executat dintr-un șir
+	Code smell	Cod problematic
+	Colour	Culoare
+	Colour theme	Temă de culori
+	Columns where a thin line is drawn, such as 80, 100.	Coloane la care se trasează o linie subțire, de exemplu 80, 100.
+	Command	Comandă
+	Command palette…	Paleta de comenzi…
+	Comment	Comentariu
+	Comment on the line	Comentează linia
+	Comment on this line…	Comentează această linie…
+	Comment posted.	Comentariu publicat.
+	Comments	Comentarii
+	Commit	Commit
+	Commit ({})	Commit ({})
+	Commit the staged changes	Fă commit modificărilor pregătite
+	Committed	Commit efectuat
+	Configure…	Configurează…
+	Conflict {} of {}	Conflictul {} din {}
+	Connecting to GitHub…	Se conectează la GitHub…
+	Connecting to GitLab…	Se conectează la GitLab…
+	Constants	Constante
+	Continue	Continuă
+	Control flow	Flux de control
+	Conversation	Conversație
+	Conversation ({})	Conversație ({})
+	Convert indentation to spaces	Convertește indentarea în spații
+	Convert indentation to tabs	Convertește indentarea în tab-uri
+	Convert line endings to CRLF	Convertește sfârșiturile de linie în CRLF
+	Convert line endings to LF	Convertește sfârșiturile de linie în LF
+	Copied.	Copiat.
+	Copy	Copiază
+	Copy code	Copiază codul
+	Copy the code	Copiază codul
+	Copy the command	Copiază comanda
+	Copy the file's path	Copiază calea fișierului
+	Copy the file's path in the project	Copiază calea fișierului în proiect
+	Could not create the app: {}	Aplicația nu a putut fi creată: {}
+	Could not save the preferences.	Preferințele nu au putut fi salvate.
+	Could not start the debugger.	Depanatorul nu a putut porni.
+	Create	Creează
+	Create a merge request	Creează un merge request
+	Create a merge request…	Creează un merge request…
+	Create a pull request	Creează un pull request
+	Create a pull request…	Creează un pull request…
+	Create a token on the server	Creați un token pe server
+	Create branch “{}”	Creează ramura „{}”
+	Create merge request	Creează merge request
+	Create pull request	Creează pull request
+	Created pull request #{}.	Pull request #{} creat.
+	Created the branch	Ramură creată
+	Created the merge request.	Merge request creat.
+	Created {}	{} creat
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	Creează o aplicație egui în Nodalia Design Language, cu tema comună, o fereastră Despre, spaniolă și engleză, regulile de lint și CI-ul celorlalte aplicații.
+	Creating…	Se creează…
+	Critical	Critic
+	Current	Curent
+	Current line	Linia curentă
+	Cursor	Cursor
+	Cursor style	Stilul cursorului
+	Customize keyboard shortcuts…	Personalizează comenzile rapide de la tastatură…
+	Cut	Decupează
+	Código can debug Rust, C, C++, Python and Go so far.	Deocamdată, Código poate depana Rust, C, C++, Python și Go.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código nu a recunoscut acest proiect. Introduceți comanda o dată; este salvată în folderul .codigo al proiectului și folosită de acum înainte.
+	Dangerous things	Lucruri periculoase
+	Dark	Întunecat
+	Data is loaded in a way that can run code	Datele sunt încărcate într-un mod care poate executa cod
+	Debug	Depanare
+	Debug output left in the code	Ieșire de depanare rămasă în cod
+	Delete line	Șterge linia
+	Describe the change	Descrieți modificarea
+	Discard changes	Renunță la modificări
+	Discard hunk	Renunță la hunk
+	Display	Afișare
+	Do it now, or track it as an issue and remove the comment.	Faceți-o acum sau urmăriți-o ca issue și ștergeți comentariul.
+	Document	Document
+	Document this code	Documentează acest cod
+	Documentation comments	Comentarii de documentație
+	Don't allow	Nu permite
+	Don't save	Nu salva
+	Drop the stash	Elimină stash-ul
+	Drop to open	Trageți aici pentru a deschide
+	Duplicate line down	Duplică linia în jos
+	Duplicate line up	Duplică linia în sus
+	Edit	Editare
+	Edit breakpoint (condition or log message)…	Editează punctul de întrerupere (condiție sau mesaj de jurnal)…
+	Edit user snippets	Editează fragmentele de cod ale utilizatorului
+	Editing {}	Se editează {}
+	Editor	Editor
+	Editor colours	Culorile editorului
+	Emphasis	Accentuare
+	Enter this code on github.com:	Introduceți acest cod pe github.com:
+	Errors, completions and go to definition.	Erori, completări și salt la definiție.
+	Escape sequences	Secvențe de escape
+	Evaluate	Evaluează
+	Everything	Tot
+	Everything here is saved in this file. You can also edit it by hand.	Tot ce se află aici este salvat în acest fișier. Îl puteți edita și manual.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Tot: înainte de fiecare modificare și comandă. Lucruri periculoase: înainte de ștergerea fișierelor, push, sudo sau accesarea din afara proiectului. Nimic: nu mai întreabă niciodată, deși comenzile care ar putea șterge fișierele dvs. sunt refuzate în continuare.
+	Expand selection	Extinde selecția
+	Explain	Explică
+	Explain this code	Explică acest cod
+	Expression, then Enter	Expresie, apoi Enter
+	Failed	Eșuat
+	Fetch	Fetch
+	Fetched	Fetch efectuat
+	File	Fișier
+	Files	Fișiere
+	Files ({})	Fișiere ({})
+	Files and saving	Fișiere și salvare
+	Filter commands…	Filtrează comenzile…
+	Find	Caută
+	Find all references	Găsește toate referințele
+	Find next	Următorul rezultat
+	Find previous	Rezultatul anterior
+	Finished	Terminat
+	Fix	Repară
+	Fix this code	Repară acest cod
+	Fixed-width only	Doar lățime fixă
+	Focus editor	Focalizează editorul
+	Focus explorer	Focalizează exploratorul
+	Fold	Restrânge
+	Fold all	Restrânge tot
+	Folder	Folder
+	Follow the system, or always light or dark.	Urmați sistemul sau alegeți mereu luminos ori întunecat.
+	Font	Font
+	Font size	Dimensiunea fontului
+	Format document	Formatează documentul
+	Formatted.	Formatat.
+	Function {} is too complex	Funcția {} este prea complexă
+	Function {} is too long	Funcția {} este prea lungă
+	Function {} takes too many parameters	Funcția {} are prea mulți parametri
+	Functions	Funcții
+	Git	Git
+	Git is busy; wait for it to finish.	Git este ocupat; așteptați să termine.
+	Git is working…	Git lucrează…
+	GitHub	GitHub
+	GitHub account	Cont GitHub
+	GitHub has no diff to show for this file.	GitHub nu are nicio diferență de afișat pentru acest fișier.
+	GitLab	GitLab
+	GitLab account	Cont GitLab
+	GitLab server	Server GitLab
+	Go	Salt
+	Go back	Înapoi
+	Go forward	Înainte
+	Go to definition	Salt la definiție
+	Go to file…	Salt la fișier…
+	Go to implementations	Salt la implementări
+	Go to line…	Salt la linia…
+	Go to matching bracket	Salt la paranteza corespondentă
+	Go to symbol in file…	Salt la simbolul din fișier…
+	Go to the next problem	Salt la următoarea problemă
+	Go to the previous problem	Salt la problema anterioară
+	Go to type definition	Salt la definiția tipului
+	Goes back to how Código was when it was installed. Your recent projects are kept.	Revine la starea Código de la instalare. Proiectele recente sunt păstrate.
+	Goes back to the colours of the theme.	Revine la culorile temei.
+	Group related parameters into a struct.	Grupați parametrii înrudiți într-un struct.
+	HTML is written from a string	HTML este scris dintr-un șir
+	Has merge conflicts	Are conflicte de îmbinare
+	Headings	Titluri
+	Help	Ajutor
+	Hide the terminal	Ascunde terminalul
+	High contrast	Contrast ridicat
+	Highlight occurrences	Evidențiază aparițiile
+	Highlight the current line	Evidențiază linia curentă
+	Highlighting	Evidențiere
+	History	Istoric
+	How do you build this project?	Cum se compilează acest proiect?
+	How do you check this project?	Cum se verifică acest proiect?
+	How do you run this project?	Cum se rulează acest proiect?
+	How do you test this project?	Cum se testează acest proiect?
+	How long after the last edit.	Cât timp după ultima editare.
+	How much room each line takes, as a multiple of the font size.	Cât spațiu ocupă fiecare linie, ca multiplu al dimensiunii fontului.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Pictogramă: Alan Turing, după fotografia sa din pașaport de la 16 ani (domeniu public).
+	Import	Importă
+	Import a VS Code theme…	Importă o temă VS Code…
+	Imported the theme {}.	Tema {} a fost importată.
+	Include the selected code	Include codul selectat
+	Incoming	Primit
+	Indent	Indentează
+	Indent guides	Ghiduri de indentare
+	Info	Informații
+	Initialise repository	Inițializează depozitul
+	Initialised	Inițializat
+	Insert a final newline on save	Inserează o linie nouă la final la salvare
+	Insert line above	Inserează linie deasupra
+	Insert line below	Inserează linie dedesubt
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	Instalați instrumentele pentru dezvoltatori Apple: includ depanatorul. Apoi apăsați din nou F6.
+	Install Python, then its debugger, and press F6 again.	Instalați Python, apoi depanatorul acestuia, și apăsați din nou F6.
+	Install it with: {}	Instalați-l cu: {}
+	Install the debugger from a terminal, then press F6 again.	Instalați depanatorul dintr-un terminal, apoi apăsați din nou F6.
+	Install the developer tools	Instalează instrumentele pentru dezvoltatori
+	Instead of the round Nodalia ones. Takes effect when Código restarts.	În locul celor rotunde Nodalia. Se aplică la repornirea Código.
+	Interface text does not go through tr()	Textul interfeței nu trece prin tr()
+	Interface zoom	Zoom interfață
+	Into this folder	În acest folder
+	Issues	Issues
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	Citește fișiere, le editează și rulează comenzi în proiect de unul singur, iar dvs. vedeți fiecare pas. Dezactivat: doar răspunde și propune modificări pe care le aplicați.
+	It will be cloned to {}	Va fi clonat în {}
+	Join lines	Îmbină liniile
+	Keep TLS verification on; trust a private authority instead.	Păstrați verificarea TLS activată; acordați în schimb încredere unei autorități private.
+	Keep both	Păstrează ambele
+	Keep current	Păstrează varianta curentă
+	Keep incoming	Păstrează varianta primită
+	Keep the lines that open the blocks you are inside pinned to the top.	Păstrează fixate în partea de sus liniile care deschid blocurile în care vă aflați.
+	Key removed.	Cheie eliminată.
+	Key saved in the system keyring.	Cheie salvată în keyring-ul sistemului.
+	Keyboard shortcuts	Comenzi rapide de la tastatură
+	Keywords	Cuvinte-cheie
+	Labels	Etichete
+	Language	Limbă
+	Language servers	Servere de limbaj
+	Language servers are turned off. Turn them on in Preferences to see errors here.	Serverele de limbaj sunt dezactivate. Activați-le în Preferințe pentru a vedea erorile aici.
+	Leave a comment	Lăsați un comentariu
+	Let the assistant see the open file and the project	Permite asistentului să vadă fișierul deschis și proiectul
+	Let the assistant work on its own	Permite asistentului să lucreze singur
+	Light	Luminos
+	Line	Linie
+	Line height	Înălțimea liniei
+	Line number (1–{})	Numărul liniei (1–{})
+	Line numbers	Numere de linie
+	Line {}	Linia {}
+	Line {} (before the change)	Linia {} (înainte de modificare)
+	Line {}, column {}	Linia {}, coloana {}
+	Links	Linkuri
+	Listing the project	Se listează proiectul
+	Listing {}	Se listează {}
+	Loading…	Se încarcă…
+	Login shell	Shell de autentificare
+	Logs: {}	Jurnale: {}
+	Long lines continue on the next row instead of scrolling sideways.	Liniile lungi continuă pe rândul următor în loc să deruleze lateral.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Caută secrete scrise direct în cod, cod nesigur, funcții complexe și cod copiat.
+	Looking for a saved key…	Se caută o cheie salvată…
+	Looking for the installed fonts…	Se caută fonturile instalate…
+	Macros	Macro-uri
+	Main menu	Meniu principal
+	Major	Major
+	Makes the whole window bigger or smaller.	Face întreaga fereastră mai mare sau mai mică.
+	Mark as resolved	Marchează ca rezolvat
+	Mark the bracket beside the cursor and the one it pairs with.	Marchează paranteza de lângă cursor și perechea ei.
+	Match brackets	Potrivește parantezele
+	Match case	Distinge majusculele
+	Maximize	Maximizează
+	Merge a branch into this one	Îmbină o ramură în aceasta
+	Merge a branch into this one…	Îmbină o ramură în aceasta…
+	Merge requests	Merge requests
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	Merge requests, issues și clonare. Tokenul este păstrat în keyring-ul sistemului.
+	Merging: all conflicts are resolved. Commit to finish.	Îmbinare: toate conflictele sunt rezolvate. Faceți commit pentru a termina.
+	Merging: {} files still have conflicts.	Îmbinare: {} fișiere au încă conflicte.
+	Message	Mesaj
+	Methods	Metode
+	Mine	Varianta mea
+	Minimize	Minimizează
+	Minor	Minor
+	Model	Model
+	More panels	Mai multe panouri
+	Move line down	Mută linia în jos
+	Move line up	Mută linia în sus
+	Move the shared code into one function.	Mutați codul comun într-o singură funcție.
+	My app	Aplicația mea
+	Name	Nume
+	Namespaces	Spații de nume
+	New Nodalia app	Aplicație Nodalia nouă
+	New Nodalia app…	Aplicație Nodalia nouă…
+	New file	Fișier nou
+	New name	Nume nou
+	New terminal	Terminal nou
+	Next match	Următorul rezultat
+	Next tab	Fila următoare
+	No API key is saved yet.	Nu este salvată încă nicio cheie API.
+	No branches match.	Nicio ramură nu se potrivește.
+	No changes to show.	Nu există modificări de afișat.
+	No command matches.	Nicio comandă nu se potrivește.
+	No conflicts are left in this file.	Nu mai există conflicte în acest fișier.
+	No debugger found for {}.	Nu s-a găsit niciun depanator pentru {}.
+	No definition found.	Nu s-a găsit nicio definiție.
+	No encoding matches.	Nicio codificare nu se potrivește.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	Nu s-a deschis niciun selector de fișiere. Instalați xdg-desktop-portal sau zenity ori introduceți aici calea.
+	No file chooser opened. Type the folder in the field instead.	Nu s-a deschis niciun selector de fișiere. Introduceți în schimb folderul în câmp.
+	No file matches.	Niciun fișier nu se potrivește.
+	No folder is open.	Niciun folder nu este deschis.
+	No font matches.	Niciun font nu se potrivește.
+	No implementation found.	Nu s-a găsit nicio implementare.
+	No information here.	Nu există informații aici.
+	No keyring is available: the key is kept until Código closes.	Nu este disponibil niciun keyring: cheia este păstrată până la închiderea Código.
+	No language matches.	Niciun limbaj nu se potrivește.
+	No merge is in progress.	Nicio îmbinare nu este în curs.
+	No open issues.	Nu există issues deschise.
+	No open merge requests.	Nu există merge requests deschise.
+	No open pull requests.	Nu există pull requests deschise.
+	No parameter hints here.	Nu există sugestii de parametri aici.
+	No problems in the files a language server has looked at.	Nicio problemă în fișierele analizate de un server de limbaj.
+	No problems in this file.	Nicio problemă în acest fișier.
+	No projects.	Niciun proiect.
+	No quick fixes here.	Nu există remedieri rapide aici.
+	No recent folder matches.	Niciun folder recent nu se potrivește.
+	No references found.	Nu s-a găsit nicio referință.
+	No repositories.	Niciun depozit.
+	No results	Niciun rezultat
+	No results.	Niciun rezultat.
+	No settings match “{}”.	Nicio setare nu se potrivește cu „{}”.
+	No symbol matches.	Niciun simbol nu se potrivește.
+	No symbols found.	Nu s-a găsit niciun simbol.
+	No text changes to show.	Nu există modificări de text de afișat.
+	No type definition found.	Nu s-a găsit nicio definiție de tip.
+	No way to run this project was found. Use the terminal.	Nu s-a găsit nicio modalitate de a rula acest proiect. Folosiți terminalul.
+	Nodalia	Nodalia
+	Nodalia rule	Regulă Nodalia
+	None. Click a line number's margin, or press F9.	Niciunul. Faceți clic pe marginea numerelor de linie sau apăsați F9.
+	Not committed yet	Încă fără commit
+	Nothing	Nimic
+	Nothing is waiting for your review.	Nimic nu așteaptă revizuirea dvs.
+	Nothing to change.	Nu este nimic de schimbat.
+	Nothing to commit. The working tree is clean.	Nu este nimic de trimis prin commit. Directorul de lucru este curat.
+	Nothing to go back to.	Nu există unde să vă întoarceți.
+	Nothing to go forward to.	Nu există unde să mergeți mai departe.
+	Nothing to report.	Nu este nimic de raportat.
+	Nothing to stash. The working tree is clean.	Nu este nimic de pus în stash. Directorul de lucru este curat.
+	Numbers	Numere
+	Off	Dezactivat
+	Ollama runs on this computer: nothing leaves it.	Ollama rulează pe acest computer: nimic nu îl părăsește.
+	Only the worst findings are shown.	Sunt afișate doar cele mai grave constatări.
+	Only what you type is sent.	Se trimite doar ce tastați.
+	Open a file and the assistant can see it.	Deschideți un fișier și asistentul îl poate vedea.
+	Open a file first.	Deschideți mai întâi un fișier.
+	Open a folder first.	Deschideți mai întâi un folder.
+	Open a folder to run its tasks.	Deschideți un folder pentru a-i rula sarcinile.
+	Open a folder to see its changes.	Deschideți un folder pentru a-i vedea modificările.
+	Open a recent folder…	Deschide un folder recent…
+	Open as a draft	Deschide ca schiță
+	Open file	Deschide fișierul
+	Open file…	Deschide fișier…
+	Open folder	Deschide folderul
+	Open folder…	Deschide folder…
+	Open github.com	Deschide github.com
+	Open on GitHub	Deschide pe GitHub
+	Open on GitLab	Deschide pe GitLab
+	Open recent folder…	Deschide folder recent…
+	Opening {}…	Se deschide {}…
+	Operators	Operatori
+	Or log this message and keep running; {expression} prints a value:	Sau înregistrați acest mesaj în jurnal și continuați; {expression} afișează o valoare:
+	Or paste a personal access token	Sau lipiți un token de acces personal
+	Other literals	Alte literali
+	Outdent	Reduce indentarea
+	Output	Ieșire
+	Overwrite	Suprascrie
+	Parameters	Parametri
+	Part of Nodalia · Engineering	Parte din Nodalia · Engineering
+	Pass the program and its arguments as a list and skip the shell.	Transmiteți programul și argumentele ca listă și ocoliți shellul.
+	Paste	Lipește
+	Paste an API key	Lipiți o cheie API
+	Path copied.	Calea a fost copiată.
+	Paused: {}	În pauză: {}
+	Personal access token	Token de acces personal
+	Pipeline {}	Pipeline {}
+	Plain text	Text simplu
+	Possible hard-coded password or key	Posibilă parolă sau cheie scrisă direct în cod
+	Preferences	Preferințe
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Apăsați F6 sau butonul cu gânganul pentru a rula proiectul în depanator. Faceți clic pe marginea editorului pentru a seta puncte de întrerupere.
+	Preview	Previzualizare
+	Previous match	Rezultatul anterior
+	Previous tab	Fila anterioară
+	Problem	Problemă
+	Problems	Probleme
+	Program	Program
+	Projects	Proiecte
+	Properties	Proprietăți
+	Provider	Furnizor
+	Pull	Pull
+	Pull requests	Pull requests
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	Pull requests, issues și clonare. Tokenul este păstrat în keyring-ul sistemului.
+	Pulled	Pull efectuat
+	Punctuation	Punctuație
+	Push	Push
+	Pushed	Push efectuat
+	Put the caret on a name to rename it.	Așezați cursorul pe un nume pentru a-l redenumi.
+	Quality	Calitate
+	Quality gate failed	Poarta de calitate nu a fost trecută
+	Quality gate passed	Poarta de calitate a fost trecută
+	Quality gate: needs attention	Poarta de calitate: necesită atenție
+	Quick fix	Remediere rapidă
+	Quick fix…	Remediere rapidă…
+	Quit	Ieșire
+	Read secrets from the environment or a secret store, never from the source.	Citiți secretele din mediu sau dintr-un seif de secrete, niciodată din codul sursă.
+	Reading the changes…	Se citesc modificările…
+	Reading the file…	Se citește fișierul…
+	Reading the project…	Se citește proiectul…
+	Reading the repository…	Se citește depozitul…
+	Reading {}	Se citește {}
+	Reads a theme file (.json) and uses its colours for the editor.	Citește un fișier de temă (.json) și îi folosește culorile pentru editor.
+	Reason: {}	Motiv: {}
+	Recent folders	Foldere recente
+	Redo	Refă
+	Reduce motion	Redu mișcarea
+	Refactor	Refactorizează
+	Refactor this code	Refactorizează acest cod
+	Refresh	Reîmprospătează
+	Refresh GitHub	Reîmprospătează GitHub
+	Refresh GitLab	Reîmprospătează GitLab
+	Regular expression	Expresie regulată
+	Reject	Respinge
+	Rejected	Respins
+	Reload from disk	Reîncarcă de pe disc
+	Remove breakpoint	Elimină punctul de întrerupere
+	Remove duplicate lines	Elimină liniile duplicate
+	Remove it, or use the project's logging.	Eliminați-l sau folosiți sistemul de jurnalizare al proiectului.
+	Remove key	Elimină cheia
+	Remove the key, rotate it, and load it from a file or a secret store.	Eliminați cheia, schimbați-o și încărcați-o dintr-un fișier sau dintr-un seif de secrete.
+	Rename symbol	Redenumește simbolul
+	Rename symbol…	Redenumește simbolul…
+	Reopen closed tab	Redeschide fila închisă
+	Reopen with encoding…	Redeschide cu codificarea…
+	Reopened as {}.	Redeschis ca {}.
+	Replace	Înlocuiește
+	Replace all	Înlocuiește tot
+	Replace with	Înlocuiește cu
+	Replace {} matches in {} files? Press again	Înlocuiți {} potriviri în {} fișiere? Apăsați din nou
+	Replaced {} matches in {} files.	Au fost înlocuite {} potriviri în {} fișiere.
+	Replaced {} matches.	Au fost înlocuite {} potriviri.
+	Reply	Răspunde
+	Report a problem	Raportează o problemă
+	Repositories	Depozite
+	Request changes	Solicită modificări
+	Reset	Resetează
+	Reset all preferences	Resetează toate preferințele
+	Reset colours	Resetează culorile
+	Reset zoom	Resetează zoomul
+	Resolve the conflicts	Rezolvă conflictele
+	Resolve…	Rezolvă…
+	Restore	Restaurează
+	Return an error with ? or handle the None and Err cases.	Returnați o eroare cu ? sau tratați cazurile None și Err.
+	Reverse lines	Inversează liniile
+	Review posted.	Recenzie publicată.
+	Revoke the token, create a new one and keep it out of the repository.	Revocați tokenul, creați unul nou și nu-l păstrați în depozit.
+	Rulers	Rigle
+	Run	Rulează
+	Run the project	Rulează proiectul
+	Run the tests	Rulează testele
+	Running	În execuție
+	Running {}	Se rulează {}
+	Running…	Se rulează…
+	SQL built by joining strings	SQL construit prin concatenarea șirurilor
+	Save	Salvează
+	Save all	Salvează tot
+	Save and debug	Salvează și depanează
+	Save and run	Salvează și rulează
+	Save as	Salvează ca
+	Save as…	Salvează ca…
+	Save key	Salvează cheia
+	Save the file first to choose its encoding.	Salvați mai întâi fișierul pentru a-i alege codificarea.
+	Save the file first to copy its path.	Salvați mai întâi fișierul pentru a-i copia calea.
+	Save the file first to set a breakpoint in it.	Salvați mai întâi fișierul pentru a seta un punct de întrerupere în el.
+	Save the file, or close it without saving, to reopen it in another encoding.	Salvați fișierul sau închideți-l fără salvare pentru a-l redeschide cu altă codificare.
+	Save with encoding…	Salvează cu codificarea…
+	Saved as {}.	Salvat ca {}.
+	Saves changed files by itself.	Salvează automat fișierele modificate.
+	Saving	Salvare
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Spuneți ce program să fie depanat. Código îl reține în folderul .codigo al proiectului. Funcționează un executabil nativ, un script Python sau un fișier Go.
+	Search	Căutare
+	Search files and commands	Caută fișiere și comenzi
+	Search fonts	Caută fonturi
+	Search in project	Caută în proiect
+	Search in the folder	Caută în folder
+	Search settings	Caută în setări
+	Searching for {}	Se caută {}
+	Searching…	Se caută…
+	Secret	Secret
+	Security hotspot	Punct sensibil de securitate
+	Select a language…	Alegeți un limbaj…
+	Select all	Selectează tot
+	Select all occurrences	Selectează toate aparițiile
+	Select line	Selectează linia
+	Selection	Selecție
+	Send	Trimite
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	Trimite cu fiecare întrebare fișierul din editor, selecția dvs. și lista de fișiere a folderului, pentru a putea răspunde despre codul dvs. și a propune modificări. Dezactivat: se trimite doar ce tastați.
+	Server	Server
+	Set textContent, or sanitise the markup before it reaches the page.	Setați textContent sau igienizați marcajul înainte să ajungă în pagină.
+	Settings file	Fișier de setări
+	Shade the other places the word under the cursor appears.	Umbrește celelalte locuri unde apare cuvântul de sub cursor.
+	Shell	Shell
+	Shell program	Program shell
+	Show GitHub pull requests and issues	Afișează pull requests și issues de pe GitHub
+	Show GitLab merge requests and issues	Afișează merge requests și issues de pe GitLab
+	Show in file manager	Arată în managerul de fișiere
+	Show information about the symbol	Afișează informații despre simbol
+	Show minimap	Afișează minihărța
+	Show or hide the sidebar	Afișează sau ascunde bara laterală
+	Show or hide the terminal	Afișează sau ascunde terminalul
+	Show parameter hints	Afișează sugestiile de parametri
+	Show replace	Afișează înlocuirea
+	Show source control	Afișează controlul versiunilor
+	Show the assistant	Afișează asistentul
+	Show the debugger	Afișează depanatorul
+	Show the minimap	Afișează minihărța
+	Show the problems	Afișează problemele
+	Show whitespace	Afișează spațiile albe
+	Show who changed each line	Arată cine a modificat fiecare linie
+	Show who changed the line	Arată cine a modificat linia
+	Shrink selection	Restrânge selecția
+	Sign in	Autentificare
+	Sign in to GitHub first.	Autentificați-vă mai întâi la GitHub.
+	Sign in to GitHub…	Autentificare la GitHub…
+	Sign in to GitLab first.	Autentificați-vă mai întâi la GitLab.
+	Sign in to GitLab…	Autentificare la GitLab…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	Autentificați-vă pentru a clona proiecte și pentru a vedea și revizui merge requests și issues fără a părăsi Código. Funcționează cu gitlab.com și cu propriul server GitLab.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	Autentificați-vă pentru a clona depozite și pentru a vedea și revizui pull requests și issues fără a părăsi Código.
+	Sign in with GitHub	Autentificare cu GitHub
+	Sign in with the GitHub CLI	Autentificare cu GitHub CLI
+	Sign in…	Autentificare…
+	Sign out of GitHub	Deconectare de la GitHub
+	Sign out of GitLab	Deconectare de la GitLab
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	Autentificarea din browser necesită o aplicație OAuth GitHub. Folosiți în schimb GitHub CLI sau un token.
+	Signed in as {}	Autentificat ca {}
+	Signed in as {} on {}	Autentificat ca {} pe {}
+	Signed in to GitHub as {}.	Autentificat la GitHub ca {}.
+	Signed in to GitLab as {}.	Autentificat la GitLab ca {}.
+	Signed out of GitHub.	Deconectat de la GitHub.
+	Signed out of GitLab.	Deconectat de la GitLab.
+	Single cursor	Cursor unic
+	Some of what you dropped could not be opened.	O parte din ce ați tras nu a putut fi deschisă.
+	Sort lines ascending	Sortează liniile crescător
+	Sort lines descending	Sortează liniile descrescător
+	Source code	Cod sursă
+	Source control	Controlul versiunilor
+	Spaces and tabs as dots and arrows.	Spațiile și tab-urile ca puncte și săgeți.
+	Spaces: {}	Spații: {}
+	Split it into smaller functions that each do one thing.	Împărțiți-o în funcții mai mici, fiecare cu un singur scop.
+	Split the editor	Împarte editorul
+	Stage	Pregătește
+	Stage all	Pregătește tot
+	Stage all changes	Pregătește toate modificările
+	Stage hunk	Pregătește hunk-ul
+	Stage the changes to commit first.	Pregătiți mai întâi modificările pentru commit.
+	Staged changes ({})	Modificări pregătite ({})
+	Staged everything	Totul a fost pregătit
+	Start a new thread	Începe un fir nou
+	Start debugging	Începe depanarea
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Începeți fișierul cu // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Stash the changes	Pune modificările în stash
+	Stashes ({})	Stash-uri ({})
+	Step into	Intră în funcție
+	Step out	Ieși din funcție
+	Step over	Treci peste
+	Sticky scroll	Derulare fixată
+	Still reading the project; try again in a moment.	Proiectul se citește încă; încercați din nou într-o clipă.
+	Stop	Oprește
+	Stop debugging	Oprește depanarea
+	Stop only when this expression is true:	Oprește doar când această expresie este adevărată:
+	Stop the running program	Oprește programul în execuție
+	Stopped.	Oprit.
+	Strings	Șiruri
+	Stronger borders and text, for easier reading.	Borduri și text mai accentuate, pentru o citire mai ușoară.
+	Suggest completions	Sugerează completări
+	Switch branch	Schimbă ramura
+	Switch or create a branch	Schimbă sau creează o ramură
+	Switch or create a branch…	Schimbă sau creează o ramură…
+	Switch to a branch first.	Treceți mai întâi pe o ramură.
+	Switched branch	Ramură schimbată
+	System	Sistem
+	Tabs	File
+	Tags	Etichete
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	Preluați-o din tokenii temei (look.palette) pentru ca orice temă și mod de contrast să funcționeze.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	Spuneți asistentului ce să facă și se apucă de treabă: citește proiectul, editează fișiere și rulează comenzi, iar dvs. vedeți fiecare pas. Îl puteți opri oricând. Menționați un fișier cu @nume. Nu se trimite nimic până nu întrebați.
+	Terminal	Terminal
+	Terminal {}	Terminal {}
+	Text	Text
+	Text without Spanish: {}	Text fără spaniolă: {}
+	That file already exists.	Acel fișier există deja.
+	That file does not exist.	Acel fișier nu există.
+	That file is closed.	Acel fișier este închis.
+	That file is not a theme: {}	Acel fișier nu este o temă: {}
+	That folder no longer exists.	Acel folder nu mai există.
+	That is not a server address such as gitlab.com.	Aceasta nu este o adresă de server precum gitlab.com.
+	That path is outside the project.	Acea cale se află în afara proiectului.
+	The assistant is asking before it goes on.	Asistentul vă întreabă înainte de a continua.
+	The assistant is still answering.	Asistentul încă răspunde.
+	The assistant sees: {}.	Asistentul vede: {}.
+	The branch is pushed to GitHub first.	Mai întâi se face push al ramurii pe GitHub.
+	The branch is pushed to GitLab first.	Mai întâi se face push al ramurii pe GitLab.
+	The change could not be applied.	Modificarea nu a putut fi aplicată.
+	The change has no text to replace.	Modificarea nu are text de înlocuit.
+	The debugging session ended.	Sesiunea de depanare s-a încheiat.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Instrumentele pentru dezvoltatori de aici sunt prea vechi pentru a include depanatorul. Actualizați-le la Xcode 16 sau mai nou ori instalați LLVM cu Homebrew.
+	The file already uses {}.	Fișierul folosește deja {}.
+	The file changed on disk	Fișierul s-a modificat pe disc
+	The file changed on disk and was reloaded.	Fișierul s-a modificat pe disc și a fost reîncărcat.
+	The file changed since you asked. Ask again to get an up-to-date answer.	Fișierul s-a modificat de când ați întrebat. Întrebați din nou pentru un răspuns actualizat.
+	The file could not be read.	Fișierul nu a putut fi citit.
+	The file could not be saved.	Fișierul nu a putut fi salvat.
+	The file has no licence header	Fișierul nu are antet de licență
+	The file is still opening. Try again in a moment.	Fișierul încă se deschide. Încercați din nou într-o clipă.
+	The file is too big to be a theme.	Fișierul este prea mare pentru a fi o temă.
+	The file is too large to open (the limit is 64 MB).	Fișierul este prea mare pentru a fi deschis (limita este de 64 MB).
+	The folder of {} does not exist.	Folderul lui {} nu există.
+	The font {} could not be loaded.	Fontul {} nu a putut fi încărcat.
+	The key is kept in the system keyring and is sent only to the provider.	Cheia este păstrată în keyring-ul sistemului și este trimisă doar furnizorului.
+	The language of the interface.	Limba interfeței.
+	The language server could not answer.	Serverul de limbaj nu a putut răspunde.
+	The language server is not ready yet.	Serverul de limbaj nu este încă gata.
+	The program exited with code {}.	Programul s-a încheiat cu codul {}.
+	The project folder cannot be read.	Folderul proiectului nu poate fi citit.
+	The rest of this diff is on GitLab.	Restul acestei diferențe se află pe GitLab.
+	The server's changes could not be applied.	Modificările serverului nu au putut fi aplicate.
+	The settings folder could not be found.	Folderul de setări nu a fost găsit.
+	The shortcuts file could not be created.	Fișierul de comenzi rapide nu a putut fi creat.
+	The size of the code, in points.	Dimensiunea codului, în puncte.
+	The snippets file could not be created.	Fișierul de fragmente de cod nu a putut fi creat.
+	The system file chooser is not available, so type the path.	Selectorul de fișiere al sistemului nu este disponibil, deci introduceți calea.
+	The terminal could not be started.	Terminalul nu a putut porni.
+	The terminal could not be started: {}	Terminalul nu a putut porni: {}
+	The text changed while the server was working. Try again.	Textul s-a modificat cât timp serverul lucra. Încercați din nou.
+	The text to replace is in the file {} times, so it is not clear which one.	Textul de înlocuit apare de {} ori în fișier, deci nu este clar care dintre ele.
+	The text to replace is not in the file any more. Ask again.	Textul de înlocuit nu se mai află în fișier. Întrebați din nou.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Tokenul este păstrat în keyring-ul sistemului, niciodată într-un fișier, și este trimis doar acelui server. Necesită domeniul api.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Tokenul este păstrat în keyring-ul sistemului, niciodată într-un fișier. Necesită domeniul repo.
+	Theme	Temă
+	There are no recent folders yet.	Nu există încă foldere recente.
+	There is no code to ask about.	Nu există cod despre care să întrebați.
+	There is no language server for this file.	Nu există server de limbaj pentru acest fișier.
+	There is nothing stashed.	Nu există nimic în stash.
+	These files have changes that are not saved.	Aceste fișiere au modificări nesalvate.
+	Thin vertical lines at each level of indentation.	Linii verticale subțiri la fiecare nivel de indentare.
+	Thinking…	Se gândește…
+	This block is copied from {}	Acest bloc este copiat din {}
+	This can panic and stop the program	Aceasta poate provoca panică și opri programul
+	This could lose work or reach outside the project. Allow it?	Aceasta ar putea pierde date sau accesa în afara proiectului. Permiteți?
+	This document has no file yet.	Acest document nu are încă un fișier.
+	This encoding cannot write the character {}. Nothing was saved.	Această codificare nu poate scrie caracterul {}. Nu s-a salvat nimic.
+	This file changed on disk while you had unsaved edits.	Acest fișier s-a modificat pe disc cât timp aveați editări nesalvate.
+	This file is not UTF-8 text.	Acest fișier nu este text UTF-8.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Acest folder nu are un remote GitHub. Deschideți un depozit clonat sau priviți propriile pull requests.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Acest folder nu are un remote pe {}. Deschideți un proiect clonat sau priviți propriile merge requests.
+	This folder is not a GitHub repository.	Acest folder nu este un depozit GitHub.
+	This folder is not a GitLab project.	Acest folder nu este un proiect GitLab.
+	This folder is not a git repository.	Acest folder nu este un depozit git.
+	This language has no line comments.	Acest limbaj nu are comentarii pe o linie.
+	This looks like a binary file, so it was not opened.	Pare un fișier binar, așa că nu a fost deschis.
+	Title	Titlu
+	To review	De revizuit
+	Toggle breakpoint	Comută punctul de întrerupere
+	Toggle line comment	Comută comentariul de linie
+	Tools and assistant	Instrumente și asistent
+	Transform to lower case	Transformă în litere mici
+	Transform to title case	Transformă în Majuscule La Fiecare Cuvânt
+	Transform to upper case	Transformă în litere mari
+	Transpose characters	Transpune caracterele
+	Trim trailing whitespace	Elimină spațiile de la sfârșitul liniilor
+	Trim trailing whitespace on save	Elimină spațiile de la sfârșitul liniilor la salvare
+	Try again	Încearcă din nou
+	Turns the animations off.	Dezactivează animațiile.
+	Type a command…	Introduceți o comandă…
+	Type a path.	Introduceți o cale.
+	Types	Tipuri
+	Typing	Tastare
+	Underline	Subliniere
+	Undo	Anulează
+	Unfold	Extinde
+	Unfold all	Extinde tot
+	Unsafe C function {}	Funcție C nesigură {}
+	Unsafe code	Cod nesigur
+	Unsaved changes	Modificări nesalvate
+	Unstage	Anulează pregătirea
+	Unstage hunk	Anulează pregătirea hunk-ului
+	Untitled	Fără titlu
+	Updates	Actualizări
+	Use	Folosește
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Folosiți SHA-256 sau mai bun, iar pentru parole un hash de parolă (argon2, bcrypt).
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Folosiți o variantă cu limită (snprintf, strncpy, fgets) și verificați dimensiunile.
+	Use bound parameters so input can never become part of the query.	Folosiți parametri legați, astfel încât datele de intrare să nu poată deveni niciodată parte din interogare.
+	Use https:// unless this really is a local address.	Folosiți https://, cu excepția cazului în care este într-adevăr o adresă locală.
+	Use language servers for diagnostics when one is installed	Folosește servere de limbaj pentru diagnosticare când este instalat unul
+	Use letters, digits and spaces, starting with a letter.	Folosiți litere, cifre și spații, începând cu o literă.
+	Use the GitHub CLI session	Folosește sesiunea GitHub CLI
+	Use the built-in font	Folosește fontul încorporat
+	Use the desktop's own window buttons	Folosește butoanele de fereastră ale desktopului
+	Use yaml.safe_load, JSON or another format that cannot run code.	Folosiți yaml.safe_load, JSON sau alt format care nu poate executa cod.
+	Variables	Variabile
+	Version {}	Versiunea {}
+	View	Vizualizare
+	Vulnerability	Vulnerabilitate
+	Waiting for you to authorise…	Se așteaptă autorizarea dvs…
+	Website	Site web
+	What is listed above goes to {} with your question.	Ce este listat mai sus este trimis la {} împreună cu întrebarea dvs.
+	What should the debugger start?	Ce ar trebui să pornească depanatorul?
+	When the window loses focus	Când fereastra pierde focalizarea
+	When: {}	Când: {}
+	Which model answers, and where. Keys are kept in the system's keyring.	Ce model răspunde și unde. Cheile sunt păstrate în keyring-ul sistemului.
+	Who last changed the line the cursor is on, at the end of the line.	Cine a modificat ultima oară linia pe care se află cursorul, la sfârșitul liniei.
+	Whole word	Cuvânt întreg
+	Window theme	Tema ferestrei
+	Word wrap	Încadrare text
+	Working…	Se lucrează…
+	Wrap the unsafe part in a small safe function and say why it is sound.	Includeți partea nesigură într-o funcție sigură mică și explicați de ce este corectă.
+	Write a comment…	Scrieți un comentariu…
+	Write a commit message first.	Scrieți mai întâi un mesaj de commit.
+	Write a reply…	Scrieți un răspuns…
+	Write tests for	Scrie teste pentru
+	Write tests for this code	Scrie teste pentru acest cod
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Scrieți textul în engleză prin tr() sau trf() și adăugați varianta spaniolă în tabelul SPANISH.
+	Writing {}	Se scrie {}
+	You	Dvs.
+	Your question goes to {}.	Întrebarea dvs. este trimisă la {}.
+	Zoom in	Mărește
+	Zoom out	Micșorează
+	approved	aprobat
+	build/app, main.py…	build/app, main.py…
+	by {}	de {}
+	class	clasă
+	constant	constantă
+	constructor	constructor
+	detached	detașat
+	dismissed	respins
+	draft	schiță
+	enum	enum
+	enum member	membru enum
+	event	eveniment
+	field	câmp
+	for example i > 3	de exemplu i > 3
+	for example i is {i}	de exemplu i este {i}
+	function	funcție
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com sau adresa propriului server GitLab. Un token funcționează doar pe serverul pentru care a fost creat.
+	interface	interfață
+	internal	intern
+	just now	chiar acum
+	keybindings.json: {}	keybindings.json: {}
+	method	metodă
+	module	modul
+	namespace	spațiu de nume
+	not published yet	încă nepublicat
+	npm run dev, python3 app.py, make run…	npm run dev, python3 app.py, make run…
+	optional	opțional
+	optional, run before debugging	opțional, rulat înainte de depanare
+	private	privat
+	property	proprietate
+	requested changes	a solicitat modificări
+	reviewed	revizuit
+	staged	pregătit
+	struct	struct
+	the project's file list	lista de fișiere a proiectului
+	the selection	selecția
+	type parameter	parametru de tip
+	variable	variabilă
+	{} already exists.	{} există deja.
+	{} cursors	{} cursoare
+	{} days ago	acum {} zile
+	{} errors, {} warnings	{} erori, {} avertismente
+	{} files changed, +{} −{}	{} fișiere modificate, +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} fișiere au fost lăsate neschimbate: au modificări nesalvate sau nu sunt UTF-8.
+	{} files, {} lines	{} fișiere, {} linii
+	{} hours ago	acum {} ore
+	{} into {}	{} în {}
+	{} is a folder.	{} este un folder.
+	{} is not a file.	{} nu este un fișier.
+	{} is not a folder.	{} nu este un folder.
+	{} is not installed	{} nu este instalat
+	{} is starting…	{} pornește…
+	{} matches	{} potriviri
+	{} minutes ago	acum {} minute
+	{} months ago	acum {} luni
+	{} of {}	{} din {}
+	{} references to “{}”	{} referințe la „{}”
+	{} results	{} rezultate
+	{} stopped	{} s-a oprit
+	{} to pull	{} de preluat
+	{} to push	{} de trimis
+	{} years ago	acum {} ani

@@ -1,0 +1,890 @@
+# Turkish (tr) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(ayrık)
+	(nothing)	(hiçbir şey)
+	1 day ago	1 gün önce
+	1 hour ago	1 saat önce
+	1 minute ago	1 dakika önce
+	1 month ago	1 ay önce
+	1 year ago	1 yıl önce
+	A cloud or service token is in the source	Kaynak kodda bir bulut veya hizmet belirteci var
+	A code editor for any language, with AI built in, native and fast.	Yapay zekâ destekli, yerel ve hızlı, her dil için bir kod düzenleyici.
+	A colour is written in the code	Kodda bir renk yazılmış
+	A comment promises work	Bir yorum yapılacak iş vaat ediyor
+	A debugging session is already running.	Bir hata ayıklama oturumu zaten çalışıyor.
+	A path or a name such as fish or zsh. Empty uses your login shell.	Bir yol veya fish ya da zsh gibi bir ad. Boş bırakılırsa oturum açma kabuğunuz kullanılır.
+	A private key is in the source	Kaynak kodda bir özel anahtar var
+	A shell command is run from a string	Bir kabuk komutu bir dizgeden çalıştırılıyor
+	A weak hash function is used	Zayıf bir karma işlevi kullanılıyor
+	Abort the merge	Birleştirmeyi iptal et
+	About Código	Código hakkında
+	Accounts	Hesaplar
+	Add cursor above	Yukarıya imleç ekle
+	Add cursor below	Aşağıya imleç ekle
+	Add next occurrence	Sonraki eşleşmeyi ekle
+	Add the string and its translation to the sorted SPANISH table.	Dizgeyi ve çevirisini sıralı SPANISH tablosuna ekleyin.
+	Add your API key in the assistant settings first.	Önce asistan ayarlarına API anahtarınızı ekleyin.
+	Address (leave empty for the usual one)	Adres (olağan adres için boş bırakın)
+	Address, or group/project on GitLab	Adres veya GitLab'da grup/proje
+	Address, or owner/name on GitHub	Adres veya GitHub'da sahip/ad
+	Advanced	Gelişmiş
+	After a delay	Bir gecikmeden sonra
+	Allow	İzin ver
+	Allow this step?	Bu adıma izin verilsin mi?
+	Already formatted.	Zaten biçimlendirilmiş.
+	An API key is saved.	Bir API anahtarı kaydedildi.
+	An http:// address sends data in the clear	http:// adresi veriyi açık metin olarak gönderir
+	An overview of the whole file beside the editor.	Düzenleyicinin yanında tüm dosyaya genel bakış.
+	Analyze	Çözümle
+	Analyze the code quality and security	Kod kalitesini ve güvenliğini çözümle
+	Analyzing…	Çözümleniyor…
+	Another program changed this file while you were editing it.	Siz düzenlerken başka bir program bu dosyayı değiştirdi.
+	Any font installed on this computer. Fixed-width ones are the best for code.	Bu bilgisayarda yüklü herhangi bir yazı tipi. Kod için en iyisi sabit genişlikli olanlardır.
+	Appearance	Görünüm
+	Applied. Undo brings the old code back.	Uygulandı. Geri alma eski kodu geri getirir.
+	Apply	Uygula
+	Apply all {} changes	{} değişikliğin tümünü uygula
+	Apply the latest stash and remove it	En son stash'i uygula ve kaldır
+	Apply the stash and keep it	Stash'i uygula ve sakla
+	Apply to {}	{} öğesine uygula
+	Approve	Onayla
+	Approved.	Onaylandı.
+	Arguments	Bağımsız değişkenler
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Kodunuz hakkında soru sorun veya bir seçimde Asistan menüsünü kullanın. Açık dosyayı görebilir, kabul edebileceğiniz veya reddedebileceğiniz değişiklikler önerebilir. Bir dosyayı @ad ile anın. Siz sormadıkça hiçbir şey gönderilmez.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Kodunuz hakkında soru sorun veya bir seçimde Asistan menüsünü kullanın. Siz sormadıkça hiçbir şey gönderilmez.
+	Ask before	Önce sor
+	Ask the assistant…	Asistana sorun…
+	Assistant	Asistan
+	Assistant provider and key	Asistan sağlayıcısı ve anahtarı
+	Assistant settings	Asistan ayarları
+	Assistant settings…	Asistan ayarları…
+	Attributes	Öznitelikler
+	Auto save	Otomatik kaydet
+	Auto save delay	Otomatik kaydetme gecikmesi
+	Avoid eval and exec: parse the data, or call the function directly.	eval ve exec kullanmaktan kaçının: veriyi ayrıştırın veya işlevi doğrudan çağırın.
+	Background	Arka plan
+	Blinking cursor	Yanıp sönen imleç
+	Block	Blok
+	Blocker	Engelleyici
+	Booleans	Boole değerleri
+	Brackets	Parantezler
+	Branch name	Dal adı
+	Break the branches into smaller functions or simplify the conditions.	Dalları daha küçük işlevlere bölün veya koşulları basitleştirin.
+	Breakpoint on line {}	{}. satırda kesme noktası
+	Breakpoints	Kesme noktaları
+	Browse…	Gözat…
+	Bug	Hata
+	Build command	Derleme komutu
+	Build the project	Projeyi derle
+	Building and starting the debugger…	Derleniyor ve hata ayıklayıcı başlatılıyor…
+	Built-in	Yerleşik
+	Built-in types	Yerleşik türler
+	Call stack	Çağrı yığını
+	Cancel	İptal
+	Certificate checks are turned off	Sertifika denetimleri kapatılmış
+	Change	Değiştir
+	Change language mode…	Dil modunu değiştir…
+	Change the language of this file	Bu dosyanın dilini değiştir
+	Changed {} places in {} files.	{} dosyada {} yer değiştirildi.
+	Changes ({})	Değişiklikler ({})
+	Changes requested.	Değişiklik istendi.
+	Check for updates when Código starts	Código başlarken güncellemeleri denetle
+	Check for updates…	Güncellemeleri denetle…
+	Check out the branch	Dalı çek (checkout)
+	Check the code	Kodu denetle
+	Checked out the pull request	Çekme isteği checkout edildi
+	Checks	Denetimler
+	Chevrons in the gutter to collapse blocks of code.	Kod bloklarını daraltmak için oluktaki ok işaretleri.
+	Choose	Seç
+	Choose a file…	Bir dosya seçin…
+	Choose…	Seç…
+	Clear the conversation	Konuşmayı temizle
+	Click again to discard	Atmak için yeniden tıklayın
+	Click again to discard this file's changes	Bu dosyanın değişikliklerini atmak için yeniden tıklayın
+	Click again to drop this stash	Bu stash'i silmek için yeniden tıklayın
+	Click again to reset everything	Her şeyi sıfırlamak için yeniden tıklayın
+	Click to comment on this line	Bu satıra yorum yapmak için tıklayın
+	Click to type	Yazmak için tıklayın
+	Clone	Klonla
+	Clone a GitLab project…	Bir GitLab projesini klonla…
+	Clone a repository	Bir depoyu klonla
+	Clone a repository…	Bir depoyu klonla…
+	Clone repository…	Depoyu klonla…
+	Cloned. The project is open.	Klonlandı. Proje açık.
+	Cloning…	Klonlanıyor…
+	Close	Kapat
+	Close all tabs	Tüm sekmeleri kapat
+	Close brackets and quotes automatically	Parantezleri ve tırnakları otomatik kapat
+	Close folder	Klasörü kapat
+	Close other tabs	Diğer sekmeleri kapat
+	Close tab	Sekmeyi kapat
+	Close the terminal	Terminali kapat
+	Code colours	Kod renkleri
+	Code folding	Kod katlama
+	Code font	Kod yazı tipi
+	Code in any language, with AI beside you.	Yanınızda yapay zekâ ile her dilde kod.
+	Code is run from a string	Kod bir dizgeden çalıştırılıyor
+	Code smell	Kod kokusu
+	Colour	Renk
+	Colour theme	Renk teması
+	Columns where a thin line is drawn, such as 80, 100.	İnce bir çizginin çizileceği sütunlar, örneğin 80, 100.
+	Command	Komut
+	Command palette…	Komut paleti…
+	Comment	Yorum
+	Comment on the line	Satıra yorum yap
+	Comment on this line…	Bu satıra yorum yap…
+	Comment posted.	Yorum gönderildi.
+	Comments	Yorumlar
+	Commit	Commit
+	Commit ({})	Commit ({})
+	Commit the staged changes	Hazırlanan değişiklikleri commit et
+	Committed	Commit edildi
+	Configure…	Yapılandır…
+	Conflict {} of {}	Çakışma {} / {}
+	Connecting to GitHub…	GitHub'a bağlanılıyor…
+	Connecting to GitLab…	GitLab'a bağlanılıyor…
+	Constants	Sabitler
+	Continue	Devam
+	Control flow	Denetim akışı
+	Conversation	Konuşma
+	Conversation ({})	Konuşma ({})
+	Convert indentation to spaces	Girintiyi boşluklara dönüştür
+	Convert indentation to tabs	Girintiyi sekmelere dönüştür
+	Convert line endings to CRLF	Satır sonlarını CRLF'ye dönüştür
+	Convert line endings to LF	Satır sonlarını LF'ye dönüştür
+	Copied.	Kopyalandı.
+	Copy	Kopyala
+	Copy code	Kodu kopyala
+	Copy the code	Kodu kopyala
+	Copy the command	Komutu kopyala
+	Copy the file's path	Dosyanın yolunu kopyala
+	Copy the file's path in the project	Dosyanın proje içindeki yolunu kopyala
+	Could not create the app: {}	Uygulama oluşturulamadı: {}
+	Could not save the preferences.	Tercihler kaydedilemedi.
+	Could not start the debugger.	Hata ayıklayıcı başlatılamadı.
+	Create	Oluştur
+	Create a merge request	Birleştirme isteği oluştur
+	Create a merge request…	Birleştirme isteği oluştur…
+	Create a pull request	Çekme isteği oluştur
+	Create a pull request…	Çekme isteği oluştur…
+	Create a token on the server	Sunucuda bir belirteç oluşturun
+	Create branch “{}”	“{}” dalını oluştur
+	Create merge request	Birleştirme isteği oluştur
+	Create pull request	Çekme isteği oluştur
+	Created pull request #{}.	#{} çekme isteği oluşturuldu.
+	Created the branch	Dal oluşturuldu
+	Created the merge request.	Birleştirme isteği oluşturuldu.
+	Created {}	{} oluşturuldu
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	Ortak tema, Hakkında penceresi, İspanyolca ve İngilizce, lint kuralları ve diğer uygulamaların CI yapılandırmasıyla Nodalia Tasarım Dili'nde bir egui uygulaması oluşturur.
+	Creating…	Oluşturuluyor…
+	Critical	Kritik
+	Current	Geçerli
+	Current line	Geçerli satır
+	Cursor	İmleç
+	Cursor style	İmleç stili
+	Customize keyboard shortcuts…	Klavye kısayollarını özelleştir…
+	Cut	Kes
+	Código can debug Rust, C, C++, Python and Go so far.	Código şimdilik Rust, C, C++, Python ve Go dillerinde hata ayıklayabilir.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código bu projeyi tanımadı. Komutu bir kez yazın; projenin .codigo klasörüne kaydedilir ve bundan sonra kullanılır.
+	Dangerous things	Tehlikeli işlemler
+	Dark	Koyu
+	Data is loaded in a way that can run code	Veri, kod çalıştırabilecek bir biçimde yükleniyor
+	Debug	Hata ayıkla
+	Debug output left in the code	Kodda bırakılmış hata ayıklama çıktısı
+	Delete line	Satırı sil
+	Describe the change	Değişikliği açıklayın
+	Discard changes	Değişiklikleri at
+	Discard hunk	Parçayı at
+	Display	Ekran
+	Do it now, or track it as an issue and remove the comment.	Şimdi yapın veya bir sorun olarak izleyip yorumu kaldırın.
+	Document	Belge
+	Document this code	Bu kodu belgele
+	Documentation comments	Belge yorumları
+	Don't allow	İzin verme
+	Don't save	Kaydetme
+	Drop the stash	Stash'i sil
+	Drop to open	Açmak için bırakın
+	Duplicate line down	Satırı aşağıya çoğalt
+	Duplicate line up	Satırı yukarıya çoğalt
+	Edit	Düzenle
+	Edit breakpoint (condition or log message)…	Kesme noktasını düzenle (koşul veya günlük iletisi)…
+	Edit user snippets	Kullanıcı parçacıklarını düzenle
+	Editing {}	{} düzenleniyor
+	Editor	Düzenleyici
+	Editor colours	Düzenleyici renkleri
+	Emphasis	Vurgu
+	Enter this code on github.com:	Bu kodu github.com'a girin:
+	Errors, completions and go to definition.	Hatalar, tamamlamalar ve tanıma git.
+	Escape sequences	Kaçış dizileri
+	Evaluate	Değerlendir
+	Everything	Her şey
+	Everything here is saved in this file. You can also edit it by hand.	Buradaki her şey bu dosyaya kaydedilir. Elle de düzenleyebilirsiniz.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Her şey: her değişiklikten ve komuttan önce. Tehlikeli işlemler: dosya silmeden, push etmeden, sudo kullanmadan veya proje dışına erişmeden önce. Hiçbiri: hiç sormaz, ancak dosyalarınızı silebilecek komutlar yine de reddedilir.
+	Expand selection	Seçimi genişlet
+	Explain	Açıkla
+	Explain this code	Bu kodu açıkla
+	Expression, then Enter	İfade yazıp Enter'a basın
+	Failed	Başarısız
+	Fetch	Fetch
+	Fetched	Fetch edildi
+	File	Dosya
+	Files	Dosyalar
+	Files ({})	Dosyalar ({})
+	Files and saving	Dosyalar ve kaydetme
+	Filter commands…	Komutları filtrele…
+	Find	Bul
+	Find all references	Tüm başvuruları bul
+	Find next	Sonrakini bul
+	Find previous	Öncekini bul
+	Finished	Tamamlandı
+	Fix	Düzelt
+	Fix this code	Bu kodu düzelt
+	Fixed-width only	Yalnızca sabit genişlikli
+	Focus editor	Düzenleyiciye odaklan
+	Focus explorer	Gezgine odaklan
+	Fold	Katla
+	Fold all	Tümünü katla
+	Folder	Klasör
+	Follow the system, or always light or dark.	Sistemi izleyin ya da hep açık veya koyu seçin.
+	Font	Yazı tipi
+	Font size	Yazı tipi boyutu
+	Format document	Belgeyi biçimlendir
+	Formatted.	Biçimlendirildi.
+	Function {} is too complex	{} işlevi çok karmaşık
+	Function {} is too long	{} işlevi çok uzun
+	Function {} takes too many parameters	{} işlevi çok fazla parametre alıyor
+	Functions	Fonksiyonlar
+	Git	Git
+	Git is busy; wait for it to finish.	Git meşgul; bitmesini bekleyin.
+	Git is working…	Git çalışıyor…
+	GitHub	GitHub
+	GitHub account	GitHub hesabı
+	GitHub has no diff to show for this file.	GitHub bu dosya için gösterilecek bir fark sunmuyor.
+	GitLab	GitLab
+	GitLab account	GitLab hesabı
+	GitLab server	GitLab sunucusu
+	Go	Git
+	Go back	Geri git
+	Go forward	İleri git
+	Go to definition	Tanıma git
+	Go to file…	Dosyaya git…
+	Go to implementations	Uygulamalara git
+	Go to line…	Satıra git…
+	Go to matching bracket	Eşleşen parantezine git
+	Go to symbol in file…	Dosyadaki sembole git…
+	Go to the next problem	Sonraki soruna git
+	Go to the previous problem	Önceki soruna git
+	Go to type definition	Tür tanımına git
+	Goes back to how Código was when it was installed. Your recent projects are kept.	Código'yu yüklendiği haline döndürür. Son projeleriniz korunur.
+	Goes back to the colours of the theme.	Temanın renklerine döndürür.
+	Group related parameters into a struct.	İlgili parametreleri bir struct içinde toplayın.
+	HTML is written from a string	HTML bir dizgeden yazılıyor
+	Has merge conflicts	Birleştirme çakışmaları var
+	Headings	Başlıklar
+	Help	Yardım
+	Hide the terminal	Terminali gizle
+	High contrast	Yüksek karşıtlık
+	Highlight occurrences	Geçtiği yerleri vurgula
+	Highlight the current line	Geçerli satırı vurgula
+	Highlighting	Vurgulama
+	History	Geçmiş
+	How do you build this project?	Bu projeyi nasıl derliyorsunuz?
+	How do you check this project?	Bu projeyi nasıl denetliyorsunuz?
+	How do you run this project?	Bu projeyi nasıl çalıştırıyorsunuz?
+	How do you test this project?	Bu projeyi nasıl test ediyorsunuz?
+	How long after the last edit.	Son düzenlemeden ne kadar sonra.
+	How much room each line takes, as a multiple of the font size.	Her satırın kapladığı alan, yazı tipi boyutunun katı olarak.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Simge: Alan Turing, 16 yaşındaki pasaport fotoğrafından (kamu malı).
+	Import	İçe aktar
+	Import a VS Code theme…	VS Code temasını içe aktar…
+	Imported the theme {}.	{} teması içe aktarıldı.
+	Include the selected code	Seçili kodu ekle
+	Incoming	Gelen
+	Indent	Girintile
+	Indent guides	Girinti kılavuzları
+	Info	Bilgi
+	Initialise repository	Depoyu başlat
+	Initialised	Başlatıldı
+	Insert a final newline on save	Kaydederken sona bir satır sonu ekle
+	Insert line above	Üste satır ekle
+	Insert line below	Alta satır ekle
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	Apple'ın geliştirici araçlarını yükleyin: hata ayıklayıcıyı onlar getirir. Sonra yeniden F6'ya basın.
+	Install Python, then its debugger, and press F6 again.	Python'u, ardından hata ayıklayıcısını yükleyin ve yeniden F6'ya basın.
+	Install it with: {}	Şununla yükleyin: {}
+	Install the debugger from a terminal, then press F6 again.	Hata ayıklayıcıyı bir terminalden yükleyin, sonra yeniden F6'ya basın.
+	Install the developer tools	Geliştirici araçlarını yükle
+	Instead of the round Nodalia ones. Takes effect when Código restarts.	Yuvarlak Nodalia düğmeleri yerine. Código yeniden başladığında etkili olur.
+	Interface text does not go through tr()	Arayüz metni tr() üzerinden geçmiyor
+	Interface zoom	Arayüz yakınlaştırması
+	Into this folder	Bu klasöre
+	Issues	Sorunlar
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	Dosyaları kendisi okur, düzenler ve projede komut çalıştırır; her adımı görürsünüz. Kapalıyken yalnızca yanıt verir ve sizin uygulayacağınız değişiklikler önerir.
+	It will be cloned to {}	{} konumuna klonlanacak
+	Join lines	Satırları birleştir
+	Keep TLS verification on; trust a private authority instead.	TLS doğrulamasını açık tutun; bunun yerine özel bir otoriteye güvenin.
+	Keep both	İkisini de tut
+	Keep current	Geçerliyi tut
+	Keep incoming	Geleni tut
+	Keep the lines that open the blocks you are inside pinned to the top.	İçinde bulunduğunuz blokları açan satırları üste sabit tutun.
+	Key removed.	Anahtar kaldırıldı.
+	Key saved in the system keyring.	Anahtar sistem anahtarlığına kaydedildi.
+	Keyboard shortcuts	Klavye kısayolları
+	Keywords	Anahtar sözcükler
+	Labels	Etiketler
+	Language	Dil
+	Language servers	Dil sunucuları
+	Language servers are turned off. Turn them on in Preferences to see errors here.	Dil sunucuları kapalı. Hataları burada görmek için Tercihler'den açın.
+	Leave a comment	Yorum bırak
+	Let the assistant see the open file and the project	Asistanın açık dosyayı ve projeyi görmesine izin ver
+	Let the assistant work on its own	Asistanın kendi başına çalışmasına izin ver
+	Light	Açık
+	Line	Satır
+	Line height	Satır yüksekliği
+	Line number (1–{})	Satır numarası (1–{})
+	Line numbers	Satır numaraları
+	Line {}	Satır {}
+	Line {} (before the change)	Satır {} (değişiklikten önce)
+	Line {}, column {}	Satır {}, sütun {}
+	Links	Bağlantılar
+	Listing the project	Proje listeleniyor
+	Listing {}	{} listeleniyor
+	Loading…	Yükleniyor…
+	Login shell	Oturum açma kabuğu
+	Logs: {}	Günlükler: {}
+	Long lines continue on the next row instead of scrolling sideways.	Uzun satırlar yana kaydırmak yerine sonraki satırdan devam eder.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Koda gömülü gizli bilgileri, güvensiz kodu, karmaşık işlevleri ve kopyalanmış kodu arayın.
+	Looking for a saved key…	Kayıtlı bir anahtar aranıyor…
+	Looking for the installed fonts…	Yüklü yazı tipleri aranıyor…
+	Macros	Makrolar
+	Main menu	Ana menü
+	Major	Önemli
+	Makes the whole window bigger or smaller.	Pencerenin tamamını büyütür veya küçültür.
+	Mark as resolved	Çözüldü olarak işaretle
+	Mark the bracket beside the cursor and the one it pairs with.	İmlecin yanındaki parantezi ve eşini işaretle.
+	Match brackets	Parantezleri eşleştir
+	Match case	Büyük/küçük harfe duyarlı
+	Maximize	Büyüt
+	Merge a branch into this one	Bir dalı bu dalla birleştir
+	Merge a branch into this one…	Bir dalı bu dalla birleştir…
+	Merge requests	Birleştirme istekleri
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	Birleştirme istekleri, sorunlar ve klonlama. Belirteç sistem anahtarlığında saklanır.
+	Merging: all conflicts are resolved. Commit to finish.	Birleştirme: tüm çakışmalar çözüldü. Bitirmek için commit edin.
+	Merging: {} files still have conflicts.	Birleştirme: {} dosyada hâlâ çakışma var.
+	Message	İleti
+	Methods	Yöntemler
+	Mine	Benim
+	Minimize	Simge durumuna küçült
+	Minor	Küçük
+	Model	Model
+	More panels	Diğer paneller
+	Move line down	Satırı aşağı taşı
+	Move line up	Satırı yukarı taşı
+	Move the shared code into one function.	Ortak kodu tek bir işleve taşıyın.
+	My app	Uygulamam
+	Name	Ad
+	Namespaces	Ad alanları
+	New Nodalia app	Yeni Nodalia uygulaması
+	New Nodalia app…	Yeni Nodalia uygulaması…
+	New file	Yeni dosya
+	New name	Yeni ad
+	New terminal	Yeni terminal
+	Next match	Sonraki eşleşme
+	Next tab	Sonraki sekme
+	No API key is saved yet.	Henüz kayıtlı bir API anahtarı yok.
+	No branches match.	Eşleşen dal yok.
+	No changes to show.	Gösterilecek değişiklik yok.
+	No command matches.	Eşleşen komut yok.
+	No conflicts are left in this file.	Bu dosyada çakışma kalmadı.
+	No debugger found for {}.	{} için hata ayıklayıcı bulunamadı.
+	No definition found.	Tanım bulunamadı.
+	No encoding matches.	Eşleşen kodlama yok.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	Dosya seçici açılmadı. xdg-desktop-portal veya zenity yükleyin ya da yolu buraya yazın.
+	No file chooser opened. Type the folder in the field instead.	Dosya seçici açılmadı. Bunun yerine klasörü alana yazın.
+	No file matches.	Eşleşen dosya yok.
+	No folder is open.	Açık klasör yok.
+	No font matches.	Eşleşen yazı tipi yok.
+	No implementation found.	Uygulama bulunamadı.
+	No information here.	Burada bilgi yok.
+	No keyring is available: the key is kept until Código closes.	Kullanılabilir anahtarlık yok: anahtar Código kapanana kadar tutulur.
+	No language matches.	Eşleşen dil yok.
+	No merge is in progress.	Devam eden bir birleştirme yok.
+	No open issues.	Açık sorun yok.
+	No open merge requests.	Açık birleştirme isteği yok.
+	No open pull requests.	Açık çekme isteği yok.
+	No parameter hints here.	Burada parametre ipucu yok.
+	No problems in the files a language server has looked at.	Bir dil sunucusunun baktığı dosyalarda sorun yok.
+	No problems in this file.	Bu dosyada sorun yok.
+	No projects.	Proje yok.
+	No quick fixes here.	Burada hızlı düzeltme yok.
+	No recent folder matches.	Eşleşen son klasör yok.
+	No references found.	Başvuru bulunamadı.
+	No repositories.	Depo yok.
+	No results	Sonuç yok
+	No results.	Sonuç yok.
+	No settings match “{}”.	“{}” ile eşleşen ayar yok.
+	No symbol matches.	Eşleşen sembol yok.
+	No symbols found.	Sembol bulunamadı.
+	No text changes to show.	Gösterilecek metin değişikliği yok.
+	No type definition found.	Tür tanımı bulunamadı.
+	No way to run this project was found. Use the terminal.	Bu projeyi çalıştırmanın bir yolu bulunamadı. Terminali kullanın.
+	Nodalia	Nodalia
+	Nodalia rule	Nodalia kuralı
+	None. Click a line number's margin, or press F9.	Yok. Satır numarası kenar boşluğuna tıklayın veya F9'a basın.
+	Not committed yet	Henüz commit edilmedi
+	Nothing	Hiçbiri
+	Nothing is waiting for your review.	İncelemenizi bekleyen bir şey yok.
+	Nothing to change.	Değiştirilecek bir şey yok.
+	Nothing to commit. The working tree is clean.	Commit edilecek bir şey yok. Çalışma ağacı temiz.
+	Nothing to go back to.	Geri gidilecek yer yok.
+	Nothing to go forward to.	İleri gidilecek yer yok.
+	Nothing to report.	Bildirilecek bir şey yok.
+	Nothing to stash. The working tree is clean.	Stash'lenecek bir şey yok. Çalışma ağacı temiz.
+	Numbers	Sayılar
+	Off	Kapalı
+	Ollama runs on this computer: nothing leaves it.	Ollama bu bilgisayarda çalışır: hiçbir şey dışarı çıkmaz.
+	Only the worst findings are shown.	Yalnızca en kötü bulgular gösterilir.
+	Only what you type is sent.	Yalnızca yazdıklarınız gönderilir.
+	Open a file and the assistant can see it.	Bir dosya açın, asistan onu görebilsin.
+	Open a file first.	Önce bir dosya açın.
+	Open a folder first.	Önce bir klasör açın.
+	Open a folder to run its tasks.	Görevlerini çalıştırmak için bir klasör açın.
+	Open a folder to see its changes.	Değişikliklerini görmek için bir klasör açın.
+	Open a recent folder…	Son klasörlerden birini aç…
+	Open as a draft	Taslak olarak aç
+	Open file	Dosyayı aç
+	Open file…	Dosya aç…
+	Open folder	Klasörü aç
+	Open folder…	Klasör aç…
+	Open github.com	github.com'u aç
+	Open on GitHub	GitHub'da aç
+	Open on GitLab	GitLab'da aç
+	Open recent folder…	Son klasörü aç…
+	Opening {}…	{} açılıyor…
+	Operators	İşleçler
+	Or log this message and keep running; {expression} prints a value:	Ya da bu iletiyi günlüğe yazıp çalışmaya devam edin; {expression} bir değer yazdırır:
+	Or paste a personal access token	Ya da kişisel erişim belirteci yapıştırın
+	Other literals	Diğer sabit değerler
+	Outdent	Girintiyi azalt
+	Output	Çıkış
+	Overwrite	Üzerine yaz
+	Parameters	Parametreler
+	Part of Nodalia · Engineering	Nodalia'nın parçası · Mühendislik
+	Pass the program and its arguments as a list and skip the shell.	Programı ve bağımsız değişkenlerini liste olarak verin ve kabuğu atlayın.
+	Paste	Yapıştır
+	Paste an API key	Bir API anahtarı yapıştırın
+	Path copied.	Yol kopyalandı.
+	Paused: {}	Duraklatıldı: {}
+	Personal access token	Kişisel erişim belirteci
+	Pipeline {}	İş hattı {}
+	Plain text	Düz metin
+	Possible hard-coded password or key	Koda gömülmüş olası parola veya anahtar
+	Preferences	Tercihler
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Projeyi hata ayıklayıcıyla çalıştırmak için F6'ya veya hata düğmesine basın. Kesme noktası koymak için düzenleyicinin kenar boşluğuna tıklayın.
+	Preview	Önizleme
+	Previous match	Önceki eşleşme
+	Previous tab	Önceki sekme
+	Problem	Sorun
+	Problems	Sorunlar
+	Program	Program
+	Projects	Projeler
+	Properties	Özellikler
+	Provider	Sağlayıcı
+	Pull	Pull
+	Pull requests	Çekme istekleri
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	Çekme istekleri, sorunlar ve klonlama. Belirteç sistem anahtarlığında saklanır.
+	Pulled	Pull edildi
+	Punctuation	Noktalama işaretleri
+	Push	Push
+	Pushed	Push edildi
+	Put the caret on a name to rename it.	Yeniden adlandırmak için imleci bir adın üzerine getirin.
+	Quality	Kalite
+	Quality gate failed	Kalite eşiği başarısız
+	Quality gate passed	Kalite eşiği geçildi
+	Quality gate: needs attention	Kalite eşiği: dikkat gerekiyor
+	Quick fix	Hızlı düzeltme
+	Quick fix…	Hızlı düzeltme…
+	Quit	Çık
+	Read secrets from the environment or a secret store, never from the source.	Gizli bilgileri kaynaktan değil, ortamdan veya bir gizli bilgi deposundan okuyun.
+	Reading the changes…	Değişiklikler okunuyor…
+	Reading the file…	Dosya okunuyor…
+	Reading the project…	Proje okunuyor…
+	Reading the repository…	Depo okunuyor…
+	Reading {}	{} okunuyor
+	Reads a theme file (.json) and uses its colours for the editor.	Bir tema dosyasını (.json) okur ve renklerini düzenleyici için kullanır.
+	Reason: {}	Neden: {}
+	Recent folders	Son klasörler
+	Redo	Yinele
+	Reduce motion	Hareketi azalt
+	Refactor	Yeniden düzenle
+	Refactor this code	Bu kodu yeniden düzenle
+	Refresh	Yenile
+	Refresh GitHub	GitHub'ı yenile
+	Refresh GitLab	GitLab'ı yenile
+	Regular expression	Düzenli ifade
+	Reject	Reddet
+	Rejected	Reddedildi
+	Reload from disk	Diskten yeniden yükle
+	Remove breakpoint	Kesme noktasını kaldır
+	Remove duplicate lines	Yinelenen satırları kaldır
+	Remove it, or use the project's logging.	Kaldırın veya projenin günlüklemesini kullanın.
+	Remove key	Anahtarı kaldır
+	Remove the key, rotate it, and load it from a file or a secret store.	Anahtarı kaldırın, değiştirin ve bir dosyadan veya gizli bilgi deposundan yükleyin.
+	Rename symbol	Sembolü yeniden adlandır
+	Rename symbol…	Sembolü yeniden adlandır…
+	Reopen closed tab	Kapatılan sekmeyi yeniden aç
+	Reopen with encoding…	Kodlamayla yeniden aç…
+	Reopened as {}.	{} olarak yeniden açıldı.
+	Replace	Değiştir
+	Replace all	Tümünü değiştir
+	Replace with	Şununla değiştir
+	Replace {} matches in {} files? Press again	{} eşleşme {} dosyada değiştirilsin mi? Yeniden basın
+	Replaced {} matches in {} files.	{} eşleşme {} dosyada değiştirildi.
+	Replaced {} matches.	{} eşleşme değiştirildi.
+	Reply	Yanıtla
+	Report a problem	Sorun bildir
+	Repositories	Depolar
+	Request changes	Değişiklik iste
+	Reset	Sıfırla
+	Reset all preferences	Tüm tercihleri sıfırla
+	Reset colours	Renkleri sıfırla
+	Reset zoom	Yakınlaştırmayı sıfırla
+	Resolve the conflicts	Çakışmaları çöz
+	Resolve…	Çöz…
+	Restore	Geri yükle
+	Return an error with ? or handle the None and Err cases.	Bir hatayı ? ile döndürün veya None ve Err durumlarını işleyin.
+	Reverse lines	Satırları ters çevir
+	Review posted.	İnceleme gönderildi.
+	Revoke the token, create a new one and keep it out of the repository.	Belirteci iptal edin, yenisini oluşturun ve depoya koymayın.
+	Rulers	Cetveller
+	Run	Çalıştır
+	Run the project	Projeyi çalıştır
+	Run the tests	Testleri çalıştır
+	Running	Çalışıyor
+	Running {}	{} çalışıyor
+	Running…	Çalışıyor…
+	SQL built by joining strings	Dizgeler birleştirilerek oluşturulan SQL
+	Save	Kaydet
+	Save all	Tümünü kaydet
+	Save and debug	Kaydet ve hata ayıkla
+	Save and run	Kaydet ve çalıştır
+	Save as	Farklı kaydet
+	Save as…	Farklı kaydet…
+	Save key	Anahtarı kaydet
+	Save the file first to choose its encoding.	Kodlamayı seçmek için önce dosyayı kaydedin.
+	Save the file first to copy its path.	Yolunu kopyalamak için önce dosyayı kaydedin.
+	Save the file first to set a breakpoint in it.	İçine kesme noktası koymak için önce dosyayı kaydedin.
+	Save the file, or close it without saving, to reopen it in another encoding.	Başka bir kodlamayla yeniden açmak için dosyayı kaydedin veya kaydetmeden kapatın.
+	Save with encoding…	Kodlamayla kaydet…
+	Saved as {}.	{} olarak kaydedildi.
+	Saves changed files by itself.	Değişen dosyaları kendiliğinden kaydeder.
+	Saving	Kaydetme
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Hangi programda hata ayıklanacağını belirtin. Código bunu projenin .codigo klasöründe hatırlar. Yerel bir yürütülebilir dosya, bir Python betiği veya bir Go dosyası olur.
+	Search	Ara
+	Search files and commands	Dosyalarda ve komutlarda ara
+	Search fonts	Yazı tiplerinde ara
+	Search in project	Projede ara
+	Search in the folder	Klasörde ara
+	Search settings	Ayarlarda ara
+	Searching for {}	{} aranıyor
+	Searching…	Aranıyor…
+	Secret	Gizli bilgi
+	Security hotspot	Güvenlik odak noktası
+	Select a language…	Bir dil seçin…
+	Select all	Tümünü seç
+	Select all occurrences	Tüm geçtiği yerleri seç
+	Select line	Satırı seç
+	Selection	Seçim
+	Send	Gönder
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	Her soruyla birlikte düzenleyicideki dosyayı, seçiminizi ve klasörün dosya listesini gönderir; böylece kodunuz hakkında yanıt verebilir ve değişiklik önerebilir. Kapalıyken yalnızca yazdıklarınız gönderilir.
+	Server	Sunucu
+	Set textContent, or sanitise the markup before it reaches the page.	textContent ayarlayın veya işaretlemeyi sayfaya ulaşmadan önce temizleyin.
+	Settings file	Ayarlar dosyası
+	Shade the other places the word under the cursor appears.	İmlecin altındaki sözcüğün geçtiği diğer yerleri gölgelendir.
+	Shell	Kabuk
+	Shell program	Kabuk programı
+	Show GitHub pull requests and issues	GitHub çekme isteklerini ve sorunlarını göster
+	Show GitLab merge requests and issues	GitLab birleştirme isteklerini ve sorunlarını göster
+	Show in file manager	Dosya yöneticisinde göster
+	Show information about the symbol	Sembol hakkındaki bilgiyi göster
+	Show minimap	Mini haritayı göster
+	Show or hide the sidebar	Kenar çubuğunu göster veya gizle
+	Show or hide the terminal	Terminali göster veya gizle
+	Show parameter hints	Parametre ipuçlarını göster
+	Show replace	Değiştirmeyi göster
+	Show source control	Kaynak denetimini göster
+	Show the assistant	Asistanı göster
+	Show the debugger	Hata ayıklayıcıyı göster
+	Show the minimap	Mini haritayı göster
+	Show the problems	Sorunları göster
+	Show whitespace	Boşlukları göster
+	Show who changed each line	Her satırı kimin değiştirdiğini göster
+	Show who changed the line	Satırı kimin değiştirdiğini göster
+	Shrink selection	Seçimi daralt
+	Sign in	Oturum aç
+	Sign in to GitHub first.	Önce GitHub'da oturum açın.
+	Sign in to GitHub…	GitHub'da oturum aç…
+	Sign in to GitLab first.	Önce GitLab'da oturum açın.
+	Sign in to GitLab…	GitLab'da oturum aç…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	Projeleri klonlamak ve birleştirme isteklerini ile sorunları Código'dan çıkmadan görmek ve incelemek için oturum açın. gitlab.com ve kendi GitLab sunucunuzla çalışır.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	Depoları klonlamak ve çekme isteklerini ile sorunları Código'dan çıkmadan görmek ve incelemek için oturum açın.
+	Sign in with GitHub	GitHub ile oturum aç
+	Sign in with the GitHub CLI	GitHub CLI ile oturum aç
+	Sign in…	Oturum aç…
+	Sign out of GitHub	GitHub oturumunu kapat
+	Sign out of GitLab	GitLab oturumunu kapat
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	Tarayıcıdan oturum açmak için bir GitHub OAuth uygulaması gerekir. Bunun yerine GitHub CLI veya bir belirteç kullanın.
+	Signed in as {}	{} olarak oturum açıldı
+	Signed in as {} on {}	{} üzerinde {} olarak oturum açıldı
+	Signed in to GitHub as {}.	GitHub'da {} olarak oturum açıldı.
+	Signed in to GitLab as {}.	GitLab'da {} olarak oturum açıldı.
+	Signed out of GitHub.	GitHub oturumu kapatıldı.
+	Signed out of GitLab.	GitLab oturumu kapatıldı.
+	Single cursor	Tek imleç
+	Some of what you dropped could not be opened.	Bıraktıklarınızın bir kısmı açılamadı.
+	Sort lines ascending	Satırları artan sırala
+	Sort lines descending	Satırları azalan sırala
+	Source code	Kaynak kodu
+	Source control	Kaynak denetimi
+	Spaces and tabs as dots and arrows.	Boşluklar ve sekmeler nokta ve ok olarak.
+	Spaces: {}	Boşluk: {}
+	Split it into smaller functions that each do one thing.	Her biri tek bir iş yapan daha küçük işlevlere bölün.
+	Split the editor	Düzenleyiciyi böl
+	Stage	Hazırla
+	Stage all	Tümünü hazırla
+	Stage all changes	Tüm değişiklikleri hazırla
+	Stage hunk	Parçayı hazırla
+	Stage the changes to commit first.	Önce commit edilecek değişiklikleri hazırlayın.
+	Staged changes ({})	Hazırlanan değişiklikler ({})
+	Staged everything	Her şey hazırlandı
+	Start a new thread	Yeni bir konu başlat
+	Start debugging	Hata ayıklamayı başlat
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Dosyaya // SPDX-License-Identifier: MIT OR Apache-2.0 ile başlayın.
+	Stash the changes	Değişiklikleri stash'e al
+	Stashes ({})	Stash'ler ({})
+	Step into	İçine gir
+	Step out	Dışına çık
+	Step over	Üzerinden geç
+	Sticky scroll	Yapışkan kaydırma
+	Still reading the project; try again in a moment.	Proje hâlâ okunuyor; birazdan yeniden deneyin.
+	Stop	Durdur
+	Stop debugging	Hata ayıklamayı durdur
+	Stop only when this expression is true:	Yalnızca bu ifade doğru olduğunda dur:
+	Stop the running program	Çalışan programı durdur
+	Stopped.	Durduruldu.
+	Strings	Dizgeler
+	Stronger borders and text, for easier reading.	Daha kolay okumak için daha güçlü kenarlıklar ve metin.
+	Suggest completions	Tamamlama öner
+	Switch branch	Dalı değiştir
+	Switch or create a branch	Dal değiştir veya oluştur
+	Switch or create a branch…	Dal değiştir veya oluştur…
+	Switch to a branch first.	Önce bir dala geçin.
+	Switched branch	Dal değiştirildi
+	System	Sistem
+	Tabs	Sekmeler
+	Tags	Etiketler
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	Her tema ve karşıtlık modunun çalışması için bunu tema belirteçlerinden (look.palette) alın.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	Asistana ne yapacağını söyleyin, o da başlasın: projenizi okur, dosyaları düzenler ve komut çalıştırır; her adımı görürsünüz. İstediğiniz an durdurun. Bir dosyayı @ad ile anın. Siz sormadıkça hiçbir şey gönderilmez.
+	Terminal	Terminal
+	Terminal {}	Terminal {}
+	Text	Metin
+	Text without Spanish: {}	İspanyolcası olmayan metin: {}
+	That file already exists.	Bu dosya zaten var.
+	That file does not exist.	Bu dosya yok.
+	That file is closed.	Bu dosya kapalı.
+	That file is not a theme: {}	Bu dosya bir tema değil: {}
+	That folder no longer exists.	Bu klasör artık yok.
+	That is not a server address such as gitlab.com.	Bu, gitlab.com gibi bir sunucu adresi değil.
+	That path is outside the project.	Bu yol projenin dışında.
+	The assistant is asking before it goes on.	Asistan devam etmeden önce soruyor.
+	The assistant is still answering.	Asistan hâlâ yanıt veriyor.
+	The assistant sees: {}.	Asistanın gördüğü: {}.
+	The branch is pushed to GitHub first.	Dal önce GitHub'a push edilir.
+	The branch is pushed to GitLab first.	Dal önce GitLab'a push edilir.
+	The change could not be applied.	Değişiklik uygulanamadı.
+	The change has no text to replace.	Değişiklikte değiştirilecek metin yok.
+	The debugging session ended.	Hata ayıklama oturumu sona erdi.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Buradaki geliştirici araçları hata ayıklayıcıyı taşıyamayacak kadar eski. Xcode 16 veya daha yenisine güncelleyin ya da Homebrew ile LLVM yükleyin.
+	The file already uses {}.	Dosya zaten {} kullanıyor.
+	The file changed on disk	Dosya diskte değişti
+	The file changed on disk and was reloaded.	Dosya diskte değişti ve yeniden yüklendi.
+	The file changed since you asked. Ask again to get an up-to-date answer.	Dosya siz sorduktan sonra değişti. Güncel bir yanıt için yeniden sorun.
+	The file could not be read.	Dosya okunamadı.
+	The file could not be saved.	Dosya kaydedilemedi.
+	The file has no licence header	Dosyanın lisans başlığı yok
+	The file is still opening. Try again in a moment.	Dosya hâlâ açılıyor. Birazdan yeniden deneyin.
+	The file is too big to be a theme.	Dosya bir tema olamayacak kadar büyük.
+	The file is too large to open (the limit is 64 MB).	Dosya açılamayacak kadar büyük (sınır 64 MB).
+	The folder of {} does not exist.	{} klasörü yok.
+	The font {} could not be loaded.	{} yazı tipi yüklenemedi.
+	The key is kept in the system keyring and is sent only to the provider.	Anahtar sistem anahtarlığında saklanır ve yalnızca sağlayıcıya gönderilir.
+	The language of the interface.	Arayüzün dili.
+	The language server could not answer.	Dil sunucusu yanıt veremedi.
+	The language server is not ready yet.	Dil sunucusu henüz hazır değil.
+	The program exited with code {}.	Program {} koduyla çıktı.
+	The project folder cannot be read.	Proje klasörü okunamıyor.
+	The rest of this diff is on GitLab.	Bu farkın geri kalanı GitLab'da.
+	The server's changes could not be applied.	Sunucunun değişiklikleri uygulanamadı.
+	The settings folder could not be found.	Ayarlar klasörü bulunamadı.
+	The shortcuts file could not be created.	Kısayollar dosyası oluşturulamadı.
+	The size of the code, in points.	Kodun boyutu, punto olarak.
+	The snippets file could not be created.	Parçacıklar dosyası oluşturulamadı.
+	The system file chooser is not available, so type the path.	Sistem dosya seçicisi kullanılamıyor, bu yüzden yolu yazın.
+	The terminal could not be started.	Terminal başlatılamadı.
+	The terminal could not be started: {}	Terminal başlatılamadı: {}
+	The text changed while the server was working. Try again.	Sunucu çalışırken metin değişti. Yeniden deneyin.
+	The text to replace is in the file {} times, so it is not clear which one.	Değiştirilecek metin dosyada {} kez geçiyor, bu yüzden hangisi olduğu belirsiz.
+	The text to replace is not in the file any more. Ask again.	Değiştirilecek metin artık dosyada yok. Yeniden sorun.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Belirteç sistem anahtarlığınızda saklanır, hiçbir zaman bir dosyada değil, ve yalnızca o sunucuya gönderilir. api kapsamı gerekir.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Belirteç sistem anahtarlığınızda saklanır, hiçbir zaman bir dosyada değil. repo kapsamı gerekir.
+	Theme	Tema
+	There are no recent folders yet.	Henüz son klasör yok.
+	There is no code to ask about.	Hakkında soru sorulacak kod yok.
+	There is no language server for this file.	Bu dosya için dil sunucusu yok.
+	There is nothing stashed.	Stash'lenmiş bir şey yok.
+	These files have changes that are not saved.	Bu dosyalarda kaydedilmemiş değişiklikler var.
+	Thin vertical lines at each level of indentation.	Her girinti düzeyinde ince dikey çizgiler.
+	Thinking…	Düşünüyor…
+	This block is copied from {}	Bu blok {} kaynağından kopyalanmış
+	This can panic and stop the program	Bu, programın paniklemesine ve durmasına yol açabilir
+	This could lose work or reach outside the project. Allow it?	Bu, çalışmanın kaybına yol açabilir veya proje dışına erişebilir. İzin verilsin mi?
+	This document has no file yet.	Bu belgenin henüz bir dosyası yok.
+	This encoding cannot write the character {}. Nothing was saved.	Bu kodlama {} karakterini yazamıyor. Hiçbir şey kaydedilmedi.
+	This file changed on disk while you had unsaved edits.	Kaydedilmemiş düzenlemeleriniz varken bu dosya diskte değişti.
+	This file is not UTF-8 text.	Bu dosya UTF-8 metni değil.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Bu klasörün bir GitHub uzak deposu yok. Klonlanmış bir depo açın veya kendi çekme isteklerinize bakın.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Bu klasörün {} üzerinde bir uzak deposu yok. Klonlanmış bir proje açın veya kendi birleştirme isteklerinize bakın.
+	This folder is not a GitHub repository.	Bu klasör bir GitHub deposu değil.
+	This folder is not a GitLab project.	Bu klasör bir GitLab projesi değil.
+	This folder is not a git repository.	Bu klasör bir git deposu değil.
+	This language has no line comments.	Bu dilin satır yorumu yok.
+	This looks like a binary file, so it was not opened.	Bu bir ikili dosyaya benziyor, bu yüzden açılmadı.
+	Title	Başlık
+	To review	İncelenecek
+	Toggle breakpoint	Kesme noktasını aç/kapat
+	Toggle line comment	Satır yorumunu aç/kapat
+	Tools and assistant	Araçlar ve asistan
+	Transform to lower case	Küçük harfe dönüştür
+	Transform to title case	Başlık biçimine dönüştür
+	Transform to upper case	Büyük harfe dönüştür
+	Transpose characters	Karakterlerin yerini değiştir
+	Trim trailing whitespace	Sondaki boşlukları kırp
+	Trim trailing whitespace on save	Kaydederken sondaki boşlukları kırp
+	Try again	Yeniden dene
+	Turns the animations off.	Animasyonları kapatır.
+	Type a command…	Bir komut yazın…
+	Type a path.	Bir yol yazın.
+	Types	Türler
+	Typing	Yazma
+	Underline	Altı çizili
+	Undo	Geri Al
+	Unfold	Katlamayı aç
+	Unfold all	Tüm katlamaları aç
+	Unsafe C function {}	Güvensiz C işlevi {}
+	Unsafe code	Güvensiz kod
+	Unsaved changes	Kaydedilmemiş değişiklikler
+	Unstage	Hazırlamayı geri al
+	Unstage hunk	Parçanın hazırlanmasını geri al
+	Untitled	Adsız
+	Updates	Güncellemeler
+	Use	Kullan
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	SHA-256 veya daha iyisini, parolalar için de bir parola karması (argon2, bcrypt) kullanın.
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Sınırlı bir sürüm (snprintf, strncpy, fgets) kullanın ve boyutları denetleyin.
+	Use bound parameters so input can never become part of the query.	Girdinin asla sorgunun parçası olamaması için bağlı parametreler kullanın.
+	Use https:// unless this really is a local address.	Gerçekten yerel bir adres değilse https:// kullanın.
+	Use language servers for diagnostics when one is installed	Yüklü olduğunda tanılama için dil sunucularını kullan
+	Use letters, digits and spaces, starting with a letter.	Harf, rakam ve boşluk kullanın; bir harfle başlayın.
+	Use the GitHub CLI session	GitHub CLI oturumunu kullan
+	Use the built-in font	Yerleşik yazı tipini kullan
+	Use the desktop's own window buttons	Masaüstünün kendi pencere düğmelerini kullan
+	Use yaml.safe_load, JSON or another format that cannot run code.	yaml.safe_load, JSON veya kod çalıştıramayan başka bir biçim kullanın.
+	Variables	Değişkenler
+	Version {}	Sürüm {}
+	View	Görünüm
+	Vulnerability	Güvenlik açığı
+	Waiting for you to authorise…	Yetkilendirmeniz bekleniyor…
+	Website	Web sitesi
+	What is listed above goes to {} with your question.	Yukarıda listelenenler sorunuzla birlikte {} hizmetine gider.
+	What should the debugger start?	Hata ayıklayıcı neyi başlatsın?
+	When the window loses focus	Pencere odağı kaybettiğinde
+	When: {}	Ne zaman: {}
+	Which model answers, and where. Keys are kept in the system's keyring.	Hangi modelin, nerede yanıt vereceği. Anahtarlar sistem anahtarlığında saklanır.
+	Who last changed the line the cursor is on, at the end of the line.	İmlecin bulunduğu satırı en son kimin değiştirdiği, satırın sonunda.
+	Whole word	Tam sözcük
+	Window theme	Pencere teması
+	Word wrap	Sözcük kaydırma
+	Working…	Çalışıyor…
+	Wrap the unsafe part in a small safe function and say why it is sound.	Güvensiz kısmı küçük, güvenli bir işleve sarın ve neden sağlam olduğunu belirtin.
+	Write a comment…	Bir yorum yazın…
+	Write a commit message first.	Önce bir commit iletisi yazın.
+	Write a reply…	Bir yanıt yazın…
+	Write tests for	Şunun için test yaz
+	Write tests for this code	Bu kod için test yaz
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	İngilizce metni tr() veya trf() üzerinden yazın ve İspanyolcasını SPANISH tablosuna ekleyin.
+	Writing {}	{} yazılıyor
+	You	Siz
+	Your question goes to {}.	Sorunuz {} hizmetine gider.
+	Zoom in	Yakınlaştır
+	Zoom out	Uzaklaştır
+	approved	onaylandı
+	build/app, main.py…	build/app, main.py…
+	by {}	{} tarafından
+	class	sınıf
+	constant	sabit
+	constructor	yapıcı
+	detached	ayrık
+	dismissed	reddedildi
+	draft	taslak
+	enum	enum
+	enum member	enum üyesi
+	event	olay
+	field	alan
+	for example i > 3	örneğin i > 3
+	for example i is {i}	örneğin i değeri {i}
+	function	işlev
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com veya kendi GitLab sunucunuzun adresi. Bir belirteç yalnızca oluşturulduğu sunucuda çalışır.
+	interface	arayüz
+	internal	dahili
+	just now	az önce
+	keybindings.json: {}	keybindings.json: {}
+	method	yöntem
+	module	modül
+	namespace	ad alanı
+	not published yet	henüz yayımlanmadı
+	npm run dev, python3 app.py, make run…	npm run dev, python3 app.py, make run…
+	optional	isteğe bağlı
+	optional, run before debugging	isteğe bağlı, hata ayıklamadan önce çalıştırılır
+	private	özel
+	property	özellik
+	requested changes	değişiklik istendi
+	reviewed	incelendi
+	staged	hazırlandı
+	struct	struct
+	the project's file list	projenin dosya listesi
+	the selection	seçim
+	type parameter	tür parametresi
+	variable	değişken
+	{} already exists.	{} zaten var.
+	{} cursors	{} imleç
+	{} days ago	{} gün önce
+	{} errors, {} warnings	{} hata, {} uyarı
+	{} files changed, +{} −{}	{} dosya değişti, +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} dosyaya dokunulmadı: kaydedilmemiş değişiklikleri var veya UTF-8 değiller.
+	{} files, {} lines	{} dosya, {} satır
+	{} hours ago	{} saat önce
+	{} into {}	{} → {}
+	{} is a folder.	{} bir klasör.
+	{} is not a file.	{} bir dosya değil.
+	{} is not a folder.	{} bir klasör değil.
+	{} is not installed	{} yüklü değil
+	{} is starting…	{} başlıyor…
+	{} matches	{} eşleşme
+	{} minutes ago	{} dakika önce
+	{} months ago	{} ay önce
+	{} of {}	{} / {}
+	{} references to “{}”	“{}” için {} başvuru
+	{} results	{} sonuç
+	{} stopped	{} durduruldu
+	{} to pull	{} pull edilecek
+	{} to push	{} push edilecek
+	{} years ago	{} yıl önce

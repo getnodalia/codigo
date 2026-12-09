@@ -1,0 +1,890 @@
+# Indonesian (id) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(terlepas)
+	(nothing)	(tidak ada)
+	1 day ago	1 hari lalu
+	1 hour ago	1 jam lalu
+	1 minute ago	1 menit lalu
+	1 month ago	1 bulan lalu
+	1 year ago	1 tahun lalu
+	A cloud or service token is in the source	Token cloud atau layanan ada di dalam kode sumber
+	A code editor for any language, with AI built in, native and fast.	Editor kode untuk bahasa apa pun, dengan AI bawaan, native, dan cepat.
+	A colour is written in the code	Warna ditulis langsung di dalam kode
+	A comment promises work	Komentar menjanjikan pekerjaan
+	A debugging session is already running.	Sesi debug sudah berjalan.
+	A path or a name such as fish or zsh. Empty uses your login shell.	Path atau nama seperti fish atau zsh. Jika kosong, shell login Anda digunakan.
+	A private key is in the source	Kunci privat ada di dalam kode sumber
+	A shell command is run from a string	Perintah shell dijalankan dari sebuah string
+	A weak hash function is used	Fungsi hash yang lemah digunakan
+	Abort the merge	Batalkan merge
+	About Código	Tentang Código
+	Accounts	Akun
+	Add cursor above	Tambah kursor di atas
+	Add cursor below	Tambah kursor di bawah
+	Add next occurrence	Tambah kemunculan berikutnya
+	Add the string and its translation to the sorted SPANISH table.	Tambahkan string beserta terjemahannya ke tabel SPANISH yang terurut.
+	Add your API key in the assistant settings first.	Tambahkan kunci API Anda di pengaturan asisten terlebih dahulu.
+	Address (leave empty for the usual one)	Alamat (kosongkan untuk alamat biasa)
+	Address, or group/project on GitLab	Alamat, atau grup/proyek di GitLab
+	Address, or owner/name on GitHub	Alamat, atau pemilik/nama di GitHub
+	Advanced	Lanjutan
+	After a delay	Setelah jeda
+	Allow	Izinkan
+	Allow this step?	Izinkan langkah ini?
+	Already formatted.	Sudah diformat.
+	An API key is saved.	Kunci API sudah disimpan.
+	An http:// address sends data in the clear	Alamat http:// mengirim data tanpa enkripsi
+	An overview of the whole file beside the editor.	Ikhtisar seluruh file di samping editor.
+	Analyze	Analisis
+	Analyze the code quality and security	Analisis kualitas dan keamanan kode
+	Analyzing…	Menganalisis…
+	Another program changed this file while you were editing it.	Program lain mengubah file ini saat Anda mengeditnya.
+	Any font installed on this computer. Fixed-width ones are the best for code.	Font apa pun yang terpasang di komputer ini. Font lebar tetap paling cocok untuk kode.
+	Appearance	Tampilan
+	Applied. Undo brings the old code back.	Diterapkan. Urungkan akan mengembalikan kode lama.
+	Apply	Terapkan
+	Apply all {} changes	Terapkan semua {} perubahan
+	Apply the latest stash and remove it	Terapkan stash terbaru lalu hapus
+	Apply the stash and keep it	Terapkan stash dan simpan
+	Apply to {}	Terapkan ke {}
+	Approve	Setujui
+	Approved.	Disetujui.
+	Arguments	Argumen
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Tanyakan tentang kode Anda, atau gunakan menu Asisten pada bagian yang dipilih. Asisten dapat melihat file yang terbuka dan mengusulkan perubahan yang dapat Anda terima atau tolak. Sebut file dengan @nama. Tidak ada yang dikirim sampai Anda bertanya.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Tanyakan tentang kode Anda, atau gunakan menu Asisten pada bagian yang dipilih. Tidak ada yang dikirim sampai Anda bertanya.
+	Ask before	Tanya sebelum
+	Ask the assistant…	Tanya asisten…
+	Assistant	Asisten
+	Assistant provider and key	Penyedia dan kunci asisten
+	Assistant settings	Pengaturan asisten
+	Assistant settings…	Pengaturan asisten…
+	Attributes	Atribut
+	Auto save	Simpan otomatis
+	Auto save delay	Jeda simpan otomatis
+	Avoid eval and exec: parse the data, or call the function directly.	Hindari eval dan exec: urai datanya, atau panggil fungsinya secara langsung.
+	Background	Latar belakang
+	Blinking cursor	Kursor berkedip
+	Block	Blok
+	Blocker	Penghambat
+	Booleans	Boolean
+	Brackets	Tanda kurung
+	Branch name	Nama branch
+	Break the branches into smaller functions or simplify the conditions.	Pecah percabangan menjadi fungsi yang lebih kecil atau sederhanakan kondisinya.
+	Breakpoint on line {}	Breakpoint di baris {}
+	Breakpoints	Breakpoint
+	Browse…	Telusuri…
+	Bug	Bug
+	Build command	Perintah build
+	Build the project	Build proyek
+	Building and starting the debugger…	Membangun dan memulai debugger…
+	Built-in	Bawaan
+	Built-in types	Tipe bawaan
+	Call stack	Call stack
+	Cancel	Batal
+	Certificate checks are turned off	Pemeriksaan sertifikat dimatikan
+	Change	Ubah
+	Change language mode…	Ubah mode bahasa…
+	Change the language of this file	Ubah bahasa file ini
+	Changed {} places in {} files.	Mengubah {} tempat di {} file.
+	Changes ({})	Perubahan ({})
+	Changes requested.	Perubahan diminta.
+	Check for updates when Código starts	Periksa pembaruan saat Código dimulai
+	Check for updates…	Periksa pembaruan…
+	Check out the branch	Checkout branch
+	Check the code	Periksa kode
+	Checked out the pull request	Pull request di-checkout
+	Checks	Pemeriksaan
+	Chevrons in the gutter to collapse blocks of code.	Tanda panah di gutter untuk melipat blok kode.
+	Choose	Pilih
+	Choose a file…	Pilih file…
+	Choose…	Pilih…
+	Clear the conversation	Hapus percakapan
+	Click again to discard	Klik lagi untuk membuang
+	Click again to discard this file's changes	Klik lagi untuk membuang perubahan file ini
+	Click again to drop this stash	Klik lagi untuk menghapus stash ini
+	Click again to reset everything	Klik lagi untuk mereset semuanya
+	Click to comment on this line	Klik untuk berkomentar pada baris ini
+	Click to type	Klik untuk mengetik
+	Clone	Klon
+	Clone a GitLab project…	Clone proyek GitLab…
+	Clone a repository	Clone repositori
+	Clone a repository…	Clone repositori…
+	Clone repository…	Clone repositori…
+	Cloned. The project is open.	Sudah di-clone. Proyek terbuka.
+	Cloning…	Meng-clone…
+	Close	Tutup
+	Close all tabs	Tutup semua tab
+	Close brackets and quotes automatically	Tutup tanda kurung dan kutip secara otomatis
+	Close folder	Tutup folder
+	Close other tabs	Tutup tab lainnya
+	Close tab	Tutup tab
+	Close the terminal	Tutup terminal
+	Code colours	Warna kode
+	Code folding	Pelipatan kode
+	Code font	Font kode
+	Code in any language, with AI beside you.	Kode dalam bahasa apa pun, dengan AI di sisi Anda.
+	Code is run from a string	Kode dijalankan dari sebuah string
+	Code smell	Code smell
+	Colour	Warna
+	Colour theme	Tema warna
+	Columns where a thin line is drawn, such as 80, 100.	Kolom tempat garis tipis digambar, misalnya 80, 100.
+	Command	Perintah
+	Command palette…	Palet perintah…
+	Comment	Komentar
+	Comment on the line	Komentari baris
+	Comment on this line…	Komentari baris ini…
+	Comment posted.	Komentar terkirim.
+	Comments	Komentar
+	Commit	Commit
+	Commit ({})	Commit ({})
+	Commit the staged changes	Commit perubahan yang di-stage
+	Committed	Sudah di-commit
+	Configure…	Konfigurasi…
+	Conflict {} of {}	Konflik {} dari {}
+	Connecting to GitHub…	Menghubungkan ke GitHub…
+	Connecting to GitLab…	Menghubungkan ke GitLab…
+	Constants	Konstanta
+	Continue	Lanjutkan
+	Control flow	Alur kontrol
+	Conversation	Percakapan
+	Conversation ({})	Percakapan ({})
+	Convert indentation to spaces	Ubah indentasi menjadi spasi
+	Convert indentation to tabs	Ubah indentasi menjadi tab
+	Convert line endings to CRLF	Ubah akhir baris menjadi CRLF
+	Convert line endings to LF	Ubah akhir baris menjadi LF
+	Copied.	Disalin.
+	Copy	Salin
+	Copy code	Salin kode
+	Copy the code	Salin kode
+	Copy the command	Salin perintah
+	Copy the file's path	Salin path file
+	Copy the file's path in the project	Salin path file di dalam proyek
+	Could not create the app: {}	Tidak dapat membuat aplikasi: {}
+	Could not save the preferences.	Tidak dapat menyimpan preferensi.
+	Could not start the debugger.	Tidak dapat memulai debugger.
+	Create	Buat
+	Create a merge request	Buat merge request
+	Create a merge request…	Buat merge request…
+	Create a pull request	Buat pull request
+	Create a pull request…	Buat pull request…
+	Create a token on the server	Buat token di server
+	Create branch “{}”	Buat branch “{}”
+	Create merge request	Buat merge request
+	Create pull request	Buat pull request
+	Created pull request #{}.	Pull request #{} dibuat.
+	Created the branch	Branch dibuat
+	Created the merge request.	Merge request dibuat.
+	Created {}	{} dibuat
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	Membuat aplikasi egui dalam Nodalia Design Language dengan tema bersama, jendela Tentang, bahasa Spanyol dan Inggris, lint, dan CI seperti aplikasi lainnya.
+	Creating…	Membuat…
+	Critical	Kritis
+	Current	Saat Ini
+	Current line	Baris saat ini
+	Cursor	Kursor
+	Cursor style	Gaya kursor
+	Customize keyboard shortcuts…	Sesuaikan pintasan keyboard…
+	Cut	Potong
+	Código can debug Rust, C, C++, Python and Go so far.	Código saat ini dapat men-debug Rust, C, C++, Python, dan Go.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código tidak mengenali proyek ini. Ketik perintahnya sekali; perintah itu disimpan di folder .codigo proyek dan akan dipakai seterusnya.
+	Dangerous things	Hal berbahaya
+	Dark	Gelap
+	Data is loaded in a way that can run code	Data dimuat dengan cara yang dapat menjalankan kode
+	Debug	Debug
+	Debug output left in the code	Output debug tertinggal di dalam kode
+	Delete line	Hapus baris
+	Describe the change	Jelaskan perubahannya
+	Discard changes	Buang perubahan
+	Discard hunk	Buang hunk
+	Display	Tampilan
+	Do it now, or track it as an issue and remove the comment.	Kerjakan sekarang, atau catat sebagai issue lalu hapus komentarnya.
+	Document	Dokumen
+	Document this code	Dokumentasikan kode ini
+	Documentation comments	Komentar dokumentasi
+	Don't allow	Jangan izinkan
+	Don't save	Jangan simpan
+	Drop the stash	Hapus stash
+	Drop to open	Letakkan untuk membuka
+	Duplicate line down	Duplikat baris ke bawah
+	Duplicate line up	Duplikat baris ke atas
+	Edit	Edit
+	Edit breakpoint (condition or log message)…	Edit breakpoint (kondisi atau pesan log)…
+	Edit user snippets	Edit snippet pengguna
+	Editing {}	Mengedit {}
+	Editor	Editor
+	Editor colours	Warna editor
+	Emphasis	Penekanan
+	Enter this code on github.com:	Masukkan kode ini di github.com:
+	Errors, completions and go to definition.	Error, pelengkapan, dan buka definisi.
+	Escape sequences	Escape sequence
+	Evaluate	Evaluasi
+	Everything	Semuanya
+	Everything here is saved in this file. You can also edit it by hand.	Semua yang ada di sini disimpan dalam file ini. Anda juga dapat mengeditnya secara manual.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Semuanya: sebelum setiap perubahan dan perintah. Hal berbahaya: sebelum menghapus file, push, sudo, atau menjangkau di luar proyek. Tidak ada: tidak pernah bertanya, meskipun perintah yang dapat menghapus file Anda tetap ditolak.
+	Expand selection	Perluas pilihan
+	Explain	Jelaskan
+	Explain this code	Jelaskan kode ini
+	Expression, then Enter	Ekspresi, lalu Enter
+	Failed	Gagal
+	Fetch	Fetch
+	Fetched	Sudah di-fetch
+	File	File
+	Files	File
+	Files ({})	File ({})
+	Files and saving	File dan penyimpanan
+	Filter commands…	Filter perintah…
+	Find	Cari
+	Find all references	Temukan semua referensi
+	Find next	Cari berikutnya
+	Find previous	Cari sebelumnya
+	Finished	Selesai
+	Fix	Perbaiki
+	Fix this code	Perbaiki kode ini
+	Fixed-width only	Hanya lebar tetap
+	Focus editor	Fokus ke editor
+	Focus explorer	Fokus ke explorer
+	Fold	Lipat
+	Fold all	Lipat semua
+	Folder	Folder
+	Follow the system, or always light or dark.	Ikuti sistem, atau selalu terang atau gelap.
+	Font	Font
+	Font size	Ukuran font
+	Format document	Format dokumen
+	Formatted.	Sudah diformat.
+	Function {} is too complex	Fungsi {} terlalu kompleks
+	Function {} is too long	Fungsi {} terlalu panjang
+	Function {} takes too many parameters	Fungsi {} memiliki terlalu banyak parameter
+	Functions	Fungsi
+	Git	Git
+	Git is busy; wait for it to finish.	Git sedang sibuk; tunggu sampai selesai.
+	Git is working…	Git sedang bekerja…
+	GitHub	GitHub
+	GitHub account	Akun GitHub
+	GitHub has no diff to show for this file.	GitHub tidak memiliki diff untuk ditampilkan bagi file ini.
+	GitLab	GitLab
+	GitLab account	Akun GitLab
+	GitLab server	Server GitLab
+	Go	Buka
+	Go back	Kembali
+	Go forward	Maju
+	Go to definition	Buka definisi
+	Go to file…	Buka file…
+	Go to implementations	Buka implementasi
+	Go to line…	Buka baris…
+	Go to matching bracket	Buka tanda kurung yang cocok
+	Go to symbol in file…	Buka simbol di file…
+	Go to the next problem	Buka masalah berikutnya
+	Go to the previous problem	Buka masalah sebelumnya
+	Go to type definition	Buka definisi tipe
+	Goes back to how Código was when it was installed. Your recent projects are kept.	Mengembalikan Código seperti saat pertama dipasang. Proyek terbaru Anda tetap disimpan.
+	Goes back to the colours of the theme.	Mengembalikan ke warna tema.
+	Group related parameters into a struct.	Kelompokkan parameter yang saling terkait ke dalam sebuah struct.
+	HTML is written from a string	HTML ditulis dari sebuah string
+	Has merge conflicts	Memiliki konflik merge
+	Headings	Judul
+	Help	Bantuan
+	Hide the terminal	Sembunyikan terminal
+	High contrast	Kontras tinggi
+	Highlight occurrences	Sorot kemunculan
+	Highlight the current line	Sorot baris saat ini
+	Highlighting	Penyorotan
+	History	Riwayat
+	How do you build this project?	Bagaimana Anda membangun proyek ini?
+	How do you check this project?	Bagaimana Anda memeriksa proyek ini?
+	How do you run this project?	Bagaimana Anda menjalankan proyek ini?
+	How do you test this project?	Bagaimana Anda menguji proyek ini?
+	How long after the last edit.	Berapa lama setelah pengeditan terakhir.
+	How much room each line takes, as a multiple of the font size.	Seberapa besar ruang tiap baris, sebagai kelipatan ukuran font.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Ikon: Alan Turing, dari foto paspornya pada usia 16 tahun (domain publik).
+	Import	Impor
+	Import a VS Code theme…	Impor tema VS Code…
+	Imported the theme {}.	Tema {} diimpor.
+	Include the selected code	Sertakan kode yang dipilih
+	Incoming	Masuk
+	Indent	Indentasi
+	Indent guides	Panduan indentasi
+	Info	Info
+	Initialise repository	Inisialisasi repositori
+	Initialised	Diinisialisasi
+	Insert a final newline on save	Sisipkan baris baru di akhir saat menyimpan
+	Insert line above	Sisipkan baris di atas
+	Insert line below	Sisipkan baris di bawah
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	Pasang alat pengembang Apple: alat itu menyertakan debugger. Lalu tekan F6 lagi.
+	Install Python, then its debugger, and press F6 again.	Pasang Python, lalu debugger-nya, dan tekan F6 lagi.
+	Install it with: {}	Pasang dengan: {}
+	Install the debugger from a terminal, then press F6 again.	Pasang debugger dari terminal, lalu tekan F6 lagi.
+	Install the developer tools	Pasang alat pengembang
+	Instead of the round Nodalia ones. Takes effect when Código restarts.	Sebagai ganti tombol bulat Nodalia. Berlaku setelah Código dimulai ulang.
+	Interface text does not go through tr()	Teks antarmuka tidak melewati tr()
+	Interface zoom	Zoom antarmuka
+	Into this folder	Ke folder ini
+	Issues	Issue
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	Membaca file, mengeditnya, dan menjalankan perintah di proyek secara mandiri, dan Anda melihat setiap langkah. Nonaktif: hanya menjawab dan mengusulkan perubahan yang Anda terapkan.
+	It will be cloned to {}	Akan di-clone ke {}
+	Join lines	Gabungkan baris
+	Keep TLS verification on; trust a private authority instead.	Tetap aktifkan verifikasi TLS; percayai otoritas privat sebagai gantinya.
+	Keep both	Pertahankan keduanya
+	Keep current	Pertahankan yang sekarang
+	Keep incoming	Pertahankan yang masuk
+	Keep the lines that open the blocks you are inside pinned to the top.	Biarkan baris pembuka blok tempat Anda berada tetap tersemat di atas.
+	Key removed.	Kunci dihapus.
+	Key saved in the system keyring.	Kunci disimpan di keyring sistem.
+	Keyboard shortcuts	Pintasan keyboard
+	Keywords	Kata kunci
+	Labels	Label
+	Language	Bahasa
+	Language servers	Server bahasa
+	Language servers are turned off. Turn them on in Preferences to see errors here.	Server bahasa dimatikan. Aktifkan di Preferensi untuk melihat error di sini.
+	Leave a comment	Tinggalkan komentar
+	Let the assistant see the open file and the project	Biarkan asisten melihat file yang terbuka dan proyek
+	Let the assistant work on its own	Biarkan asisten bekerja sendiri
+	Light	Terang
+	Line	Garis
+	Line height	Tinggi baris
+	Line number (1–{})	Nomor baris (1–{})
+	Line numbers	Nomor baris
+	Line {}	Baris {}
+	Line {} (before the change)	Baris {} (sebelum perubahan)
+	Line {}, column {}	Baris {}, kolom {}
+	Links	Tautan
+	Listing the project	Mendaftar isi proyek
+	Listing {}	Mendaftar {}
+	Loading…	Memuat…
+	Login shell	Shell login
+	Logs: {}	Log: {}
+	Long lines continue on the next row instead of scrolling sideways.	Baris panjang dilanjutkan di baris berikutnya, bukan digulir ke samping.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Cari rahasia yang ditulis langsung, kode tidak aman, fungsi kompleks, dan kode salinan.
+	Looking for a saved key…	Mencari kunci yang tersimpan…
+	Looking for the installed fonts…	Mencari font yang terpasang…
+	Macros	Makro
+	Main menu	Menu utama
+	Major	Mayor
+	Makes the whole window bigger or smaller.	Memperbesar atau memperkecil seluruh jendela.
+	Mark as resolved	Tandai selesai
+	Mark the bracket beside the cursor and the one it pairs with.	Tandai tanda kurung di samping kursor dan pasangannya.
+	Match brackets	Cocokkan tanda kurung
+	Match case	Cocokkan huruf besar/kecil
+	Maximize	Maksimalkan
+	Merge a branch into this one	Merge branch ke branch ini
+	Merge a branch into this one…	Merge branch ke branch ini…
+	Merge requests	Merge request
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	Merge request, issue, dan clone. Token disimpan di keyring sistem.
+	Merging: all conflicts are resolved. Commit to finish.	Merge: semua konflik sudah diselesaikan. Commit untuk menyelesaikan.
+	Merging: {} files still have conflicts.	Merge: {} file masih memiliki konflik.
+	Message	Pesan
+	Methods	Metode
+	Mine	Milik saya
+	Minimize	Minimalkan
+	Minor	Minor
+	Model	Model
+	More panels	Panel lainnya
+	Move line down	Pindahkan baris ke bawah
+	Move line up	Pindahkan baris ke atas
+	Move the shared code into one function.	Pindahkan kode bersama ke satu fungsi.
+	My app	Aplikasi saya
+	Name	Nama
+	Namespaces	Namespace
+	New Nodalia app	Aplikasi Nodalia baru
+	New Nodalia app…	Aplikasi Nodalia baru…
+	New file	File baru
+	New name	Nama baru
+	New terminal	Terminal baru
+	Next match	Kecocokan berikutnya
+	Next tab	Tab berikutnya
+	No API key is saved yet.	Belum ada kunci API yang disimpan.
+	No branches match.	Tidak ada branch yang cocok.
+	No changes to show.	Tidak ada perubahan untuk ditampilkan.
+	No command matches.	Tidak ada perintah yang cocok.
+	No conflicts are left in this file.	Tidak ada konflik tersisa di file ini.
+	No debugger found for {}.	Debugger untuk {} tidak ditemukan.
+	No definition found.	Definisi tidak ditemukan.
+	No encoding matches.	Tidak ada encoding yang cocok.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	Pemilih file tidak terbuka. Pasang xdg-desktop-portal atau zenity, atau ketik path di sini.
+	No file chooser opened. Type the folder in the field instead.	Pemilih file tidak terbuka. Ketik folder di kolom sebagai gantinya.
+	No file matches.	Tidak ada file yang cocok.
+	No folder is open.	Tidak ada folder yang terbuka.
+	No font matches.	Tidak ada font yang cocok.
+	No implementation found.	Implementasi tidak ditemukan.
+	No information here.	Tidak ada informasi di sini.
+	No keyring is available: the key is kept until Código closes.	Keyring tidak tersedia: kunci disimpan sampai Código ditutup.
+	No language matches.	Tidak ada bahasa yang cocok.
+	No merge is in progress.	Tidak ada merge yang sedang berlangsung.
+	No open issues.	Tidak ada issue yang terbuka.
+	No open merge requests.	Tidak ada merge request yang terbuka.
+	No open pull requests.	Tidak ada pull request yang terbuka.
+	No parameter hints here.	Tidak ada petunjuk parameter di sini.
+	No problems in the files a language server has looked at.	Tidak ada masalah di file yang telah diperiksa server bahasa.
+	No problems in this file.	Tidak ada masalah di file ini.
+	No projects.	Tidak ada proyek.
+	No quick fixes here.	Tidak ada perbaikan cepat di sini.
+	No recent folder matches.	Tidak ada folder terbaru yang cocok.
+	No references found.	Referensi tidak ditemukan.
+	No repositories.	Tidak ada repositori.
+	No results	Tidak ada hasil
+	No results.	Tidak ada hasil.
+	No settings match “{}”.	Tidak ada pengaturan yang cocok dengan “{}”.
+	No symbol matches.	Tidak ada simbol yang cocok.
+	No symbols found.	Simbol tidak ditemukan.
+	No text changes to show.	Tidak ada perubahan teks untuk ditampilkan.
+	No type definition found.	Definisi tipe tidak ditemukan.
+	No way to run this project was found. Use the terminal.	Tidak ditemukan cara untuk menjalankan proyek ini. Gunakan terminal.
+	Nodalia	Nodalia
+	Nodalia rule	Aturan Nodalia
+	None. Click a line number's margin, or press F9.	Belum ada. Klik margin nomor baris, atau tekan F9.
+	Not committed yet	Belum di-commit
+	Nothing	Tidak ada
+	Nothing is waiting for your review.	Tidak ada yang menunggu review Anda.
+	Nothing to change.	Tidak ada yang perlu diubah.
+	Nothing to commit. The working tree is clean.	Tidak ada yang perlu di-commit. Working tree bersih.
+	Nothing to go back to.	Tidak ada tujuan untuk kembali.
+	Nothing to go forward to.	Tidak ada tujuan untuk maju.
+	Nothing to report.	Tidak ada yang perlu dilaporkan.
+	Nothing to stash. The working tree is clean.	Tidak ada yang perlu di-stash. Working tree bersih.
+	Numbers	Angka
+	Off	Nonaktif
+	Ollama runs on this computer: nothing leaves it.	Ollama berjalan di komputer ini: tidak ada yang keluar darinya.
+	Only the worst findings are shown.	Hanya temuan terburuk yang ditampilkan.
+	Only what you type is sent.	Hanya yang Anda ketik yang dikirim.
+	Open a file and the assistant can see it.	Buka sebuah file agar asisten dapat melihatnya.
+	Open a file first.	Buka file terlebih dahulu.
+	Open a folder first.	Buka folder terlebih dahulu.
+	Open a folder to run its tasks.	Buka folder untuk menjalankan tugasnya.
+	Open a folder to see its changes.	Buka folder untuk melihat perubahannya.
+	Open a recent folder…	Buka folder terbaru…
+	Open as a draft	Buka sebagai draf
+	Open file	Buka file
+	Open file…	Buka file…
+	Open folder	Buka folder
+	Open folder…	Buka folder…
+	Open github.com	Buka github.com
+	Open on GitHub	Buka di GitHub
+	Open on GitLab	Buka di GitLab
+	Open recent folder…	Buka folder terbaru…
+	Opening {}…	Membuka {}…
+	Operators	Operator
+	Or log this message and keep running; {expression} prints a value:	Atau catat pesan ini dan tetap berjalan; {expression} mencetak sebuah nilai:
+	Or paste a personal access token	Atau tempel personal access token
+	Other literals	Literal lainnya
+	Outdent	Kurangi indentasi
+	Output	Keluaran
+	Overwrite	Timpa
+	Parameters	Parameter
+	Part of Nodalia · Engineering	Bagian dari Nodalia · Engineering
+	Pass the program and its arguments as a list and skip the shell.	Berikan program beserta argumennya sebagai daftar dan lewati shell.
+	Paste	Tempel
+	Paste an API key	Tempel kunci API
+	Path copied.	Path disalin.
+	Paused: {}	Dijeda: {}
+	Personal access token	Personal access token
+	Pipeline {}	Pipeline {}
+	Plain text	Teks biasa
+	Possible hard-coded password or key	Kemungkinan kata sandi atau kunci tertulis langsung
+	Preferences	Preferensi
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Tekan F6 atau tombol bug untuk menjalankan proyek di bawah debugger. Klik margin editor untuk menetapkan breakpoint.
+	Preview	Pratinjau
+	Previous match	Kecocokan sebelumnya
+	Previous tab	Tab sebelumnya
+	Problem	Masalah
+	Problems	Masalah
+	Program	Program
+	Projects	Proyek
+	Properties	Properti
+	Provider	Penyedia
+	Pull	Pull
+	Pull requests	Pull request
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	Pull request, issue, dan clone. Token disimpan di keyring sistem.
+	Pulled	Sudah di-pull
+	Punctuation	Tanda baca
+	Push	Dorong
+	Pushed	Sudah di-push
+	Put the caret on a name to rename it.	Letakkan caret pada sebuah nama untuk mengganti namanya.
+	Quality	Kualitas
+	Quality gate failed	Quality gate gagal
+	Quality gate passed	Quality gate lolos
+	Quality gate: needs attention	Quality gate: perlu perhatian
+	Quick fix	Perbaikan cepat
+	Quick fix…	Perbaikan cepat…
+	Quit	Keluar
+	Read secrets from the environment or a secret store, never from the source.	Baca rahasia dari environment atau penyimpanan rahasia, jangan dari kode sumber.
+	Reading the changes…	Membaca perubahan…
+	Reading the file…	Membaca berkas…
+	Reading the project…	Membaca proyek…
+	Reading the repository…	Membaca repositori…
+	Reading {}	Membaca {}
+	Reads a theme file (.json) and uses its colours for the editor.	Membaca file tema (.json) dan memakai warnanya untuk editor.
+	Reason: {}	Alasan: {}
+	Recent folders	Folder terbaru
+	Redo	Ulangi
+	Reduce motion	Kurangi gerakan
+	Refactor	Refaktor
+	Refactor this code	Refaktor kode ini
+	Refresh	Segarkan
+	Refresh GitHub	Segarkan GitHub
+	Refresh GitLab	Segarkan GitLab
+	Regular expression	Ekspresi reguler
+	Reject	Tolak
+	Rejected	Ditolak
+	Reload from disk	Muat ulang dari disk
+	Remove breakpoint	Hapus breakpoint
+	Remove duplicate lines	Hapus baris duplikat
+	Remove it, or use the project's logging.	Hapus, atau gunakan logging proyek.
+	Remove key	Hapus kunci
+	Remove the key, rotate it, and load it from a file or a secret store.	Hapus kunci, rotasi, lalu muat dari file atau penyimpanan rahasia.
+	Rename symbol	Ganti nama simbol
+	Rename symbol…	Ganti nama simbol…
+	Reopen closed tab	Buka kembali tab yang ditutup
+	Reopen with encoding…	Buka kembali dengan encoding…
+	Reopened as {}.	Dibuka kembali sebagai {}.
+	Replace	Ganti
+	Replace all	Ganti semua
+	Replace with	Ganti dengan
+	Replace {} matches in {} files? Press again	Ganti {} kecocokan di {} file? Tekan lagi
+	Replaced {} matches in {} files.	Mengganti {} kecocokan di {} file.
+	Replaced {} matches.	Mengganti {} kecocokan.
+	Reply	Balas
+	Report a problem	Laporkan masalah
+	Repositories	Repositori
+	Request changes	Minta perubahan
+	Reset	Reset
+	Reset all preferences	Reset semua preferensi
+	Reset colours	Reset warna
+	Reset zoom	Reset zoom
+	Resolve the conflicts	Selesaikan konflik
+	Resolve…	Selesaikan…
+	Restore	Pulihkan
+	Return an error with ? or handle the None and Err cases.	Kembalikan error dengan ? atau tangani kasus None dan Err.
+	Reverse lines	Balik urutan baris
+	Review posted.	Review terkirim.
+	Revoke the token, create a new one and keep it out of the repository.	Cabut token, buat yang baru, dan jauhkan dari repositori.
+	Rulers	Penggaris
+	Run	Jalankan
+	Run the project	Jalankan proyek
+	Run the tests	Jalankan tes
+	Running	Berjalan
+	Running {}	Menjalankan {}
+	Running…	Menjalankan…
+	SQL built by joining strings	SQL disusun dengan menggabungkan string
+	Save	Simpan
+	Save all	Simpan semua
+	Save and debug	Simpan dan debug
+	Save and run	Simpan dan jalankan
+	Save as	Simpan sebagai
+	Save as…	Simpan sebagai…
+	Save key	Simpan kunci
+	Save the file first to choose its encoding.	Simpan file terlebih dahulu untuk memilih encoding-nya.
+	Save the file first to copy its path.	Simpan file terlebih dahulu untuk menyalin path-nya.
+	Save the file first to set a breakpoint in it.	Simpan file terlebih dahulu untuk menetapkan breakpoint di dalamnya.
+	Save the file, or close it without saving, to reopen it in another encoding.	Simpan file, atau tutup tanpa menyimpan, untuk membukanya kembali dengan encoding lain.
+	Save with encoding…	Simpan dengan encoding…
+	Saved as {}.	Disimpan sebagai {}.
+	Saves changed files by itself.	Menyimpan file yang berubah secara otomatis.
+	Saving	Penyimpanan
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Sebutkan program yang akan di-debug. Código mengingatnya di folder .codigo proyek. Executable native, skrip Python, atau file Go dapat digunakan.
+	Search	Cari
+	Search files and commands	Cari file dan perintah
+	Search fonts	Cari font
+	Search in project	Cari di proyek
+	Search in the folder	Cari di folder
+	Search settings	Cari pengaturan
+	Searching for {}	Mencari {}
+	Searching…	Mencari…
+	Secret	Rahasia
+	Security hotspot	Security hotspot
+	Select a language…	Pilih bahasa…
+	Select all	Pilih semua
+	Select all occurrences	Pilih semua kemunculan
+	Select line	Pilih baris
+	Selection	Seleksi
+	Send	Kirim
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	Mengirim file di editor, bagian yang Anda pilih, dan daftar file folder bersama setiap pertanyaan, agar dapat menjawab tentang kode Anda dan mengusulkan perubahan. Nonaktif: hanya yang Anda ketik yang dikirim.
+	Server	Server
+	Set textContent, or sanitise the markup before it reaches the page.	Setel textContent, atau bersihkan markup sebelum mencapai halaman.
+	Settings file	File pengaturan
+	Shade the other places the word under the cursor appears.	Beri bayangan pada tempat lain tempat kata di bawah kursor muncul.
+	Shell	Shell
+	Shell program	Program shell
+	Show GitHub pull requests and issues	Tampilkan pull request dan issue GitHub
+	Show GitLab merge requests and issues	Tampilkan merge request dan issue GitLab
+	Show in file manager	Tampilkan di pengelola file
+	Show information about the symbol	Tampilkan informasi tentang simbol
+	Show minimap	Tampilkan minimap
+	Show or hide the sidebar	Tampilkan atau sembunyikan sidebar
+	Show or hide the terminal	Tampilkan atau sembunyikan terminal
+	Show parameter hints	Tampilkan petunjuk parameter
+	Show replace	Tampilkan ganti
+	Show source control	Tampilkan source control
+	Show the assistant	Tampilkan asisten
+	Show the debugger	Tampilkan debugger
+	Show the minimap	Tampilkan minimap
+	Show the problems	Tampilkan masalah
+	Show whitespace	Tampilkan spasi
+	Show who changed each line	Tampilkan siapa yang mengubah setiap baris
+	Show who changed the line	Tampilkan siapa yang mengubah baris
+	Shrink selection	Kecilkan pilihan
+	Sign in	Masuk
+	Sign in to GitHub first.	Masuk ke GitHub terlebih dahulu.
+	Sign in to GitHub…	Masuk ke GitHub…
+	Sign in to GitLab first.	Masuk ke GitLab terlebih dahulu.
+	Sign in to GitLab…	Masuk ke GitLab…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	Masuk untuk meng-clone proyek serta melihat dan me-review merge request dan issue tanpa meninggalkan Código. Berfungsi dengan gitlab.com dan server GitLab Anda sendiri.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	Masuk untuk meng-clone repositori serta melihat dan me-review pull request dan issue tanpa meninggalkan Código.
+	Sign in with GitHub	Masuk dengan GitHub
+	Sign in with the GitHub CLI	Masuk dengan GitHub CLI
+	Sign in…	Masuk…
+	Sign out of GitHub	Keluar dari GitHub
+	Sign out of GitLab	Keluar dari GitLab
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	Masuk lewat browser memerlukan aplikasi GitHub OAuth. Gunakan GitHub CLI atau token sebagai gantinya.
+	Signed in as {}	Masuk sebagai {}
+	Signed in as {} on {}	Masuk sebagai {} di {}
+	Signed in to GitHub as {}.	Masuk ke GitHub sebagai {}.
+	Signed in to GitLab as {}.	Masuk ke GitLab sebagai {}.
+	Signed out of GitHub.	Sudah keluar dari GitHub.
+	Signed out of GitLab.	Sudah keluar dari GitLab.
+	Single cursor	Kursor tunggal
+	Some of what you dropped could not be opened.	Sebagian yang Anda jatuhkan tidak dapat dibuka.
+	Sort lines ascending	Urutkan baris naik
+	Sort lines descending	Urutkan baris turun
+	Source code	Kode sumber
+	Source control	Source control
+	Spaces and tabs as dots and arrows.	Spasi dan tab sebagai titik dan panah.
+	Spaces: {}	Spasi: {}
+	Split it into smaller functions that each do one thing.	Pecah menjadi fungsi yang lebih kecil yang masing-masing melakukan satu hal.
+	Split the editor	Pisahkan editor
+	Stage	Stage
+	Stage all	Stage semua
+	Stage all changes	Stage semua perubahan
+	Stage hunk	Stage hunk
+	Stage the changes to commit first.	Stage perubahan untuk di-commit terlebih dahulu.
+	Staged changes ({})	Perubahan yang di-stage ({})
+	Staged everything	Semuanya di-stage
+	Start a new thread	Mulai thread baru
+	Start debugging	Mulai debug
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Mulai file dengan // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Stash the changes	Stash perubahan
+	Stashes ({})	Stash ({})
+	Step into	Step into
+	Step out	Step out
+	Step over	Step over
+	Sticky scroll	Sticky scroll
+	Still reading the project; try again in a moment.	Masih membaca proyek; coba lagi sebentar lagi.
+	Stop	Berhenti
+	Stop debugging	Hentikan debug
+	Stop only when this expression is true:	Berhenti hanya jika ekspresi ini benar:
+	Stop the running program	Hentikan program yang berjalan
+	Stopped.	Dihentikan.
+	Strings	String
+	Stronger borders and text, for easier reading.	Batas dan teks yang lebih tegas, agar lebih mudah dibaca.
+	Suggest completions	Sarankan pelengkapan
+	Switch branch	Pindah branch
+	Switch or create a branch	Pindah atau buat branch
+	Switch or create a branch…	Pindah atau buat branch…
+	Switch to a branch first.	Pindah ke sebuah branch terlebih dahulu.
+	Switched branch	Branch dipindah
+	System	Sistem
+	Tabs	Tab
+	Tags	Tag
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	Ambil dari token tema (look.palette) agar setiap tema dan mode kontras berfungsi.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	Beri tahu asisten apa yang harus dilakukan dan ia akan mengerjakannya: membaca proyek Anda, mengedit file, dan menjalankan perintah, dan Anda melihat setiap langkah. Hentikan kapan saja. Sebut file dengan @nama. Tidak ada yang dikirim sampai Anda bertanya.
+	Terminal	Terminal
+	Terminal {}	Terminal {}
+	Text	Teks
+	Text without Spanish: {}	Teks tanpa bahasa Spanyol: {}
+	That file already exists.	File itu sudah ada.
+	That file does not exist.	File itu tidak ada.
+	That file is closed.	File itu sudah ditutup.
+	That file is not a theme: {}	File itu bukan tema: {}
+	That folder no longer exists.	Folder itu sudah tidak ada.
+	That is not a server address such as gitlab.com.	Itu bukan alamat server seperti gitlab.com.
+	That path is outside the project.	Path itu berada di luar proyek.
+	The assistant is asking before it goes on.	Asisten bertanya sebelum melanjutkan.
+	The assistant is still answering.	Asisten masih menjawab.
+	The assistant sees: {}.	Asisten melihat: {}.
+	The branch is pushed to GitHub first.	Branch di-push ke GitHub terlebih dahulu.
+	The branch is pushed to GitLab first.	Branch di-push ke GitLab terlebih dahulu.
+	The change could not be applied.	Perubahan tidak dapat diterapkan.
+	The change has no text to replace.	Perubahan tidak memiliki teks untuk diganti.
+	The debugging session ended.	Sesi debug berakhir.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Alat pengembang di sini terlalu lama untuk membawa debugger. Perbarui ke Xcode 16 atau lebih baru, atau pasang LLVM dengan Homebrew.
+	The file already uses {}.	File sudah menggunakan {}.
+	The file changed on disk	File berubah di disk
+	The file changed on disk and was reloaded.	File berubah di disk dan sudah dimuat ulang.
+	The file changed since you asked. Ask again to get an up-to-date answer.	File berubah sejak Anda bertanya. Tanya lagi untuk mendapatkan jawaban terbaru.
+	The file could not be read.	File tidak dapat dibaca.
+	The file could not be saved.	File tidak dapat disimpan.
+	The file has no licence header	File tidak memiliki header lisensi
+	The file is still opening. Try again in a moment.	File masih dibuka. Coba lagi sebentar lagi.
+	The file is too big to be a theme.	File terlalu besar untuk menjadi tema.
+	The file is too large to open (the limit is 64 MB).	File terlalu besar untuk dibuka (batasnya 64 MB).
+	The folder of {} does not exist.	Folder {} tidak ada.
+	The font {} could not be loaded.	Font {} tidak dapat dimuat.
+	The key is kept in the system keyring and is sent only to the provider.	Kunci disimpan di keyring sistem dan hanya dikirim ke penyedia.
+	The language of the interface.	Bahasa antarmuka.
+	The language server could not answer.	Server bahasa tidak dapat menjawab.
+	The language server is not ready yet.	Server bahasa belum siap.
+	The program exited with code {}.	Program keluar dengan kode {}.
+	The project folder cannot be read.	Folder proyek tidak dapat dibaca.
+	The rest of this diff is on GitLab.	Sisa diff ini ada di GitLab.
+	The server's changes could not be applied.	Perubahan dari server tidak dapat diterapkan.
+	The settings folder could not be found.	Folder pengaturan tidak ditemukan.
+	The shortcuts file could not be created.	File pintasan tidak dapat dibuat.
+	The size of the code, in points.	Ukuran kode, dalam poin.
+	The snippets file could not be created.	File snippet tidak dapat dibuat.
+	The system file chooser is not available, so type the path.	Pemilih file sistem tidak tersedia, jadi ketik path-nya.
+	The terminal could not be started.	Terminal tidak dapat dimulai.
+	The terminal could not be started: {}	Terminal tidak dapat dimulai: {}
+	The text changed while the server was working. Try again.	Teks berubah saat server bekerja. Coba lagi.
+	The text to replace is in the file {} times, so it is not clear which one.	Teks yang akan diganti muncul {} kali di file, sehingga tidak jelas yang mana.
+	The text to replace is not in the file any more. Ask again.	Teks yang akan diganti sudah tidak ada di file. Tanya lagi.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Token disimpan di keyring sistem Anda, tidak pernah di file, dan hanya dikirim ke server itu. Token memerlukan scope api.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Token disimpan di keyring sistem Anda, tidak pernah di file. Token memerlukan scope repo.
+	Theme	Tema
+	There are no recent folders yet.	Belum ada folder terbaru.
+	There is no code to ask about.	Tidak ada kode untuk ditanyakan.
+	There is no language server for this file.	Tidak ada server bahasa untuk file ini.
+	There is nothing stashed.	Tidak ada yang di-stash.
+	These files have changes that are not saved.	File ini memiliki perubahan yang belum disimpan.
+	Thin vertical lines at each level of indentation.	Garis vertikal tipis pada setiap tingkat indentasi.
+	Thinking…	Berpikir…
+	This block is copied from {}	Blok ini disalin dari {}
+	This can panic and stop the program	Ini dapat panic dan menghentikan program
+	This could lose work or reach outside the project. Allow it?	Ini dapat menghilangkan pekerjaan atau menjangkau di luar proyek. Izinkan?
+	This document has no file yet.	Dokumen ini belum memiliki file.
+	This encoding cannot write the character {}. Nothing was saved.	Encoding ini tidak dapat menulis karakter {}. Tidak ada yang disimpan.
+	This file changed on disk while you had unsaved edits.	File ini berubah di disk saat Anda memiliki edit yang belum disimpan.
+	This file is not UTF-8 text.	File ini bukan teks UTF-8.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Folder ini tidak memiliki remote GitHub. Buka repositori hasil clone, atau lihat pull request Anda sendiri.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Folder ini tidak memiliki remote di {}. Buka proyek hasil clone, atau lihat merge request Anda sendiri.
+	This folder is not a GitHub repository.	Folder ini bukan repositori GitHub.
+	This folder is not a GitLab project.	Folder ini bukan proyek GitLab.
+	This folder is not a git repository.	Folder ini bukan repositori git.
+	This language has no line comments.	Bahasa ini tidak memiliki komentar baris.
+	This looks like a binary file, so it was not opened.	File ini tampak seperti file biner, jadi tidak dibuka.
+	Title	Judul
+	To review	Untuk di-review
+	Toggle breakpoint	Aktifkan/nonaktifkan breakpoint
+	Toggle line comment	Aktifkan/nonaktifkan komentar baris
+	Tools and assistant	Alat dan asisten
+	Transform to lower case	Ubah ke huruf kecil
+	Transform to title case	Ubah ke huruf judul
+	Transform to upper case	Ubah ke huruf besar
+	Transpose characters	Tukar karakter
+	Trim trailing whitespace	Pangkas spasi di akhir baris
+	Trim trailing whitespace on save	Pangkas spasi di akhir baris saat menyimpan
+	Try again	Coba lagi
+	Turns the animations off.	Mematikan animasi.
+	Type a command…	Ketik perintah…
+	Type a path.	Ketik sebuah path.
+	Types	Tipe
+	Typing	Mengetik
+	Underline	Garis bawah
+	Undo	Urungkan
+	Unfold	Buka lipatan
+	Unfold all	Buka semua lipatan
+	Unsafe C function {}	Fungsi C tidak aman {}
+	Unsafe code	Kode tidak aman
+	Unsaved changes	Perubahan belum disimpan
+	Unstage	Unstage
+	Unstage hunk	Unstage hunk
+	Untitled	Tanpa Judul
+	Updates	Pembaruan
+	Use	Gunakan
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Gunakan SHA-256 atau lebih baik, dan hash kata sandi (argon2, bcrypt) untuk kata sandi.
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Gunakan versi yang dibatasi (snprintf, strncpy, fgets) dan periksa ukurannya.
+	Use bound parameters so input can never become part of the query.	Gunakan parameter terikat agar input tidak pernah menjadi bagian dari query.
+	Use https:// unless this really is a local address.	Gunakan https:// kecuali ini memang alamat lokal.
+	Use language servers for diagnostics when one is installed	Gunakan server bahasa untuk diagnostik jika terpasang
+	Use letters, digits and spaces, starting with a letter.	Gunakan huruf, angka, dan spasi, dimulai dengan huruf.
+	Use the GitHub CLI session	Gunakan sesi GitHub CLI
+	Use the built-in font	Gunakan font bawaan
+	Use the desktop's own window buttons	Gunakan tombol jendela bawaan desktop
+	Use yaml.safe_load, JSON or another format that cannot run code.	Gunakan yaml.safe_load, JSON, atau format lain yang tidak dapat menjalankan kode.
+	Variables	Variabel
+	Version {}	Versi {}
+	View	Tampilan
+	Vulnerability	Kerentanan
+	Waiting for you to authorise…	Menunggu Anda memberi otorisasi…
+	Website	Situs web
+	What is listed above goes to {} with your question.	Yang tercantum di atas dikirim ke {} bersama pertanyaan Anda.
+	What should the debugger start?	Apa yang harus dimulai debugger?
+	When the window loses focus	Saat jendela kehilangan fokus
+	When: {}	Kapan: {}
+	Which model answers, and where. Keys are kept in the system's keyring.	Model mana yang menjawab, dan di mana. Kunci disimpan di keyring sistem.
+	Who last changed the line the cursor is on, at the end of the line.	Siapa yang terakhir mengubah baris tempat kursor berada, di akhir baris.
+	Whole word	Kata utuh
+	Window theme	Tema jendela
+	Word wrap	Bungkus baris
+	Working…	Bekerja…
+	Wrap the unsafe part in a small safe function and say why it is sound.	Bungkus bagian yang tidak aman dalam fungsi aman yang kecil dan jelaskan mengapa itu benar.
+	Write a comment…	Tulis komentar…
+	Write a commit message first.	Tulis pesan commit terlebih dahulu.
+	Write a reply…	Tulis balasan…
+	Write tests for	Tulis tes untuk
+	Write tests for this code	Tulis tes untuk kode ini
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Tulis teks Inggris lewat tr() atau trf() dan tambahkan bahasa Spanyolnya ke tabel SPANISH.
+	Writing {}	Menulis {}
+	You	Anda
+	Your question goes to {}.	Pertanyaan Anda dikirim ke {}.
+	Zoom in	Perbesar
+	Zoom out	Perkecil
+	approved	disetujui
+	build/app, main.py…	build/app, main.py…
+	by {}	oleh {}
+	class	class
+	constant	konstanta
+	constructor	konstruktor
+	detached	terlepas
+	dismissed	ditutup
+	draft	draf
+	enum	enum
+	enum member	anggota enum
+	event	event
+	field	field
+	for example i > 3	misalnya i > 3
+	for example i is {i}	misalnya i adalah {i}
+	function	fungsi
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com, atau alamat server GitLab Anda sendiri. Token hanya berfungsi di server tempat token itu dibuat.
+	interface	interface
+	internal	internal
+	just now	baru saja
+	keybindings.json: {}	keybindings.json: {}
+	method	metode
+	module	modul
+	namespace	namespace
+	not published yet	belum dipublikasikan
+	npm run dev, python3 app.py, make run…	npm run dev, python3 app.py, make run…
+	optional	opsional
+	optional, run before debugging	opsional, dijalankan sebelum debug
+	private	private
+	property	properti
+	requested changes	meminta perubahan
+	reviewed	sudah di-review
+	staged	di-stage
+	struct	struct
+	the project's file list	daftar file proyek
+	the selection	bagian yang dipilih
+	type parameter	parameter tipe
+	variable	variabel
+	{} already exists.	{} sudah ada.
+	{} cursors	{} kursor
+	{} days ago	{} hari lalu
+	{} errors, {} warnings	{} error, {} peringatan
+	{} files changed, +{} −{}	{} file berubah, +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} file dibiarkan: memiliki perubahan yang belum disimpan atau bukan UTF-8.
+	{} files, {} lines	{} file, {} baris
+	{} hours ago	{} jam lalu
+	{} into {}	{} ke {}
+	{} is a folder.	{} adalah folder.
+	{} is not a file.	{} bukan file.
+	{} is not a folder.	{} bukan folder.
+	{} is not installed	{} belum terpasang
+	{} is starting…	{} sedang dimulai…
+	{} matches	{} kecocokan
+	{} minutes ago	{} menit lalu
+	{} months ago	{} bulan lalu
+	{} of {}	{} dari {}
+	{} references to “{}”	{} referensi ke “{}”
+	{} results	{} hasil
+	{} stopped	{} berhenti
+	{} to pull	{} untuk di-pull
+	{} to push	{} untuk di-push
+	{} years ago	{} tahun lalu

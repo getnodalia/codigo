@@ -1,0 +1,890 @@
+# Vietnamese (vi) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(đã tách rời)
+	(nothing)	(không có gì)
+	1 day ago	1 ngày trước
+	1 hour ago	1 giờ trước
+	1 minute ago	1 phút trước
+	1 month ago	1 tháng trước
+	1 year ago	1 năm trước
+	A cloud or service token is in the source	Mã nguồn chứa token đám mây hoặc dịch vụ
+	A code editor for any language, with AI built in, native and fast.	Trình soạn thảo mã cho mọi ngôn ngữ, tích hợp AI, bản địa và nhanh.
+	A colour is written in the code	Một màu được viết trực tiếp trong mã
+	A comment promises work	Một chú thích hứa hẹn công việc
+	A debugging session is already running.	Một phiên gỡ lỗi đang chạy.
+	A path or a name such as fish or zsh. Empty uses your login shell.	Đường dẫn hoặc tên như fish hay zsh. Để trống sẽ dùng shell đăng nhập của bạn.
+	A private key is in the source	Mã nguồn chứa khóa riêng tư
+	A shell command is run from a string	Một lệnh shell được chạy từ một chuỗi
+	A weak hash function is used	Đang dùng hàm băm yếu
+	Abort the merge	Hủy hợp nhất
+	About Código	Giới thiệu Código
+	Accounts	Tài khoản
+	Add cursor above	Thêm con trỏ phía trên
+	Add cursor below	Thêm con trỏ phía dưới
+	Add next occurrence	Thêm lần xuất hiện tiếp theo
+	Add the string and its translation to the sorted SPANISH table.	Thêm chuỗi và bản dịch của nó vào bảng SPANISH đã sắp xếp.
+	Add your API key in the assistant settings first.	Hãy thêm khóa API trong cài đặt trợ lý trước.
+	Address (leave empty for the usual one)	Địa chỉ (để trống để dùng địa chỉ thông thường)
+	Address, or group/project on GitLab	Địa chỉ, hoặc nhóm/dự án trên GitLab
+	Address, or owner/name on GitHub	Địa chỉ, hoặc chủ sở hữu/tên trên GitHub
+	Advanced	Nâng cao
+	After a delay	Sau một khoảng trễ
+	Allow	Cho phép
+	Allow this step?	Cho phép bước này?
+	Already formatted.	Đã được định dạng.
+	An API key is saved.	Đã lưu khóa API.
+	An http:// address sends data in the clear	Địa chỉ http:// gửi dữ liệu dưới dạng không mã hóa
+	An overview of the whole file beside the editor.	Tổng quan toàn bộ tệp bên cạnh trình soạn thảo.
+	Analyze	Phân tích
+	Analyze the code quality and security	Phân tích chất lượng và bảo mật của mã
+	Analyzing…	Đang phân tích…
+	Another program changed this file while you were editing it.	Một chương trình khác đã thay đổi tệp này khi bạn đang chỉnh sửa.
+	Any font installed on this computer. Fixed-width ones are the best for code.	Mọi phông chữ được cài trên máy tính này. Phông đơn cách phù hợp nhất cho mã.
+	Appearance	Giao diện
+	Applied. Undo brings the old code back.	Đã áp dụng. Hoàn tác sẽ đưa mã cũ trở lại.
+	Apply	Áp dụng
+	Apply all {} changes	Áp dụng tất cả {} thay đổi
+	Apply the latest stash and remove it	Áp dụng stash mới nhất và xóa nó
+	Apply the stash and keep it	Áp dụng stash và giữ lại
+	Apply to {}	Áp dụng cho {}
+	Approve	Phê duyệt
+	Approved.	Đã phê duyệt.
+	Arguments	Đối số
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Hãy hỏi về mã của bạn, hoặc dùng menu Trợ lý trên phần đã chọn. Trợ lý có thể xem tệp đang mở và đề xuất các thay đổi để bạn chấp nhận hoặc từ chối. Nhắc đến tệp bằng @tên. Không có gì được gửi đi cho đến khi bạn hỏi.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Hãy hỏi về mã của bạn, hoặc dùng menu Trợ lý trên phần đã chọn. Không có gì được gửi đi cho đến khi bạn hỏi.
+	Ask before	Hỏi trước khi
+	Ask the assistant…	Hỏi trợ lý…
+	Assistant	Trợ lý
+	Assistant provider and key	Nhà cung cấp và khóa của trợ lý
+	Assistant settings	Cài đặt trợ lý
+	Assistant settings…	Cài đặt trợ lý…
+	Attributes	Thuộc tính
+	Auto save	Tự động lưu
+	Auto save delay	Độ trễ tự động lưu
+	Avoid eval and exec: parse the data, or call the function directly.	Tránh eval và exec: hãy phân tích dữ liệu, hoặc gọi trực tiếp hàm.
+	Background	Nền
+	Blinking cursor	Con trỏ nhấp nháy
+	Block	Khối
+	Blocker	Chặn
+	Booleans	Boolean
+	Brackets	Dấu ngoặc
+	Branch name	Tên nhánh
+	Break the branches into smaller functions or simplify the conditions.	Hãy tách các nhánh thành các hàm nhỏ hơn hoặc đơn giản hóa các điều kiện.
+	Breakpoint on line {}	Điểm dừng tại dòng {}
+	Breakpoints	Điểm dừng
+	Browse…	Duyệt…
+	Bug	Lỗi
+	Build command	Lệnh biên dịch
+	Build the project	Biên dịch dự án
+	Building and starting the debugger…	Đang biên dịch và khởi động trình gỡ lỗi…
+	Built-in	Tích hợp sẵn
+	Built-in types	Kiểu dữ liệu tích hợp sẵn
+	Call stack	Ngăn xếp lời gọi
+	Cancel	Hủy
+	Certificate checks are turned off	Việc kiểm tra chứng chỉ đã bị tắt
+	Change	Thay đổi
+	Change language mode…	Đổi chế độ ngôn ngữ…
+	Change the language of this file	Đổi ngôn ngữ của tệp này
+	Changed {} places in {} files.	Đã thay đổi {} vị trí trong {} tệp.
+	Changes ({})	Thay đổi ({})
+	Changes requested.	Đã yêu cầu thay đổi.
+	Check for updates when Código starts	Kiểm tra bản cập nhật khi Código khởi động
+	Check for updates…	Kiểm tra bản cập nhật…
+	Check out the branch	Chuyển sang nhánh
+	Check the code	Kiểm tra mã
+	Checked out the pull request	Đã chuyển sang pull request
+	Checks	Kiểm tra
+	Chevrons in the gutter to collapse blocks of code.	Mũi tên ở lề để thu gọn các khối mã.
+	Choose	Chọn
+	Choose a file…	Chọn một tệp…
+	Choose…	Chọn…
+	Clear the conversation	Xóa cuộc hội thoại
+	Click again to discard	Nhấp lần nữa để loại bỏ
+	Click again to discard this file's changes	Nhấp lần nữa để loại bỏ các thay đổi của tệp này
+	Click again to drop this stash	Nhấp lần nữa để bỏ stash này
+	Click again to reset everything	Nhấp lần nữa để đặt lại mọi thứ
+	Click to comment on this line	Nhấp để bình luận về dòng này
+	Click to type	Nhấp để nhập
+	Clone	Sao chép (clone)
+	Clone a GitLab project…	Clone một dự án GitLab…
+	Clone a repository	Clone một kho lưu trữ
+	Clone a repository…	Clone một kho lưu trữ…
+	Clone repository…	Clone kho lưu trữ…
+	Cloned. The project is open.	Đã clone. Dự án đã được mở.
+	Cloning…	Đang clone…
+	Close	Đóng
+	Close all tabs	Đóng tất cả thẻ
+	Close brackets and quotes automatically	Tự động đóng ngoặc và dấu nháy
+	Close folder	Đóng thư mục
+	Close other tabs	Đóng các thẻ khác
+	Close tab	Đóng thẻ
+	Close the terminal	Đóng terminal
+	Code colours	Màu mã
+	Code folding	Thu gọn mã
+	Code font	Phông chữ mã
+	Code in any language, with AI beside you.	Mã trong mọi ngôn ngữ, với AI bên cạnh bạn.
+	Code is run from a string	Mã được chạy từ một chuỗi
+	Code smell	Code smell
+	Colour	Màu
+	Colour theme	Giao diện màu
+	Columns where a thin line is drawn, such as 80, 100.	Các cột nơi một đường mảnh được vẽ, ví dụ 80, 100.
+	Command	Lệnh
+	Command palette…	Bảng lệnh…
+	Comment	Bình luận
+	Comment on the line	Bình luận về dòng
+	Comment on this line…	Bình luận về dòng này…
+	Comment posted.	Đã đăng bình luận.
+	Comments	Bình luận
+	Commit	Commit
+	Commit ({})	Commit ({})
+	Commit the staged changes	Commit các thay đổi đã stage
+	Committed	Đã commit
+	Configure…	Cấu hình…
+	Conflict {} of {}	Xung đột {} / {}
+	Connecting to GitHub…	Đang kết nối với GitHub…
+	Connecting to GitLab…	Đang kết nối với GitLab…
+	Constants	Hằng số
+	Continue	Tiếp tục
+	Control flow	Luồng điều khiển
+	Conversation	Cuộc hội thoại
+	Conversation ({})	Cuộc hội thoại ({})
+	Convert indentation to spaces	Chuyển thụt lề thành dấu cách
+	Convert indentation to tabs	Chuyển thụt lề thành tab
+	Convert line endings to CRLF	Chuyển kết thúc dòng thành CRLF
+	Convert line endings to LF	Chuyển kết thúc dòng thành LF
+	Copied.	Đã sao chép.
+	Copy	Sao chép
+	Copy code	Sao chép mã
+	Copy the code	Sao chép mã
+	Copy the command	Sao chép lệnh
+	Copy the file's path	Sao chép đường dẫn của tệp
+	Copy the file's path in the project	Sao chép đường dẫn của tệp trong dự án
+	Could not create the app: {}	Không thể tạo ứng dụng: {}
+	Could not save the preferences.	Không thể lưu tùy chọn.
+	Could not start the debugger.	Không thể khởi động trình gỡ lỗi.
+	Create	Tạo
+	Create a merge request	Tạo merge request
+	Create a merge request…	Tạo merge request…
+	Create a pull request	Tạo pull request
+	Create a pull request…	Tạo pull request…
+	Create a token on the server	Tạo token trên máy chủ
+	Create branch “{}”	Tạo nhánh “{}”
+	Create merge request	Tạo merge request
+	Create pull request	Tạo pull request
+	Created pull request #{}.	Đã tạo pull request #{}.
+	Created the branch	Đã tạo nhánh
+	Created the merge request.	Đã tạo merge request.
+	Created {}	Đã tạo {}
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	Tạo một ứng dụng egui theo Nodalia Design Language với giao diện dùng chung, cửa sổ Giới thiệu, tiếng Tây Ban Nha và tiếng Anh, các quy tắc lint và CI của các ứng dụng khác.
+	Creating…	Đang tạo…
+	Critical	Nghiêm trọng
+	Current	Hiện tại
+	Current line	Dòng hiện tại
+	Cursor	Con trỏ
+	Cursor style	Kiểu con trỏ
+	Customize keyboard shortcuts…	Tùy chỉnh phím tắt…
+	Cut	Cắt
+	Código can debug Rust, C, C++, Python and Go so far.	Hiện tại Código có thể gỡ lỗi Rust, C, C++, Python và Go.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código không nhận ra dự án này. Hãy nhập lệnh một lần; lệnh được lưu trong thư mục .codigo của dự án và sẽ được dùng từ đó trở đi.
+	Dangerous things	Thao tác nguy hiểm
+	Dark	Tối
+	Data is loaded in a way that can run code	Dữ liệu được tải theo cách có thể chạy mã
+	Debug	Gỡ lỗi
+	Debug output left in the code	Đầu ra gỡ lỗi còn sót lại trong mã
+	Delete line	Xóa dòng
+	Describe the change	Mô tả thay đổi
+	Discard changes	Loại bỏ thay đổi
+	Discard hunk	Loại bỏ hunk
+	Display	Hiển thị
+	Do it now, or track it as an issue and remove the comment.	Hãy làm ngay, hoặc theo dõi nó như một issue rồi xóa chú thích.
+	Document	Tài liệu
+	Document this code	Viết tài liệu cho mã này
+	Documentation comments	Chú thích tài liệu
+	Don't allow	Không cho phép
+	Don't save	Không lưu
+	Drop the stash	Bỏ stash
+	Drop to open	Thả vào để mở
+	Duplicate line down	Nhân đôi dòng xuống dưới
+	Duplicate line up	Nhân đôi dòng lên trên
+	Edit	Chỉnh sửa
+	Edit breakpoint (condition or log message)…	Sửa điểm dừng (điều kiện hoặc thông điệp nhật ký)…
+	Edit user snippets	Sửa snippet người dùng
+	Editing {}	Đang sửa {}
+	Editor	Trình soạn thảo
+	Editor colours	Màu trình soạn thảo
+	Emphasis	Nhấn mạnh
+	Enter this code on github.com:	Nhập mã này trên github.com:
+	Errors, completions and go to definition.	Lỗi, gợi ý hoàn thành và chuyển đến định nghĩa.
+	Escape sequences	Chuỗi thoát
+	Evaluate	Đánh giá
+	Everything	Tất cả
+	Everything here is saved in this file. You can also edit it by hand.	Mọi thứ ở đây được lưu trong tệp này. Bạn cũng có thể sửa thủ công.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Tất cả: trước mỗi thay đổi và lệnh. Thao tác nguy hiểm: trước khi xóa tệp, push, sudo hoặc truy cập ra ngoài dự án. Không có: không bao giờ hỏi, nhưng các lệnh có thể xóa sạch tệp của bạn vẫn bị từ chối.
+	Expand selection	Mở rộng vùng chọn
+	Explain	Giải thích
+	Explain this code	Giải thích mã này
+	Expression, then Enter	Biểu thức, rồi nhấn Enter
+	Failed	Thất bại
+	Fetch	Fetch
+	Fetched	Đã fetch
+	File	Tệp
+	Files	Tệp
+	Files ({})	Tệp ({})
+	Files and saving	Tệp và lưu
+	Filter commands…	Lọc lệnh…
+	Find	Tìm
+	Find all references	Tìm tất cả tham chiếu
+	Find next	Tìm tiếp theo
+	Find previous	Tìm trước đó
+	Finished	Đã hoàn tất
+	Fix	Sửa
+	Fix this code	Sửa mã này
+	Fixed-width only	Chỉ phông đơn cách
+	Focus editor	Chuyển tiêu điểm đến trình soạn thảo
+	Focus explorer	Chuyển tiêu điểm đến trình khám phá
+	Fold	Thu gọn
+	Fold all	Thu gọn tất cả
+	Folder	Thư mục
+	Follow the system, or always light or dark.	Theo hệ thống, hoặc luôn sáng hoặc tối.
+	Font	Phông chữ
+	Font size	Cỡ chữ
+	Format document	Định dạng tài liệu
+	Formatted.	Đã định dạng.
+	Function {} is too complex	Hàm {} quá phức tạp
+	Function {} is too long	Hàm {} quá dài
+	Function {} takes too many parameters	Hàm {} có quá nhiều tham số
+	Functions	Hàm
+	Git	Git
+	Git is busy; wait for it to finish.	Git đang bận; hãy đợi nó hoàn tất.
+	Git is working…	Git đang làm việc…
+	GitHub	GitHub
+	GitHub account	Tài khoản GitHub
+	GitHub has no diff to show for this file.	GitHub không có diff nào để hiển thị cho tệp này.
+	GitLab	GitLab
+	GitLab account	Tài khoản GitLab
+	GitLab server	Máy chủ GitLab
+	Go	Đi
+	Go back	Quay lại
+	Go forward	Tiến tới
+	Go to definition	Chuyển đến định nghĩa
+	Go to file…	Chuyển đến tệp…
+	Go to implementations	Chuyển đến các triển khai
+	Go to line…	Chuyển đến dòng…
+	Go to matching bracket	Chuyển đến dấu ngoặc khớp
+	Go to symbol in file…	Chuyển đến ký hiệu trong tệp…
+	Go to the next problem	Chuyển đến vấn đề tiếp theo
+	Go to the previous problem	Chuyển đến vấn đề trước đó
+	Go to type definition	Chuyển đến định nghĩa kiểu
+	Goes back to how Código was when it was installed. Your recent projects are kept.	Đưa Código về trạng thái lúc mới cài đặt. Các dự án gần đây của bạn được giữ lại.
+	Goes back to the colours of the theme.	Đưa về màu của giao diện màu.
+	Group related parameters into a struct.	Gom các tham số liên quan vào một struct.
+	HTML is written from a string	HTML được viết từ một chuỗi
+	Has merge conflicts	Có xung đột hợp nhất
+	Headings	Tiêu đề
+	Help	Trợ giúp
+	Hide the terminal	Ẩn terminal
+	High contrast	Độ tương phản cao
+	Highlight occurrences	Tô sáng các lần xuất hiện
+	Highlight the current line	Tô sáng dòng hiện tại
+	Highlighting	Tô sáng cú pháp
+	History	Lịch sử
+	How do you build this project?	Bạn biên dịch dự án này như thế nào?
+	How do you check this project?	Bạn kiểm tra dự án này như thế nào?
+	How do you run this project?	Bạn chạy dự án này như thế nào?
+	How do you test this project?	Bạn kiểm thử dự án này như thế nào?
+	How long after the last edit.	Sau lần chỉnh sửa cuối cùng bao lâu.
+	How much room each line takes, as a multiple of the font size.	Mỗi dòng chiếm bao nhiêu không gian, tính theo bội số của cỡ chữ.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Biểu tượng: Alan Turing, từ ảnh hộ chiếu của ông năm 16 tuổi (phạm vi công cộng).
+	Import	Nhập
+	Import a VS Code theme…	Nhập giao diện màu VS Code…
+	Imported the theme {}.	Đã nhập giao diện màu {}.
+	Include the selected code	Bao gồm mã đã chọn
+	Incoming	Đến
+	Indent	Thụt lề
+	Indent guides	Đường hướng dẫn thụt lề
+	Info	Thông tin
+	Initialise repository	Khởi tạo kho lưu trữ
+	Initialised	Đã khởi tạo
+	Insert a final newline on save	Chèn dòng trống cuối tệp khi lưu
+	Insert line above	Chèn dòng phía trên
+	Insert line below	Chèn dòng phía dưới
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	Hãy cài đặt công cụ nhà phát triển của Apple: chúng đi kèm trình gỡ lỗi. Sau đó nhấn F6 lần nữa.
+	Install Python, then its debugger, and press F6 again.	Hãy cài đặt Python, rồi trình gỡ lỗi của nó, và nhấn F6 lần nữa.
+	Install it with: {}	Cài đặt bằng: {}
+	Install the debugger from a terminal, then press F6 again.	Hãy cài đặt trình gỡ lỗi từ terminal, rồi nhấn F6 lần nữa.
+	Install the developer tools	Cài đặt công cụ nhà phát triển
+	Instead of the round Nodalia ones. Takes effect when Código restarts.	Thay cho các nút tròn của Nodalia. Có hiệu lực khi Código khởi động lại.
+	Interface text does not go through tr()	Văn bản giao diện không đi qua tr()
+	Interface zoom	Thu phóng giao diện
+	Into this folder	Vào thư mục này
+	Issues	Issue
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	Nó tự đọc tệp, sửa tệp và chạy lệnh trong dự án, và bạn thấy từng bước. Tắt: nó chỉ trả lời và đề xuất các thay đổi để bạn áp dụng.
+	It will be cloned to {}	Sẽ được clone vào {}
+	Join lines	Nối dòng
+	Keep TLS verification on; trust a private authority instead.	Hãy giữ bật xác minh TLS; thay vào đó hãy tin cậy một tổ chức cấp chứng chỉ riêng.
+	Keep both	Giữ cả hai
+	Keep current	Giữ bản hiện tại
+	Keep incoming	Giữ bản đến
+	Keep the lines that open the blocks you are inside pinned to the top.	Ghim các dòng mở những khối mà bạn đang ở trong lên đầu.
+	Key removed.	Đã xóa khóa.
+	Key saved in the system keyring.	Đã lưu khóa vào kho khóa của hệ thống.
+	Keyboard shortcuts	Phím tắt
+	Keywords	Từ khóa
+	Labels	Nhãn
+	Language	Ngôn ngữ
+	Language servers	Máy chủ ngôn ngữ
+	Language servers are turned off. Turn them on in Preferences to see errors here.	Máy chủ ngôn ngữ đã bị tắt. Hãy bật chúng trong Tùy chọn để thấy lỗi tại đây.
+	Leave a comment	Để lại bình luận
+	Let the assistant see the open file and the project	Cho phép trợ lý xem tệp đang mở và dự án
+	Let the assistant work on its own	Cho phép trợ lý tự làm việc
+	Light	Sáng
+	Line	Dòng
+	Line height	Chiều cao dòng
+	Line number (1–{})	Số dòng (1–{})
+	Line numbers	Số dòng
+	Line {}	Dòng {}
+	Line {} (before the change)	Dòng {} (trước khi thay đổi)
+	Line {}, column {}	Dòng {}, cột {}
+	Links	Liên kết
+	Listing the project	Đang liệt kê dự án
+	Listing {}	Đang liệt kê {}
+	Loading…	Đang tải…
+	Login shell	Shell đăng nhập
+	Logs: {}	Nhật ký: {}
+	Long lines continue on the next row instead of scrolling sideways.	Dòng dài tiếp tục xuống hàng kế tiếp thay vì cuộn ngang.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Tìm các bí mật bị nhúng cứng, mã không an toàn, hàm phức tạp và mã bị sao chép.
+	Looking for a saved key…	Đang tìm khóa đã lưu…
+	Looking for the installed fonts…	Đang tìm các phông chữ đã cài…
+	Macros	Macro
+	Main menu	Menu chính
+	Major	Quan trọng
+	Makes the whole window bigger or smaller.	Làm cả cửa sổ lớn hơn hoặc nhỏ hơn.
+	Mark as resolved	Đánh dấu là đã giải quyết
+	Mark the bracket beside the cursor and the one it pairs with.	Đánh dấu dấu ngoặc cạnh con trỏ và dấu ngoặc ghép cặp với nó.
+	Match brackets	Khớp dấu ngoặc
+	Match case	Phân biệt chữ hoa thường
+	Maximize	Phóng to
+	Merge a branch into this one	Hợp nhất một nhánh vào nhánh này
+	Merge a branch into this one…	Hợp nhất một nhánh vào nhánh này…
+	Merge requests	Merge request
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	Merge request, issue và clone. Token được giữ trong kho khóa của hệ thống.
+	Merging: all conflicts are resolved. Commit to finish.	Đang hợp nhất: mọi xung đột đã được giải quyết. Hãy commit để hoàn tất.
+	Merging: {} files still have conflicts.	Đang hợp nhất: còn {} tệp có xung đột.
+	Message	Thông điệp
+	Methods	Phương thức
+	Mine	Của tôi
+	Minimize	Thu nhỏ
+	Minor	Nhỏ
+	Model	Mô hình
+	More panels	Thêm bảng
+	Move line down	Di chuyển dòng xuống
+	Move line up	Di chuyển dòng lên
+	Move the shared code into one function.	Chuyển phần mã dùng chung vào một hàm.
+	My app	Ứng dụng của tôi
+	Name	Tên
+	Namespaces	Không gian tên
+	New Nodalia app	Ứng dụng Nodalia mới
+	New Nodalia app…	Ứng dụng Nodalia mới…
+	New file	Tệp mới
+	New name	Tên mới
+	New terminal	Terminal mới
+	Next match	Kết quả tiếp theo
+	Next tab	Thẻ tiếp theo
+	No API key is saved yet.	Chưa lưu khóa API nào.
+	No branches match.	Không có nhánh nào khớp.
+	No changes to show.	Không có thay đổi để hiển thị.
+	No command matches.	Không có lệnh nào khớp.
+	No conflicts are left in this file.	Không còn xung đột nào trong tệp này.
+	No debugger found for {}.	Không tìm thấy trình gỡ lỗi cho {}.
+	No definition found.	Không tìm thấy định nghĩa.
+	No encoding matches.	Không có bảng mã nào khớp.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	Không có hộp thoại chọn tệp nào mở ra. Hãy cài xdg-desktop-portal hoặc zenity, hoặc nhập đường dẫn tại đây.
+	No file chooser opened. Type the folder in the field instead.	Không có hộp thoại chọn tệp nào mở ra. Hãy nhập thư mục vào ô bên dưới.
+	No file matches.	Không có tệp nào khớp.
+	No folder is open.	Chưa mở thư mục nào.
+	No font matches.	Không có phông chữ nào khớp.
+	No implementation found.	Không tìm thấy triển khai.
+	No information here.	Không có thông tin ở đây.
+	No keyring is available: the key is kept until Código closes.	Không có kho khóa: khóa được giữ cho đến khi Código đóng.
+	No language matches.	Không có ngôn ngữ nào khớp.
+	No merge is in progress.	Không có hợp nhất nào đang diễn ra.
+	No open issues.	Không có issue nào đang mở.
+	No open merge requests.	Không có merge request nào đang mở.
+	No open pull requests.	Không có pull request nào đang mở.
+	No parameter hints here.	Không có gợi ý tham số ở đây.
+	No problems in the files a language server has looked at.	Không có vấn đề nào trong các tệp mà máy chủ ngôn ngữ đã xem.
+	No problems in this file.	Không có vấn đề nào trong tệp này.
+	No projects.	Không có dự án.
+	No quick fixes here.	Không có sửa nhanh nào ở đây.
+	No recent folder matches.	Không có thư mục gần đây nào khớp.
+	No references found.	Không tìm thấy tham chiếu.
+	No repositories.	Không có kho lưu trữ.
+	No results	Không có kết quả
+	No results.	Không có kết quả.
+	No settings match “{}”.	Không có cài đặt nào khớp “{}”.
+	No symbol matches.	Không có ký hiệu nào khớp.
+	No symbols found.	Không tìm thấy ký hiệu.
+	No text changes to show.	Không có thay đổi văn bản để hiển thị.
+	No type definition found.	Không tìm thấy định nghĩa kiểu.
+	No way to run this project was found. Use the terminal.	Không tìm thấy cách chạy dự án này. Hãy dùng terminal.
+	Nodalia	Nodalia
+	Nodalia rule	Quy tắc Nodalia
+	None. Click a line number's margin, or press F9.	Không có. Nhấp vào lề cạnh số dòng, hoặc nhấn F9.
+	Not committed yet	Chưa commit
+	Nothing	Không có
+	Nothing is waiting for your review.	Không có gì đang chờ bạn xem xét.
+	Nothing to change.	Không có gì để thay đổi.
+	Nothing to commit. The working tree is clean.	Không có gì để commit. Cây làm việc sạch.
+	Nothing to go back to.	Không có gì để quay lại.
+	Nothing to go forward to.	Không có gì để tiến tới.
+	Nothing to report.	Không có gì để báo cáo.
+	Nothing to stash. The working tree is clean.	Không có gì để stash. Cây làm việc sạch.
+	Numbers	Số
+	Off	Tắt
+	Ollama runs on this computer: nothing leaves it.	Ollama chạy trên máy tính này: không có gì rời khỏi máy.
+	Only the worst findings are shown.	Chỉ hiển thị những phát hiện nghiêm trọng nhất.
+	Only what you type is sent.	Chỉ những gì bạn nhập mới được gửi đi.
+	Open a file and the assistant can see it.	Hãy mở một tệp và trợ lý có thể xem nó.
+	Open a file first.	Hãy mở một tệp trước.
+	Open a folder first.	Hãy mở một thư mục trước.
+	Open a folder to run its tasks.	Hãy mở một thư mục để chạy các tác vụ của nó.
+	Open a folder to see its changes.	Hãy mở một thư mục để xem các thay đổi của nó.
+	Open a recent folder…	Mở một thư mục gần đây…
+	Open as a draft	Mở dưới dạng bản nháp
+	Open file	Mở tệp
+	Open file…	Mở tệp…
+	Open folder	Mở thư mục
+	Open folder…	Mở thư mục…
+	Open github.com	Mở github.com
+	Open on GitHub	Mở trên GitHub
+	Open on GitLab	Mở trên GitLab
+	Open recent folder…	Mở thư mục gần đây…
+	Opening {}…	Đang mở {}…
+	Operators	Toán tử
+	Or log this message and keep running; {expression} prints a value:	Hoặc ghi thông điệp này vào nhật ký và tiếp tục chạy; {expression} in ra một giá trị:
+	Or paste a personal access token	Hoặc dán một personal access token
+	Other literals	Các literal khác
+	Outdent	Giảm thụt lề
+	Output	Đầu ra
+	Overwrite	Ghi đè
+	Parameters	Tham số
+	Part of Nodalia · Engineering	Một phần của Nodalia · Kỹ thuật
+	Pass the program and its arguments as a list and skip the shell.	Hãy truyền chương trình và các đối số của nó dưới dạng danh sách và bỏ qua shell.
+	Paste	Dán
+	Paste an API key	Dán một khóa API
+	Path copied.	Đã sao chép đường dẫn.
+	Paused: {}	Đã tạm dừng: {}
+	Personal access token	Personal access token
+	Pipeline {}	Pipeline {}
+	Plain text	Văn bản thuần
+	Possible hard-coded password or key	Có thể là mật khẩu hoặc khóa bị nhúng cứng
+	Preferences	Tùy chọn
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Nhấn F6 hoặc nút con bọ để chạy dự án trong trình gỡ lỗi. Nhấp vào lề của trình soạn thảo để đặt điểm dừng.
+	Preview	Xem trước
+	Previous match	Kết quả trước đó
+	Previous tab	Thẻ trước đó
+	Problem	Vấn đề
+	Problems	Vấn đề
+	Program	Chương trình
+	Projects	Dự án
+	Properties	Thuộc tính
+	Provider	Nhà cung cấp
+	Pull	Pull
+	Pull requests	Pull request
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	Pull request, issue và clone. Token được giữ trong kho khóa của hệ thống.
+	Pulled	Đã pull
+	Punctuation	Dấu câu
+	Push	Push
+	Pushed	Đã push
+	Put the caret on a name to rename it.	Đặt con trỏ vào một tên để đổi tên nó.
+	Quality	Chất lượng
+	Quality gate failed	Cổng chất lượng không đạt
+	Quality gate passed	Cổng chất lượng đạt
+	Quality gate: needs attention	Cổng chất lượng: cần chú ý
+	Quick fix	Sửa nhanh
+	Quick fix…	Sửa nhanh…
+	Quit	Thoát
+	Read secrets from the environment or a secret store, never from the source.	Hãy đọc bí mật từ biến môi trường hoặc kho bí mật, không bao giờ từ mã nguồn.
+	Reading the changes…	Đang đọc các thay đổi…
+	Reading the file…	Đang đọc tệp…
+	Reading the project…	Đang đọc dự án…
+	Reading the repository…	Đang đọc kho lưu trữ…
+	Reading {}	Đang đọc {}
+	Reads a theme file (.json) and uses its colours for the editor.	Đọc một tệp giao diện màu (.json) và dùng màu của nó cho trình soạn thảo.
+	Reason: {}	Lý do: {}
+	Recent folders	Thư mục gần đây
+	Redo	Làm lại
+	Reduce motion	Giảm chuyển động
+	Refactor	Tái cấu trúc
+	Refactor this code	Tái cấu trúc mã này
+	Refresh	Làm mới
+	Refresh GitHub	Làm mới GitHub
+	Refresh GitLab	Làm mới GitLab
+	Regular expression	Biểu thức chính quy
+	Reject	Từ chối
+	Rejected	Đã từ chối
+	Reload from disk	Tải lại từ đĩa
+	Remove breakpoint	Xóa điểm dừng
+	Remove duplicate lines	Xóa các dòng trùng lặp
+	Remove it, or use the project's logging.	Hãy xóa nó, hoặc dùng cơ chế ghi nhật ký của dự án.
+	Remove key	Xóa khóa
+	Remove the key, rotate it, and load it from a file or a secret store.	Hãy xóa khóa, thay khóa mới, và tải nó từ một tệp hoặc kho bí mật.
+	Rename symbol	Đổi tên ký hiệu
+	Rename symbol…	Đổi tên ký hiệu…
+	Reopen closed tab	Mở lại thẻ đã đóng
+	Reopen with encoding…	Mở lại với bảng mã…
+	Reopened as {}.	Đã mở lại dưới dạng {}.
+	Replace	Thay thế
+	Replace all	Thay thế tất cả
+	Replace with	Thay bằng
+	Replace {} matches in {} files? Press again	Thay thế {} kết quả trong {} tệp? Nhấn lần nữa
+	Replaced {} matches in {} files.	Đã thay thế {} kết quả trong {} tệp.
+	Replaced {} matches.	Đã thay thế {} kết quả.
+	Reply	Trả lời
+	Report a problem	Báo cáo sự cố
+	Repositories	Kho lưu trữ
+	Request changes	Yêu cầu thay đổi
+	Reset	Đặt lại
+	Reset all preferences	Đặt lại mọi tùy chọn
+	Reset colours	Đặt lại màu
+	Reset zoom	Đặt lại thu phóng
+	Resolve the conflicts	Giải quyết các xung đột
+	Resolve…	Giải quyết…
+	Restore	Khôi phục
+	Return an error with ? or handle the None and Err cases.	Hãy trả về lỗi bằng ? hoặc xử lý các trường hợp None và Err.
+	Reverse lines	Đảo ngược thứ tự dòng
+	Review posted.	Đã đăng bài đánh giá.
+	Revoke the token, create a new one and keep it out of the repository.	Hãy thu hồi token, tạo token mới và giữ nó ngoài kho lưu trữ.
+	Rulers	Thước
+	Run	Chạy
+	Run the project	Chạy dự án
+	Run the tests	Chạy các bài kiểm thử
+	Running	Đang chạy
+	Running {}	Đang chạy {}
+	Running…	Đang chạy…
+	SQL built by joining strings	SQL được tạo bằng cách nối chuỗi
+	Save	Lưu
+	Save all	Lưu tất cả
+	Save and debug	Lưu và gỡ lỗi
+	Save and run	Lưu và chạy
+	Save as	Lưu thành
+	Save as…	Lưu thành…
+	Save key	Lưu khóa
+	Save the file first to choose its encoding.	Hãy lưu tệp trước để chọn bảng mã của nó.
+	Save the file first to copy its path.	Hãy lưu tệp trước để sao chép đường dẫn của nó.
+	Save the file first to set a breakpoint in it.	Hãy lưu tệp trước để đặt điểm dừng trong đó.
+	Save the file, or close it without saving, to reopen it in another encoding.	Hãy lưu tệp, hoặc đóng mà không lưu, để mở lại với bảng mã khác.
+	Save with encoding…	Lưu với bảng mã…
+	Saved as {}.	Đã lưu thành {}.
+	Saves changed files by itself.	Tự động lưu các tệp đã thay đổi.
+	Saving	Lưu
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Hãy cho biết chương trình cần gỡ lỗi. Código ghi nhớ nó trong thư mục .codigo của dự án. Có thể là tệp thực thi bản địa, tập lệnh Python hoặc tệp Go.
+	Search	Tìm kiếm
+	Search files and commands	Tìm tệp và lệnh
+	Search fonts	Tìm phông chữ
+	Search in project	Tìm trong dự án
+	Search in the folder	Tìm trong thư mục
+	Search settings	Tìm cài đặt
+	Searching for {}	Đang tìm {}
+	Searching…	Đang tìm…
+	Secret	Bí mật
+	Security hotspot	Điểm nóng bảo mật
+	Select a language…	Chọn một ngôn ngữ…
+	Select all	Chọn tất cả
+	Select all occurrences	Chọn tất cả các lần xuất hiện
+	Select line	Chọn dòng
+	Selection	Vùng chọn
+	Send	Gửi
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	Gửi kèm mỗi câu hỏi tệp trong trình soạn thảo, phần bạn chọn và danh sách tệp của thư mục, để trợ lý có thể trả lời về mã của bạn và đề xuất thay đổi. Tắt: chỉ những gì bạn nhập mới được gửi đi.
+	Server	Máy chủ
+	Set textContent, or sanitise the markup before it reaches the page.	Hãy đặt textContent, hoặc làm sạch markup trước khi nó đến trang.
+	Settings file	Tệp cài đặt
+	Shade the other places the word under the cursor appears.	Làm mờ những chỗ khác nơi từ dưới con trỏ xuất hiện.
+	Shell	Shell
+	Shell program	Chương trình shell
+	Show GitHub pull requests and issues	Hiển thị pull request và issue của GitHub
+	Show GitLab merge requests and issues	Hiển thị merge request và issue của GitLab
+	Show in file manager	Hiện trong trình quản lý tệp
+	Show information about the symbol	Hiện thông tin về ký hiệu
+	Show minimap	Hiện minimap
+	Show or hide the sidebar	Hiện hoặc ẩn thanh bên
+	Show or hide the terminal	Hiện hoặc ẩn terminal
+	Show parameter hints	Hiện gợi ý tham số
+	Show replace	Hiện thay thế
+	Show source control	Hiện quản lý mã nguồn
+	Show the assistant	Hiện trợ lý
+	Show the debugger	Hiện trình gỡ lỗi
+	Show the minimap	Hiện minimap
+	Show the problems	Hiện các vấn đề
+	Show whitespace	Hiện khoảng trắng
+	Show who changed each line	Hiện ai đã thay đổi từng dòng
+	Show who changed the line	Hiện ai đã thay đổi dòng
+	Shrink selection	Thu hẹp vùng chọn
+	Sign in	Đăng nhập
+	Sign in to GitHub first.	Hãy đăng nhập vào GitHub trước.
+	Sign in to GitHub…	Đăng nhập vào GitHub…
+	Sign in to GitLab first.	Hãy đăng nhập vào GitLab trước.
+	Sign in to GitLab…	Đăng nhập vào GitLab…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	Đăng nhập để clone dự án, xem và đánh giá merge request và issue mà không cần rời Código. Hoạt động với gitlab.com và máy chủ GitLab của riêng bạn.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	Đăng nhập để clone kho lưu trữ, xem và đánh giá pull request và issue mà không cần rời Código.
+	Sign in with GitHub	Đăng nhập bằng GitHub
+	Sign in with the GitHub CLI	Đăng nhập bằng GitHub CLI
+	Sign in…	Đăng nhập…
+	Sign out of GitHub	Đăng xuất khỏi GitHub
+	Sign out of GitLab	Đăng xuất khỏi GitLab
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	Đăng nhập từ trình duyệt cần một ứng dụng GitHub OAuth. Hãy dùng GitHub CLI hoặc token thay thế.
+	Signed in as {}	Đã đăng nhập với tên {}
+	Signed in as {} on {}	Đã đăng nhập với tên {} trên {}
+	Signed in to GitHub as {}.	Đã đăng nhập vào GitHub với tên {}.
+	Signed in to GitLab as {}.	Đã đăng nhập vào GitLab với tên {}.
+	Signed out of GitHub.	Đã đăng xuất khỏi GitHub.
+	Signed out of GitLab.	Đã đăng xuất khỏi GitLab.
+	Single cursor	Một con trỏ
+	Some of what you dropped could not be opened.	Một số mục bạn thả vào không thể mở được.
+	Sort lines ascending	Sắp xếp dòng tăng dần
+	Sort lines descending	Sắp xếp dòng giảm dần
+	Source code	Mã nguồn
+	Source control	Quản lý mã nguồn
+	Spaces and tabs as dots and arrows.	Dấu cách và tab hiển thị dưới dạng dấu chấm và mũi tên.
+	Spaces: {}	Dấu cách: {}
+	Split it into smaller functions that each do one thing.	Hãy tách thành các hàm nhỏ hơn, mỗi hàm làm một việc.
+	Split the editor	Chia đôi trình soạn thảo
+	Stage	Stage
+	Stage all	Stage tất cả
+	Stage all changes	Stage tất cả thay đổi
+	Stage hunk	Stage hunk
+	Stage the changes to commit first.	Hãy stage các thay đổi cần commit trước.
+	Staged changes ({})	Thay đổi đã stage ({})
+	Staged everything	Đã stage tất cả
+	Start a new thread	Bắt đầu một chuỗi mới
+	Start debugging	Bắt đầu gỡ lỗi
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Hãy bắt đầu tệp bằng // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Stash the changes	Stash các thay đổi
+	Stashes ({})	Stash ({})
+	Step into	Bước vào
+	Step out	Bước ra
+	Step over	Bước qua
+	Sticky scroll	Cuộn dính
+	Still reading the project; try again in a moment.	Vẫn đang đọc dự án; hãy thử lại sau giây lát.
+	Stop	Dừng
+	Stop debugging	Dừng gỡ lỗi
+	Stop only when this expression is true:	Chỉ dừng khi biểu thức này đúng:
+	Stop the running program	Dừng chương trình đang chạy
+	Stopped.	Đã dừng.
+	Strings	Chuỗi
+	Stronger borders and text, for easier reading.	Viền và chữ đậm hơn, dễ đọc hơn.
+	Suggest completions	Gợi ý hoàn thành
+	Switch branch	Chuyển nhánh
+	Switch or create a branch	Chuyển hoặc tạo nhánh
+	Switch or create a branch…	Chuyển hoặc tạo nhánh…
+	Switch to a branch first.	Hãy chuyển sang một nhánh trước.
+	Switched branch	Đã chuyển nhánh
+	System	Hệ thống
+	Tabs	Tab
+	Tags	Thẻ
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	Hãy lấy nó từ các token của giao diện màu (look.palette) để mọi giao diện màu và chế độ tương phản đều hoạt động.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	Hãy cho trợ lý biết cần làm gì và nó sẽ tự tiến hành: đọc dự án, sửa tệp và chạy lệnh, và bạn thấy từng bước. Có thể dừng nó bất cứ lúc nào. Nhắc đến tệp bằng @tên. Không có gì được gửi đi cho đến khi bạn hỏi.
+	Terminal	Terminal
+	Terminal {}	Terminal {}
+	Text	Văn bản
+	Text without Spanish: {}	Văn bản chưa có tiếng Tây Ban Nha: {}
+	That file already exists.	Tệp đó đã tồn tại.
+	That file does not exist.	Tệp đó không tồn tại.
+	That file is closed.	Tệp đó đã đóng.
+	That file is not a theme: {}	Tệp đó không phải giao diện màu: {}
+	That folder no longer exists.	Thư mục đó không còn tồn tại.
+	That is not a server address such as gitlab.com.	Đó không phải địa chỉ máy chủ như gitlab.com.
+	That path is outside the project.	Đường dẫn đó nằm ngoài dự án.
+	The assistant is asking before it goes on.	Trợ lý đang hỏi trước khi tiếp tục.
+	The assistant is still answering.	Trợ lý vẫn đang trả lời.
+	The assistant sees: {}.	Trợ lý thấy: {}.
+	The branch is pushed to GitHub first.	Nhánh được push lên GitHub trước.
+	The branch is pushed to GitLab first.	Nhánh được push lên GitLab trước.
+	The change could not be applied.	Không thể áp dụng thay đổi.
+	The change has no text to replace.	Thay đổi không có văn bản để thay thế.
+	The debugging session ended.	Phiên gỡ lỗi đã kết thúc.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Công cụ nhà phát triển ở đây quá cũ nên không có trình gỡ lỗi. Hãy cập nhật lên Xcode 16 trở lên, hoặc cài LLVM bằng Homebrew.
+	The file already uses {}.	Tệp đã dùng {}.
+	The file changed on disk	Tệp đã thay đổi trên đĩa
+	The file changed on disk and was reloaded.	Tệp đã thay đổi trên đĩa và đã được tải lại.
+	The file changed since you asked. Ask again to get an up-to-date answer.	Tệp đã thay đổi kể từ khi bạn hỏi. Hãy hỏi lại để có câu trả lời cập nhật.
+	The file could not be read.	Không thể đọc tệp.
+	The file could not be saved.	Không thể lưu tệp.
+	The file has no licence header	Tệp không có phần đầu giấy phép
+	The file is still opening. Try again in a moment.	Tệp vẫn đang mở. Hãy thử lại sau giây lát.
+	The file is too big to be a theme.	Tệp quá lớn để là giao diện màu.
+	The file is too large to open (the limit is 64 MB).	Tệp quá lớn để mở (giới hạn là 64 MB).
+	The folder of {} does not exist.	Thư mục của {} không tồn tại.
+	The font {} could not be loaded.	Không thể tải phông chữ {}.
+	The key is kept in the system keyring and is sent only to the provider.	Khóa được giữ trong kho khóa của hệ thống và chỉ được gửi đến nhà cung cấp.
+	The language of the interface.	Ngôn ngữ của giao diện.
+	The language server could not answer.	Máy chủ ngôn ngữ không thể trả lời.
+	The language server is not ready yet.	Máy chủ ngôn ngữ chưa sẵn sàng.
+	The program exited with code {}.	Chương trình đã thoát với mã {}.
+	The project folder cannot be read.	Không thể đọc thư mục dự án.
+	The rest of this diff is on GitLab.	Phần còn lại của diff này nằm trên GitLab.
+	The server's changes could not be applied.	Không thể áp dụng các thay đổi của máy chủ.
+	The settings folder could not be found.	Không tìm thấy thư mục cài đặt.
+	The shortcuts file could not be created.	Không thể tạo tệp phím tắt.
+	The size of the code, in points.	Kích thước của mã, tính bằng điểm.
+	The snippets file could not be created.	Không thể tạo tệp snippet.
+	The system file chooser is not available, so type the path.	Hộp thoại chọn tệp của hệ thống không khả dụng, hãy nhập đường dẫn.
+	The terminal could not be started.	Không thể khởi động terminal.
+	The terminal could not be started: {}	Không thể khởi động terminal: {}
+	The text changed while the server was working. Try again.	Văn bản đã thay đổi trong khi máy chủ đang xử lý. Hãy thử lại.
+	The text to replace is in the file {} times, so it is not clear which one.	Văn bản cần thay thế xuất hiện {} lần trong tệp, nên không rõ là lần nào.
+	The text to replace is not in the file any more. Ask again.	Văn bản cần thay thế không còn trong tệp. Hãy hỏi lại.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Token được giữ trong kho khóa của hệ thống, không bao giờ trong tệp, và chỉ được gửi đến máy chủ đó. Nó cần phạm vi api.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Token được giữ trong kho khóa của hệ thống, không bao giờ trong tệp. Nó cần phạm vi repo.
+	Theme	Chủ đề
+	There are no recent folders yet.	Chưa có thư mục gần đây nào.
+	There is no code to ask about.	Không có mã để hỏi.
+	There is no language server for this file.	Không có máy chủ ngôn ngữ cho tệp này.
+	There is nothing stashed.	Không có gì được stash.
+	These files have changes that are not saved.	Các tệp này có thay đổi chưa lưu.
+	Thin vertical lines at each level of indentation.	Các đường dọc mảnh ở mỗi mức thụt lề.
+	Thinking…	Đang suy nghĩ…
+	This block is copied from {}	Khối này được sao chép từ {}
+	This can panic and stop the program	Điều này có thể gây panic và dừng chương trình
+	This could lose work or reach outside the project. Allow it?	Điều này có thể làm mất công việc hoặc truy cập ra ngoài dự án. Cho phép?
+	This document has no file yet.	Tài liệu này chưa có tệp.
+	This encoding cannot write the character {}. Nothing was saved.	Bảng mã này không thể ghi ký tự {}. Chưa lưu gì cả.
+	This file changed on disk while you had unsaved edits.	Tệp này đã thay đổi trên đĩa trong khi bạn có chỉnh sửa chưa lưu.
+	This file is not UTF-8 text.	Tệp này không phải văn bản UTF-8.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Thư mục này không có remote GitHub. Hãy mở một kho lưu trữ đã clone, hoặc xem pull request của chính bạn.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Thư mục này không có remote trên {}. Hãy mở một dự án đã clone, hoặc xem merge request của chính bạn.
+	This folder is not a GitHub repository.	Thư mục này không phải kho lưu trữ GitHub.
+	This folder is not a GitLab project.	Thư mục này không phải dự án GitLab.
+	This folder is not a git repository.	Thư mục này không phải kho lưu trữ git.
+	This language has no line comments.	Ngôn ngữ này không có chú thích dòng.
+	This looks like a binary file, so it was not opened.	Có vẻ đây là tệp nhị phân nên không được mở.
+	Title	Tiêu đề
+	To review	Cần xem xét
+	Toggle breakpoint	Bật/tắt điểm dừng
+	Toggle line comment	Bật/tắt chú thích dòng
+	Tools and assistant	Công cụ và trợ lý
+	Transform to lower case	Chuyển thành chữ thường
+	Transform to title case	Chuyển thành chữ hoa đầu mỗi từ
+	Transform to upper case	Chuyển thành chữ hoa
+	Transpose characters	Hoán đổi ký tự
+	Trim trailing whitespace	Cắt khoảng trắng ở cuối dòng
+	Trim trailing whitespace on save	Cắt khoảng trắng ở cuối dòng khi lưu
+	Try again	Thử lại
+	Turns the animations off.	Tắt các hiệu ứng động.
+	Type a command…	Nhập một lệnh…
+	Type a path.	Hãy nhập một đường dẫn.
+	Types	Kiểu
+	Typing	Nhập chữ
+	Underline	Gạch chân
+	Undo	Hoàn tác
+	Unfold	Mở rộng
+	Unfold all	Mở rộng tất cả
+	Unsafe C function {}	Hàm C không an toàn {}
+	Unsafe code	Mã không an toàn
+	Unsaved changes	Thay đổi chưa lưu
+	Unstage	Unstage
+	Unstage hunk	Unstage hunk
+	Untitled	Chưa đặt tên
+	Updates	Cập nhật
+	Use	Dùng
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Hãy dùng SHA-256 trở lên, và hàm băm mật khẩu (argon2, bcrypt) cho mật khẩu.
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Hãy dùng phiên bản có giới hạn (snprintf, strncpy, fgets) và kiểm tra kích thước.
+	Use bound parameters so input can never become part of the query.	Hãy dùng tham số ràng buộc để đầu vào không bao giờ trở thành một phần của truy vấn.
+	Use https:// unless this really is a local address.	Hãy dùng https:// trừ khi đây thực sự là địa chỉ cục bộ.
+	Use language servers for diagnostics when one is installed	Dùng máy chủ ngôn ngữ để chẩn đoán khi đã cài đặt
+	Use letters, digits and spaces, starting with a letter.	Hãy dùng chữ cái, chữ số và dấu cách, bắt đầu bằng một chữ cái.
+	Use the GitHub CLI session	Dùng phiên GitHub CLI
+	Use the built-in font	Dùng phông chữ tích hợp sẵn
+	Use the desktop's own window buttons	Dùng các nút cửa sổ của môi trường desktop
+	Use yaml.safe_load, JSON or another format that cannot run code.	Hãy dùng yaml.safe_load, JSON hoặc định dạng khác không thể chạy mã.
+	Variables	Biến
+	Version {}	Phiên bản {}
+	View	Xem
+	Vulnerability	Lỗ hổng bảo mật
+	Waiting for you to authorise…	Đang chờ bạn cấp quyền…
+	Website	Trang web
+	What is listed above goes to {} with your question.	Những gì liệt kê ở trên được gửi đến {} cùng câu hỏi của bạn.
+	What should the debugger start?	Trình gỡ lỗi nên khởi động gì?
+	When the window loses focus	Khi cửa sổ mất tiêu điểm
+	When: {}	Khi: {}
+	Which model answers, and where. Keys are kept in the system's keyring.	Mô hình nào trả lời và ở đâu. Các khóa được giữ trong kho khóa của hệ thống.
+	Who last changed the line the cursor is on, at the end of the line.	Ai đã thay đổi dòng chứa con trỏ gần nhất, hiện ở cuối dòng.
+	Whole word	Khớp toàn từ
+	Window theme	Giao diện cửa sổ
+	Word wrap	Ngắt dòng
+	Working…	Đang xử lý…
+	Wrap the unsafe part in a small safe function and say why it is sound.	Hãy bọc phần không an toàn trong một hàm an toàn nhỏ và nói rõ vì sao nó đúng đắn.
+	Write a comment…	Viết bình luận…
+	Write a commit message first.	Hãy viết thông điệp commit trước.
+	Write a reply…	Viết trả lời…
+	Write tests for	Viết kiểm thử cho
+	Write tests for this code	Viết kiểm thử cho mã này
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Hãy viết tiếng Anh qua tr() hoặc trf() và thêm tiếng Tây Ban Nha vào bảng SPANISH.
+	Writing {}	Đang ghi {}
+	You	Bạn
+	Your question goes to {}.	Câu hỏi của bạn được gửi đến {}.
+	Zoom in	Phóng to
+	Zoom out	Thu nhỏ
+	approved	đã phê duyệt
+	build/app, main.py…	build/app, main.py…
+	by {}	bởi {}
+	class	class
+	constant	hằng số
+	constructor	hàm khởi tạo
+	detached	đã tách rời
+	dismissed	đã bỏ qua
+	draft	bản nháp
+	enum	enum
+	enum member	thành viên enum
+	event	sự kiện
+	field	trường
+	for example i > 3	ví dụ i > 3
+	for example i is {i}	ví dụ i là {i}
+	function	hàm
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com, hoặc địa chỉ máy chủ GitLab của riêng bạn. Token chỉ hoạt động trên máy chủ mà nó được tạo ra.
+	interface	interface
+	internal	nội bộ
+	just now	vừa xong
+	keybindings.json: {}	keybindings.json: {}
+	method	phương thức
+	module	module
+	namespace	không gian tên
+	not published yet	chưa được xuất bản
+	npm run dev, python3 app.py, make run…	npm run dev, python3 app.py, make run…
+	optional	tùy chọn
+	optional, run before debugging	tùy chọn, chạy trước khi gỡ lỗi
+	private	private
+	property	thuộc tính
+	requested changes	đã yêu cầu thay đổi
+	reviewed	đã xem xét
+	staged	đã stage
+	struct	struct
+	the project's file list	danh sách tệp của dự án
+	the selection	phần đã chọn
+	type parameter	tham số kiểu
+	variable	biến
+	{} already exists.	{} đã tồn tại.
+	{} cursors	{} con trỏ
+	{} days ago	{} ngày trước
+	{} errors, {} warnings	{} lỗi, {} cảnh báo
+	{} files changed, +{} −{}	{} tệp đã thay đổi, +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} tệp được bỏ qua: chúng có thay đổi chưa lưu hoặc không phải UTF-8.
+	{} files, {} lines	{} tệp, {} dòng
+	{} hours ago	{} giờ trước
+	{} into {}	{} vào {}
+	{} is a folder.	{} là một thư mục.
+	{} is not a file.	{} không phải là tệp.
+	{} is not a folder.	{} không phải là thư mục.
+	{} is not installed	{} chưa được cài đặt
+	{} is starting…	{} đang khởi động…
+	{} matches	{} kết quả
+	{} minutes ago	{} phút trước
+	{} months ago	{} tháng trước
+	{} of {}	{} / {}
+	{} references to “{}”	{} tham chiếu đến “{}”
+	{} results	{} kết quả
+	{} stopped	{} đã dừng
+	{} to pull	{} để pull
+	{} to push	{} để push
+	{} years ago	{} năm trước

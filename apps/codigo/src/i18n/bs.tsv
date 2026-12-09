@@ -1,0 +1,890 @@
+# Bosnian (Latin script) (bs) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(odvojeno)
+	(nothing)	(ništa)
+	1 day ago	prije 1 dan
+	1 hour ago	prije 1 sat
+	1 minute ago	prije 1 minutu
+	1 month ago	prije 1 mjesec
+	1 year ago	prije 1 godinu
+	A cloud or service token is in the source	U izvornom kodu se nalazi token oblaka ili servisa
+	A code editor for any language, with AI built in, native and fast.	Uređivač koda za bilo koji jezik, s ugrađenom umjetnom inteligencijom, nativan i brz.
+	A colour is written in the code	Boja je zapisana u kodu
+	A comment promises work	Komentar obećava posao
+	A debugging session is already running.	Sesija debugiranja je već pokrenuta.
+	A path or a name such as fish or zsh. Empty uses your login shell.	Putanja ili naziv poput fish ili zsh. Prazno koristi vašu prijavnu ljusku.
+	A private key is in the source	Privatni ključ se nalazi u izvornom kodu
+	A shell command is run from a string	Naredba ljuske se pokreće iz niza znakova
+	A weak hash function is used	Koristi se slaba hash funkcija
+	Abort the merge	Prekini spajanje
+	About Código	O programu Código
+	Accounts	Računi
+	Add cursor above	Dodaj kursor iznad
+	Add cursor below	Dodaj kursor ispod
+	Add next occurrence	Dodaj sljedeće pojavljivanje
+	Add the string and its translation to the sorted SPANISH table.	Dodajte string i njegov prijevod u sortiranu tabelu SPANISH.
+	Add your API key in the assistant settings first.	Prvo dodajte svoj API ključ u postavkama asistenta.
+	Address (leave empty for the usual one)	Adresa (ostavite prazno za uobičajenu)
+	Address, or group/project on GitLab	Adresa, ili grupa/projekt na GitLabu
+	Address, or owner/name on GitHub	Adresa, ili vlasnik/naziv na GitHubu
+	Advanced	Napredno
+	After a delay	Nakon kašnjenja
+	Allow	Dozvoli
+	Allow this step?	Dozvoliti ovaj korak?
+	Already formatted.	Već je formatirano.
+	An API key is saved.	API ključ je sačuvan.
+	An http:// address sends data in the clear	Adresa http:// šalje podatke nešifrirano
+	An overview of the whole file beside the editor.	Pregled cijele datoteke pored uređivača.
+	Analyze	Analiziraj
+	Analyze the code quality and security	Analiziraj kvalitet i sigurnost koda
+	Analyzing…	Analiza…
+	Another program changed this file while you were editing it.	Drugi program je promijenio ovu datoteku dok ste je uređivali.
+	Any font installed on this computer. Fixed-width ones are the best for code.	Bilo koji font instaliran na ovom računaru. Fontovi fiksne širine su najbolji za kod.
+	Appearance	Izgled
+	Applied. Undo brings the old code back.	Primijenjeno. Poništavanje vraća stari kod.
+	Apply	Primijeni
+	Apply all {} changes	Primijeni svih {} promjena
+	Apply the latest stash and remove it	Primijeni posljednji stash i ukloni ga
+	Apply the stash and keep it	Primijeni stash i zadrži ga
+	Apply to {}	Primijeni na {}
+	Approve	Odobri
+	Approved.	Odobreno.
+	Arguments	Argumenti
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Pitajte o svom kodu ili koristite meni Asistent na označenom dijelu. Može vidjeti otvorenu datoteku i predložiti izmjene koje prihvatate ili odbijate. Spomenite datoteku s @naziv. Ništa se ne šalje dok ne pitate.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Pitajte o svom kodu ili koristite meni Asistent na označenom dijelu. Ništa se ne šalje dok ne pitate.
+	Ask before	Pitaj prije
+	Ask the assistant…	Pitajte asistenta…
+	Assistant	Asistent
+	Assistant provider and key	Provajder asistenta i ključ
+	Assistant settings	Postavke asistenta
+	Assistant settings…	Postavke asistenta…
+	Attributes	Atributi
+	Auto save	Automatsko čuvanje
+	Auto save delay	Odgoda automatskog čuvanja
+	Avoid eval and exec: parse the data, or call the function directly.	Izbjegavajte eval i exec: parsirajte podatke ili direktno pozovite funkciju.
+	Background	Pozadina
+	Blinking cursor	Trepćući kursor
+	Block	Blok
+	Blocker	Blokirajuće
+	Booleans	Logičke vrijednosti
+	Brackets	Zagrade
+	Branch name	Naziv grane
+	Break the branches into smaller functions or simplify the conditions.	Razbijte grane na manje funkcije ili pojednostavite uslove.
+	Breakpoint on line {}	Tačka prekida u liniji {}
+	Breakpoints	Tačke prekida
+	Browse…	Pregledaj…
+	Bug	Greška
+	Build command	Naredba za izgradnju
+	Build the project	Izgradi projekt
+	Building and starting the debugger…	Izgradnja i pokretanje debuggera…
+	Built-in	Ugrađeno
+	Built-in types	Ugrađeni tipovi
+	Call stack	Stek poziva
+	Cancel	Otkaži
+	Certificate checks are turned off	Provjere certifikata su isključene
+	Change	Promijeni
+	Change language mode…	Promijeni jezični način rada…
+	Change the language of this file	Promijenite jezik ove datoteke
+	Changed {} places in {} files.	Promijenjeno je {} mjesta u {} datoteka.
+	Changes ({})	Promjene ({})
+	Changes requested.	Zatražene su promjene.
+	Check for updates when Código starts	Provjeri ažuriranja pri pokretanju programa Código
+	Check for updates…	Provjeri ažuriranja…
+	Check out the branch	Prebaci se na granu
+	Check the code	Provjeri kod
+	Checked out the pull request	Prebačeno na pull request
+	Checks	Provjere
+	Chevrons in the gutter to collapse blocks of code.	Strelice na margini za sažimanje blokova koda.
+	Choose	Odaberi
+	Choose a file…	Odaberi datoteku…
+	Choose…	Odaberi…
+	Clear the conversation	Očisti razgovor
+	Click again to discard	Kliknite ponovo za odbacivanje
+	Click again to discard this file's changes	Kliknite ponovo da odbacite promjene u ovoj datoteci
+	Click again to drop this stash	Kliknite ponovo da odbacite ovaj stash
+	Click again to reset everything	Kliknite ponovo da poništite sve
+	Click to comment on this line	Kliknite da komentarišete ovu liniju
+	Click to type	Kliknite za unos
+	Clone	Kloniraj
+	Clone a GitLab project…	Kloniraj GitLab projekt…
+	Clone a repository	Kloniraj repozitorij
+	Clone a repository…	Kloniraj repozitorij…
+	Clone repository…	Kloniraj repozitorij…
+	Cloned. The project is open.	Kloniranje završeno. Projekt je otvoren.
+	Cloning…	Kloniranje…
+	Close	Zatvori
+	Close all tabs	Zatvori sve kartice
+	Close brackets and quotes automatically	Automatski zatvaraj zagrade i navodnike
+	Close folder	Zatvori folder
+	Close other tabs	Zatvori ostale kartice
+	Close tab	Zatvori karticu
+	Close the terminal	Zatvori terminal
+	Code colours	Boje koda
+	Code folding	Sažimanje koda
+	Code font	Font koda
+	Code in any language, with AI beside you.	Kod na bilo kojem jeziku, uz AI uz vas.
+	Code is run from a string	Kod se pokreće iz niza znakova
+	Code smell	Loša praksa u kodu
+	Colour	Boja
+	Colour theme	Tema boja
+	Columns where a thin line is drawn, such as 80, 100.	Kolone u kojima se crta tanka linija, npr. 80, 100.
+	Command	Naredba
+	Command palette…	Paleta naredbi…
+	Comment	Komentar
+	Comment on the line	Komentariši liniju
+	Comment on this line…	Komentariši ovu liniju…
+	Comment posted.	Komentar je objavljen.
+	Comments	Komentari
+	Commit	Commit
+	Commit ({})	Commit ({})
+	Commit the staged changes	Napravi commit pripremljenih promjena
+	Committed	Commitovano
+	Configure…	Konfiguriši…
+	Conflict {} of {}	Konflikt {} od {}
+	Connecting to GitHub…	Povezivanje s GitHubom…
+	Connecting to GitLab…	Povezivanje s GitLabom…
+	Constants	Konstante
+	Continue	Nastavi
+	Control flow	Kontrola toka
+	Conversation	Razgovor
+	Conversation ({})	Razgovor ({})
+	Convert indentation to spaces	Pretvori uvlačenje u razmake
+	Convert indentation to tabs	Pretvori uvlačenje u tabulatore
+	Convert line endings to CRLF	Pretvori završetke redova u CRLF
+	Convert line endings to LF	Pretvori završetke redova u LF
+	Copied.	Kopirano.
+	Copy	Kopiraj
+	Copy code	Kopiraj kod
+	Copy the code	Kopiraj kod
+	Copy the command	Kopiraj naredbu
+	Copy the file's path	Kopiraj putanju datoteke
+	Copy the file's path in the project	Kopiraj putanju datoteke u projektu
+	Could not create the app: {}	Nije moguće kreirati aplikaciju: {}
+	Could not save the preferences.	Nije moguće sačuvati postavke.
+	Could not start the debugger.	Nije moguće pokrenuti debugger.
+	Create	Kreiraj
+	Create a merge request	Kreiraj merge request
+	Create a merge request…	Kreiraj merge request…
+	Create a pull request	Kreiraj pull request
+	Create a pull request…	Kreiraj pull request…
+	Create a token on the server	Kreirajte token na serveru
+	Create branch “{}”	Kreiraj granu “{}”
+	Create merge request	Kreiraj merge request
+	Create pull request	Kreiraj pull request
+	Created pull request #{}.	Kreiran je pull request #{}.
+	Created the branch	Grana je kreirana
+	Created the merge request.	Merge request je kreiran.
+	Created {}	Kreirano: {}
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	Kreira egui aplikaciju u Nodalia Design Language s dijeljenom temom, prozorom O programu, španskim i engleskim jezikom, lint pravilima i CI-jem ostalih aplikacija.
+	Creating…	Kreiranje…
+	Critical	Kritično
+	Current	Trenutno
+	Current line	Trenutna linija
+	Cursor	Kursor
+	Cursor style	Stil kursora
+	Customize keyboard shortcuts…	Prilagodi prečice na tastaturi…
+	Cut	Izreži
+	Código can debug Rust, C, C++, Python and Go so far.	Código za sada može debugirati Rust, C, C++, Python i Go.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código nije prepoznao ovaj projekt. Upišite naredbu jednom; sprema se u mapu .codigo projekta i koristi se ubuduće.
+	Dangerous things	Opasne radnje
+	Dark	Tamno
+	Data is loaded in a way that can run code	Podaci se učitavaju na način koji može izvršiti kod
+	Debug	Debugiranje
+	Debug output left in the code	Debug ispis ostavljen u kodu
+	Delete line	Obriši liniju
+	Describe the change	Opišite promjenu
+	Discard changes	Odbaci promjene
+	Discard hunk	Odbaci blok promjena
+	Display	Prikaz
+	Do it now, or track it as an issue and remove the comment.	Uradite to odmah, ili ga pratite kao issue i uklonite komentar.
+	Document	Dokument
+	Document this code	Dokumentiraj ovaj kod
+	Documentation comments	Dokumentacijski komentari
+	Don't allow	Ne dozvoli
+	Don't save	Ne čuvaj
+	Drop the stash	Odbaci stash
+	Drop to open	Ispustite za otvaranje
+	Duplicate line down	Dupliraj liniju nadolje
+	Duplicate line up	Dupliraj liniju nagore
+	Edit	Uredi
+	Edit breakpoint (condition or log message)…	Uredi tačku prekida (uslov ili poruka za zapisnik)…
+	Edit user snippets	Uredi korisničke isječke
+	Editing {}	Uređivanje: {}
+	Editor	Uređivač
+	Editor colours	Boje uređivača
+	Emphasis	Naglasak
+	Enter this code on github.com:	Unesite ovaj kod na github.com:
+	Errors, completions and go to definition.	Greške, dovršavanje koda i prelazak na definiciju.
+	Escape sequences	Escape sekvence
+	Evaluate	Izračunaj
+	Everything	Sve
+	Everything here is saved in this file. You can also edit it by hand.	Sve ovdje je sačuvano u ovoj datoteci. Možete je urediti i ručno.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Sve: prije svake promjene i naredbe. Opasne radnje: prije brisanja datoteka, push-a, sudo-a ili izlaska izvan projekta. Ništa: nikad ne pita, iako se naredbe koje bi mogle obrisati vaše datoteke i dalje odbijaju.
+	Expand selection	Proširi odabir
+	Explain	Objasni
+	Explain this code	Objasni ovaj kod
+	Expression, then Enter	Izraz, zatim Enter
+	Failed	Neuspjelo
+	Fetch	Dohvati
+	Fetched	Dohvaćeno
+	File	Datoteka
+	Files	Datoteke
+	Files ({})	Datoteke ({})
+	Files and saving	Datoteke i čuvanje
+	Filter commands…	Filtriraj naredbe…
+	Find	Pronađi
+	Find all references	Pronađi sve reference
+	Find next	Pronađi sljedeće
+	Find previous	Pronađi prethodno
+	Finished	Završeno
+	Fix	Popravi
+	Fix this code	Popravi ovaj kod
+	Fixed-width only	Samo fiksne širine
+	Focus editor	Fokusiraj uređivač
+	Focus explorer	Fokusiraj istraživač
+	Fold	Sažmi
+	Fold all	Sažmi sve
+	Folder	Folder
+	Follow the system, or always light or dark.	Prati sistem, ili uvijek svijetlo ili tamno.
+	Font	Font
+	Font size	Veličina fonta
+	Format document	Formatiraj dokument
+	Formatted.	Formatirano.
+	Function {} is too complex	Funkcija {} je previše složena
+	Function {} is too long	Funkcija {} je predugačka
+	Function {} takes too many parameters	Funkcija {} ima previše parametara
+	Functions	Funkcije
+	Git	Git
+	Git is busy; wait for it to finish.	Git je zauzet; sačekajte da završi.
+	Git is working…	Git radi…
+	GitHub	GitHub
+	GitHub account	GitHub račun
+	GitHub has no diff to show for this file.	GitHub nema razlike za prikaz za ovu datoteku.
+	GitLab	GitLab
+	GitLab account	GitLab račun
+	GitLab server	GitLab server
+	Go	Idi
+	Go back	Nazad
+	Go forward	Naprijed
+	Go to definition	Idi na definiciju
+	Go to file…	Idi na datoteku…
+	Go to implementations	Idi na implementacije
+	Go to line…	Idi na liniju…
+	Go to matching bracket	Idi na odgovarajuću zagradu
+	Go to symbol in file…	Idi na simbol u datoteci…
+	Go to the next problem	Idi na sljedeći problem
+	Go to the previous problem	Idi na prethodni problem
+	Go to type definition	Idi na definiciju tipa
+	Goes back to how Código was when it was installed. Your recent projects are kept.	Vraća Código u stanje kakvo je bilo pri instalaciji. Vaši nedavni projekti se zadržavaju.
+	Goes back to the colours of the theme.	Vraća boje teme.
+	Group related parameters into a struct.	Grupirajte srodne parametre u struct.
+	HTML is written from a string	HTML se piše iz niza znakova
+	Has merge conflicts	Ima konflikte spajanja
+	Headings	Naslovi
+	Help	Pomoć
+	Hide the terminal	Sakrij terminal
+	High contrast	Visok kontrast
+	Highlight occurrences	Istakni pojavljivanja
+	Highlight the current line	Istakni trenutnu liniju
+	Highlighting	Isticanje
+	History	Historija
+	How do you build this project?	Kako se gradi ovaj projekt?
+	How do you check this project?	Kako se provjerava ovaj projekt?
+	How do you run this project?	Kako se pokreće ovaj projekt?
+	How do you test this project?	Kako se testira ovaj projekt?
+	How long after the last edit.	Koliko nakon posljednje izmjene.
+	How much room each line takes, as a multiple of the font size.	Koliko prostora zauzima svaka linija, kao višekratnik veličine fonta.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Ikona: Alan Turing, s njegove pasoške fotografije u dobi od 16 godina (javno dobro).
+	Import	Uvezi
+	Import a VS Code theme…	Uvezi VS Code temu…
+	Imported the theme {}.	Uvezena je tema {}.
+	Include the selected code	Uključi označeni kod
+	Incoming	Dolazno
+	Indent	Uvuci
+	Indent guides	Vodilice uvlačenja
+	Info	Informacije
+	Initialise repository	Inicijaliziraj repozitorij
+	Initialised	Inicijalizirano
+	Insert a final newline on save	Umetni završni novi red pri čuvanju
+	Insert line above	Umetni liniju iznad
+	Insert line below	Umetni liniju ispod
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	Instalirajte Appleove alate za razvojne programere: oni donose debugger. Zatim ponovo pritisnite F6.
+	Install Python, then its debugger, and press F6 again.	Instalirajte Python, zatim njegov debugger, i ponovo pritisnite F6.
+	Install it with: {}	Instalirajte ga naredbom: {}
+	Install the debugger from a terminal, then press F6 again.	Instalirajte debugger iz terminala, zatim ponovo pritisnite F6.
+	Install the developer tools	Instaliraj razvojne alate
+	Instead of the round Nodalia ones. Takes effect when Código restarts.	Umjesto okruglih Nodalia dugmadi. Stupa na snagu kad se Código ponovo pokrene.
+	Interface text does not go through tr()	Tekst sučelja ne prolazi kroz tr()
+	Interface zoom	Zumiranje sučelja
+	Into this folder	U ovaj folder
+	Issues	Issues
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	Čita datoteke, uređuje ih i pokreće naredbe u projektu samostalno, a vi vidite svaki korak. Isključeno: samo odgovara i predlaže promjene koje vi primjenjujete.
+	It will be cloned to {}	Bit će kloniran u {}
+	Join lines	Spoji linije
+	Keep TLS verification on; trust a private authority instead.	Ostavite TLS provjeru uključenom; umjesto toga vjerujte privatnom autoritetu.
+	Keep both	Zadrži oboje
+	Keep current	Zadrži trenutno
+	Keep incoming	Zadrži dolazno
+	Keep the lines that open the blocks you are inside pinned to the top.	Zadržite linije koje otvaraju blokove u kojima se nalazite prikvačene na vrhu.
+	Key removed.	Ključ je uklonjen.
+	Key saved in the system keyring.	Ključ je sačuvan u sistemskom skladištu ključeva.
+	Keyboard shortcuts	Prečice na tastaturi
+	Keywords	Ključne riječi
+	Labels	Oznake
+	Language	Jezik
+	Language servers	Jezični serveri
+	Language servers are turned off. Turn them on in Preferences to see errors here.	Jezični serveri su isključeni. Uključite ih u Postavkama da ovdje vidite greške.
+	Leave a comment	Ostavite komentar
+	Let the assistant see the open file and the project	Dozvolite asistentu da vidi otvorenu datoteku i projekt
+	Let the assistant work on its own	Dozvolite asistentu da radi samostalno
+	Light	Svijetlo
+	Line	Linija
+	Line height	Visina linije
+	Line number (1–{})	Broj linije (1–{})
+	Line numbers	Brojevi linija
+	Line {}	Linija {}
+	Line {} (before the change)	Linija {} (prije promjene)
+	Line {}, column {}	Linija {}, kolona {}
+	Links	Veze
+	Listing the project	Listanje projekta
+	Listing {}	Listanje: {}
+	Loading…	Učitavanje…
+	Login shell	Prijavna ljuska
+	Logs: {}	Zapisnici: {}
+	Long lines continue on the next row instead of scrolling sideways.	Duge linije se nastavljaju u sljedećem redu umjesto pomjeranja u stranu.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Traži čvrsto kodirane tajne, nesiguran kod, složene funkcije i kopiran kod.
+	Looking for a saved key…	Traženje sačuvanog ključa…
+	Looking for the installed fonts…	Traženje instaliranih fontova…
+	Macros	Makroi
+	Main menu	Glavni meni
+	Major	Značajno
+	Makes the whole window bigger or smaller.	Čini cijeli prozor većim ili manjim.
+	Mark as resolved	Označi kao riješeno
+	Mark the bracket beside the cursor and the one it pairs with.	Označi zagradu pored kursora i onu s kojom je u paru.
+	Match brackets	Podudaranje zagrada
+	Match case	Razlikuj velika i mala slova
+	Maximize	Maksimiziraj
+	Merge a branch into this one	Spoji granu u ovu
+	Merge a branch into this one…	Spoji granu u ovu…
+	Merge requests	Merge requestovi
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	Merge requestovi, issues i kloniranje. Token se čuva u sistemskom skladištu ključeva.
+	Merging: all conflicts are resolved. Commit to finish.	Spajanje: svi konflikti su riješeni. Napravite commit za završetak.
+	Merging: {} files still have conflicts.	Spajanje: {} datoteka još ima konflikte.
+	Message	Poruka
+	Methods	Metode
+	Mine	Moje
+	Minimize	Minimiziraj
+	Minor	Neznatno
+	Model	Model
+	More panels	Više panela
+	Move line down	Pomjeri liniju nadolje
+	Move line up	Pomjeri liniju nagore
+	Move the shared code into one function.	Premjestite zajednički kod u jednu funkciju.
+	My app	Moja aplikacija
+	Name	Naziv
+	Namespaces	Imenski prostori
+	New Nodalia app	Nova Nodalia aplikacija
+	New Nodalia app…	Nova Nodalia aplikacija…
+	New file	Nova datoteka
+	New name	Novi naziv
+	New terminal	Novi terminal
+	Next match	Sljedeće podudaranje
+	Next tab	Sljedeća kartica
+	No API key is saved yet.	API ključ još nije sačuvan.
+	No branches match.	Nema odgovarajućih grana.
+	No changes to show.	Nema promjena za prikaz.
+	No command matches.	Nijedna naredba ne odgovara.
+	No conflicts are left in this file.	U ovoj datoteci nema preostalih konflikata.
+	No debugger found for {}.	Nije pronađen debugger za {}.
+	No definition found.	Definicija nije pronađena.
+	No encoding matches.	Nijedno kodiranje ne odgovara.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	Nije se otvorio birač datoteka. Instalirajte xdg-desktop-portal ili zenity, ili ovdje upišite putanju.
+	No file chooser opened. Type the folder in the field instead.	Nije se otvorio birač datoteka. Umjesto toga upišite folder u polje.
+	No file matches.	Nijedna datoteka ne odgovara.
+	No folder is open.	Nijedan folder nije otvoren.
+	No font matches.	Nijedan font ne odgovara.
+	No implementation found.	Implementacija nije pronađena.
+	No information here.	Nema informacija.
+	No keyring is available: the key is kept until Código closes.	Skladište ključeva nije dostupno: ključ se čuva dok se Código ne zatvori.
+	No language matches.	Nijedan jezik ne odgovara.
+	No merge is in progress.	Nijedno spajanje nije u toku.
+	No open issues.	Nema otvorenih issues.
+	No open merge requests.	Nema otvorenih merge requestova.
+	No open pull requests.	Nema otvorenih pull requestova.
+	No parameter hints here.	Nema savjeta o parametrima.
+	No problems in the files a language server has looked at.	Nema problema u datotekama koje je jezični server pregledao.
+	No problems in this file.	Nema problema u ovoj datoteci.
+	No projects.	Nema projekata.
+	No quick fixes here.	Nema brzih popravki.
+	No recent folder matches.	Nijedan nedavni folder ne odgovara.
+	No references found.	Reference nisu pronađene.
+	No repositories.	Nema repozitorija.
+	No results	Nema rezultata
+	No results.	Nema rezultata.
+	No settings match “{}”.	Nijedna postavka ne odgovara “{}”.
+	No symbol matches.	Nijedan simbol ne odgovara.
+	No symbols found.	Simboli nisu pronađeni.
+	No text changes to show.	Nema tekstualnih promjena za prikaz.
+	No type definition found.	Definicija tipa nije pronađena.
+	No way to run this project was found. Use the terminal.	Nije pronađen način za pokretanje ovog projekta. Koristite terminal.
+	Nodalia	Nodalia
+	Nodalia rule	Nodalia pravilo
+	None. Click a line number's margin, or press F9.	Nema. Kliknite na marginu broja linije ili pritisnite F9.
+	Not committed yet	Još nije commitovano
+	Nothing	Ništa
+	Nothing is waiting for your review.	Ništa ne čeka vaš pregled.
+	Nothing to change.	Nema šta promijeniti.
+	Nothing to commit. The working tree is clean.	Nema šta commitovati. Radno stablo je čisto.
+	Nothing to go back to.	Nema kamo se vratiti.
+	Nothing to go forward to.	Nema kamo ići naprijed.
+	Nothing to report.	Nema šta prijaviti.
+	Nothing to stash. The working tree is clean.	Nema šta stashovati. Radno stablo je čisto.
+	Numbers	Brojevi
+	Off	Isključeno
+	Ollama runs on this computer: nothing leaves it.	Ollama radi na ovom računaru: ništa ga ne napušta.
+	Only the worst findings are shown.	Prikazuju se samo najgori nalazi.
+	Only what you type is sent.	Šalje se samo ono što upišete.
+	Open a file and the assistant can see it.	Otvorite datoteku i asistent će je moći vidjeti.
+	Open a file first.	Prvo otvorite datoteku.
+	Open a folder first.	Prvo otvorite folder.
+	Open a folder to run its tasks.	Otvorite folder da pokrenete njegove zadatke.
+	Open a folder to see its changes.	Otvorite folder da vidite njegove promjene.
+	Open a recent folder…	Otvori nedavni folder…
+	Open as a draft	Otvori kao nacrt
+	Open file	Otvori datoteku
+	Open file…	Otvori datoteku…
+	Open folder	Otvori folder
+	Open folder…	Otvori folder…
+	Open github.com	Otvori github.com
+	Open on GitHub	Otvori na GitHubu
+	Open on GitLab	Otvori na GitLabu
+	Open recent folder…	Otvori nedavni folder…
+	Opening {}…	Otvaranje: {}…
+	Operators	Operatori
+	Or log this message and keep running; {expression} prints a value:	Ili zapišite ovu poruku u zapisnik i nastavite izvršavanje; {expression} ispisuje vrijednost:
+	Or paste a personal access token	Ili zalijepite lični pristupni token
+	Other literals	Ostali literali
+	Outdent	Izvuci
+	Output	Izlaz
+	Overwrite	Prepiši
+	Parameters	Parametri
+	Part of Nodalia · Engineering	Dio Nodalie · Inženjerstvo
+	Pass the program and its arguments as a list and skip the shell.	Proslijedite program i njegove argumente kao listu i zaobiđite ljusku.
+	Paste	Zalijepi
+	Paste an API key	Zalijepite API ključ
+	Path copied.	Putanja je kopirana.
+	Paused: {}	Pauzirano: {}
+	Personal access token	Lični pristupni token
+	Pipeline {}	Pipeline {}
+	Plain text	Običan tekst
+	Possible hard-coded password or key	Moguća čvrsto kodirana lozinka ili ključ
+	Preferences	Postavke
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Pritisnite F6 ili dugme s bubom da pokrenete projekt pod debuggerom. Kliknite na marginu uređivača da postavite tačke prekida.
+	Preview	Pregled
+	Previous match	Prethodno podudaranje
+	Previous tab	Prethodna kartica
+	Problem	Problem
+	Problems	Problemi
+	Program	Program
+	Projects	Projekti
+	Properties	Svojstva
+	Provider	Provajder
+	Pull	Povuci
+	Pull requests	Pull requestovi
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	Pull requestovi, issues i kloniranje. Token se čuva u sistemskom skladištu ključeva.
+	Pulled	Povučeno
+	Punctuation	Interpunkcija
+	Push	Pošalji
+	Pushed	Poslano
+	Put the caret on a name to rename it.	Postavite kursor na naziv da ga preimenujete.
+	Quality	Kvalitet
+	Quality gate failed	Kapija kvaliteta nije prošla
+	Quality gate passed	Kapija kvaliteta je prošla
+	Quality gate: needs attention	Kapija kvaliteta: potrebna pažnja
+	Quick fix	Brza popravka
+	Quick fix…	Brza popravka…
+	Quit	Izlaz
+	Read secrets from the environment or a secret store, never from the source.	Čitajte tajne iz okruženja ili skladišta tajni, nikad iz izvornog koda.
+	Reading the changes…	Čitanje promjena…
+	Reading the file…	Čitanje datoteke…
+	Reading the project…	Čitanje projekta…
+	Reading the repository…	Čitanje repozitorija…
+	Reading {}	Čitanje: {}
+	Reads a theme file (.json) and uses its colours for the editor.	Čita datoteku teme (.json) i koristi njene boje za uređivač.
+	Reason: {}	Razlog: {}
+	Recent folders	Nedavni folderi
+	Redo	Ponovi
+	Reduce motion	Smanji kretanje
+	Refactor	Refaktoriranje
+	Refactor this code	Refaktoriraj ovaj kod
+	Refresh	Osvježi
+	Refresh GitHub	Osvježi GitHub
+	Refresh GitLab	Osvježi GitLab
+	Regular expression	Regularni izraz
+	Reject	Odbij
+	Rejected	Odbijeno
+	Reload from disk	Ponovo učitaj s diska
+	Remove breakpoint	Ukloni tačku prekida
+	Remove duplicate lines	Ukloni duplirane linije
+	Remove it, or use the project's logging.	Uklonite ga ili koristite zapisivanje projekta.
+	Remove key	Ukloni ključ
+	Remove the key, rotate it, and load it from a file or a secret store.	Uklonite ključ, rotirajte ga i učitavajte iz datoteke ili skladišta tajni.
+	Rename symbol	Preimenuj simbol
+	Rename symbol…	Preimenuj simbol…
+	Reopen closed tab	Ponovo otvori zatvorenu karticu
+	Reopen with encoding…	Ponovo otvori s kodiranjem…
+	Reopened as {}.	Ponovo otvoreno kao {}.
+	Replace	Zamijeni
+	Replace all	Zamijeni sve
+	Replace with	Zamijeni s
+	Replace {} matches in {} files? Press again	Zamijeniti podudaranja ({}) u datotekama ({})? Pritisnite ponovo
+	Replaced {} matches in {} files.	Zamijenjena podudaranja ({}) u datotekama ({}).
+	Replaced {} matches.	Zamijenjena podudaranja: {}.
+	Reply	Odgovori
+	Report a problem	Prijavi problem
+	Repositories	Repozitoriji
+	Request changes	Zatraži promjene
+	Reset	Vrati na početno
+	Reset all preferences	Poništi sve postavke
+	Reset colours	Poništi boje
+	Reset zoom	Poništi zumiranje
+	Resolve the conflicts	Riješi konflikte
+	Resolve…	Riješi…
+	Restore	Vrati
+	Return an error with ? or handle the None and Err cases.	Vratite grešku pomoću ? ili obradite slučajeve None i Err.
+	Reverse lines	Obrni linije
+	Review posted.	Pregled je objavljen.
+	Revoke the token, create a new one and keep it out of the repository.	Opozovite token, kreirajte novi i držite ga van repozitorija.
+	Rulers	Ravnala
+	Run	Pokreni
+	Run the project	Pokreni projekt
+	Run the tests	Pokreni testove
+	Running	Pokrenuto
+	Running {}	Pokretanje: {}
+	Running…	Pokretanje…
+	SQL built by joining strings	SQL izgrađen spajanjem nizova znakova
+	Save	Sačuvaj
+	Save all	Sačuvaj sve
+	Save and debug	Sačuvaj i debugiraj
+	Save and run	Sačuvaj i pokreni
+	Save as	Sačuvaj kao
+	Save as…	Sačuvaj kao…
+	Save key	Sačuvaj ključ
+	Save the file first to choose its encoding.	Prvo sačuvajte datoteku da odaberete njeno kodiranje.
+	Save the file first to copy its path.	Prvo sačuvajte datoteku da kopirate njenu putanju.
+	Save the file first to set a breakpoint in it.	Prvo sačuvajte datoteku da u njoj postavite tačku prekida.
+	Save the file, or close it without saving, to reopen it in another encoding.	Sačuvajte datoteku ili je zatvorite bez čuvanja da je ponovo otvorite u drugom kodiranju.
+	Save with encoding…	Sačuvaj s kodiranjem…
+	Saved as {}.	Sačuvano kao {}.
+	Saves changed files by itself.	Samostalno čuva izmijenjene datoteke.
+	Saving	Čuvanje
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Recite koji program treba debugirati. Código ga pamti u mapi .codigo projekta. Može se koristiti nativna izvršna datoteka, Python skripta ili Go datoteka.
+	Search	Pretraga
+	Search files and commands	Pretraži datoteke i naredbe
+	Search fonts	Pretraži fontove
+	Search in project	Pretraži u projektu
+	Search in the folder	Pretraži u folderu
+	Search settings	Pretraži postavke
+	Searching for {}	Traženje: {}
+	Searching…	Traženje…
+	Secret	Tajna
+	Security hotspot	Sigurnosno žarište
+	Select a language…	Odaberi jezik…
+	Select all	Odaberi sve
+	Select all occurrences	Odaberi sva pojavljivanja
+	Select line	Odaberi liniju
+	Selection	Odabir
+	Send	Pošalji
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	Šalje datoteku u uređivaču, vaš odabir i popis datoteka foldera uz svako pitanje, kako bi mogao odgovarati o vašem kodu i predlagati promjene. Isključeno: šalje se samo ono što upišete.
+	Server	Server
+	Set textContent, or sanitise the markup before it reaches the page.	Postavite textContent ili sanitizirajte markup prije nego što dođe do stranice.
+	Settings file	Datoteka postavki
+	Shade the other places the word under the cursor appears.	Zasjeni ostala mjesta na kojima se pojavljuje riječ pod kursorom.
+	Shell	Ljuska
+	Shell program	Program ljuske
+	Show GitHub pull requests and issues	Prikaži GitHub pull requestove i issues
+	Show GitLab merge requests and issues	Prikaži GitLab merge requestove i issues
+	Show in file manager	Prikaži u upravitelju datoteka
+	Show information about the symbol	Prikaži informacije o simbolu
+	Show minimap	Prikaži minimapu
+	Show or hide the sidebar	Prikaži ili sakrij bočnu traku
+	Show or hide the terminal	Prikaži ili sakrij terminal
+	Show parameter hints	Prikaži savjete o parametrima
+	Show replace	Prikaži zamjenu
+	Show source control	Prikaži kontrolu izvora
+	Show the assistant	Prikaži asistenta
+	Show the debugger	Prikaži debugger
+	Show the minimap	Prikaži minimapu
+	Show the problems	Prikaži probleme
+	Show whitespace	Prikaži razmake
+	Show who changed each line	Prikaži ko je promijenio svaku liniju
+	Show who changed the line	Prikaži ko je promijenio liniju
+	Shrink selection	Smanji odabir
+	Sign in	Prijava
+	Sign in to GitHub first.	Prvo se prijavite na GitHub.
+	Sign in to GitHub…	Prijavi se na GitHub…
+	Sign in to GitLab first.	Prvo se prijavite na GitLab.
+	Sign in to GitLab…	Prijavi se na GitLab…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	Prijavite se da klonirate projekte te vidite i pregledate merge requestove i issues bez napuštanja programa Código. Radi s gitlab.com i s vašim vlastitim GitLab serverom.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	Prijavite se da klonirate repozitorije te vidite i pregledate pull requestove i issues bez napuštanja programa Código.
+	Sign in with GitHub	Prijavi se putem GitHuba
+	Sign in with the GitHub CLI	Prijavi se putem GitHub CLI-ja
+	Sign in…	Prijava…
+	Sign out of GitHub	Odjavi se s GitHuba
+	Sign out of GitLab	Odjavi se s GitLaba
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	Prijava iz preglednika zahtijeva GitHub OAuth aplikaciju. Umjesto toga koristite GitHub CLI ili token.
+	Signed in as {}	Prijavljeni kao {}
+	Signed in as {} on {}	Prijavljeni kao {} na {}
+	Signed in to GitHub as {}.	Prijavljeni na GitHub kao {}.
+	Signed in to GitLab as {}.	Prijavljeni na GitLab kao {}.
+	Signed out of GitHub.	Odjavljeni s GitHuba.
+	Signed out of GitLab.	Odjavljeni s GitLaba.
+	Single cursor	Jedan kursor
+	Some of what you dropped could not be opened.	Neki od ispuštenih elemenata nisu mogli biti otvoreni.
+	Sort lines ascending	Sortiraj linije uzlazno
+	Sort lines descending	Sortiraj linije silazno
+	Source code	Izvorni kod
+	Source control	Kontrola izvora
+	Spaces and tabs as dots and arrows.	Razmaci i tabulatori kao tačke i strelice.
+	Spaces: {}	Razmaci: {}
+	Split it into smaller functions that each do one thing.	Podijelite ga na manje funkcije od kojih svaka radi jednu stvar.
+	Split the editor	Podijeli uređivač
+	Stage	Pripremi
+	Stage all	Pripremi sve
+	Stage all changes	Pripremi sve promjene
+	Stage hunk	Pripremi blok promjena
+	Stage the changes to commit first.	Prvo pripremite promjene za commit.
+	Staged changes ({})	Pripremljene promjene ({})
+	Staged everything	Sve je pripremljeno
+	Start a new thread	Započni novu nit
+	Start debugging	Pokreni debugiranje
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Počnite datoteku s // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Stash the changes	Stashuj promjene
+	Stashes ({})	Stashevi ({})
+	Step into	Uđi u funkciju
+	Step out	Izađi iz funkcije
+	Step over	Preskoči funkciju
+	Sticky scroll	Lijepljivo pomjeranje
+	Still reading the project; try again in a moment.	Projekt se još čita; pokušajte ponovo za trenutak.
+	Stop	Zaustavi
+	Stop debugging	Zaustavi debugiranje
+	Stop only when this expression is true:	Zaustavi samo kada je ovaj izraz istinit:
+	Stop the running program	Zaustavi pokrenuti program
+	Stopped.	Zaustavljeno.
+	Strings	Nizovi znakova
+	Stronger borders and text, for easier reading.	Jače ivice i tekst, radi lakšeg čitanja.
+	Suggest completions	Predloži dopune
+	Switch branch	Promijeni granu
+	Switch or create a branch	Promijeni ili kreiraj granu
+	Switch or create a branch…	Promijeni ili kreiraj granu…
+	Switch to a branch first.	Prvo se prebacite na neku granu.
+	Switched branch	Grana je promijenjena
+	System	Sistem
+	Tabs	Tabulatori
+	Tags	Oznake
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	Uzmite je iz tokena teme (look.palette) da rade sve teme i kontrastni načini.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	Recite asistentu šta da radi i on će se time pozabaviti: čita vaš projekt, uređuje datoteke i pokreće naredbe, a vi vidite svaki korak. Zaustavite ga u bilo kojem trenutku. Spomenite datoteku s @naziv. Ništa se ne šalje dok ne pitate.
+	Terminal	Terminal
+	Terminal {}	Terminal {}
+	Text	Tekst
+	Text without Spanish: {}	Tekst bez španskog prijevoda: {}
+	That file already exists.	Ta datoteka već postoji.
+	That file does not exist.	Ta datoteka ne postoji.
+	That file is closed.	Ta datoteka je zatvorena.
+	That file is not a theme: {}	Ta datoteka nije tema: {}
+	That folder no longer exists.	Taj folder više ne postoji.
+	That is not a server address such as gitlab.com.	To nije adresa servera poput gitlab.com.
+	That path is outside the project.	Ta putanja je izvan projekta.
+	The assistant is asking before it goes on.	Asistent pita prije nego što nastavi.
+	The assistant is still answering.	Asistent još odgovara.
+	The assistant sees: {}.	Asistent vidi: {}.
+	The branch is pushed to GitHub first.	Grana se prvo mora poslati na GitHub.
+	The branch is pushed to GitLab first.	Grana se prvo mora poslati na GitLab.
+	The change could not be applied.	Promjena nije mogla biti primijenjena.
+	The change has no text to replace.	Promjena nema teksta za zamjenu.
+	The debugging session ended.	Sesija debugiranja je završena.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Razvojni alati ovdje su prestari da bi nosili debugger. Ažurirajte ih na Xcode 16 ili noviji, ili instalirajte LLVM pomoću Homebrewa.
+	The file already uses {}.	Datoteka već koristi {}.
+	The file changed on disk	Datoteka je promijenjena na disku
+	The file changed on disk and was reloaded.	Datoteka je promijenjena na disku i ponovo je učitana.
+	The file changed since you asked. Ask again to get an up-to-date answer.	Datoteka je promijenjena otkako ste pitali. Pitajte ponovo da dobijete ažuran odgovor.
+	The file could not be read.	Datoteka nije mogla biti pročitana.
+	The file could not be saved.	Datoteku nije moguće sačuvati.
+	The file has no licence header	Datoteka nema zaglavlje licence
+	The file is still opening. Try again in a moment.	Datoteka se još otvara. Pokušajte ponovo za trenutak.
+	The file is too big to be a theme.	Datoteka je prevelika da bi bila tema.
+	The file is too large to open (the limit is 64 MB).	Datoteka je prevelika za otvaranje (ograničenje je 64 MB).
+	The folder of {} does not exist.	Folder za {} ne postoji.
+	The font {} could not be loaded.	Font {} nije mogao biti učitan.
+	The key is kept in the system keyring and is sent only to the provider.	Ključ se čuva u sistemskom skladištu ključeva i šalje se samo provajderu.
+	The language of the interface.	Jezik sučelja.
+	The language server could not answer.	Jezični server nije mogao odgovoriti.
+	The language server is not ready yet.	Jezični server još nije spreman.
+	The program exited with code {}.	Program je izašao s kodom {}.
+	The project folder cannot be read.	Folder projekta se ne može pročitati.
+	The rest of this diff is on GitLab.	Ostatak ove razlike je na GitLabu.
+	The server's changes could not be applied.	Promjene servera nisu mogle biti primijenjene.
+	The settings folder could not be found.	Folder postavki nije pronađen.
+	The shortcuts file could not be created.	Datoteka prečica nije mogla biti kreirana.
+	The size of the code, in points.	Veličina koda, u tačkama.
+	The snippets file could not be created.	Datoteka isječaka nije mogla biti kreirana.
+	The system file chooser is not available, so type the path.	Sistemski birač datoteka nije dostupan, zato upišite putanju.
+	The terminal could not be started.	Terminal nije mogao biti pokrenut.
+	The terminal could not be started: {}	Terminal nije mogao biti pokrenut: {}
+	The text changed while the server was working. Try again.	Tekst se promijenio dok je server radio. Pokušajte ponovo.
+	The text to replace is in the file {} times, so it is not clear which one.	Tekst za zamjenu pojavljuje se u datoteci više puta ({}), pa nije jasno koji je.
+	The text to replace is not in the file any more. Ask again.	Tekst za zamjenu više nije u datoteci. Pitajte ponovo.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Token se čuva u sistemskom skladištu ključeva, nikad u datoteci, i šalje se samo tom serveru. Potreban mu je api opseg.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Token se čuva u sistemskom skladištu ključeva, nikad u datoteci. Potreban mu je repo opseg.
+	Theme	Tema
+	There are no recent folders yet.	Još nema nedavnih foldera.
+	There is no code to ask about.	Nema koda o kojem bi se pitalo.
+	There is no language server for this file.	Za ovu datoteku nema jezičnog servera.
+	There is nothing stashed.	Ništa nije stashovano.
+	These files have changes that are not saved.	Ove datoteke imaju nesačuvane promjene.
+	Thin vertical lines at each level of indentation.	Tanke vertikalne linije na svakom nivou uvlačenja.
+	Thinking…	Razmišljanje…
+	This block is copied from {}	Ovaj blok je kopiran iz {}
+	This can panic and stop the program	Ovo može srušiti program i zaustaviti ga
+	This could lose work or reach outside the project. Allow it?	Ovo bi moglo uzrokovati gubitak rada ili izlazak izvan projekta. Dozvoliti?
+	This document has no file yet.	Ovaj dokument još nema datoteku.
+	This encoding cannot write the character {}. Nothing was saved.	Ovo kodiranje ne može zapisati znak {}. Ništa nije sačuvano.
+	This file changed on disk while you had unsaved edits.	Ova datoteka je promijenjena na disku dok ste imali nesačuvane izmjene.
+	This file is not UTF-8 text.	Ova datoteka nije UTF-8 tekst.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Ovaj folder nema GitHub remote. Otvorite kloniran repozitorij ili pogledajte svoje pull requestove.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Ovaj folder nema remote na {}. Otvorite kloniran projekt ili pogledajte svoje merge requestove.
+	This folder is not a GitHub repository.	Ovaj folder nije GitHub repozitorij.
+	This folder is not a GitLab project.	Ovaj folder nije GitLab projekt.
+	This folder is not a git repository.	Ovaj folder nije git repozitorij.
+	This language has no line comments.	Ovaj jezik nema linijske komentare.
+	This looks like a binary file, so it was not opened.	Ovo izgleda kao binarna datoteka, pa nije otvorena.
+	Title	Naslov
+	To review	Za pregled
+	Toggle breakpoint	Uključi/isključi tačku prekida
+	Toggle line comment	Uključi/isključi linijski komentar
+	Tools and assistant	Alati i asistent
+	Transform to lower case	Pretvori u mala slova
+	Transform to title case	Pretvori u veliko početno slovo
+	Transform to upper case	Pretvori u velika slova
+	Transpose characters	Zamijeni mjesta znakova
+	Trim trailing whitespace	Ukloni razmake na kraju linija
+	Trim trailing whitespace on save	Ukloni razmake na kraju linija pri čuvanju
+	Try again	Pokušaj ponovo
+	Turns the animations off.	Isključuje animacije.
+	Type a command…	Upišite naredbu…
+	Type a path.	Upišite putanju.
+	Types	Tipovi
+	Typing	Kucanje
+	Underline	Podvučeno
+	Undo	Poništi
+	Unfold	Raširi
+	Unfold all	Raširi sve
+	Unsafe C function {}	Nesigurna C funkcija {}
+	Unsafe code	Nesiguran kod
+	Unsaved changes	Nesačuvane promjene
+	Unstage	Ukloni iz pripreme
+	Unstage hunk	Ukloni blok iz pripreme
+	Untitled	Bez naslova
+	Updates	Ažuriranja
+	Use	Koristi
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Koristite SHA-256 ili bolje, i hash za lozinke (argon2, bcrypt) za lozinke.
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Koristite ograničenu verziju (snprintf, strncpy, fgets) i provjeravajte veličine.
+	Use bound parameters so input can never become part of the query.	Koristite vezane parametre da ulaz nikad ne može postati dio upita.
+	Use https:// unless this really is a local address.	Koristite https:// osim ako ovo zaista nije lokalna adresa.
+	Use language servers for diagnostics when one is installed	Koristi jezične servere za dijagnostiku kada je neki instaliran
+	Use letters, digits and spaces, starting with a letter.	Koristite slova, cifre i razmake, počevši slovom.
+	Use the GitHub CLI session	Koristi sesiju GitHub CLI-ja
+	Use the built-in font	Koristi ugrađeni font
+	Use the desktop's own window buttons	Koristi vlastita dugmad prozora radnog okruženja
+	Use yaml.safe_load, JSON or another format that cannot run code.	Koristite yaml.safe_load, JSON ili drugi format koji ne može izvršiti kod.
+	Variables	Varijable
+	Version {}	Verzija {}
+	View	Prikaz
+	Vulnerability	Ranjivost
+	Waiting for you to authorise…	Čekanje na vašu autorizaciju…
+	Website	Web stranica
+	What is listed above goes to {} with your question.	Ono što je gore navedeno ide na {} uz vaše pitanje.
+	What should the debugger start?	Šta debugger treba pokrenuti?
+	When the window loses focus	Kada prozor izgubi fokus
+	When: {}	Kada: {}
+	Which model answers, and where. Keys are kept in the system's keyring.	Koji model odgovara i gdje. Ključevi se čuvaju u sistemskom skladištu ključeva.
+	Who last changed the line the cursor is on, at the end of the line.	Ko je posljednji promijenio liniju na kojoj je kursor, na kraju linije.
+	Whole word	Cijela riječ
+	Window theme	Tema prozora
+	Word wrap	Prelamanje riječi
+	Working…	Rad u toku…
+	Wrap the unsafe part in a small safe function and say why it is sound.	Umotajte nesigurni dio u malu sigurnu funkciju i objasnite zašto je ispravan.
+	Write a comment…	Napišite komentar…
+	Write a commit message first.	Prvo napišite poruku commita.
+	Write a reply…	Napišite odgovor…
+	Write tests for	Napiši testove za
+	Write tests for this code	Napiši testove za ovaj kod
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Napišite engleski tekst kroz tr() ili trf() i dodajte njegov španski prijevod u tabelu SPANISH.
+	Writing {}	Pisanje: {}
+	You	Vi
+	Your question goes to {}.	Vaše pitanje ide na {}.
+	Zoom in	Uvećaj
+	Zoom out	Umanji
+	approved	odobreno
+	build/app, main.py…	build/app, main.py…
+	by {}	od {}
+	class	klasa
+	constant	konstanta
+	constructor	konstruktor
+	detached	odvojeno
+	dismissed	odbačeno
+	draft	nacrt
+	enum	enum
+	enum member	član enuma
+	event	događaj
+	field	polje
+	for example i > 3	npr. i > 3
+	for example i is {i}	npr. i je {i}
+	function	funkcija
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com ili adresa vašeg vlastitog GitLab servera. Token radi samo na serveru za koji je napravljen.
+	interface	interfejs
+	internal	interno
+	just now	upravo sada
+	keybindings.json: {}	keybindings.json: {}
+	method	metoda
+	module	modul
+	namespace	imenski prostor
+	not published yet	još nije objavljeno
+	npm run dev, python3 app.py, make run…	npm run dev, python3 app.py, make run…
+	optional	opcionalno
+	optional, run before debugging	opcionalno, pokreće se prije debugiranja
+	private	privatno
+	property	svojstvo
+	requested changes	zatražene promjene
+	reviewed	pregledano
+	staged	pripremljeno
+	struct	struct
+	the project's file list	popis datoteka projekta
+	the selection	odabir
+	type parameter	tipski parametar
+	variable	varijabla
+	{} already exists.	{} već postoji.
+	{} cursors	{} kursora
+	{} days ago	prije {} dana
+	{} errors, {} warnings	{} grešaka, {} upozorenja
+	{} files changed, +{} −{}	{} promijenjenih datoteka, +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} datoteka je preskočeno: imaju nesačuvane promjene ili nisu UTF-8.
+	{} files, {} lines	{} datoteka, {} linija
+	{} hours ago	prije {} sati
+	{} into {}	{} u {}
+	{} is a folder.	{} je folder.
+	{} is not a file.	{} nije datoteka.
+	{} is not a folder.	{} nije folder.
+	{} is not installed	{} nije instalirano
+	{} is starting…	{} se pokreće…
+	{} matches	{} podudaranja
+	{} minutes ago	prije {} minuta
+	{} months ago	prije {} mjeseci
+	{} of {}	{} od {}
+	{} references to “{}”	{} referenci na “{}”
+	{} results	{} rezultata
+	{} stopped	{} je zaustavljeno
+	{} to pull	{} za povlačenje
+	{} to push	{} za slanje
+	{} years ago	prije {} godina

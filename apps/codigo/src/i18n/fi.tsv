@@ -1,0 +1,890 @@
+# Finnish (fi) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(irrotettu)
+	(nothing)	(ei mitään)
+	1 day ago	1 päivä sitten
+	1 hour ago	1 tunti sitten
+	1 minute ago	1 minuutti sitten
+	1 month ago	1 kuukausi sitten
+	1 year ago	1 vuosi sitten
+	A cloud or service token is in the source	Lähdekoodissa on pilvi- tai palvelutunnus
+	A code editor for any language, with AI built in, native and fast.	Koodieditori mille tahansa kielelle, tekoäly mukana, natiivi ja nopea.
+	A colour is written in the code	Koodiin on kirjoitettu väri
+	A comment promises work	Kommentti lupaa työtä
+	A debugging session is already running.	Virheenjäljitysistunto on jo käynnissä.
+	A path or a name such as fish or zsh. Empty uses your login shell.	Polku tai nimi, kuten fish tai zsh. Tyhjä käyttää kirjautumiskomentotulkkiasi.
+	A private key is in the source	Lähdekoodissa on yksityinen avain
+	A shell command is run from a string	Komentotulkin komento ajetaan merkkijonosta
+	A weak hash function is used	Käytössä on heikko tiivistefunktio
+	Abort the merge	Keskeytä yhdistäminen
+	About Código	Tietoja: Código
+	Accounts	Tilit
+	Add cursor above	Lisää kohdistin ylle
+	Add cursor below	Lisää kohdistin alle
+	Add next occurrence	Lisää seuraava esiintymä
+	Add the string and its translation to the sorted SPANISH table.	Lisää merkkijono ja sen käännös lajiteltuun SPANISH-taulukkoon.
+	Add your API key in the assistant settings first.	Lisää ensin API-avaimesi avustajan asetuksissa.
+	Address (leave empty for the usual one)	Osoite (jätä tyhjäksi tavallista varten)
+	Address, or group/project on GitLab	Osoite tai ryhmä/projekti GitLabissa
+	Address, or owner/name on GitHub	Osoite tai omistaja/nimi GitHubissa
+	Advanced	Lisäasetukset
+	After a delay	Viiveellä
+	Allow	Salli
+	Allow this step?	Sallitaanko tämä vaihe?
+	Already formatted.	Jo muotoiltu.
+	An API key is saved.	API-avain on tallennettu.
+	An http:// address sends data in the clear	http://-osoite lähettää tiedot salaamattomina
+	An overview of the whole file beside the editor.	Yleiskuva koko tiedostosta editorin vieressä.
+	Analyze	Analysoi
+	Analyze the code quality and security	Analysoi koodin laatu ja tietoturva
+	Analyzing…	Analysoidaan…
+	Another program changed this file while you were editing it.	Toinen ohjelma muutti tätä tiedostoa, kun muokkasit sitä.
+	Any font installed on this computer. Fixed-width ones are the best for code.	Mikä tahansa tähän tietokoneeseen asennettu fontti. Tasalevyiset sopivat koodiin parhaiten.
+	Appearance	Ulkoasu
+	Applied. Undo brings the old code back.	Otettu käyttöön. Kumoa palauttaa vanhan koodin.
+	Apply	Käytä
+	Apply all {} changes	Ota käyttöön kaikki {} muutosta
+	Apply the latest stash and remove it	Ota viimeisin stash käyttöön ja poista se
+	Apply the stash and keep it	Ota stash käyttöön ja säilytä se
+	Apply to {}	Ota käyttöön: {}
+	Approve	Hyväksy
+	Approved.	Hyväksytty.
+	Arguments	Argumentit
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Kysy koodistasi tai käytä Avustaja-valikkoa valinnalle. Se näkee avoimen tiedoston ja voi ehdottaa muutoksia, jotka hyväksyt tai hylkäät. Mainitse tiedosto muodossa @nimi. Mitään ei lähetetä, ennen kuin kysyt.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Kysy koodistasi tai käytä Avustaja-valikkoa valinnalle. Mitään ei lähetetä, ennen kuin kysyt.
+	Ask before	Kysy ennen
+	Ask the assistant…	Kysy avustajalta…
+	Assistant	Avustaja
+	Assistant provider and key	Avustajan palveluntarjoaja ja avain
+	Assistant settings	Avustajan asetukset
+	Assistant settings…	Avustajan asetukset…
+	Attributes	Attribuutit
+	Auto save	Automaattitallennus
+	Auto save delay	Automaattitallennuksen viive
+	Avoid eval and exec: parse the data, or call the function directly.	Vältä eval- ja exec-kutsuja: jäsennä data tai kutsu funktiota suoraan.
+	Background	Tausta
+	Blinking cursor	Vilkkuva kohdistin
+	Block	Lohko
+	Blocker	Estävä
+	Booleans	Totuusarvot
+	Brackets	Sulkeet
+	Branch name	Haaran nimi
+	Break the branches into smaller functions or simplify the conditions.	Jaa haarat pienempiin funktioihin tai yksinkertaista ehtoja.
+	Breakpoint on line {}	Keskeytyskohta rivillä {}
+	Breakpoints	Keskeytyskohdat
+	Browse…	Selaa…
+	Bug	Vika
+	Build command	Koontikomento
+	Build the project	Koonna projekti
+	Building and starting the debugger…	Koontaan ja käynnistetään virheenjäljitintä…
+	Built-in	Sisäänrakennettu
+	Built-in types	Sisäänrakennetut tyypit
+	Call stack	Kutsupino
+	Cancel	Peruuta
+	Certificate checks are turned off	Varmenteiden tarkistukset on poistettu käytöstä
+	Change	Muuta
+	Change language mode…	Vaihda kielitilaa…
+	Change the language of this file	Vaihda tämän tiedoston kieli
+	Changed {} places in {} files.	Muutettiin {} kohtaa {} tiedostossa.
+	Changes ({})	Muutokset ({})
+	Changes requested.	Muutoksia pyydetty.
+	Check for updates when Código starts	Tarkista päivitykset, kun Código käynnistyy
+	Check for updates…	Tarkista päivitykset…
+	Check out the branch	Siirry haaraan
+	Check the code	Tarkista koodi
+	Checked out the pull request	Pull request otettu käyttöön työhakemistossa
+	Checks	Tarkistukset
+	Chevrons in the gutter to collapse blocks of code.	Nuolet marginaalissa koodilohkojen laskemiseksi kokoon.
+	Choose	Valitse
+	Choose a file…	Valitse tiedosto…
+	Choose…	Valitse…
+	Clear the conversation	Tyhjennä keskustelu
+	Click again to discard	Napsauta uudelleen hylätäksesi
+	Click again to discard this file's changes	Napsauta uudelleen hylätäksesi tämän tiedoston muutokset
+	Click again to drop this stash	Napsauta uudelleen hylätäksesi tämän stashin
+	Click again to reset everything	Napsauta uudelleen nollataksesi kaiken
+	Click to comment on this line	Napsauta kommentoidaksesi tätä riviä
+	Click to type	Napsauta kirjoittaaksesi
+	Clone	Kloonaa
+	Clone a GitLab project…	Kloonaa GitLab-projekti…
+	Clone a repository	Kloonaa repositorio
+	Clone a repository…	Kloonaa repositorio…
+	Clone repository…	Kloonaa repositorio…
+	Cloned. The project is open.	Kloonattu. Projekti on avattu.
+	Cloning…	Kloonataan…
+	Close	Sulje
+	Close all tabs	Sulje kaikki välilehdet
+	Close brackets and quotes automatically	Sulje sulkeet ja lainausmerkit automaattisesti
+	Close folder	Sulje kansio
+	Close other tabs	Sulje muut välilehdet
+	Close tab	Sulje välilehti
+	Close the terminal	Sulje pääte
+	Code colours	Koodin värit
+	Code folding	Koodin laskeminen kokoon
+	Code font	Koodin fontti
+	Code in any language, with AI beside you.	Koodia millä tahansa kielellä, tekoäly rinnallasi.
+	Code is run from a string	Koodi ajetaan merkkijonosta
+	Code smell	Koodihaju
+	Colour	Väri
+	Colour theme	Värimaailma
+	Columns where a thin line is drawn, such as 80, 100.	Sarakkeet, joihin piirretään ohut viiva, esimerkiksi 80, 100.
+	Command	Komento
+	Command palette…	Komentopaletti…
+	Comment	Kommentti
+	Comment on the line	Kommentoi riviä
+	Comment on this line…	Kommentoi tätä riviä…
+	Comment posted.	Kommentti lähetetty.
+	Comments	Kommentit
+	Commit	Commit
+	Commit ({})	Commit ({})
+	Commit the staged changes	Tee commit valmistelluista muutoksista
+	Committed	Commit tehty
+	Configure…	Määritä…
+	Conflict {} of {}	Ristiriita {}/{}
+	Connecting to GitHub…	Yhdistetään GitHubiin…
+	Connecting to GitLab…	Yhdistetään GitLabiin…
+	Constants	Vakiot
+	Continue	Jatka
+	Control flow	Ohjausvirta
+	Conversation	Keskustelu
+	Conversation ({})	Keskustelu ({})
+	Convert indentation to spaces	Muunna sisennykset välilyönneiksi
+	Convert indentation to tabs	Muunna sisennykset tabulaattoreiksi
+	Convert line endings to CRLF	Muunna rivinvaihdot CRLF-muotoon
+	Convert line endings to LF	Muunna rivinvaihdot LF-muotoon
+	Copied.	Kopioitu.
+	Copy	Kopioi
+	Copy code	Kopioi koodi
+	Copy the code	Kopioi koodi
+	Copy the command	Kopioi komento
+	Copy the file's path	Kopioi tiedoston polku
+	Copy the file's path in the project	Kopioi tiedoston polku projektissa
+	Could not create the app: {}	Sovellusta ei voitu luoda: {}
+	Could not save the preferences.	Asetuksia ei voitu tallentaa.
+	Could not start the debugger.	Virheenjäljitintä ei voitu käynnistää.
+	Create	Luo
+	Create a merge request	Luo merge request
+	Create a merge request…	Luo merge request…
+	Create a pull request	Luo pull request
+	Create a pull request…	Luo pull request…
+	Create a token on the server	Luo tunnus palvelimella
+	Create branch “{}”	Luo haara ”{}”
+	Create merge request	Luo merge request
+	Create pull request	Luo pull request
+	Created pull request #{}.	Pull request #{} luotu.
+	Created the branch	Haara luotu
+	Created the merge request.	Merge request luotu.
+	Created {}	Luotu: {}
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	Luo egui-sovelluksen Nodalia Design Languagella, jaetulla teemalla, Tietoja-ikkunalla, espanjan ja englannin kielellä sekä muiden sovellusten lint-säännöillä ja CI:llä.
+	Creating…	Luodaan…
+	Critical	Kriittinen
+	Current	Nykyinen
+	Current line	Nykyinen rivi
+	Cursor	Kohdistin
+	Cursor style	Kohdistimen tyyli
+	Customize keyboard shortcuts…	Mukauta pikanäppäimiä…
+	Cut	Leikkaa
+	Código can debug Rust, C, C++, Python and Go so far.	Código osaa toistaiseksi jäljittää virheitä Rust-, C-, C++-, Python- ja Go-koodista.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código ei tunnistanut tätä projektia. Kirjoita komento kerran; se tallennetaan projektin .codigo-kansioon ja otetaan jatkossa käyttöön.
+	Dangerous things	Vaaralliset asiat
+	Dark	Tumma
+	Data is loaded in a way that can run code	Data ladataan tavalla, joka voi ajaa koodia
+	Debug	Virheenjäljitys
+	Debug output left in the code	Koodiin jäänyt virheenjäljitystuloste
+	Delete line	Poista rivi
+	Describe the change	Kuvaile muutos
+	Discard changes	Hylkää muutokset
+	Discard hunk	Hylkää lohko
+	Display	Näyttö
+	Do it now, or track it as an issue and remove the comment.	Tee se nyt tai kirjaa se ongelmaksi ja poista kommentti.
+	Document	Asiakirja
+	Document this code	Dokumentoi tämä koodi
+	Documentation comments	Dokumentaatiokommentit
+	Don't allow	Älä salli
+	Don't save	Älä tallenna
+	Drop the stash	Hylkää stash
+	Drop to open	Pudota avataksesi
+	Duplicate line down	Kahdenna rivi alas
+	Duplicate line up	Kahdenna rivi ylös
+	Edit	Muokkaa
+	Edit breakpoint (condition or log message)…	Muokkaa keskeytyskohtaa (ehto tai lokiviesti)…
+	Edit user snippets	Muokkaa omia koodinpätkiä
+	Editing {}	Muokataan: {}
+	Editor	Editori
+	Editor colours	Editorin värit
+	Emphasis	Korostus
+	Enter this code on github.com:	Anna tämä koodi osoitteessa github.com:
+	Errors, completions and go to definition.	Virheet, täydennykset ja siirtyminen määrittelyyn.
+	Escape sequences	Escape-sekvenssit
+	Evaluate	Laske arvo
+	Everything	Kaikki
+	Everything here is saved in this file. You can also edit it by hand.	Kaikki tässä tallennetaan tähän tiedostoon. Voit myös muokata sitä käsin.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Kaikki: ennen jokaista muutosta ja komentoa. Vaaralliset asiat: ennen tiedostojen poistamista, pushausta, sudoa tai projektin ulkopuolelle ulottumista. Ei mitään: ei kysy koskaan, vaikka tiedostosi tuhoavat komennot torjutaan silti.
+	Expand selection	Laajenna valintaa
+	Explain	Selitä
+	Explain this code	Selitä tämä koodi
+	Expression, then Enter	Lauseke, sitten Enter
+	Failed	Epäonnistui
+	Fetch	Nouda
+	Fetched	Noudettu
+	File	Tiedosto
+	Files	Tiedostot
+	Files ({})	Tiedostot ({})
+	Files and saving	Tiedostot ja tallennus
+	Filter commands…	Suodata komentoja…
+	Find	Etsi
+	Find all references	Etsi kaikki viittaukset
+	Find next	Etsi seuraava
+	Find previous	Etsi edellinen
+	Finished	Valmis
+	Fix	Korjaa
+	Fix this code	Korjaa tämä koodi
+	Fixed-width only	Vain tasalevyiset
+	Focus editor	Kohdista editoriin
+	Focus explorer	Kohdista tiedostoselaimeen
+	Fold	Laske kokoon
+	Fold all	Laske kaikki kokoon
+	Folder	Kansio
+	Follow the system, or always light or dark.	Seuraa järjestelmää tai käytä aina vaaleaa tai tummaa.
+	Font	Fontti
+	Font size	Fonttikoko
+	Format document	Muotoile asiakirja
+	Formatted.	Muotoiltu.
+	Function {} is too complex	Funktio {} on liian monimutkainen
+	Function {} is too long	Funktio {} on liian pitkä
+	Function {} takes too many parameters	Funktiolla {} on liian monta parametria
+	Functions	Funktiot
+	Git	Git
+	Git is busy; wait for it to finish.	Git on kiireinen; odota, että se valmistuu.
+	Git is working…	Git työskentelee…
+	GitHub	GitHub
+	GitHub account	GitHub-tili
+	GitHub has no diff to show for this file.	GitHubilla ei ole näytettävää diffiä tälle tiedostolle.
+	GitLab	GitLab
+	GitLab account	GitLab-tili
+	GitLab server	GitLab-palvelin
+	Go	Siirry
+	Go back	Takaisin
+	Go forward	Eteenpäin
+	Go to definition	Siirry määrittelyyn
+	Go to file…	Siirry tiedostoon…
+	Go to implementations	Siirry toteutuksiin
+	Go to line…	Siirry riville…
+	Go to matching bracket	Siirry vastaavaan sulkuun
+	Go to symbol in file…	Siirry tiedoston symboliin…
+	Go to the next problem	Siirry seuraavaan ongelmaan
+	Go to the previous problem	Siirry edelliseen ongelmaan
+	Go to type definition	Siirry tyypin määrittelyyn
+	Goes back to how Código was when it was installed. Your recent projects are kept.	Palauttaa Códigon asennuksen jälkeiseen tilaan. Viimeisimmät projektisi säilyvät.
+	Goes back to the colours of the theme.	Palauttaa teeman värit.
+	Group related parameters into a struct.	Ryhmittele toisiinsa liittyvät parametrit structiin.
+	HTML is written from a string	HTML kirjoitetaan merkkijonosta
+	Has merge conflicts	Sisältää merge-ristiriitoja
+	Headings	Otsikot
+	Help	Ohje
+	Hide the terminal	Piilota pääte
+	High contrast	Suuri kontrasti
+	Highlight occurrences	Korosta esiintymät
+	Highlight the current line	Korosta nykyinen rivi
+	Highlighting	Korostus
+	History	Historia
+	How do you build this project?	Miten tämä projekti koontaan?
+	How do you check this project?	Miten tämä projekti tarkistetaan?
+	How do you run this project?	Miten tämä projekti ajetaan?
+	How do you test this project?	Miten tämä projekti testataan?
+	How long after the last edit.	Kuinka kauan viimeisen muokkauksen jälkeen.
+	How much room each line takes, as a multiple of the font size.	Kuinka paljon tilaa kukin rivi vie fonttikoon monikertana.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Kuvake: Alan Turing, hänen 16-vuotiaana otetusta passikuvastaan (vapaasti käytettävä).
+	Import	Tuo
+	Import a VS Code theme…	Tuo VS Code -teema…
+	Imported the theme {}.	Teema {} tuotu.
+	Include the selected code	Sisällytä valittu koodi
+	Incoming	Saapuva
+	Indent	Sisennä
+	Indent guides	Sisennyshaarukat
+	Info	Tiedot
+	Initialise repository	Alusta repositorio
+	Initialised	Alustettu
+	Insert a final newline on save	Lisää loppuun rivinvaihto tallennettaessa
+	Insert line above	Lisää rivi ylle
+	Insert line below	Lisää rivi alle
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	Asenna Applen kehittäjätyökalut: ne sisältävät virheenjäljittimen. Paina sitten F6 uudelleen.
+	Install Python, then its debugger, and press F6 again.	Asenna Python ja sen virheenjäljitin ja paina F6 uudelleen.
+	Install it with: {}	Asenna se komennolla: {}
+	Install the debugger from a terminal, then press F6 again.	Asenna virheenjäljitin päätteestä ja paina sitten F6 uudelleen.
+	Install the developer tools	Asenna kehittäjätyökalut
+	Instead of the round Nodalia ones. Takes effect when Código restarts.	Pyöreiden Nodalia-painikkeiden sijaan. Tulee voimaan, kun Código käynnistetään uudelleen.
+	Interface text does not go through tr()	Käyttöliittymän teksti ei kulje tr()-funktion kautta
+	Interface zoom	Käyttöliittymän zoomaus
+	Into this folder	Tähän kansioon
+	Issues	Ongelmat
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	Se lukee tiedostoja, muokkaa niitä ja ajaa komentoja projektissa itse, ja näet jokaisen vaiheen. Pois: se vain vastaa ja ehdottaa muutoksia, jotka otat käyttöön.
+	It will be cloned to {}	Se kloonataan kohteeseen {}
+	Join lines	Yhdistä rivit
+	Keep TLS verification on; trust a private authority instead.	Pidä TLS-vahvistus käytössä; luota sen sijaan yksityiseen myöntäjään.
+	Keep both	Säilytä molemmat
+	Keep current	Säilytä nykyinen
+	Keep incoming	Säilytä saapuva
+	Keep the lines that open the blocks you are inside pinned to the top.	Pidä niiden lohkojen avausrivit, joiden sisällä olet, kiinnitettyinä ylälaitaan.
+	Key removed.	Avain poistettu.
+	Key saved in the system keyring.	Avain tallennettu järjestelmän avainnippuun.
+	Keyboard shortcuts	Pikanäppäimet
+	Keywords	Avainsanat
+	Labels	Nimikkeet
+	Language	Kieli
+	Language servers	Kielipalvelimet
+	Language servers are turned off. Turn them on in Preferences to see errors here.	Kielipalvelimet on poistettu käytöstä. Ota ne käyttöön asetuksissa nähdäksesi virheet täällä.
+	Leave a comment	Jätä kommentti
+	Let the assistant see the open file and the project	Anna avustajan nähdä avoin tiedosto ja projekti
+	Let the assistant work on its own	Anna avustajan työskennellä itsenäisesti
+	Light	Vaalea
+	Line	Viiva
+	Line height	Riviväli
+	Line number (1–{})	Rivinumero (1–{})
+	Line numbers	Rivinumerot
+	Line {}	Rivi {}
+	Line {} (before the change)	Rivi {} (ennen muutosta)
+	Line {}, column {}	Rivi {}, sarake {}
+	Links	Linkit
+	Listing the project	Luetellaan projektia
+	Listing {}	Luetellaan: {}
+	Loading…	Ladataan…
+	Login shell	Kirjautumiskomentotulkki
+	Logs: {}	Lokit: {}
+	Long lines continue on the next row instead of scrolling sideways.	Pitkät rivit jatkuvat seuraavalla rivillä sen sijaan, että vieritettäisiin sivuttain.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Etsi kovakoodattuja salaisuuksia, vaarallista koodia, monimutkaisia funktioita ja kopioitua koodia.
+	Looking for a saved key…	Etsitään tallennettua avainta…
+	Looking for the installed fonts…	Etsitään asennettuja fontteja…
+	Macros	Makrot
+	Main menu	Päävalikko
+	Major	Merkittävä
+	Makes the whole window bigger or smaller.	Suurentaa tai pienentää koko ikkunaa.
+	Mark as resolved	Merkitse ratkaistuksi
+	Mark the bracket beside the cursor and the one it pairs with.	Merkitse kohdistimen vieressä oleva sulku ja sen pari.
+	Match brackets	Täsmää sulkeet
+	Match case	Kirjainkoko ratkaisee
+	Maximize	Suurenna
+	Merge a branch into this one	Yhdistä haara tähän
+	Merge a branch into this one…	Yhdistä haara tähän…
+	Merge requests	Merge requestit
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	Merge requestit, ongelmat ja kloonaus. Tunnus säilytetään järjestelmän avainnipussa.
+	Merging: all conflicts are resolved. Commit to finish.	Yhdistäminen: kaikki ristiriidat on ratkaistu. Viimeistele tekemällä commit.
+	Merging: {} files still have conflicts.	Yhdistäminen: {} tiedostossa on yhä ristiriitoja.
+	Message	Viesti
+	Methods	Metodit
+	Mine	Minun
+	Minimize	Pienennä
+	Minor	Vähäinen
+	Model	Malli
+	More panels	Lisää paneeleita
+	Move line down	Siirrä rivi alas
+	Move line up	Siirrä rivi ylös
+	Move the shared code into one function.	Siirrä yhteinen koodi yhteen funktioon.
+	My app	Sovellukseni
+	Name	Nimi
+	Namespaces	Nimiavaruudet
+	New Nodalia app	Uusi Nodalia-sovellus
+	New Nodalia app…	Uusi Nodalia-sovellus…
+	New file	Uusi tiedosto
+	New name	Uusi nimi
+	New terminal	Uusi pääte
+	Next match	Seuraava osuma
+	Next tab	Seuraava välilehti
+	No API key is saved yet.	API-avainta ei ole vielä tallennettu.
+	No branches match.	Mikään haara ei täsmää.
+	No changes to show.	Ei näytettäviä muutoksia.
+	No command matches.	Mikään komento ei täsmää.
+	No conflicts are left in this file.	Tässä tiedostossa ei ole enää ristiriitoja.
+	No debugger found for {}.	Kielelle {} ei löytynyt virheenjäljitintä.
+	No definition found.	Määrittelyä ei löytynyt.
+	No encoding matches.	Mikään merkistökoodaus ei täsmää.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	Tiedostonvalitsinta ei avautunut. Asenna xdg-desktop-portal tai zenity tai kirjoita polku tähän.
+	No file chooser opened. Type the folder in the field instead.	Tiedostonvalitsinta ei avautunut. Kirjoita kansio kenttään.
+	No file matches.	Mikään tiedosto ei täsmää.
+	No folder is open.	Mitään kansiota ei ole avattu.
+	No font matches.	Mikään fontti ei täsmää.
+	No implementation found.	Toteutusta ei löytynyt.
+	No information here.	Ei tietoja tässä.
+	No keyring is available: the key is kept until Código closes.	Avainnippua ei ole käytettävissä: avainta säilytetään, kunnes Código suljetaan.
+	No language matches.	Mikään kieli ei täsmää.
+	No merge is in progress.	Yhdistäminen ei ole käynnissä.
+	No open issues.	Ei avoimia ongelmia.
+	No open merge requests.	Ei avoimia merge requesteja.
+	No open pull requests.	Ei avoimia pull requesteja.
+	No parameter hints here.	Ei parametrivihjeitä tässä.
+	No problems in the files a language server has looked at.	Ei ongelmia tiedostoissa, jotka kielipalvelin on tarkastanut.
+	No problems in this file.	Ei ongelmia tässä tiedostossa.
+	No projects.	Ei projekteja.
+	No quick fixes here.	Ei pikakorjauksia tässä.
+	No recent folder matches.	Mikään viimeaikainen kansio ei täsmää.
+	No references found.	Viittauksia ei löytynyt.
+	No repositories.	Ei repositorioita.
+	No results	Ei tuloksia
+	No results.	Ei tuloksia.
+	No settings match “{}”.	Mikään asetus ei täsmää hakuun ”{}”.
+	No symbol matches.	Mikään symboli ei täsmää.
+	No symbols found.	Symboleja ei löytynyt.
+	No text changes to show.	Ei näytettäviä tekstimuutoksia.
+	No type definition found.	Tyypin määrittelyä ei löytynyt.
+	No way to run this project was found. Use the terminal.	Tapaa ajaa tätä projektia ei löytynyt. Käytä päätettä.
+	Nodalia	Nodalia
+	Nodalia rule	Nodalia-sääntö
+	None. Click a line number's margin, or press F9.	Ei yhtään. Napsauta rivinumeromarginaalia tai paina F9.
+	Not committed yet	Ei vielä commitoitu
+	Nothing	Ei mitään
+	Nothing is waiting for your review.	Mikään ei odota tarkastustasi.
+	Nothing to change.	Ei muutettavaa.
+	Nothing to commit. The working tree is clean.	Ei commitoitavaa. Työhakemisto on puhdas.
+	Nothing to go back to.	Ei mihin palata.
+	Nothing to go forward to.	Ei mihin siirtyä eteenpäin.
+	Nothing to report.	Ei raportoitavaa.
+	Nothing to stash. The working tree is clean.	Ei stashattavaa. Työhakemisto on puhdas.
+	Numbers	Numerot
+	Off	Pois
+	Ollama runs on this computer: nothing leaves it.	Ollama toimii tällä tietokoneella: mikään ei poistu sieltä.
+	Only the worst findings are shown.	Vain pahimmat havainnot näytetään.
+	Only what you type is sent.	Vain kirjoittamasi lähetetään.
+	Open a file and the assistant can see it.	Avaa tiedosto, niin avustaja näkee sen.
+	Open a file first.	Avaa ensin tiedosto.
+	Open a folder first.	Avaa ensin kansio.
+	Open a folder to run its tasks.	Avaa kansio ajaaksesi sen tehtäviä.
+	Open a folder to see its changes.	Avaa kansio nähdäksesi sen muutokset.
+	Open a recent folder…	Avaa viimeaikainen kansio…
+	Open as a draft	Avaa luonnoksena
+	Open file	Avaa tiedosto
+	Open file…	Avaa tiedosto…
+	Open folder	Avaa kansio
+	Open folder…	Avaa kansio…
+	Open github.com	Avaa github.com
+	Open on GitHub	Avaa GitHubissa
+	Open on GitLab	Avaa GitLabissa
+	Open recent folder…	Avaa viimeaikainen kansio…
+	Opening {}…	Avataan: {}…
+	Operators	Operaattorit
+	Or log this message and keep running; {expression} prints a value:	Tai kirjaa tämä viesti lokiin ja jatka ajoa; {expression} tulostaa arvon:
+	Or paste a personal access token	Tai liitä henkilökohtainen käyttöoikeustunnus
+	Other literals	Muut literaalit
+	Outdent	Pienennä sisennystä
+	Output	Tuloste
+	Overwrite	Korvaa
+	Parameters	Parametrit
+	Part of Nodalia · Engineering	Osa Nodalia · Engineering -sarjaa
+	Pass the program and its arguments as a list and skip the shell.	Anna ohjelma ja sen argumentit luettelona ja ohita komentotulkki.
+	Paste	Liitä
+	Paste an API key	Liitä API-avain
+	Path copied.	Polku kopioitu.
+	Paused: {}	Keskeytetty: {}
+	Personal access token	Henkilökohtainen käyttöoikeustunnus
+	Pipeline {}	Putki {}
+	Plain text	Tavallinen teksti
+	Possible hard-coded password or key	Mahdollinen kovakoodattu salasana tai avain
+	Preferences	Asetukset
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Paina F6 tai vikapainiketta ajaaksesi projektin virheenjäljittimessä. Napsauta editorin marginaalia asettaaksesi keskeytyskohtia.
+	Preview	Esikatselu
+	Previous match	Edellinen osuma
+	Previous tab	Edellinen välilehti
+	Problem	Ongelma
+	Problems	Ongelmat
+	Program	Ohjelma
+	Projects	Projektit
+	Properties	Ominaisuudet
+	Provider	Palveluntarjoaja
+	Pull	Vedä
+	Pull requests	Pull requestit
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	Pull requestit, ongelmat ja kloonaus. Tunnus säilytetään järjestelmän avainnipussa.
+	Pulled	Vedetty
+	Punctuation	Välimerkit
+	Push	Työnnä
+	Pushed	Työnnetty
+	Put the caret on a name to rename it.	Aseta kohdistin nimen kohdalle nimetäksesi sen uudelleen.
+	Quality	Laatu
+	Quality gate failed	Laatuportti ei läpäisty
+	Quality gate passed	Laatuportti läpäisty
+	Quality gate: needs attention	Laatuportti: vaatii huomiota
+	Quick fix	Pikakorjaus
+	Quick fix…	Pikakorjaus…
+	Quit	Lopeta
+	Read secrets from the environment or a secret store, never from the source.	Lue salaisuudet ympäristöstä tai salaisuuksien säilytyksestä, älä koskaan lähdekoodista.
+	Reading the changes…	Luetaan muutoksia…
+	Reading the file…	Luetaan tiedostoa…
+	Reading the project…	Luetaan projektia…
+	Reading the repository…	Luetaan repositoriota…
+	Reading {}	Luetaan: {}
+	Reads a theme file (.json) and uses its colours for the editor.	Lukee teematiedoston (.json) ja käyttää sen värejä editorissa.
+	Reason: {}	Syy: {}
+	Recent folders	Viimeaikaiset kansiot
+	Redo	Tee uudelleen
+	Reduce motion	Vähennä liikettä
+	Refactor	Refaktoroi
+	Refactor this code	Refaktoroi tämä koodi
+	Refresh	Päivitä
+	Refresh GitHub	Päivitä GitHub
+	Refresh GitLab	Päivitä GitLab
+	Regular expression	Säännöllinen lauseke
+	Reject	Hylkää
+	Rejected	Hylätty
+	Reload from disk	Lataa uudelleen levyltä
+	Remove breakpoint	Poista keskeytyskohta
+	Remove duplicate lines	Poista kaksoisrivit
+	Remove it, or use the project's logging.	Poista se tai käytä projektin lokitusta.
+	Remove key	Poista avain
+	Remove the key, rotate it, and load it from a file or a secret store.	Poista avain, vaihda se uuteen ja lataa se tiedostosta tai salaisuuksien säilytyksestä.
+	Rename symbol	Nimeä symboli uudelleen
+	Rename symbol…	Nimeä symboli uudelleen…
+	Reopen closed tab	Avaa suljettu välilehti uudelleen
+	Reopen with encoding…	Avaa uudelleen merkistökoodauksella…
+	Reopened as {}.	Avattu uudelleen koodauksella {}.
+	Replace	Korvaa
+	Replace all	Korvaa kaikki
+	Replace with	Korvaa tekstillä
+	Replace {} matches in {} files? Press again	Korvataanko {} osumaa {} tiedostossa? Paina uudelleen
+	Replaced {} matches in {} files.	Korvattu {} osumaa {} tiedostossa.
+	Replaced {} matches.	Korvattu {} osumaa.
+	Reply	Vastaa
+	Report a problem	Ilmoita ongelmasta
+	Repositories	Repositoriot
+	Request changes	Pyydä muutoksia
+	Reset	Nollaa
+	Reset all preferences	Nollaa kaikki asetukset
+	Reset colours	Nollaa värit
+	Reset zoom	Nollaa zoomaus
+	Resolve the conflicts	Ratkaise ristiriidat
+	Resolve…	Ratkaise…
+	Restore	Palauta
+	Return an error with ? or handle the None and Err cases.	Palauta virhe ?-operaattorilla tai käsittele None- ja Err-tapaukset.
+	Reverse lines	Käännä rivien järjestys
+	Review posted.	Arvio lähetetty.
+	Revoke the token, create a new one and keep it out of the repository.	Mitätöi tunnus, luo uusi ja pidä se poissa repositoriosta.
+	Rulers	Viivaimet
+	Run	Suorita
+	Run the project	Aja projekti
+	Run the tests	Aja testit
+	Running	Käynnissä
+	Running {}	Ajetaan: {}
+	Running…	Ajetaan…
+	SQL built by joining strings	Merkkijonoja yhdistämällä rakennettu SQL
+	Save	Tallenna
+	Save all	Tallenna kaikki
+	Save and debug	Tallenna ja jäljitä virheitä
+	Save and run	Tallenna ja aja
+	Save as	Tallenna nimellä
+	Save as…	Tallenna nimellä…
+	Save key	Tallenna avain
+	Save the file first to choose its encoding.	Tallenna tiedosto ensin valitaksesi sen merkistökoodauksen.
+	Save the file first to copy its path.	Tallenna tiedosto ensin kopioidaksesi sen polun.
+	Save the file first to set a breakpoint in it.	Tallenna tiedosto ensin asettaaksesi siihen keskeytyskohdan.
+	Save the file, or close it without saving, to reopen it in another encoding.	Tallenna tiedosto tai sulje se tallentamatta avataksesi sen uudelleen toisella merkistökoodauksella.
+	Save with encoding…	Tallenna merkistökoodauksella…
+	Saved as {}.	Tallennettu nimellä {}.
+	Saves changed files by itself.	Tallentaa muuttuneet tiedostot itse.
+	Saving	Tallennus
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Kerro, mitä ohjelmaa jäljitetään. Código muistaa sen projektin .codigo-kansiossa. Natiivi suoritettava tiedosto, Python-skripti tai Go-tiedosto kelpaa.
+	Search	Haku
+	Search files and commands	Hae tiedostoja ja komentoja
+	Search fonts	Etsi fontteja
+	Search in project	Hae projektista
+	Search in the folder	Hae kansiosta
+	Search settings	Hae asetuksista
+	Searching for {}	Haetaan: {}
+	Searching…	Haetaan…
+	Secret	Salaisuus
+	Security hotspot	Tietoturvakohta
+	Select a language…	Valitse kieli…
+	Select all	Valitse kaikki
+	Select all occurrences	Valitse kaikki esiintymät
+	Select line	Valitse rivi
+	Selection	Valinta
+	Send	Lähetä
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	Lähettää jokaisen kysymyksen mukana editorissa olevan tiedoston, valintasi ja kansion tiedostoluettelon, jotta se voi vastata koodistasi ja ehdottaa muutoksia. Pois: vain kirjoittamasi lähetetään.
+	Server	Palvelin
+	Set textContent, or sanitise the markup before it reaches the page.	Aseta textContent tai puhdista merkkaus, ennen kuin se päätyy sivulle.
+	Settings file	Asetustiedosto
+	Shade the other places the word under the cursor appears.	Varjosta muut kohdat, joissa kohdistimen alla oleva sana esiintyy.
+	Shell	Komentotulkki
+	Shell program	Komentotulkkiohjelma
+	Show GitHub pull requests and issues	Näytä GitHubin pull requestit ja ongelmat
+	Show GitLab merge requests and issues	Näytä GitLabin merge requestit ja ongelmat
+	Show in file manager	Näytä tiedostonhallinnassa
+	Show information about the symbol	Näytä tietoja symbolista
+	Show minimap	Näytä minikartta
+	Show or hide the sidebar	Näytä tai piilota sivupalkki
+	Show or hide the terminal	Näytä tai piilota pääte
+	Show parameter hints	Näytä parametrivihjeet
+	Show replace	Näytä korvaus
+	Show source control	Näytä versionhallinta
+	Show the assistant	Näytä avustaja
+	Show the debugger	Näytä virheenjäljitin
+	Show the minimap	Näytä minikartta
+	Show the problems	Näytä ongelmat
+	Show whitespace	Näytä tyhjämerkit
+	Show who changed each line	Näytä, kuka muutti kunkin rivin
+	Show who changed the line	Näytä, kuka muutti rivin
+	Shrink selection	Supista valintaa
+	Sign in	Kirjaudu sisään
+	Sign in to GitHub first.	Kirjaudu ensin sisään GitHubiin.
+	Sign in to GitHub…	Kirjaudu sisään GitHubiin…
+	Sign in to GitLab first.	Kirjaudu ensin sisään GitLabiin.
+	Sign in to GitLab…	Kirjaudu sisään GitLabiin…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	Kirjaudu sisään kloonataksesi projekteja sekä nähdäksesi ja tarkastaaksesi merge requesteja ja ongelmia poistumatta Códigosta. Toimii gitlab.comin ja oman GitLab-palvelimesi kanssa.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	Kirjaudu sisään kloonataksesi repositorioita sekä nähdäksesi ja tarkastaaksesi pull requesteja ja ongelmia poistumatta Códigosta.
+	Sign in with GitHub	Kirjaudu sisään GitHubilla
+	Sign in with the GitHub CLI	Kirjaudu sisään GitHub CLI:llä
+	Sign in…	Kirjaudu sisään…
+	Sign out of GitHub	Kirjaudu ulos GitHubista
+	Sign out of GitLab	Kirjaudu ulos GitLabista
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	Selaimesta kirjautuminen vaatii GitHub OAuth -sovelluksen. Käytä sen sijaan GitHub CLI:tä tai tunnusta.
+	Signed in as {}	Kirjautuneena käyttäjänä {}
+	Signed in as {} on {}	Kirjautuneena käyttäjänä {} palvelussa {}
+	Signed in to GitHub as {}.	Kirjauduttu GitHubiin käyttäjänä {}.
+	Signed in to GitLab as {}.	Kirjauduttu GitLabiin käyttäjänä {}.
+	Signed out of GitHub.	Kirjauduttu ulos GitHubista.
+	Signed out of GitLab.	Kirjauduttu ulos GitLabista.
+	Single cursor	Yksi kohdistin
+	Some of what you dropped could not be opened.	Osaa pudottamistasi ei voitu avata.
+	Sort lines ascending	Lajittele rivit nousevasti
+	Sort lines descending	Lajittele rivit laskevasti
+	Source code	Lähdekoodi
+	Source control	Versionhallinta
+	Spaces and tabs as dots and arrows.	Välilyönnit ja tabulaattorit pisteinä ja nuolina.
+	Spaces: {}	Välilyöntejä: {}
+	Split it into smaller functions that each do one thing.	Jaa se pienempiin funktioihin, jotka tekevät kukin yhden asian.
+	Split the editor	Jaa editori
+	Stage	Valmistele
+	Stage all	Valmistele kaikki
+	Stage all changes	Valmistele kaikki muutokset
+	Stage hunk	Valmistele lohko
+	Stage the changes to commit first.	Valmistele ensin commitoitavat muutokset.
+	Staged changes ({})	Valmistellut muutokset ({})
+	Staged everything	Kaikki valmisteltu
+	Start a new thread	Aloita uusi säie
+	Start debugging	Aloita virheenjäljitys
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Aloita tiedosto rivillä // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Stash the changes	Stashaa muutokset
+	Stashes ({})	Stashit ({})
+	Step into	Astu sisään
+	Step out	Astu ulos
+	Step over	Astu yli
+	Sticky scroll	Kiinnittyvä vieritys
+	Still reading the project; try again in a moment.	Projektia luetaan vielä; yritä hetken kuluttua uudelleen.
+	Stop	Pysäytä
+	Stop debugging	Lopeta virheenjäljitys
+	Stop only when this expression is true:	Pysäytä vain, kun tämä lauseke on tosi:
+	Stop the running program	Pysäytä käynnissä oleva ohjelma
+	Stopped.	Pysäytetty.
+	Strings	Merkkijonot
+	Stronger borders and text, for easier reading.	Vahvemmat reunat ja teksti helpompaa lukemista varten.
+	Suggest completions	Ehdota täydennyksiä
+	Switch branch	Vaihda haaraa
+	Switch or create a branch	Vaihda haaraa tai luo haara
+	Switch or create a branch…	Vaihda haaraa tai luo haara…
+	Switch to a branch first.	Siirry ensin haaraan.
+	Switched branch	Haara vaihdettu
+	System	Järjestelmä
+	Tabs	Sarkaimet
+	Tags	Tagit
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	Ota se teeman tunnuksista (look.palette), jotta jokainen teema ja kontrastitila toimii.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	Kerro avustajalle, mitä tehdä, niin se hoitaa asian: se lukee projektisi, muokkaa tiedostoja ja ajaa komentoja, ja näet jokaisen vaiheen. Voit pysäyttää sen milloin tahansa. Mainitse tiedosto muodossa @nimi. Mitään ei lähetetä, ennen kuin kysyt.
+	Terminal	Pääte
+	Terminal {}	Pääte {}
+	Text	Teksti
+	Text without Spanish: {}	Teksti ilman espanjaa: {}
+	That file already exists.	Tiedosto on jo olemassa.
+	That file does not exist.	Tiedostoa ei ole olemassa.
+	That file is closed.	Tiedosto on suljettu.
+	That file is not a theme: {}	Tiedosto ei ole teema: {}
+	That folder no longer exists.	Kansiota ei ole enää olemassa.
+	That is not a server address such as gitlab.com.	Tämä ei ole palvelinosoite, kuten gitlab.com.
+	That path is outside the project.	Polku on projektin ulkopuolella.
+	The assistant is asking before it goes on.	Avustaja kysyy lupaa ennen kuin jatkaa.
+	The assistant is still answering.	Avustaja vastaa vielä.
+	The assistant sees: {}.	Avustaja näkee: {}.
+	The branch is pushed to GitHub first.	Haara työnnetään ensin GitHubiin.
+	The branch is pushed to GitLab first.	Haara työnnetään ensin GitLabiin.
+	The change could not be applied.	Muutosta ei voitu ottaa käyttöön.
+	The change has no text to replace.	Muutoksessa ei ole korvattavaa tekstiä.
+	The debugging session ended.	Virheenjäljitysistunto päättyi.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Täällä olevat kehittäjätyökalut ovat liian vanhoja sisältääkseen virheenjäljittimen. Päivitä ne Xcode 16:een tai uudempaan tai asenna LLVM Homebrewilla.
+	The file already uses {}.	Tiedosto käyttää jo koodausta {}.
+	The file changed on disk	Tiedosto muuttui levyllä
+	The file changed on disk and was reloaded.	Tiedosto muuttui levyllä ja ladattiin uudelleen.
+	The file changed since you asked. Ask again to get an up-to-date answer.	Tiedosto muuttui kysymisesi jälkeen. Kysy uudelleen saadaksesi ajantasaisen vastauksen.
+	The file could not be read.	Tiedostoa ei voitu lukea.
+	The file could not be saved.	Tiedostoa ei voitu tallentaa.
+	The file has no licence header	Tiedostossa ei ole lisenssiotsikkoa
+	The file is still opening. Try again in a moment.	Tiedostoa avataan vielä. Yritä hetken kuluttua uudelleen.
+	The file is too big to be a theme.	Tiedosto on liian suuri ollakseen teema.
+	The file is too large to open (the limit is 64 MB).	Tiedosto on liian suuri avattavaksi (raja on 64 Mt).
+	The folder of {} does not exist.	Kohteen {} kansiota ei ole olemassa.
+	The font {} could not be loaded.	Fonttia {} ei voitu ladata.
+	The key is kept in the system keyring and is sent only to the provider.	Avain säilytetään järjestelmän avainnipussa, ja se lähetetään vain palveluntarjoajalle.
+	The language of the interface.	Käyttöliittymän kieli.
+	The language server could not answer.	Kielipalvelin ei pystynyt vastaamaan.
+	The language server is not ready yet.	Kielipalvelin ei ole vielä valmis.
+	The program exited with code {}.	Ohjelma päättyi koodilla {}.
+	The project folder cannot be read.	Projektikansiota ei voi lukea.
+	The rest of this diff is on GitLab.	Loput tästä diffistä on GitLabissa.
+	The server's changes could not be applied.	Palvelimen muutoksia ei voitu ottaa käyttöön.
+	The settings folder could not be found.	Asetuskansiota ei löytynyt.
+	The shortcuts file could not be created.	Pikanäppäintiedostoa ei voitu luoda.
+	The size of the code, in points.	Koodin koko pisteinä.
+	The snippets file could not be created.	Koodinpätkätiedostoa ei voitu luoda.
+	The system file chooser is not available, so type the path.	Järjestelmän tiedostonvalitsin ei ole käytettävissä, joten kirjoita polku.
+	The terminal could not be started.	Päätettä ei voitu käynnistää.
+	The terminal could not be started: {}	Päätettä ei voitu käynnistää: {}
+	The text changed while the server was working. Try again.	Teksti muuttui palvelimen työskennellessä. Yritä uudelleen.
+	The text to replace is in the file {} times, so it is not clear which one.	Korvattava teksti esiintyy tiedostossa {} kertaa, joten on epäselvää, mikä niistä tarkoitetaan.
+	The text to replace is not in the file any more. Ask again.	Korvattavaa tekstiä ei enää ole tiedostossa. Kysy uudelleen.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Tunnus säilytetään järjestelmän avainnipussa, ei koskaan tiedostossa, ja se lähetetään vain kyseiselle palvelimelle. Se tarvitsee api-oikeuden.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Tunnus säilytetään järjestelmän avainnipussa, ei koskaan tiedostossa. Se tarvitsee repo-oikeuden.
+	Theme	Teema
+	There are no recent folders yet.	Viimeaikaisia kansioita ei vielä ole.
+	There is no code to ask about.	Ei koodia, josta kysyä.
+	There is no language server for this file.	Tälle tiedostolle ei ole kielipalvelinta.
+	There is nothing stashed.	Mitään ei ole stashattu.
+	These files have changes that are not saved.	Näissä tiedostoissa on tallentamattomia muutoksia.
+	Thin vertical lines at each level of indentation.	Ohuet pystyviivat jokaisella sisennystasolla.
+	Thinking…	Ajatellaan…
+	This block is copied from {}	Tämä lohko on kopioitu kohteesta {}
+	This can panic and stop the program	Tämä voi aiheuttaa paniikin ja pysäyttää ohjelman
+	This could lose work or reach outside the project. Allow it?	Tämä voi hukata työtä tai ulottua projektin ulkopuolelle. Sallitaanko se?
+	This document has no file yet.	Tällä asiakirjalla ei ole vielä tiedostoa.
+	This encoding cannot write the character {}. Nothing was saved.	Tämä merkistökoodaus ei voi kirjoittaa merkkiä {}. Mitään ei tallennettu.
+	This file changed on disk while you had unsaved edits.	Tämä tiedosto muuttui levyllä, kun sinulla oli tallentamattomia muokkauksia.
+	This file is not UTF-8 text.	Tämä tiedosto ei ole UTF-8-tekstiä.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Tällä kansiolla ei ole GitHub-remotea. Avaa kloonattu repositorio tai katso omia pull requestejasi.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Tällä kansiolla ei ole remotea palvelussa {}. Avaa kloonattu projekti tai katso omia merge requestejasi.
+	This folder is not a GitHub repository.	Tämä kansio ei ole GitHub-repositorio.
+	This folder is not a GitLab project.	Tämä kansio ei ole GitLab-projekti.
+	This folder is not a git repository.	Tämä kansio ei ole git-repositorio.
+	This language has no line comments.	Tällä kielellä ei ole rivikommentteja.
+	This looks like a binary file, so it was not opened.	Tämä näyttää binääritiedostolta, joten sitä ei avattu.
+	Title	Otsikko
+	To review	Tarkastettavat
+	Toggle breakpoint	Vaihda keskeytyskohta
+	Toggle line comment	Vaihda rivikommentti
+	Tools and assistant	Työkalut ja avustaja
+	Transform to lower case	Muunna pieniksi kirjaimiksi
+	Transform to title case	Muunna otsikkomuotoon
+	Transform to upper case	Muunna isoiksi kirjaimiksi
+	Transpose characters	Vaihda merkkien paikkaa
+	Trim trailing whitespace	Poista loppuvälilyönnit
+	Trim trailing whitespace on save	Poista loppuvälilyönnit tallennettaessa
+	Try again	Yritä uudelleen
+	Turns the animations off.	Poistaa animaatiot käytöstä.
+	Type a command…	Kirjoita komento…
+	Type a path.	Kirjoita polku.
+	Types	Tyypit
+	Typing	Kirjoitus
+	Underline	Alleviivaus
+	Undo	Kumoa
+	Unfold	Avaa laskostus
+	Unfold all	Avaa kaikki laskostukset
+	Unsafe C function {}	Vaarallinen C-funktio {}
+	Unsafe code	Vaarallinen koodi
+	Unsaved changes	Tallentamattomat muutokset
+	Unstage	Poista valmistelusta
+	Unstage hunk	Poista lohko valmistelusta
+	Untitled	Nimetön
+	Updates	Päivitykset
+	Use	Käytä
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Käytä SHA-256:ta tai parempaa ja salasanoille salasanatiivistettä (argon2, bcrypt).
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Käytä rajattua versiota (snprintf, strncpy, fgets) ja tarkista koot.
+	Use bound parameters so input can never become part of the query.	Käytä sidottuja parametreja, jotta syöte ei koskaan voi päätyä osaksi kyselyä.
+	Use https:// unless this really is a local address.	Käytä https://-osoitetta, ellei tämä todella ole paikallinen osoite.
+	Use language servers for diagnostics when one is installed	Käytä kielipalvelimia diagnostiikkaan, kun sellainen on asennettu
+	Use letters, digits and spaces, starting with a letter.	Käytä kirjaimia, numeroita ja välilyöntejä, ja aloita kirjaimella.
+	Use the GitHub CLI session	Käytä GitHub CLI:n istuntoa
+	Use the built-in font	Käytä sisäänrakennettua fonttia
+	Use the desktop's own window buttons	Käytä työpöydän omia ikkunapainikkeita
+	Use yaml.safe_load, JSON or another format that cannot run code.	Käytä yaml.safe_load-funktiota, JSONia tai muuta muotoa, joka ei voi ajaa koodia.
+	Variables	Muuttujat
+	Version {}	Versio {}
+	View	Näytä
+	Vulnerability	Haavoittuvuus
+	Waiting for you to authorise…	Odotetaan valtuutustasi…
+	Website	Verkkosivusto
+	What is listed above goes to {} with your question.	Yllä luetellut tiedot lähetetään palveluun {} kysymyksesi mukana.
+	What should the debugger start?	Mitä virheenjäljittimen pitäisi käynnistää?
+	When the window loses focus	Kun ikkuna menettää kohdistuksen
+	When: {}	Milloin: {}
+	Which model answers, and where. Keys are kept in the system's keyring.	Mikä malli vastaa ja missä. Avaimet säilytetään järjestelmän avainnipussa.
+	Who last changed the line the cursor is on, at the end of the line.	Kuka muutti viimeksi kohdistimen alla olevan rivin, rivin lopussa.
+	Whole word	Koko sana
+	Window theme	Ikkunan teema
+	Word wrap	Rivitys
+	Working…	Työskennellään…
+	Wrap the unsafe part in a small safe function and say why it is sound.	Kääri vaarallinen osa pieneen turvalliseen funktioon ja kerro, miksi se on pätevä.
+	Write a comment…	Kirjoita kommentti…
+	Write a commit message first.	Kirjoita ensin commit-viesti.
+	Write a reply…	Kirjoita vastaus…
+	Write tests for	Kirjoita testit kohteelle
+	Write tests for this code	Kirjoita testit tälle koodille
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Kirjoita englanti tr()- tai trf()-funktion kautta ja lisää sen espanja SPANISH-taulukkoon.
+	Writing {}	Kirjoitetaan: {}
+	You	Sinä
+	Your question goes to {}.	Kysymyksesi lähetetään palveluun {}.
+	Zoom in	Lähennä
+	Zoom out	Loitonna
+	approved	hyväksynyt
+	build/app, main.py…	build/app, main.py…
+	by {}	tekijä {}
+	class	luokka
+	constant	vakio
+	constructor	konstruktori
+	detached	irrotettu
+	dismissed	hylätty
+	draft	luonnos
+	enum	enum
+	enum member	enum-jäsen
+	event	tapahtuma
+	field	kenttä
+	for example i > 3	esimerkiksi i > 3
+	for example i is {i}	esimerkiksi i on {i}
+	function	funktio
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com tai oman GitLab-palvelimesi osoite. Tunnus toimii vain palvelimella, jolle se on tehty.
+	interface	rajapinta
+	internal	sisäinen
+	just now	juuri nyt
+	keybindings.json: {}	keybindings.json: {}
+	method	metodi
+	module	moduuli
+	namespace	nimiavaruus
+	not published yet	ei vielä julkaistu
+	npm run dev, python3 app.py, make run…	npm run dev, python3 app.py, make run…
+	optional	valinnainen
+	optional, run before debugging	valinnainen, ajetaan ennen virheenjäljitystä
+	private	yksityinen
+	property	ominaisuus
+	requested changes	pyysi muutoksia
+	reviewed	tarkastanut
+	staged	valmisteltu
+	struct	struct
+	the project's file list	projektin tiedostoluettelo
+	the selection	valinta
+	type parameter	tyyppiparametri
+	variable	muuttuja
+	{} already exists.	{} on jo olemassa.
+	{} cursors	{} kohdistinta
+	{} days ago	{} päivää sitten
+	{} errors, {} warnings	{} virhettä, {} varoitusta
+	{} files changed, +{} −{}	{} tiedostoa muuttunut, +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} tiedostoa jätettiin rauhaan: niissä on tallentamattomia muutoksia tai ne eivät ole UTF-8-muotoisia.
+	{} files, {} lines	{} tiedostoa, {} riviä
+	{} hours ago	{} tuntia sitten
+	{} into {}	{} kohteeseen {}
+	{} is a folder.	{} on kansio.
+	{} is not a file.	{} ei ole tiedosto.
+	{} is not a folder.	{} ei ole kansio.
+	{} is not installed	{} ei ole asennettu
+	{} is starting…	{} käynnistyy…
+	{} matches	{} osumaa
+	{} minutes ago	{} minuuttia sitten
+	{} months ago	{} kuukautta sitten
+	{} of {}	{}/{}
+	{} references to “{}”	{} viittausta kohteeseen ”{}”
+	{} results	{} tulosta
+	{} stopped	{} pysähtyi
+	{} to pull	{} vedettävää
+	{} to push	{} työnnettävää
+	{} years ago	{} vuotta sitten

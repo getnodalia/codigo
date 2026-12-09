@@ -1,0 +1,890 @@
+# Bulgarian (bg) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(отделен)
+	(nothing)	(нищо)
+	1 day ago	преди 1 ден
+	1 hour ago	преди 1 час
+	1 minute ago	преди 1 минута
+	1 month ago	преди 1 месец
+	1 year ago	преди 1 година
+	A cloud or service token is in the source	Токен за облачна услуга е в изходния код
+	A code editor for any language, with AI built in, native and fast.	Редактор на код за всеки език, с вграден ИИ – роден (native) и бърз.
+	A colour is written in the code	Цвят е зададен директно в кода
+	A comment promises work	Коментар обещава работа
+	A debugging session is already running.	Вече има работеща сесия за дебъгване.
+	A path or a name such as fish or zsh. Empty uses your login shell.	Път или име, например fish или zsh. Ако е празно, се използва обвивката за вход.
+	A private key is in the source	Личен ключ е в изходния код
+	A shell command is run from a string	Команда на обвивката се изпълнява от низ
+	A weak hash function is used	Използва се слаба хеш функция
+	Abort the merge	Прекратяване на сливането
+	About Código	Относно Código
+	Accounts	Акаунти
+	Add cursor above	Добавяне на курсор отгоре
+	Add cursor below	Добавяне на курсор отдолу
+	Add next occurrence	Добавяне на следващо съвпадение
+	Add the string and its translation to the sorted SPANISH table.	Добавете низа и превода му в подредената таблица SPANISH.
+	Add your API key in the assistant settings first.	Първо добавете своя API ключ в настройките на асистента.
+	Address (leave empty for the usual one)	Адрес (оставете празно за обичайния)
+	Address, or group/project on GitLab	Адрес или група/проект в GitLab
+	Address, or owner/name on GitHub	Адрес или собственик/име в GitHub
+	Advanced	Разширени
+	After a delay	След забавяне
+	Allow	Разрешаване
+	Allow this step?	Да се разреши ли тази стъпка?
+	Already formatted.	Вече е форматирано.
+	An API key is saved.	API ключът е запазен.
+	An http:// address sends data in the clear	Адрес с http:// изпраща данните некриптирани
+	An overview of the whole file beside the editor.	Преглед на целия файл до редактора.
+	Analyze	Анализиране
+	Analyze the code quality and security	Анализ на качеството и сигурността на кода
+	Analyzing…	Анализиране…
+	Another program changed this file while you were editing it.	Друга програма промени този файл, докато го редактирахте.
+	Any font installed on this computer. Fixed-width ones are the best for code.	Всеки шрифт, инсталиран на този компютър. Шрифтовете с фиксирана ширина са най-подходящи за код.
+	Appearance	Външен вид
+	Applied. Undo brings the old code back.	Приложено. Отмяната връща стария код.
+	Apply	Прилагане
+	Apply all {} changes	Прилагане на всичките {} промени
+	Apply the latest stash and remove it	Прилагане на последните отложени промени и премахването им
+	Apply the stash and keep it	Прилагане на отложените промени със запазването им
+	Apply to {}	Прилагане към {}
+	Approve	Одобряване
+	Approved.	Одобрено.
+	Arguments	Аргументи
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Питайте за кода си или използвайте менюто „Асистент“ върху селекция. Той вижда отворения файл и може да предлага промени, които приемате или отхвърляте. Споменете файл с @име. Нищо не се изпраща, докато не попитате.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Питайте за кода си или използвайте менюто „Асистент“ върху селекция. Нищо не се изпраща, докато не попитате.
+	Ask before	Питай преди
+	Ask the assistant…	Попитайте асистента…
+	Assistant	Асистент
+	Assistant provider and key	Доставчик и ключ на асистента
+	Assistant settings	Настройки на асистента
+	Assistant settings…	Настройки на асистента…
+	Attributes	Атрибути
+	Auto save	Автоматично запазване
+	Auto save delay	Забавяне на автоматичното запазване
+	Avoid eval and exec: parse the data, or call the function directly.	Избягвайте eval и exec: анализирайте данните или извикайте функцията директно.
+	Background	Фон
+	Blinking cursor	Мигащ курсор
+	Block	Блокиране
+	Blocker	Блокиращ
+	Booleans	Булеви стойности
+	Brackets	Скоби
+	Branch name	Име на клона
+	Break the branches into smaller functions or simplify the conditions.	Разделете разклоненията на по-малки функции или опростете условията.
+	Breakpoint on line {}	Точка на прекъсване на ред {}
+	Breakpoints	Точки на прекъсване
+	Browse…	Преглед…
+	Bug	Грешка
+	Build command	Команда за компилиране
+	Build the project	Компилиране на проекта
+	Building and starting the debugger…	Компилиране и стартиране на дебъгера…
+	Built-in	Вградени
+	Built-in types	Вградени типове
+	Call stack	Стек на извикванията
+	Cancel	Отказ
+	Certificate checks are turned off	Проверките на сертификати са изключени
+	Change	Промяна
+	Change language mode…	Смяна на езиковия режим…
+	Change the language of this file	Смяна на езика на този файл
+	Changed {} places in {} files.	Променени са {} места в {} файла.
+	Changes ({})	Промени ({})
+	Changes requested.	Поискани са промени.
+	Check for updates when Código starts	Проверка за актуализации при стартиране на Código
+	Check for updates…	Проверка за актуализации…
+	Check out the branch	Преминаване към клона
+	Check the code	Проверка на кода
+	Checked out the pull request	Преминато към pull заявката
+	Checks	Проверки
+	Chevrons in the gutter to collapse blocks of code.	Стрелки в полето отляво за свиване на блокове код.
+	Choose	Избор
+	Choose a file…	Изберете файл…
+	Choose…	Избор…
+	Clear the conversation	Изчистване на разговора
+	Click again to discard	Щракнете отново за отхвърляне
+	Click again to discard this file's changes	Щракнете отново, за да отхвърлите промените в този файл
+	Click again to drop this stash	Щракнете отново, за да изхвърлите тези отложени промени
+	Click again to reset everything	Щракнете отново, за да нулирате всичко
+	Click to comment on this line	Щракнете, за да коментирате този ред
+	Click to type	Щракнете, за да пишете
+	Clone	Клониране
+	Clone a GitLab project…	Клониране на проект от GitLab…
+	Clone a repository	Клониране на хранилище
+	Clone a repository…	Клониране на хранилище…
+	Clone repository…	Клониране на хранилище…
+	Cloned. The project is open.	Клонирано. Проектът е отворен.
+	Cloning…	Клониране…
+	Close	Затваряне
+	Close all tabs	Затваряне на всички раздели
+	Close brackets and quotes automatically	Автоматично затваряне на скоби и кавички
+	Close folder	Затваряне на папката
+	Close other tabs	Затваряне на останалите раздели
+	Close tab	Затваряне на раздела
+	Close the terminal	Затваряне на терминала
+	Code colours	Цветове на кода
+	Code folding	Свиване на код
+	Code font	Шрифт за код
+	Code in any language, with AI beside you.	Код на всеки език, с ИИ до вас.
+	Code is run from a string	Код се изпълнява от низ
+	Code smell	Миризма в кода
+	Colour	Цвят
+	Colour theme	Цветова тема
+	Columns where a thin line is drawn, such as 80, 100.	Колони, на които се чертае тънка линия, например 80, 100.
+	Command	Команда
+	Command palette…	Палитра с команди…
+	Comment	Коментар
+	Comment on the line	Коментар към реда
+	Comment on this line…	Коментар към този ред…
+	Comment posted.	Коментарът е публикуван.
+	Comments	Коментари
+	Commit	Комит
+	Commit ({})	Комит ({})
+	Commit the staged changes	Комит на подготвените промени
+	Committed	Комитнато
+	Configure…	Конфигуриране…
+	Conflict {} of {}	Конфликт {} от {}
+	Connecting to GitHub…	Свързване с GitHub…
+	Connecting to GitLab…	Свързване с GitLab…
+	Constants	Константи
+	Continue	Продължаване
+	Control flow	Управление на потока
+	Conversation	Разговор
+	Conversation ({})	Разговор ({})
+	Convert indentation to spaces	Преобразуване на отстъпите в интервали
+	Convert indentation to tabs	Преобразуване на отстъпите в табулации
+	Convert line endings to CRLF	Преобразуване на краищата на редовете в CRLF
+	Convert line endings to LF	Преобразуване на краищата на редовете в LF
+	Copied.	Копирано.
+	Copy	Копиране
+	Copy code	Копиране на кода
+	Copy the code	Копиране на кода
+	Copy the command	Копиране на командата
+	Copy the file's path	Копиране на пътя до файла
+	Copy the file's path in the project	Копиране на пътя до файла в проекта
+	Could not create the app: {}	Приложението не можа да бъде създадено: {}
+	Could not save the preferences.	Предпочитанията не можаха да бъдат запазени.
+	Could not start the debugger.	Дебъгерът не можа да бъде стартиран.
+	Create	Създаване
+	Create a merge request	Създаване на заявка за сливане
+	Create a merge request…	Създаване на заявка за сливане…
+	Create a pull request	Създаване на pull заявка
+	Create a pull request…	Създаване на pull заявка…
+	Create a token on the server	Създаване на токен на сървъра
+	Create branch “{}”	Създаване на клон „{}“
+	Create merge request	Създаване на заявка за сливане
+	Create pull request	Създаване на pull заявка
+	Created pull request #{}.	Създадена е pull заявка #{}.
+	Created the branch	Клонът е създаден
+	Created the merge request.	Заявката за сливане е създадена.
+	Created {}	Създадено: {}
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	Създава egui приложение в Nodalia Design Language с общата тема, прозорец „Относно“, испански и английски, правилата на линтера и CI на другите приложения.
+	Creating…	Създаване…
+	Critical	Критичен
+	Current	Текущ
+	Current line	Текущ ред
+	Cursor	Курсор
+	Cursor style	Стил на курсора
+	Customize keyboard shortcuts…	Персонализиране на клавишните комбинации…
+	Cut	Изрязване
+	Código can debug Rust, C, C++, Python and Go so far.	Засега Código може да дебъгва Rust, C, C++, Python и Go.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código не разпозна този проект. Въведете командата веднъж; тя се запазва в папката .codigo на проекта и оттук нататък се използва.
+	Dangerous things	Опасни действия
+	Dark	Тъмна
+	Data is loaded in a way that can run code	Данните се зареждат по начин, който може да изпълни код
+	Debug	Дебъгване
+	Debug output left in the code	Остатъчен дебъг изход в кода
+	Delete line	Изтриване на реда
+	Describe the change	Опишете промяната
+	Discard changes	Отхвърляне на промените
+	Discard hunk	Отхвърляне на блока с промени
+	Display	Показване
+	Do it now, or track it as an issue and remove the comment.	Направете го сега или го следете като проблем (issue) и премахнете коментара.
+	Document	Документ
+	Document this code	Документиране на този код
+	Documentation comments	Документационни коментари
+	Don't allow	Не разрешавай
+	Don't save	Не запазвай
+	Drop the stash	Изхвърляне на отложените промени
+	Drop to open	Пуснете, за да отворите
+	Duplicate line down	Дублиране на реда надолу
+	Duplicate line up	Дублиране на реда нагоре
+	Edit	Редактиране
+	Edit breakpoint (condition or log message)…	Редактиране на точката на прекъсване (условие или съобщение в журнала)…
+	Edit user snippets	Редактиране на потребителските фрагменти код
+	Editing {}	Редактиране на {}
+	Editor	Редактор
+	Editor colours	Цветове на редактора
+	Emphasis	Акцент
+	Enter this code on github.com:	Въведете този код на github.com:
+	Errors, completions and go to definition.	Грешки, довършване и преминаване към дефиниция.
+	Escape sequences	Escape последователности
+	Evaluate	Изчисляване
+	Everything	Всичко
+	Everything here is saved in this file. You can also edit it by hand.	Всичко тук се записва в този файл. Можете да го редактирате и ръчно.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Всичко: преди всяка промяна и команда. Опасни действия: преди изтриване на файлове, изпращане (push), sudo или излизане извън проекта. Нищо: никога не пита, макар командите, които биха изтрили файловете ви, пак да се отказват.
+	Expand selection	Разширяване на селекцията
+	Explain	Обясни
+	Explain this code	Обяснение на този код
+	Expression, then Enter	Израз, после Enter
+	Failed	Неуспешно
+	Fetch	Извличане
+	Fetched	Извлечено
+	File	Файл
+	Files	Файлове
+	Files ({})	Файлове ({})
+	Files and saving	Файлове и запазване
+	Filter commands…	Филтриране на командите…
+	Find	Търсене
+	Find all references	Намиране на всички препратки
+	Find next	Намиране на следващото
+	Find previous	Намиране на предишното
+	Finished	Завършено
+	Fix	Поправи
+	Fix this code	Поправяне на този код
+	Fixed-width only	Само с фиксирана ширина
+	Focus editor	Фокус върху редактора
+	Focus explorer	Фокус върху навигатора
+	Fold	Свиване
+	Fold all	Свиване на всичко
+	Folder	Папка
+	Follow the system, or always light or dark.	Следва системата или винаги светла или тъмна.
+	Font	Шрифт
+	Font size	Размер на шрифта
+	Format document	Форматиране на документа
+	Formatted.	Форматирано.
+	Function {} is too complex	Функцията {} е твърде сложна
+	Function {} is too long	Функцията {} е твърде дълга
+	Function {} takes too many parameters	Функцията {} приема твърде много параметри
+	Functions	Функции
+	Git	Git
+	Git is busy; wait for it to finish.	Git е зает; изчакайте да приключи.
+	Git is working…	Git работи…
+	GitHub	GitHub
+	GitHub account	Акаунт в GitHub
+	GitHub has no diff to show for this file.	GitHub няма разлики за показване за този файл.
+	GitLab	GitLab
+	GitLab account	Акаунт в GitLab
+	GitLab server	Сървър на GitLab
+	Go	Преход
+	Go back	Назад
+	Go forward	Напред
+	Go to definition	Към дефиницията
+	Go to file…	Към файл…
+	Go to implementations	Към имплементациите
+	Go to line…	Към ред…
+	Go to matching bracket	Към съответстващата скоба
+	Go to symbol in file…	Към символ във файла…
+	Go to the next problem	Към следващия проблем
+	Go to the previous problem	Към предишния проблем
+	Go to type definition	Към дефиницията на типа
+	Goes back to how Código was when it was installed. Your recent projects are kept.	Връща Código във вида му при инсталирането. Скорошните ви проекти се запазват.
+	Goes back to the colours of the theme.	Връща цветовете на темата.
+	Group related parameters into a struct.	Групирайте свързаните параметри в структура (struct).
+	HTML is written from a string	HTML се записва от низ
+	Has merge conflicts	Има конфликти при сливане
+	Headings	Заглавия
+	Help	Помощ
+	Hide the terminal	Скриване на терминала
+	High contrast	Висок контраст
+	Highlight occurrences	Открояване на съвпаденията
+	Highlight the current line	Открояване на текущия ред
+	Highlighting	Открояване
+	History	История
+	How do you build this project?	Как се компилира този проект?
+	How do you check this project?	Как се проверява този проект?
+	How do you run this project?	Как се стартира този проект?
+	How do you test this project?	Как се тества този проект?
+	How long after the last edit.	Колко време след последната редакция.
+	How much room each line takes, as a multiple of the font size.	Колко място заема всеки ред, като кратно на размера на шрифта.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Икона: Алън Тюринг, от паспортната му снимка на 16 години (обществено достояние).
+	Import	Импортиране
+	Import a VS Code theme…	Импортиране на тема на VS Code…
+	Imported the theme {}.	Темата {} е импортирана.
+	Include the selected code	Включване на избрания код
+	Incoming	Входящи
+	Indent	Увеличаване на отстъпа
+	Indent guides	Водачи за отстъп
+	Info	Информация
+	Initialise repository	Инициализиране на хранилище
+	Initialised	Инициализирано
+	Insert a final newline on save	Вмъкване на завършващ нов ред при запазване
+	Insert line above	Вмъкване на ред отгоре
+	Insert line below	Вмъкване на ред отдолу
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	Инсталирайте инструментите за разработчици на Apple: те носят дебъгера. След това натиснете F6 отново.
+	Install Python, then its debugger, and press F6 again.	Инсталирайте Python, после неговия дебъгер, и натиснете F6 отново.
+	Install it with: {}	Инсталирайте го с: {}
+	Install the debugger from a terminal, then press F6 again.	Инсталирайте дебъгера от терминал, след това натиснете F6 отново.
+	Install the developer tools	Инсталиране на инструментите за разработчици
+	Instead of the round Nodalia ones. Takes effect when Código restarts.	Вместо кръглите на Nodalia. Влиза в сила при рестартиране на Código.
+	Interface text does not go through tr()	Текстът на интерфейса не минава през tr()
+	Interface zoom	Мащаб на интерфейса
+	Into this folder	В тази папка
+	Issues	Проблеми
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	Чете файлове, редактира ги и изпълнява команди в проекта сам, а вие виждате всяка стъпка. Изключено: само отговаря и предлага промени, които вие прилагате.
+	It will be cloned to {}	Ще бъде клонирано в {}
+	Join lines	Съединяване на редовете
+	Keep TLS verification on; trust a private authority instead.	Оставете проверката на TLS включена; вместо това се доверете на частен сертифициращ орган.
+	Keep both	Запазване на двете
+	Keep current	Запазване на текущото
+	Keep incoming	Запазване на входящото
+	Keep the lines that open the blocks you are inside pinned to the top.	Редовете, които отварят блоковете, в които сте, остават закачени най-горе.
+	Key removed.	Ключът е премахнат.
+	Key saved in the system keyring.	Ключът е запазен в ключодържателя на системата.
+	Keyboard shortcuts	Клавишни комбинации
+	Keywords	Ключови думи
+	Labels	Етикети
+	Language	Език
+	Language servers	Езикови сървъри
+	Language servers are turned off. Turn them on in Preferences to see errors here.	Езиковите сървъри са изключени. Включете ги в Предпочитанията, за да виждате грешки тук.
+	Leave a comment	Оставете коментар
+	Let the assistant see the open file and the project	Асистентът да вижда отворения файл и проекта
+	Let the assistant work on its own	Асистентът да работи самостоятелно
+	Light	Светла
+	Line	Линия
+	Line height	Височина на реда
+	Line number (1–{})	Номер на реда (1–{})
+	Line numbers	Номера на редовете
+	Line {}	Ред {}
+	Line {} (before the change)	Ред {} (преди промяната)
+	Line {}, column {}	Ред {}, колона {}
+	Links	Връзки
+	Listing the project	Изброяване на проекта
+	Listing {}	Изброяване на {}
+	Loading…	Зареждане…
+	Login shell	Обвивка за вход
+	Logs: {}	Журнали: {}
+	Long lines continue on the next row instead of scrolling sideways.	Дългите редове продължават на следващия ред, вместо да се превърта настрани.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Търсене на вградени в кода тайни, опасен код, сложни функции и копиран код.
+	Looking for a saved key…	Търсене на запазен ключ…
+	Looking for the installed fonts…	Търсене на инсталираните шрифтове…
+	Macros	Макроси
+	Main menu	Главно меню
+	Major	Значителен
+	Makes the whole window bigger or smaller.	Уголемява или смалява целия прозорец.
+	Mark as resolved	Маркиране като решено
+	Mark the bracket beside the cursor and the one it pairs with.	Отбелязва скобата до курсора и тази, с която е в двойка.
+	Match brackets	Съответстващи скоби
+	Match case	Различаване на главни и малки букви
+	Maximize	Максимизиране
+	Merge a branch into this one	Сливане на клон в този
+	Merge a branch into this one…	Сливане на клон в този…
+	Merge requests	Заявки за сливане
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	Заявки за сливане, проблеми и клониране. Токенът се пази в ключодържателя на системата.
+	Merging: all conflicts are resolved. Commit to finish.	Сливане: всички конфликти са разрешени. Комитнете, за да завършите.
+	Merging: {} files still have conflicts.	Сливане: {} файла все още имат конфликти.
+	Message	Съобщение
+	Methods	Методи
+	Mine	Мои
+	Minimize	Минимизиране
+	Minor	Незначителен
+	Model	Модел
+	More panels	Още панели
+	Move line down	Преместване на реда надолу
+	Move line up	Преместване на реда нагоре
+	Move the shared code into one function.	Преместете общия код в една функция.
+	My app	Моето приложение
+	Name	Име
+	Namespaces	Пространства от имена
+	New Nodalia app	Ново приложение на Nodalia
+	New Nodalia app…	Ново приложение на Nodalia…
+	New file	Нов файл
+	New name	Ново име
+	New terminal	Нов терминал
+	Next match	Следващо съвпадение
+	Next tab	Следващ раздел
+	No API key is saved yet.	Все още няма запазен API ключ.
+	No branches match.	Няма съвпадащи клонове.
+	No changes to show.	Няма промени за показване.
+	No command matches.	Няма съвпадаща команда.
+	No conflicts are left in this file.	В този файл не са останали конфликти.
+	No debugger found for {}.	Не е намерен дебъгер за {}.
+	No definition found.	Не е намерена дефиниция.
+	No encoding matches.	Няма съвпадащо кодиране.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	Не се отвори диалог за избор на файл. Инсталирайте xdg-desktop-portal или zenity, или въведете пътя тук.
+	No file chooser opened. Type the folder in the field instead.	Не се отвори диалог за избор на файл. Въведете папката в полето.
+	No file matches.	Няма съвпадащ файл.
+	No folder is open.	Няма отворена папка.
+	No font matches.	Няма съвпадащ шрифт.
+	No implementation found.	Не е намерена имплементация.
+	No information here.	Тук няма информация.
+	No keyring is available: the key is kept until Código closes.	Няма наличен ключодържател: ключът се пази, докато Código се затвори.
+	No language matches.	Няма съвпадащ език.
+	No merge is in progress.	Няма сливане в ход.
+	No open issues.	Няма отворени проблеми.
+	No open merge requests.	Няма отворени заявки за сливане.
+	No open pull requests.	Няма отворени pull заявки.
+	No parameter hints here.	Тук няма подсказки за параметри.
+	No problems in the files a language server has looked at.	Няма проблеми във файловете, прегледани от езиков сървър.
+	No problems in this file.	Няма проблеми в този файл.
+	No projects.	Няма проекти.
+	No quick fixes here.	Тук няма бързи поправки.
+	No recent folder matches.	Няма съвпадаща скорошна папка.
+	No references found.	Не са намерени препратки.
+	No repositories.	Няма хранилища.
+	No results	Няма резултати
+	No results.	Няма резултати.
+	No settings match “{}”.	Няма настройки, съвпадащи с „{}“.
+	No symbol matches.	Няма съвпадащ символ.
+	No symbols found.	Не са намерени символи.
+	No text changes to show.	Няма текстови промени за показване.
+	No type definition found.	Не е намерена дефиниция на типа.
+	No way to run this project was found. Use the terminal.	Не е намерен начин за стартиране на този проект. Използвайте терминала.
+	Nodalia	Nodalia
+	Nodalia rule	Правило на Nodalia
+	None. Click a line number's margin, or press F9.	Няма. Щракнете в полето до номерата на редовете или натиснете F9.
+	Not committed yet	Още не е комитнато
+	Nothing	Нищо
+	Nothing is waiting for your review.	Нищо не чака вашия преглед.
+	Nothing to change.	Няма какво да се променя.
+	Nothing to commit. The working tree is clean.	Няма какво да се комитне. Работното дърво е чисто.
+	Nothing to go back to.	Няма къде да се върне назад.
+	Nothing to go forward to.	Няма накъде да се върне напред.
+	Nothing to report.	Няма какво да се докладва.
+	Nothing to stash. The working tree is clean.	Няма какво да се отложи. Работното дърво е чисто.
+	Numbers	Числа
+	Off	Изключено
+	Ollama runs on this computer: nothing leaves it.	Ollama работи на този компютър: нищо не го напуска.
+	Only the worst findings are shown.	Показват се само най-сериозните находки.
+	Only what you type is sent.	Изпраща се само това, което напишете.
+	Open a file and the assistant can see it.	Отворете файл и асистентът ще го вижда.
+	Open a file first.	Първо отворете файл.
+	Open a folder first.	Първо отворете папка.
+	Open a folder to run its tasks.	Отворете папка, за да изпълните нейните задачи.
+	Open a folder to see its changes.	Отворете папка, за да видите промените в нея.
+	Open a recent folder…	Отваряне на скорошна папка…
+	Open as a draft	Отваряне като чернова
+	Open file	Отваряне на файл
+	Open file…	Отваряне на файл…
+	Open folder	Отваряне на папка
+	Open folder…	Отваряне на папка…
+	Open github.com	Отваряне на github.com
+	Open on GitHub	Отваряне в GitHub
+	Open on GitLab	Отваряне в GitLab
+	Open recent folder…	Отваряне на скорошна папка…
+	Opening {}…	Отваряне на {}…
+	Operators	Оператори
+	Or log this message and keep running; {expression} prints a value:	Или запишете това съобщение в журнала и продължете изпълнението; {expression} отпечатва стойност:
+	Or paste a personal access token	Или поставете личен токен за достъп
+	Other literals	Други литерали
+	Outdent	Намаляване на отстъпа
+	Output	Изход
+	Overwrite	Презаписване
+	Parameters	Параметри
+	Part of Nodalia · Engineering	Част от Nodalia · Инженерство
+	Pass the program and its arguments as a list and skip the shell.	Подайте програмата и аргументите ѝ като списък и заобиколете обвивката.
+	Paste	Поставяне
+	Paste an API key	Поставете API ключ
+	Path copied.	Пътят е копиран.
+	Paused: {}	На пауза: {}
+	Personal access token	Личен токен за достъп
+	Pipeline {}	Pipeline {}
+	Plain text	Обикновен текст
+	Possible hard-coded password or key	Възможна вградена в кода парола или ключ
+	Preferences	Настройки
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Натиснете F6 или бутона с буболечката, за да стартирате проекта под дебъгер. Щракнете в полето на редактора, за да зададете точки на прекъсване.
+	Preview	Преглед
+	Previous match	Предишно съвпадение
+	Previous tab	Предишен раздел
+	Problem	Проблем
+	Problems	Проблеми
+	Program	Програма
+	Projects	Проекти
+	Properties	Свойства
+	Provider	Доставчик
+	Pull	Изтегляне
+	Pull requests	Pull заявки
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	Pull заявки, проблеми и клониране. Токенът се пази в ключодържателя на системата.
+	Pulled	Изтеглено
+	Punctuation	Пунктуация
+	Push	Изпращане
+	Pushed	Изпратено
+	Put the caret on a name to rename it.	Поставете курсора върху име, за да го преименувате.
+	Quality	Качество
+	Quality gate failed	Прагът на качество не е преминат
+	Quality gate passed	Прагът на качество е преминат
+	Quality gate: needs attention	Праг на качество: изисква внимание
+	Quick fix	Бърза поправка
+	Quick fix…	Бърза поправка…
+	Quit	Изход
+	Read secrets from the environment or a secret store, never from the source.	Четете тайните от средата или от хранилище за тайни, никога от изходния код.
+	Reading the changes…	Четене на промените…
+	Reading the file…	Четене на файла…
+	Reading the project…	Четене на проекта…
+	Reading the repository…	Четене на хранилището…
+	Reading {}	Четене на {}
+	Reads a theme file (.json) and uses its colours for the editor.	Чете файл с тема (.json) и използва цветовете ѝ за редактора.
+	Reason: {}	Причина: {}
+	Recent folders	Скорошни папки
+	Redo	Повторение
+	Reduce motion	Намалено движение
+	Refactor	Рефакториране
+	Refactor this code	Рефакториране на този код
+	Refresh	Обновяване
+	Refresh GitHub	Обновяване на GitHub
+	Refresh GitLab	Обновяване на GitLab
+	Regular expression	Регулярен израз
+	Reject	Отхвърляне
+	Rejected	Отхвърлено
+	Reload from disk	Презареждане от диска
+	Remove breakpoint	Премахване на точката на прекъсване
+	Remove duplicate lines	Премахване на дублиращите се редове
+	Remove it, or use the project's logging.	Премахнете го или използвайте журналирането на проекта.
+	Remove key	Премахване на ключа
+	Remove the key, rotate it, and load it from a file or a secret store.	Премахнете ключа, сменете го и го зареждайте от файл или от хранилище за тайни.
+	Rename symbol	Преименуване на символ
+	Rename symbol…	Преименуване на символ…
+	Reopen closed tab	Повторно отваряне на затворения раздел
+	Reopen with encoding…	Повторно отваряне с кодиране…
+	Reopened as {}.	Отворено повторно като {}.
+	Replace	Замяна
+	Replace all	Замяна на всички
+	Replace with	Замяна с
+	Replace {} matches in {} files? Press again	Да се заменят ли {} съвпадения в {} файла? Натиснете отново
+	Replaced {} matches in {} files.	Заменени са {} съвпадения в {} файла.
+	Replaced {} matches.	Заменени са {} съвпадения.
+	Reply	Отговор
+	Report a problem	Съобщаване за проблем
+	Repositories	Хранилища
+	Request changes	Искане на промени
+	Reset	Нулиране
+	Reset all preferences	Нулиране на всички предпочитания
+	Reset colours	Нулиране на цветовете
+	Reset zoom	Нулиране на мащаба
+	Resolve the conflicts	Разрешаване на конфликтите
+	Resolve…	Разрешаване…
+	Restore	Възстановяване
+	Return an error with ? or handle the None and Err cases.	Върнете грешка с ? или обработете случаите None и Err.
+	Reverse lines	Обръщане на реда на редовете
+	Review posted.	Прегледът е публикуван.
+	Revoke the token, create a new one and keep it out of the repository.	Отнемете токена, създайте нов и го дръжте извън хранилището.
+	Rulers	Линийки
+	Run	Стартиране
+	Run the project	Стартиране на проекта
+	Run the tests	Изпълнение на тестовете
+	Running	Работи
+	Running {}	Изпълнява се {}
+	Running…	Изпълнява се…
+	SQL built by joining strings	SQL, съставен чрез слепване на низове
+	Save	Запазване
+	Save all	Запазване на всички
+	Save and debug	Запазване и дебъгване
+	Save and run	Запазване и стартиране
+	Save as	Запазване като
+	Save as…	Запазване като…
+	Save key	Запазване на ключа
+	Save the file first to choose its encoding.	Първо запазете файла, за да изберете кодирането му.
+	Save the file first to copy its path.	Първо запазете файла, за да копирате пътя му.
+	Save the file first to set a breakpoint in it.	Първо запазете файла, за да зададете точка на прекъсване в него.
+	Save the file, or close it without saving, to reopen it in another encoding.	Запазете файла или го затворете без запазване, за да го отворите повторно с друго кодиране.
+	Save with encoding…	Запазване с кодиране…
+	Saved as {}.	Запазено като {}.
+	Saves changed files by itself.	Запазва променените файлове автоматично.
+	Saving	Запазване
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Посочете коя програма да се дебъгва. Código я запомня в папката .codigo на проекта. Работи с нативен изпълним файл, скрипт на Python или файл на Go.
+	Search	Търсене
+	Search files and commands	Търсене на файлове и команди
+	Search fonts	Търсене на шрифтове
+	Search in project	Търсене в проекта
+	Search in the folder	Търсене в папката
+	Search settings	Търсене в настройките
+	Searching for {}	Търсене на {}
+	Searching…	Търсене…
+	Secret	Тайна
+	Security hotspot	Точка на риск за сигурността
+	Select a language…	Изберете език…
+	Select all	Избор на всичко
+	Select all occurrences	Избор на всички съвпадения
+	Select line	Избор на ред
+	Selection	Селекция
+	Send	Изпращане
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	Изпраща файла в редактора, вашата селекция и списъка с файловете в папката с всеки въпрос, за да може да отговаря за кода ви и да предлага промени. Изключено: изпраща се само това, което напишете.
+	Server	Сървър
+	Set textContent, or sanitise the markup before it reaches the page.	Задайте textContent или почистете маркировката, преди да стигне до страницата.
+	Settings file	Файл с настройки
+	Shade the other places the word under the cursor appears.	Засенчва другите места, където се появява думата под курсора.
+	Shell	Обвивка
+	Shell program	Програма на обвивката
+	Show GitHub pull requests and issues	Показване на pull заявките и проблемите в GitHub
+	Show GitLab merge requests and issues	Показване на заявките за сливане и проблемите в GitLab
+	Show in file manager	Показване във файловия мениджър
+	Show information about the symbol	Показване на информация за символа
+	Show minimap	Показване на миникартата
+	Show or hide the sidebar	Показване или скриване на страничната лента
+	Show or hide the terminal	Показване или скриване на терминала
+	Show parameter hints	Показване на подсказките за параметри
+	Show replace	Показване на замяната
+	Show source control	Показване на контрола на версиите
+	Show the assistant	Показване на асистента
+	Show the debugger	Показване на дебъгера
+	Show the minimap	Показване на миникартата
+	Show the problems	Показване на проблемите
+	Show whitespace	Показване на празните знаци
+	Show who changed each line	Показване кой е променил всеки ред
+	Show who changed the line	Показване кой е променил реда
+	Shrink selection	Свиване на селекцията
+	Sign in	Вход
+	Sign in to GitHub first.	Първо влезте в GitHub.
+	Sign in to GitHub…	Вход в GitHub…
+	Sign in to GitLab first.	Първо влезте в GitLab.
+	Sign in to GitLab…	Вход в GitLab…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	Влезте, за да клонирате проекти и да виждате и преглеждате заявки за сливане и проблеми, без да напускате Código. Работи с gitlab.com и със собствен сървър на GitLab.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	Влезте, за да клонирате хранилища и да виждате и преглеждате pull заявки и проблеми, без да напускате Código.
+	Sign in with GitHub	Вход с GitHub
+	Sign in with the GitHub CLI	Вход с GitHub CLI
+	Sign in…	Вход…
+	Sign out of GitHub	Изход от GitHub
+	Sign out of GitLab	Изход от GitLab
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	Входът през браузъра изисква OAuth приложение на GitHub. Използвайте GitHub CLI или токен.
+	Signed in as {}	Влезли сте като {}
+	Signed in as {} on {}	Влезли сте като {} в {}
+	Signed in to GitHub as {}.	Влязохте в GitHub като {}.
+	Signed in to GitLab as {}.	Влязохте в GitLab като {}.
+	Signed out of GitHub.	Излязохте от GitHub.
+	Signed out of GitLab.	Излязохте от GitLab.
+	Single cursor	Единичен курсор
+	Some of what you dropped could not be opened.	Част от пуснатото не можа да се отвори.
+	Sort lines ascending	Сортиране на редовете във възходящ ред
+	Sort lines descending	Сортиране на редовете в низходящ ред
+	Source code	Изходен код
+	Source control	Контрол на версиите
+	Spaces and tabs as dots and arrows.	Интервалите и табулациите като точки и стрелки.
+	Spaces: {}	Интервали: {}
+	Split it into smaller functions that each do one thing.	Разделете го на по-малки функции, всяка от които върши едно нещо.
+	Split the editor	Разделяне на редактора
+	Stage	Подготвяне
+	Stage all	Подготвяне на всички
+	Stage all changes	Подготвяне на всички промени
+	Stage hunk	Подготвяне на блока с промени
+	Stage the changes to commit first.	Първо подгответе промените за комит.
+	Staged changes ({})	Подготвени промени ({})
+	Staged everything	Всичко е подготвено
+	Start a new thread	Започване на нова нишка
+	Start debugging	Започване на дебъгване
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Започнете файла с // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Stash the changes	Отлагане на промените
+	Stashes ({})	Отложени ({})
+	Step into	Влизане в
+	Step out	Излизане от
+	Step over	Прескачане
+	Sticky scroll	Закачено превъртане
+	Still reading the project; try again in a moment.	Проектът още се чете; опитайте отново след малко.
+	Stop	Спиране
+	Stop debugging	Спиране на дебъгването
+	Stop only when this expression is true:	Спиране само когато този израз е истина:
+	Stop the running program	Спиране на работещата програма
+	Stopped.	Спряно.
+	Strings	Низове
+	Stronger borders and text, for easier reading.	По-плътни рамки и текст за по-лесно четене.
+	Suggest completions	Предлагане на довършвания
+	Switch branch	Смяна на клона
+	Switch or create a branch	Смяна или създаване на клон
+	Switch or create a branch…	Смяна или създаване на клон…
+	Switch to a branch first.	Първо преминете към клон.
+	Switched branch	Клонът е сменен
+	System	Система
+	Tabs	Табулатори
+	Tags	Тагове
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	Вземете го от токените на темата (look.palette), за да работи всяка тема и всеки режим на контраст.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	Кажете на асистента какво да прави и той се залавя: чете проекта ви, редактира файлове и изпълнява команди, а вие виждате всяка стъпка. Можете да го спрете по всяко време. Споменете файл с @име. Нищо не се изпраща, докато не попитате.
+	Terminal	Терминал
+	Terminal {}	Терминал {}
+	Text	Текст
+	Text without Spanish: {}	Текст без испански превод: {}
+	That file already exists.	Този файл вече съществува.
+	That file does not exist.	Този файл не съществува.
+	That file is closed.	Този файл е затворен.
+	That file is not a theme: {}	Този файл не е тема: {}
+	That folder no longer exists.	Тази папка вече не съществува.
+	That is not a server address such as gitlab.com.	Това не е адрес на сървър като gitlab.com.
+	That path is outside the project.	Този път е извън проекта.
+	The assistant is asking before it goes on.	Асистентът пита, преди да продължи.
+	The assistant is still answering.	Асистентът още отговаря.
+	The assistant sees: {}.	Асистентът вижда: {}.
+	The branch is pushed to GitHub first.	Клонът първо се изпраща в GitHub.
+	The branch is pushed to GitLab first.	Клонът първо се изпраща в GitLab.
+	The change could not be applied.	Промяната не можа да бъде приложена.
+	The change has no text to replace.	Промяната няма текст за замяна.
+	The debugging session ended.	Сесията за дебъгване приключи.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Инструментите за разработчици тук са твърде стари, за да включват дебъгера. Обновете ги до Xcode 16 или по-нова версия, или инсталирайте LLVM с Homebrew.
+	The file already uses {}.	Файлът вече използва {}.
+	The file changed on disk	Файлът е променен на диска
+	The file changed on disk and was reloaded.	Файлът е променен на диска и беше презареден.
+	The file changed since you asked. Ask again to get an up-to-date answer.	Файлът е променен, откакто попитахте. Попитайте отново, за да получите актуален отговор.
+	The file could not be read.	Файлът не можа да бъде прочетен.
+	The file could not be saved.	Файлът не можа да бъде запазен.
+	The file has no licence header	Файлът няма заглавен коментар с лиценз
+	The file is still opening. Try again in a moment.	Файлът още се отваря. Опитайте отново след малко.
+	The file is too big to be a theme.	Файлът е твърде голям, за да бъде тема.
+	The file is too large to open (the limit is 64 MB).	Файлът е твърде голям за отваряне (ограничението е 64 MB).
+	The folder of {} does not exist.	Папката на {} не съществува.
+	The font {} could not be loaded.	Шрифтът {} не можа да бъде зареден.
+	The key is kept in the system keyring and is sent only to the provider.	Ключът се пази в ключодържателя на системата и се изпраща само до доставчика.
+	The language of the interface.	Езикът на интерфейса.
+	The language server could not answer.	Езиковият сървър не можа да отговори.
+	The language server is not ready yet.	Езиковият сървър още не е готов.
+	The program exited with code {}.	Програмата завърши с код {}.
+	The project folder cannot be read.	Папката на проекта не може да бъде прочетена.
+	The rest of this diff is on GitLab.	Остатъкът от тези разлики е в GitLab.
+	The server's changes could not be applied.	Промените от сървъра не можаха да бъдат приложени.
+	The settings folder could not be found.	Папката с настройките не беше намерена.
+	The shortcuts file could not be created.	Файлът с клавишните комбинации не можа да бъде създаден.
+	The size of the code, in points.	Размерът на кода, в пунктове.
+	The snippets file could not be created.	Файлът с фрагментите не можа да бъде създаден.
+	The system file chooser is not available, so type the path.	Системният диалог за избор на файл не е наличен, затова въведете пътя.
+	The terminal could not be started.	Терминалът не можа да бъде стартиран.
+	The terminal could not be started: {}	Терминалът не можа да бъде стартиран: {}
+	The text changed while the server was working. Try again.	Текстът се промени, докато сървърът работеше. Опитайте отново.
+	The text to replace is in the file {} times, so it is not clear which one.	Текстът за замяна се среща във файла {} пъти, така че не е ясно кой от тях.
+	The text to replace is not in the file any more. Ask again.	Текстът за замяна вече го няма във файла. Попитайте отново.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	Токенът се пази в ключодържателя на системата ви, никога във файл, и се изпраща само до този сървър. Той се нуждае от обхват api.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	Токенът се пази в ключодържателя на системата ви, никога във файл. Той се нуждае от обхват repo.
+	Theme	Тема
+	There are no recent folders yet.	Все още няма скорошни папки.
+	There is no code to ask about.	Няма код, за който да питате.
+	There is no language server for this file.	Няма езиков сървър за този файл.
+	There is nothing stashed.	Няма отложени промени.
+	These files have changes that are not saved.	Тези файлове имат незапазени промени.
+	Thin vertical lines at each level of indentation.	Тънки вертикални линии на всяко ниво на отстъпа.
+	Thinking…	Мисли…
+	This block is copied from {}	Този блок е копиран от {}
+	This can panic and stop the program	Това може да предизвика паника (panic) и да спре програмата
+	This could lose work or reach outside the project. Allow it?	Това може да доведе до загуба на работа или да излезе извън проекта. Да се разреши ли?
+	This document has no file yet.	Този документ още няма файл.
+	This encoding cannot write the character {}. Nothing was saved.	Това кодиране не може да запише знака {}. Нищо не беше запазено.
+	This file changed on disk while you had unsaved edits.	Този файл е променен на диска, докато имахте незапазени редакции.
+	This file is not UTF-8 text.	Този файл не е UTF-8 текст.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Тази папка няма отдалечено хранилище в GitHub. Отворете клонирано хранилище или прегледайте собствените си pull заявки.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Тази папка няма отдалечено хранилище в {}. Отворете клониран проект или прегледайте собствените си заявки за сливане.
+	This folder is not a GitHub repository.	Тази папка не е хранилище в GitHub.
+	This folder is not a GitLab project.	Тази папка не е проект в GitLab.
+	This folder is not a git repository.	Тази папка не е git хранилище.
+	This language has no line comments.	Този език няма коментари на ред.
+	This looks like a binary file, so it was not opened.	Изглежда като двоичен файл, затова не беше отворен.
+	Title	Заглавие
+	To review	За преглед
+	Toggle breakpoint	Превключване на точката на прекъсване
+	Toggle line comment	Превключване на коментара на реда
+	Tools and assistant	Инструменти и асистент
+	Transform to lower case	Преобразуване в малки букви
+	Transform to title case	Преобразуване в начални главни букви
+	Transform to upper case	Преобразуване в главни букви
+	Transpose characters	Размяна на знаците
+	Trim trailing whitespace	Премахване на крайните интервали
+	Trim trailing whitespace on save	Премахване на крайните интервали при запазване
+	Try again	Опитай отново
+	Turns the animations off.	Изключва анимациите.
+	Type a command…	Въведете команда…
+	Type a path.	Въведете път.
+	Types	Типове
+	Typing	Въвеждане на текст
+	Underline	Подчертаване
+	Undo	Отмяна
+	Unfold	Разгъване
+	Unfold all	Разгъване на всичко
+	Unsafe C function {}	Опасна C функция {}
+	Unsafe code	Опасен код
+	Unsaved changes	Незапазени промени
+	Unstage	Отмяна на подготовката
+	Unstage hunk	Отмяна на подготовката на блока с промени
+	Untitled	Без заглавие
+	Updates	Актуализации
+	Use	Използване
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Използвайте SHA-256 или по-добър, а за пароли – хеш за пароли (argon2, bcrypt).
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Използвайте версия с ограничение (snprintf, strncpy, fgets) и проверявайте размерите.
+	Use bound parameters so input can never become part of the query.	Използвайте свързани параметри, за да не може входът никога да стане част от заявката.
+	Use https:// unless this really is a local address.	Използвайте https://, освен ако това наистина не е локален адрес.
+	Use language servers for diagnostics when one is installed	Използване на езикови сървъри за диагностика, когато има инсталиран
+	Use letters, digits and spaces, starting with a letter.	Използвайте букви, цифри и интервали, като започнете с буква.
+	Use the GitHub CLI session	Използване на сесията на GitHub CLI
+	Use the built-in font	Използване на вградения шрифт
+	Use the desktop's own window buttons	Използване на собствените бутони на прозореца от работния плот
+	Use yaml.safe_load, JSON or another format that cannot run code.	Използвайте yaml.safe_load, JSON или друг формат, който не може да изпълнява код.
+	Variables	Променливи
+	Version {}	Версия {}
+	View	Изглед
+	Vulnerability	Уязвимост
+	Waiting for you to authorise…	Изчакване да упълномощите…
+	Website	Уебсайт
+	What is listed above goes to {} with your question.	Изброеното по-горе се изпраща до {} заедно с въпроса ви.
+	What should the debugger start?	Какво да стартира дебъгерът?
+	When the window loses focus	Когато прозорецът загуби фокус
+	When: {}	Когато: {}
+	Which model answers, and where. Keys are kept in the system's keyring.	Кой модел отговаря и къде. Ключовете се пазят в ключодържателя на системата.
+	Who last changed the line the cursor is on, at the end of the line.	Кой последно е променил реда, на който е курсорът, в края на реда.
+	Whole word	Цяла дума
+	Window theme	Тема на прозореца
+	Word wrap	Пренасяне на думите
+	Working…	Работи…
+	Wrap the unsafe part in a small safe function and say why it is sound.	Обвийте опасната част в малка безопасна функция и обяснете защо е коректна.
+	Write a comment…	Напишете коментар…
+	Write a commit message first.	Първо напишете съобщение за комита.
+	Write a reply…	Напишете отговор…
+	Write tests for	Напиши тестове за
+	Write tests for this code	Писане на тестове за този код
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Напишете английския текст чрез tr() или trf() и добавете испанския му превод в таблицата SPANISH.
+	Writing {}	Писане на {}
+	You	Вие
+	Your question goes to {}.	Въпросът ви се изпраща до {}.
+	Zoom in	Увеличаване
+	Zoom out	Намаляване
+	approved	одобрено
+	build/app, main.py…	build/app, main.py…
+	by {}	от {}
+	class	клас
+	constant	константа
+	constructor	конструктор
+	detached	отделен
+	dismissed	отхвърлено
+	draft	чернова
+	enum	enum
+	enum member	член на enum
+	event	събитие
+	field	поле
+	for example i > 3	например i > 3
+	for example i is {i}	например i е {i}
+	function	функция
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com или адресът на собствения ви сървър на GitLab. Токенът работи само на сървъра, за който е създаден.
+	interface	интерфейс
+	internal	вътрешен
+	just now	току-що
+	keybindings.json: {}	keybindings.json: {}
+	method	метод
+	module	модул
+	namespace	пространство от имена
+	not published yet	още не е публикувано
+	npm run dev, python3 app.py, make run…	npm run dev, python3 app.py, make run…
+	optional	по избор
+	optional, run before debugging	по избор, изпълнява се преди дебъгване
+	private	частен
+	property	свойство
+	requested changes	поискани промени
+	reviewed	прегледано
+	staged	подготвено
+	struct	struct
+	the project's file list	списъка с файловете на проекта
+	the selection	селекцията
+	type parameter	параметър на типа
+	variable	променлива
+	{} already exists.	{} вече съществува.
+	{} cursors	{} курсора
+	{} days ago	преди {} дни
+	{} errors, {} warnings	{} грешки, {} предупреждения
+	{} files changed, +{} −{}	променени файлове: {}, +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} файла бяха пропуснати: имат незапазени промени или не са UTF-8.
+	{} files, {} lines	{} файла, {} реда
+	{} hours ago	преди {} часа
+	{} into {}	{} в {}
+	{} is a folder.	{} е папка.
+	{} is not a file.	{} не е файл.
+	{} is not a folder.	{} не е папка.
+	{} is not installed	{} не е инсталиран
+	{} is starting…	{} стартира…
+	{} matches	{} съвпадения
+	{} minutes ago	преди {} минути
+	{} months ago	преди {} месеца
+	{} of {}	{} от {}
+	{} references to “{}”	{} препратки към „{}“
+	{} results	{} резултата
+	{} stopped	{} е спрял
+	{} to pull	{} за изтегляне
+	{} to push	{} за изпращане
+	{} years ago	преди {} години

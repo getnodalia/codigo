@@ -174,4 +174,4 @@ service or tool, it says so.
   keys (`"edit.upperCase": "Ctrl+Alt+U"`, an empty string removes one), applied when you save, with
   the menus and the palette showing the new keys. Not done yet: per-language settings, a shortcut
   editor inside the interface and importing VS Code's shortcuts.
-- **Spanish and English**, following your system language or your choice in Preferences.
+- **22 languages.** English, Spanish, Bulgarian, Bosnian, Czech, Danish, German, Finnish, French, Hungarian, Indonesian, Italian, Norwegian Bokmål, Dutch, Polish, Brazilian Portuguese, Romanian, Russian, Serbian (Cyrillic), Swedish, Turkish, Ukrainian and Vietnamese, following your system language or your choice in Preferences. The catalogs are `apps/codigo/src/i18n/*.tsv`. Arabic, Hebrew, Japanese, Georgian, Korean and Chinese come next.

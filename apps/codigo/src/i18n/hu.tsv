@@ -1,0 +1,890 @@
+# Hungarian (hu) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(leválasztva)
+	(nothing)	(semmi)
+	1 day ago	1 napja
+	1 hour ago	1 órája
+	1 minute ago	1 perce
+	1 month ago	1 hónapja
+	1 year ago	1 éve
+	A cloud or service token is in the source	Felhő- vagy szolgáltatástoken van a forráskódban
+	A code editor for any language, with AI built in, native and fast.	Kódszerkesztő bármilyen nyelvhez, beépített MI-vel, natív és gyors.
+	A colour is written in the code	Szín van beleírva a kódba
+	A comment promises work	Egy megjegyzés munkát ígér
+	A debugging session is already running.	Már fut egy hibakeresési munkamenet.
+	A path or a name such as fish or zsh. Empty uses your login shell.	Egy elérési út vagy név, például fish vagy zsh. Üresen a bejelentkezési shell lesz használva.
+	A private key is in the source	Privát kulcs van a forráskódban
+	A shell command is run from a string	Shell-parancs fut le egy karakterláncból
+	A weak hash function is used	Gyenge hash-függvény van használatban
+	Abort the merge	Egyesítés megszakítása
+	About Código	A Código névjegye
+	Accounts	Fiókok
+	Add cursor above	Kurzor hozzáadása felülre
+	Add cursor below	Kurzor hozzáadása alulra
+	Add next occurrence	Következő előfordulás hozzáadása
+	Add the string and its translation to the sorted SPANISH table.	Add hozzá a karakterláncot és a fordítását a rendezett SPANISH táblához.
+	Add your API key in the assistant settings first.	Először add meg az API-kulcsodat az asszisztens beállításaiban.
+	Address (leave empty for the usual one)	Cím (üresen a szokásos)
+	Address, or group/project on GitLab	Cím, vagy csoport/projekt a GitLabon
+	Address, or owner/name on GitHub	Cím, vagy tulajdonos/név a GitHubon
+	Advanced	Speciális
+	After a delay	Késleltetés után
+	Allow	Engedélyezés
+	Allow this step?	Engedélyezed ezt a lépést?
+	Already formatted.	Már formázva van.
+	An API key is saved.	Az API-kulcs el van mentve.
+	An http:// address sends data in the clear	Az http:// cím titkosítatlanul küldi az adatokat
+	An overview of the whole file beside the editor.	A teljes fájl áttekintése a szerkesztő mellett.
+	Analyze	Elemzés
+	Analyze the code quality and security	A kód minőségének és biztonságának elemzése
+	Analyzing…	Elemzés…
+	Another program changed this file while you were editing it.	Egy másik program módosította ezt a fájlt, miközben szerkesztetted.
+	Any font installed on this computer. Fixed-width ones are the best for code.	A számítógépre telepített bármely betűtípus. Kódhoz a fix szélességűek a legjobbak.
+	Appearance	Megjelenés
+	Applied. Undo brings the old code back.	Alkalmazva. A visszavonás visszahozza a régi kódot.
+	Apply	Alkalmaz
+	Apply all {} changes	Mind a(z) {} módosítás alkalmazása
+	Apply the latest stash and remove it	A legutóbbi félretett változtatás alkalmazása és törlése
+	Apply the stash and keep it	A félretett változtatás alkalmazása és megtartása
+	Apply to {}	Alkalmazás erre: {}
+	Approve	Jóváhagyás
+	Approved.	Jóváhagyva.
+	Arguments	Argumentumok
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Kérdezz a kódodról, vagy használd az Asszisztens menüt egy kijelölésen. Látja a megnyitott fájlt, és olyan módosításokat javasol, amelyeket elfogadhatsz vagy elvethetsz. Fájlra a @név beírásával hivatkozhatsz. Semmi sem kerül elküldésre, amíg nem kérdezel.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Kérdezz a kódodról, vagy használd az Asszisztens menüt egy kijelölésen. Semmi sem kerül elküldésre, amíg nem kérdezel.
+	Ask before	Kérdezzen előtte
+	Ask the assistant…	Kérdezd az asszisztenst…
+	Assistant	Asszisztens
+	Assistant provider and key	Asszisztens szolgáltatója és kulcsa
+	Assistant settings	Asszisztens beállításai
+	Assistant settings…	Asszisztens beállításai…
+	Attributes	Attribútumok
+	Auto save	Automatikus mentés
+	Auto save delay	Automatikus mentés késleltetése
+	Avoid eval and exec: parse the data, or call the function directly.	Kerüld az eval és exec használatát: dolgozd fel az adatokat, vagy hívd meg közvetlenül a függvényt.
+	Background	Háttér
+	Blinking cursor	Villogó kurzor
+	Block	Blokk
+	Blocker	Blokkoló
+	Booleans	Logikai értékek
+	Brackets	Zárójelek
+	Branch name	Ág neve
+	Break the branches into smaller functions or simplify the conditions.	Bontsd az elágazásokat kisebb függvényekre, vagy egyszerűsítsd a feltételeket.
+	Breakpoint on line {}	Töréspont a(z) {}. sorban
+	Breakpoints	Töréspontok
+	Browse…	Tallózás…
+	Bug	Hiba
+	Build command	Fordítási parancs
+	Build the project	A projekt fordítása
+	Building and starting the debugger…	Fordítás és a hibakereső indítása…
+	Built-in	Beépített
+	Built-in types	Beépített típusok
+	Call stack	Hívásverem
+	Cancel	Mégse
+	Certificate checks are turned off	A tanúsítványellenőrzés ki van kapcsolva
+	Change	Módosítás
+	Change language mode…	Nyelvi mód módosítása…
+	Change the language of this file	A fájl nyelvének módosítása
+	Changed {} places in {} files.	{} módosítás {} fájlban.
+	Changes ({})	Módosítások ({})
+	Changes requested.	Módosítások kérve.
+	Check for updates when Código starts	Frissítések keresése a Código indulásakor
+	Check for updates…	Frissítések keresése…
+	Check out the branch	Az ág kicsekkolása
+	Check the code	A kód ellenőrzése
+	Checked out the pull request	A pull request kicsekkolva
+	Checks	Ellenőrzések
+	Chevrons in the gutter to collapse blocks of code.	Gyöngyszemek a margón a kódblokkok összecsukásához.
+	Choose	Kiválasztás
+	Choose a file…	Fájl kiválasztása…
+	Choose…	Kiválasztás…
+	Clear the conversation	A beszélgetés törlése
+	Click again to discard	Kattints újra az elvetéshez
+	Click again to discard this file's changes	Kattints újra a fájl módosításainak elvetéséhez
+	Click again to drop this stash	Kattints újra a félretett változtatás eldobásához
+	Click again to reset everything	Kattints újra mindennek a visszaállításához
+	Click to comment on this line	Kattints, hogy hozzászólj ehhez a sorhoz
+	Click to type	Kattints a gépeléshez
+	Clone	Klónozás
+	Clone a GitLab project…	GitLab-projekt klónozása…
+	Clone a repository	Tárház klónozása
+	Clone a repository…	Tárház klónozása…
+	Clone repository…	Tárház klónozása…
+	Cloned. The project is open.	Klónozva. A projekt meg van nyitva.
+	Cloning…	Klónozás…
+	Close	Bezárás
+	Close all tabs	Minden lap bezárása
+	Close brackets and quotes automatically	Zárójelek és idézőjelek automatikus lezárása
+	Close folder	Mappa bezárása
+	Close other tabs	A többi lap bezárása
+	Close tab	Lap bezárása
+	Close the terminal	A terminál bezárása
+	Code colours	Kódszínek
+	Code folding	Kódösszecsukás
+	Code font	Kód betűtípusa
+	Code in any language, with AI beside you.	Kód bármilyen nyelven, MI-vel az oldaladon.
+	Code is run from a string	Kód fut le egy karakterláncból
+	Code smell	Kódszag
+	Colour	Szín
+	Colour theme	Színtéma
+	Columns where a thin line is drawn, such as 80, 100.	Oszlopok, ahol vékony vonal látszik, például 80, 100.
+	Command	Parancs
+	Command palette…	Parancspaletta…
+	Comment	Megjegyzés
+	Comment on the line	Hozzászólás a sorhoz
+	Comment on this line…	Hozzászólás ehhez a sorhoz…
+	Comment posted.	Hozzászólás elküldve.
+	Comments	Hozzászólások
+	Commit	Commit
+	Commit ({})	Commit ({})
+	Commit the staged changes	Az előkészített módosítások commitolása
+	Committed	Commitolva
+	Configure…	Beállítás…
+	Conflict {} of {}	{}. ütközés, összesen {}
+	Connecting to GitHub…	Csatlakozás a GitHubhoz…
+	Connecting to GitLab…	Csatlakozás a GitLabhoz…
+	Constants	Konstansok
+	Continue	Folytatás
+	Control flow	Vezérlési szerkezetek
+	Conversation	Beszélgetés
+	Conversation ({})	Beszélgetés ({})
+	Convert indentation to spaces	Behúzás átalakítása szóközökké
+	Convert indentation to tabs	Behúzás átalakítása tabulátorokká
+	Convert line endings to CRLF	Sorvégek átalakítása CRLF-re
+	Convert line endings to LF	Sorvégek átalakítása LF-re
+	Copied.	Másolva.
+	Copy	Másolás
+	Copy code	Kód másolása
+	Copy the code	A kód másolása
+	Copy the command	A parancs másolása
+	Copy the file's path	A fájl elérési útjának másolása
+	Copy the file's path in the project	A fájl projektbeli elérési útjának másolása
+	Could not create the app: {}	Nem sikerült létrehozni az alkalmazást: {}
+	Could not save the preferences.	Nem sikerült menteni a beállításokat.
+	Could not start the debugger.	Nem sikerült elindítani a hibakeresőt.
+	Create	Létrehozás
+	Create a merge request	Merge request létrehozása
+	Create a merge request…	Merge request létrehozása…
+	Create a pull request	Pull request létrehozása
+	Create a pull request…	Pull request létrehozása…
+	Create a token on the server	Token létrehozása a kiszolgálón
+	Create branch “{}”	„{}” ág létrehozása
+	Create merge request	Merge request létrehozása
+	Create pull request	Pull request létrehozása
+	Created pull request #{}.	A(z) #{} pull request létrejött.
+	Created the branch	Az ág létrejött
+	Created the merge request.	A merge request létrejött.
+	Created {}	Létrehozva: {}
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	Egy egui-alkalmazást hoz létre a Nodalia Design Language nyelvén a közös témával, Névjegy ablakkal, spanyol és angol nyelvvel, a lintekkel és a többi alkalmazás CI-jával.
+	Creating…	Létrehozás…
+	Critical	Kritikus
+	Current	Jelenlegi
+	Current line	Aktuális sor
+	Cursor	Kurzor
+	Cursor style	Kurzor stílusa
+	Customize keyboard shortcuts…	Billentyűparancsok testreszabása…
+	Cut	Kivágás
+	Código can debug Rust, C, C++, Python and Go so far.	A Código jelenleg Rust, C, C++, Python és Go nyelvű programok hibakeresésére képes.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	A Código nem ismerte fel ezt a projektet. Add meg egyszer a parancsot; a projekt .codigo mappájába kerül, és ezután azt használja.
+	Dangerous things	Veszélyes műveletek
+	Dark	Sötét
+	Data is loaded in a way that can run code	Az adatok olyan módon töltődnek be, hogy kódot futtathatnak
+	Debug	Hibakeresés
+	Debug output left in the code	Hibakeresési kimenet maradt a kódban
+	Delete line	Sor törlése
+	Describe the change	Írd le a módosítást
+	Discard changes	Módosítások elvetése
+	Discard hunk	Szakasz elvetése
+	Display	Megjelenítés
+	Do it now, or track it as an issue and remove the comment.	Végezd el most, vagy vedd fel hibajegyként, és töröld a megjegyzést.
+	Document	Dokumentum
+	Document this code	A kód dokumentálása
+	Documentation comments	Dokumentációs megjegyzések
+	Don't allow	Ne engedélyezd
+	Don't save	Ne mentse
+	Drop the stash	A félretett változtatás eldobása
+	Drop to open	Ejtsd ide a megnyitáshoz
+	Duplicate line down	Sor kettőzése lefelé
+	Duplicate line up	Sor kettőzése felfelé
+	Edit	Szerkesztés
+	Edit breakpoint (condition or log message)…	Töréspont szerkesztése (feltétel vagy naplóüzenet)…
+	Edit user snippets	Felhasználói snippetek szerkesztése
+	Editing {}	{} szerkesztése
+	Editor	Szerkesztő
+	Editor colours	Szerkesztő színei
+	Emphasis	Kiemelés
+	Enter this code on github.com:	Add meg ezt a kódot a github.com oldalon:
+	Errors, completions and go to definition.	Hibák, kiegészítések és ugrás a definícióra.
+	Escape sequences	Escape-szekvenciák
+	Evaluate	Kiértékelés
+	Everything	Minden
+	Everything here is saved in this file. You can also edit it by hand.	Itt minden ebbe a fájlba mentődik. Kézzel is szerkesztheted.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Minden: minden módosítás és parancs előtt. Veszélyes műveletek: fájlok törlése, push, sudo vagy a projekten kívüli hozzáférés előtt. Semmi: soha nem kérdez, bár a fájljaidat törölni képes parancsokat így is megtagadja.
+	Expand selection	Kijelölés bővítése
+	Explain	Magyarázat
+	Explain this code	A kód magyarázata
+	Expression, then Enter	Kifejezés, majd Enter
+	Failed	Sikertelen
+	Fetch	Fetch
+	Fetched	Lekérve
+	File	Fájl
+	Files	Fájlok
+	Files ({})	Fájlok ({})
+	Files and saving	Fájlok és mentés
+	Filter commands…	Parancsok szűrése…
+	Find	Keresés
+	Find all references	Az összes hivatkozás keresése
+	Find next	Következő keresése
+	Find previous	Előző keresése
+	Finished	Befejezve
+	Fix	Javítás
+	Fix this code	A kód javítása
+	Fixed-width only	Csak fix szélességű
+	Focus editor	Fókusz a szerkesztőre
+	Focus explorer	Fókusz a fájlkezelőre
+	Fold	Összecsukás
+	Fold all	Mindent összecsuk
+	Folder	Mappa
+	Follow the system, or always light or dark.	Kövesse a rendszert, vagy mindig világos vagy sötét legyen.
+	Font	Betűtípus
+	Font size	Betűméret
+	Format document	Dokumentum formázása
+	Formatted.	Formázva.
+	Function {} is too complex	A(z) {} függvény túl összetett
+	Function {} is too long	A(z) {} függvény túl hosszú
+	Function {} takes too many parameters	A(z) {} függvénynek túl sok paramétere van
+	Functions	Funkciók
+	Git	Git
+	Git is busy; wait for it to finish.	A Git elfoglalt; várd meg, amíg befejezi.
+	Git is working…	A Git dolgozik…
+	GitHub	GitHub
+	GitHub account	GitHub-fiók
+	GitHub has no diff to show for this file.	A GitHub nem tud különbséget megjeleníteni ehhez a fájlhoz.
+	GitLab	GitLab
+	GitLab account	GitLab-fiók
+	GitLab server	GitLab-kiszolgáló
+	Go	Ugrás
+	Go back	Vissza
+	Go forward	Előre
+	Go to definition	Ugrás a definícióra
+	Go to file…	Ugrás fájlhoz…
+	Go to implementations	Ugrás az implementációkra
+	Go to line…	Ugrás sorra…
+	Go to matching bracket	Ugrás a párjául szolgáló zárójelre
+	Go to symbol in file…	Ugrás szimbólumra a fájlban…
+	Go to the next problem	Ugrás a következő problémára
+	Go to the previous problem	Ugrás az előző problémára
+	Go to type definition	Ugrás a típusdefinícióra
+	Goes back to how Código was when it was installed. Your recent projects are kept.	Visszaállítja a Código telepítéskori állapotát. A legutóbbi projektjeid megmaradnak.
+	Goes back to the colours of the theme.	Visszaállítja a téma színeit.
+	Group related parameters into a struct.	Fogd össze a kapcsolódó paramétereket egy structba.
+	HTML is written from a string	A HTML egy karakterláncból íródik
+	Has merge conflicts	Egyesítési ütközések vannak
+	Headings	Címsorok
+	Help	Súgó
+	Hide the terminal	Terminál elrejtése
+	High contrast	Nagy kontraszt
+	Highlight occurrences	Előfordulások kiemelése
+	Highlight the current line	Az aktuális sor kiemelése
+	Highlighting	Kiemelés
+	History	Előzmények
+	How do you build this project?	Hogyan fordítod ezt a projektet?
+	How do you check this project?	Hogyan ellenőrzöd ezt a projektet?
+	How do you run this project?	Hogyan futtatod ezt a projektet?
+	How do you test this project?	Hogyan teszteled ezt a projektet?
+	How long after the last edit.	Az utolsó szerkesztés után mennyivel.
+	How much room each line takes, as a multiple of the font size.	Mennyi helyet foglal egy sor, a betűméret többszöröseként.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Ikon: Alan Turing, 16 évesen készült útlevélfényképe alapján (közkincs).
+	Import	Importálás
+	Import a VS Code theme…	VS Code-téma importálása…
+	Imported the theme {}.	A(z) {} téma importálva.
+	Include the selected code	A kijelölt kód csatolása
+	Incoming	Bejövő
+	Indent	Behúzás
+	Indent guides	Behúzási segédvonalak
+	Info	Információ
+	Initialise repository	Tárház inicializálása
+	Initialised	Inicializálva
+	Insert a final newline on save	Záró újsor beszúrása mentéskor
+	Insert line above	Sor beszúrása fölé
+	Insert line below	Sor beszúrása alá
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	Telepítsd az Apple fejlesztői eszközeit: ezekkel jön a hibakereső. Utána nyomd meg újra az F6-ot.
+	Install Python, then its debugger, and press F6 again.	Telepítsd a Pythont és a hibakeresőjét, majd nyomd meg újra az F6-ot.
+	Install it with: {}	Telepítés ezzel: {}
+	Install the debugger from a terminal, then press F6 again.	Telepítsd a hibakeresőt egy terminálból, majd nyomd meg újra az F6-ot.
+	Install the developer tools	A fejlesztői eszközök telepítése
+	Instead of the round Nodalia ones. Takes effect when Código restarts.	A kerek Nodalia-gombok helyett. A Código újraindításakor lép érvénybe.
+	Interface text does not go through tr()	A felületi szöveg nem megy át a tr() függvényen
+	Interface zoom	Felület nagyítása
+	Into this folder	Ebbe a mappába
+	Issues	Hibajegyek
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	Önállóan olvassa a fájlokat, szerkeszti őket, és parancsokat futtat a projektben, te pedig minden lépést látsz. Kikapcsolva csak válaszol, és olyan módosításokat javasol, amelyeket te alkalmazol.
+	It will be cloned to {}	Klónozás ide: {}
+	Join lines	Sorok egyesítése
+	Keep TLS verification on; trust a private authority instead.	Hagyd bekapcsolva a TLS-ellenőrzést; inkább egy privát hitelesítésszolgáltatónak adj bizalmat.
+	Keep both	Mindkettő megtartása
+	Keep current	Jelenlegi megtartása
+	Keep incoming	Bejövő megtartása
+	Keep the lines that open the blocks you are inside pinned to the top.	A blokkokat nyitó sorok, amelyekben éppen vagy, maradjanak rögzítve felül.
+	Key removed.	Kulcs eltávolítva.
+	Key saved in the system keyring.	A kulcs el van mentve a rendszer kulcstartójába.
+	Keyboard shortcuts	Billentyűparancsok
+	Keywords	Kulcsszavak
+	Labels	Címkék
+	Language	Nyelv
+	Language servers	Nyelvi kiszolgálók
+	Language servers are turned off. Turn them on in Preferences to see errors here.	A nyelvi kiszolgálók ki vannak kapcsolva. Kapcsold be őket a Beállításokban, hogy itt lásd a hibákat.
+	Leave a comment	Hozzászólás írása
+	Let the assistant see the open file and the project	Az asszisztens láthassa a megnyitott fájlt és a projektet
+	Let the assistant work on its own	Az asszisztens dolgozhasson önállóan
+	Light	Világos
+	Line	Vonal
+	Line height	Sormagasság
+	Line number (1–{})	Sorszám (1–{})
+	Line numbers	Sorszámok
+	Line {}	{}. sor
+	Line {} (before the change)	{}. sor (a módosítás előtt)
+	Line {}, column {}	{}. sor, {}. oszlop
+	Links	Csatolások
+	Listing the project	A projekt listázása
+	Listing {}	{} listázása
+	Loading…	Betöltés…
+	Login shell	Bejelentkezési shell
+	Logs: {}	Naplók: {}
+	Long lines continue on the next row instead of scrolling sideways.	A hosszú sorok a következő sorban folytatódnak, nem görgethetők oldalra.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Keresd a beégetett titkokat, a nem biztonságos kódot, az összetett függvényeket és a másolt kódot.
+	Looking for a saved key…	Mentett kulcs keresése…
+	Looking for the installed fonts…	A telepített betűtípusok keresése…
+	Macros	Makrók
+	Main menu	Főmenü
+	Major	Súlyos
+	Makes the whole window bigger or smaller.	Az egész ablakot nagyobbá vagy kisebbé teszi.
+	Mark as resolved	Megoldottnak jelölés
+	Mark the bracket beside the cursor and the one it pairs with.	A kurzor melletti zárójel és a párja megjelölése.
+	Match brackets	Zárójelek párosítása
+	Match case	Kis- és nagybetűk megkülönböztetése
+	Maximize	Teljes méret
+	Merge a branch into this one	Ág beolvasztása ebbe az ágba
+	Merge a branch into this one…	Ág beolvasztása ebbe az ágba…
+	Merge requests	Merge requestek
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	Merge requestek, hibajegyek és klónozás. A token a rendszer kulcstartójában van tárolva.
+	Merging: all conflicts are resolved. Commit to finish.	Egyesítés: minden ütközés fel van oldva. A befejezéshez commitolj.
+	Merging: {} files still have conflicts.	Egyesítés: még {} fájlban vannak ütközések.
+	Message	Üzenet
+	Methods	Metódusok
+	Mine	Saját
+	Minimize	Kis méret
+	Minor	Kisebb
+	Model	Modell
+	More panels	További panelek
+	Move line down	Sor mozgatása lefelé
+	Move line up	Sor mozgatása felfelé
+	Move the shared code into one function.	Vidd át a közös kódot egyetlen függvénybe.
+	My app	Az alkalmazásom
+	Name	Név
+	Namespaces	Névterek
+	New Nodalia app	Új Nodalia-alkalmazás
+	New Nodalia app…	Új Nodalia-alkalmazás…
+	New file	Új fájl
+	New name	Új név
+	New terminal	Új terminál
+	Next match	Következő találat
+	Next tab	Következő lap
+	No API key is saved yet.	Nincs API-kulcs elmentve.
+	No branches match.	Nincs egyező ág.
+	No changes to show.	Nincs megjeleníthető módosítás.
+	No command matches.	Nincs egyező parancs.
+	No conflicts are left in this file.	Ebben a fájlban nem maradt ütközés.
+	No debugger found for {}.	Nem található hibakereső ehhez: {}.
+	No definition found.	Nem található definíció.
+	No encoding matches.	Nincs egyező kódolás.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	Nem nyílt meg fájlválasztó. Telepítsd az xdg-desktop-portalt vagy a zenityt, vagy írd be itt az elérési utat.
+	No file chooser opened. Type the folder in the field instead.	Nem nyílt meg fájlválasztó. Írd be a mappát a mezőbe.
+	No file matches.	Nincs egyező fájl.
+	No folder is open.	Nincs megnyitott mappa.
+	No font matches.	Nincs egyező betűtípus.
+	No implementation found.	Nem található implementáció.
+	No information here.	Itt nincs információ.
+	No keyring is available: the key is kept until Código closes.	Nincs elérhető kulcstartó: a kulcs a Código bezárásáig megmarad.
+	No language matches.	Nincs egyező nyelv.
+	No merge is in progress.	Nincs folyamatban egyesítés.
+	No open issues.	Nincs nyitott hibajegy.
+	No open merge requests.	Nincs nyitott merge request.
+	No open pull requests.	Nincs nyitott pull request.
+	No parameter hints here.	Itt nincsenek paramétersúgók.
+	No problems in the files a language server has looked at.	Nincs probléma azokban a fájlokban, amelyeket egy nyelvi kiszolgáló megvizsgált.
+	No problems in this file.	Ebben a fájlban nincs probléma.
+	No projects.	Nincsenek projektek.
+	No quick fixes here.	Itt nincs gyorsjavítás.
+	No recent folder matches.	Nincs egyező legutóbbi mappa.
+	No references found.	Nem található hivatkozás.
+	No repositories.	Nincsenek tárházak.
+	No results	Nincs találat
+	No results.	Nincs találat.
+	No settings match “{}”.	Nincs a(z) „{}” kifejezésre illeszkedő beállítás.
+	No symbol matches.	Nincs egyező szimbólum.
+	No symbols found.	Nem találhatók szimbólumok.
+	No text changes to show.	Nincs megjeleníthető szövegmódosítás.
+	No type definition found.	Nem található típusdefiníció.
+	No way to run this project was found. Use the terminal.	Nem található mód a projekt futtatására. Használd a terminált.
+	Nodalia	Nodalia
+	Nodalia rule	Nodalia-szabály
+	None. Click a line number's margin, or press F9.	Egy sincs. Kattints a sorszámok margójára, vagy nyomd meg az F9-et.
+	Not committed yet	Még nincs commitolva
+	Nothing	Semmi
+	Nothing is waiting for your review.	Semmi nem vár az áttekintésedre.
+	Nothing to change.	Nincs mit módosítani.
+	Nothing to commit. The working tree is clean.	Nincs mit commitolni. A munkakönyvtár tiszta.
+	Nothing to go back to.	Nincs hova visszalépni.
+	Nothing to go forward to.	Nincs hova előrelépni.
+	Nothing to report.	Nincs mit jelenteni.
+	Nothing to stash. The working tree is clean.	Nincs mit félretenni. A munkakönyvtár tiszta.
+	Numbers	Számok
+	Off	Ki
+	Ollama runs on this computer: nothing leaves it.	Az Ollama ezen a számítógépen fut: semmi nem hagyja el.
+	Only the worst findings are shown.	Csak a legrosszabb találatok jelennek meg.
+	Only what you type is sent.	Csak az kerül elküldésre, amit beírsz.
+	Open a file and the assistant can see it.	Nyiss meg egy fájlt, és az asszisztens látni fogja.
+	Open a file first.	Előbb nyiss meg egy fájlt.
+	Open a folder first.	Előbb nyiss meg egy mappát.
+	Open a folder to run its tasks.	Nyiss meg egy mappát a feladatai futtatásához.
+	Open a folder to see its changes.	Nyiss meg egy mappát a módosításainak megtekintéséhez.
+	Open a recent folder…	Legutóbbi mappa megnyitása…
+	Open as a draft	Megnyitás piszkozatként
+	Open file	Fájl megnyitása
+	Open file…	Fájl megnyitása…
+	Open folder	Mappa megnyitása
+	Open folder…	Mappa megnyitása…
+	Open github.com	A github.com megnyitása
+	Open on GitHub	Megnyitás a GitHubon
+	Open on GitLab	Megnyitás a GitLabon
+	Open recent folder…	Legutóbbi mappa megnyitása…
+	Opening {}…	{} megnyitása…
+	Operators	Operátorok
+	Or log this message and keep running; {expression} prints a value:	Vagy naplózd ezt az üzenetet, és fusson tovább; az {expression} egy értéket ír ki:
+	Or paste a personal access token	Vagy illessz be egy személyes hozzáférési tokent
+	Other literals	Egyéb literálok
+	Outdent	Behúzás csökkentése
+	Output	Kimenet
+	Overwrite	Felülírás
+	Parameters	Paraméterek
+	Part of Nodalia · Engineering	A Nodalia része · Mérnöki
+	Pass the program and its arguments as a list and skip the shell.	Add át a programot és az argumentumait listaként, és hagyd ki a shellt.
+	Paste	Beillesztés
+	Paste an API key	API-kulcs beillesztése
+	Path copied.	Elérési út másolva.
+	Paused: {}	Szüneteltetve: {}
+	Personal access token	Személyes hozzáférési token
+	Pipeline {}	{} pipeline
+	Plain text	Egyszerű szöveg
+	Possible hard-coded password or key	Lehetséges beégetett jelszó vagy kulcs
+	Preferences	Beállítások
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Nyomd meg az F6-ot vagy a bogár gombot a projekt hibakeresővel való futtatásához. A töréspontok beállításához kattints a szerkesztő margójára.
+	Preview	Előnézet
+	Previous match	Előző találat
+	Previous tab	Előző lap
+	Problem	Probléma
+	Problems	Problémák
+	Program	Program
+	Projects	Projektek
+	Properties	Tulajdonságok
+	Provider	Szolgáltató
+	Pull	Pull
+	Pull requests	Pull requestek
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	Pull requestek, hibajegyek és klónozás. A token a rendszer kulcstartójában van tárolva.
+	Pulled	Pullolva
+	Punctuation	Írásjelek
+	Push	Push
+	Pushed	Pusholva
+	Put the caret on a name to rename it.	Állítsd a kurzort egy névre az átnevezéséhez.
+	Quality	Minőség
+	Quality gate failed	A minőségi kapu sikertelen
+	Quality gate passed	A minőségi kapu sikeres
+	Quality gate: needs attention	Minőségi kapu: figyelmet igényel
+	Quick fix	Gyorsjavítás
+	Quick fix…	Gyorsjavítás…
+	Quit	Kilépés
+	Read secrets from the environment or a secret store, never from the source.	A titkokat a környezetből vagy titoktárból olvasd be, soha ne a forráskódból.
+	Reading the changes…	Módosítások beolvasása…
+	Reading the file…	Fájl olvasása…
+	Reading the project…	A projekt beolvasása…
+	Reading the repository…	A tárház beolvasása…
+	Reading {}	{} olvasása
+	Reads a theme file (.json) and uses its colours for the editor.	Egy témafájlt (.json) olvas be, és a színeit használja a szerkesztőben.
+	Reason: {}	Ok: {}
+	Recent folders	Legutóbbi mappák
+	Redo	Újra
+	Reduce motion	Mozgás csökkentése
+	Refactor	Átszervezés
+	Refactor this code	A kód átszervezése
+	Refresh	Frissítés
+	Refresh GitHub	GitHub frissítése
+	Refresh GitLab	GitLab frissítése
+	Regular expression	Reguláris kifejezés
+	Reject	Elutasítás
+	Rejected	Elutasítva
+	Reload from disk	Újratöltés lemezről
+	Remove breakpoint	Töréspont eltávolítása
+	Remove duplicate lines	Ismétlődő sorok eltávolítása
+	Remove it, or use the project's logging.	Távolítsd el, vagy használd a projekt naplózását.
+	Remove key	Kulcs eltávolítása
+	Remove the key, rotate it, and load it from a file or a secret store.	Távolítsd el a kulcsot, cseréld le, és fájlból vagy titoktárból töltsd be.
+	Rename symbol	Szimbólum átnevezése
+	Rename symbol…	Szimbólum átnevezése…
+	Reopen closed tab	Bezárt lap újranyitása
+	Reopen with encoding…	Újranyitás kódolással…
+	Reopened as {}.	Újranyitva mint {}.
+	Replace	Csere
+	Replace all	Összes cseréje
+	Replace with	Csere erre
+	Replace {} matches in {} files? Press again	{} találat cseréje {} fájlban? Nyomd meg újra
+	Replaced {} matches in {} files.	{} találat kicserélve {} fájlban.
+	Replaced {} matches.	{} találat kicserélve.
+	Reply	Válasz
+	Report a problem	Probléma jelentése
+	Repositories	Tárházak
+	Request changes	Módosítások kérése
+	Reset	Visszaállít
+	Reset all preferences	Minden beállítás visszaállítása
+	Reset colours	Színek visszaállítása
+	Reset zoom	Nagyítás visszaállítása
+	Resolve the conflicts	Az ütközések feloldása
+	Resolve…	Feloldás…
+	Restore	Visszaállítás
+	Return an error with ? or handle the None and Err cases.	Adj vissza hibát a ? operátorral, vagy kezeld a None és Err eseteket.
+	Reverse lines	Sorok megfordítása
+	Review posted.	Az értékelés elküldve.
+	Revoke the token, create a new one and keep it out of the repository.	Vond vissza a tokent, hozz létre egy újat, és tartsd távol a tárháztól.
+	Rulers	Vonalzók
+	Run	Futtatás
+	Run the project	A projekt futtatása
+	Run the tests	A tesztek futtatása
+	Running	Fut
+	Running {}	{} futtatása
+	Running…	Futtatás…
+	SQL built by joining strings	Karakterlánc-összefűzéssel épített SQL
+	Save	Mentés
+	Save all	Összes mentése
+	Save and debug	Mentés és hibakeresés
+	Save and run	Mentés és futtatás
+	Save as	Mentés másként
+	Save as…	Mentés másként…
+	Save key	Kulcs mentése
+	Save the file first to choose its encoding.	Mentsd el előbb a fájlt a kódolás kiválasztásához.
+	Save the file first to copy its path.	Mentsd el előbb a fájlt az elérési útja másolásához.
+	Save the file first to set a breakpoint in it.	Mentsd el előbb a fájlt, hogy töréspontot állíthass be benne.
+	Save the file, or close it without saving, to reopen it in another encoding.	Mentsd el a fájlt, vagy zárd be mentés nélkül, hogy más kódolással nyithasd meg újra.
+	Save with encoding…	Mentés kódolással…
+	Saved as {}.	Mentve mint {}.
+	Saves changed files by itself.	Önállóan menti a módosított fájlokat.
+	Saving	Mentés
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Add meg, melyik programot kell hibakeresni. A Código megjegyzi a projekt .codigo mappájában. Natív futtatható fájl, Python-szkript vagy Go-fájl is megfelel.
+	Search	Keresés
+	Search files and commands	Fájlok és parancsok keresése
+	Search fonts	Betűtípusok keresése
+	Search in project	Keresés a projektben
+	Search in the folder	Keresés a mappában
+	Search settings	Beállítások keresése
+	Searching for {}	{} keresése
+	Searching…	Keresés…
+	Secret	Titok
+	Security hotspot	Biztonsági gócpont
+	Select a language…	Nyelv kiválasztása…
+	Select all	Összes kijelölése
+	Select all occurrences	Az összes előfordulás kijelölése
+	Select line	Sor kijelölése
+	Selection	Kijelölés
+	Send	Küldés
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	Minden kérdéssel elküldi a szerkesztőben lévő fájlt, a kijelölésedet és a mappa fájllistáját, hogy válaszolhasson a kódodról és módosításokat javasolhasson. Kikapcsolva csak az kerül elküldésre, amit beírsz.
+	Server	Kiszolgáló
+	Set textContent, or sanitise the markup before it reaches the page.	Állítsd be a textContentet, vagy tisztítsd meg a jelölést, mielőtt az oldalra kerül.
+	Settings file	Beállításfájl
+	Shade the other places the word under the cursor appears.	Árnyékolja a kurzor alatti szó többi előfordulását.
+	Shell	Shell
+	Shell program	Shell-program
+	Show GitHub pull requests and issues	GitHub pull requestek és hibajegyek megjelenítése
+	Show GitLab merge requests and issues	GitLab merge requestek és hibajegyek megjelenítése
+	Show in file manager	Megjelenítés a fájlkezelőben
+	Show information about the symbol	Információ megjelenítése a szimbólumról
+	Show minimap	Minitérkép megjelenítése
+	Show or hide the sidebar	Oldalsáv megjelenítése vagy elrejtése
+	Show or hide the terminal	Terminál megjelenítése vagy elrejtése
+	Show parameter hints	Paramétersúgók megjelenítése
+	Show replace	Csere megjelenítése
+	Show source control	Verziókezelés megjelenítése
+	Show the assistant	Az asszisztens megjelenítése
+	Show the debugger	A hibakereső megjelenítése
+	Show the minimap	A minitérkép megjelenítése
+	Show the problems	A problémák megjelenítése
+	Show whitespace	Szóközök megjelenítése
+	Show who changed each line	Megmutatja, ki módosította az egyes sorokat
+	Show who changed the line	Megmutatja, ki módosította a sort
+	Shrink selection	Kijelölés szűkítése
+	Sign in	Bejelentkezés
+	Sign in to GitHub first.	Előbb jelentkezz be a GitHubra.
+	Sign in to GitHub…	Bejelentkezés a GitHubra…
+	Sign in to GitLab first.	Előbb jelentkezz be a GitLabra.
+	Sign in to GitLab…	Bejelentkezés a GitLabra…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	Jelentkezz be projektek klónozásához, valamint merge requestek és hibajegyek megtekintéséhez és átnézéséhez a Código elhagyása nélkül. A gitlab.com és a saját GitLab-kiszolgálód is működik.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	Jelentkezz be tárházak klónozásához, valamint pull requestek és hibajegyek megtekintéséhez és átnézéséhez a Código elhagyása nélkül.
+	Sign in with GitHub	Bejelentkezés GitHubbal
+	Sign in with the GitHub CLI	Bejelentkezés a GitHub CLI-vel
+	Sign in…	Bejelentkezés…
+	Sign out of GitHub	Kijelentkezés a GitHubról
+	Sign out of GitLab	Kijelentkezés a GitLabról
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	A böngészős bejelentkezéshez GitHub OAuth-alkalmazás kell. Használd inkább a GitHub CLI-t vagy egy tokent.
+	Signed in as {}	Bejelentkezve mint {}
+	Signed in as {} on {}	Bejelentkezve mint {}, itt: {}
+	Signed in to GitHub as {}.	Bejelentkezve a GitHubra mint {}.
+	Signed in to GitLab as {}.	Bejelentkezve a GitLabra mint {}.
+	Signed out of GitHub.	Kijelentkezve a GitHubról.
+	Signed out of GitLab.	Kijelentkezve a GitLabról.
+	Single cursor	Egyetlen kurzor
+	Some of what you dropped could not be opened.	A ráejtett fájlok egy részét nem sikerült megnyitni.
+	Sort lines ascending	Sorok rendezése növekvően
+	Sort lines descending	Sorok rendezése csökkenően
+	Source code	Forráskód
+	Source control	Verziókezelés
+	Spaces and tabs as dots and arrows.	A szóközök és tabulátorok pontokként és nyilakként.
+	Spaces: {}	Szóközök: {}
+	Split it into smaller functions that each do one thing.	Bontsd kisebb függvényekre, amelyek egyenként egy dolgot végeznek.
+	Split the editor	A szerkesztő felosztása
+	Stage	Előkészítés
+	Stage all	Összes előkészítése
+	Stage all changes	Az összes módosítás előkészítése
+	Stage hunk	Szakasz előkészítése
+	Stage the changes to commit first.	Először készítsd elő a commitolandó módosításokat.
+	Staged changes ({})	Előkészített módosítások ({})
+	Staged everything	Minden előkészítve
+	Start a new thread	Új szál indítása
+	Start debugging	Hibakeresés indítása
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Kezdd a fájlt így: // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Stash the changes	A módosítások félretétele
+	Stashes ({})	Félretett változtatások ({})
+	Step into	Belépés
+	Step out	Kilépés
+	Step over	Átlépés
+	Sticky scroll	Ragadós görgetés
+	Still reading the project; try again in a moment.	A projekt beolvasása még folyamatban van; próbáld újra egy pillanat múlva.
+	Stop	Leállítás
+	Stop debugging	Hibakeresés leállítása
+	Stop only when this expression is true:	Csak akkor álljon meg, ha ez a kifejezés igaz:
+	Stop the running program	A futó program leállítása
+	Stopped.	Leállítva.
+	Strings	Karakterláncok
+	Stronger borders and text, for easier reading.	Erősebb szegélyek és szöveg a könnyebb olvashatóságért.
+	Suggest completions	Kiegészítések javaslata
+	Switch branch	Ág váltása
+	Switch or create a branch	Ág váltása vagy létrehozása
+	Switch or create a branch…	Ág váltása vagy létrehozása…
+	Switch to a branch first.	Előbb válts egy ágra.
+	Switched branch	Ág váltva
+	System	Rendszer
+	Tabs	Tabulátorok
+	Tags	Címkék
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	Vedd a téma tokenjeiből (look.palette), hogy minden téma és kontrasztmód működjön.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	Mondd meg az asszisztensnek, mit tegyen, és nekilát: beolvassa a projektedet, szerkeszti a fájlokat és parancsokat futtat, te pedig minden lépést látsz. Bármikor leállíthatod. Fájlra a @név beírásával hivatkozhatsz. Semmi sem kerül elküldésre, amíg nem kérsz.
+	Terminal	Terminál
+	Terminal {}	{}. terminál
+	Text	Szöveg
+	Text without Spanish: {}	Spanyol fordítás nélküli szöveg: {}
+	That file already exists.	Ez a fájl már létezik.
+	That file does not exist.	Ez a fájl nem létezik.
+	That file is closed.	Ez a fájl be van zárva.
+	That file is not a theme: {}	Ez a fájl nem téma: {}
+	That folder no longer exists.	Ez a mappa már nem létezik.
+	That is not a server address such as gitlab.com.	Ez nem kiszolgálócím, például gitlab.com.
+	That path is outside the project.	Ez az elérési út a projekten kívül van.
+	The assistant is asking before it goes on.	Az asszisztens rákérdez, mielőtt folytatja.
+	The assistant is still answering.	Az asszisztens még válaszol.
+	The assistant sees: {}.	Az asszisztens ezt látja: {}.
+	The branch is pushed to GitHub first.	Az ág előbb fel lesz töltve a GitHubra.
+	The branch is pushed to GitLab first.	Az ág előbb fel lesz töltve a GitLabra.
+	The change could not be applied.	A módosítást nem sikerült alkalmazni.
+	The change has no text to replace.	A módosításban nincs lecserélendő szöveg.
+	The debugging session ended.	A hibakeresési munkamenet véget ért.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Az itteni fejlesztői eszközök túl régiek a hibakereső szállításához. Frissítsd őket Xcode 16-ra vagy újabbra, vagy telepítsd az LLVM-et Homebrew-val.
+	The file already uses {}.	A fájl már ezt használja: {}
+	The file changed on disk	A fájl megváltozott a lemezen
+	The file changed on disk and was reloaded.	A fájl megváltozott a lemezen, és újra lett töltve.
+	The file changed since you asked. Ask again to get an up-to-date answer.	A fájl megváltozott, mióta kérdeztél. Kérdezz újra a naprakész válaszhoz.
+	The file could not be read.	A fájlt nem sikerült beolvasni.
+	The file could not be saved.	A fájl nem menthető.
+	The file has no licence header	A fájlnak nincs licencfejléce
+	The file is still opening. Try again in a moment.	A fájl még nyílik. Próbáld újra egy pillanat múlva.
+	The file is too big to be a theme.	A fájl túl nagy ahhoz, hogy téma legyen.
+	The file is too large to open (the limit is 64 MB).	A fájl túl nagy a megnyitáshoz (a határ 64 MB).
+	The folder of {} does not exist.	A(z) {} mappája nem létezik.
+	The font {} could not be loaded.	A(z) {} betűtípust nem sikerült betölteni.
+	The key is kept in the system keyring and is sent only to the provider.	A kulcs a rendszer kulcstartójában van tárolva, és csak a szolgáltatónak lesz elküldve.
+	The language of the interface.	A felület nyelve.
+	The language server could not answer.	A nyelvi kiszolgáló nem tudott válaszolni.
+	The language server is not ready yet.	A nyelvi kiszolgáló még nem áll készen.
+	The program exited with code {}.	A program a(z) {} kóddal lépett ki.
+	The project folder cannot be read.	A projektmappa nem olvasható.
+	The rest of this diff is on GitLab.	A diff többi része a GitLabon van.
+	The server's changes could not be applied.	A kiszolgáló módosításait nem sikerült alkalmazni.
+	The settings folder could not be found.	A beállítások mappája nem található.
+	The shortcuts file could not be created.	A billentyűparancs-fájlt nem sikerült létrehozni.
+	The size of the code, in points.	A kód mérete pontban.
+	The snippets file could not be created.	A snippetfájlt nem sikerült létrehozni.
+	The system file chooser is not available, so type the path.	A rendszer fájlválasztója nem érhető el, ezért írd be az elérési utat.
+	The terminal could not be started.	A terminált nem sikerült elindítani.
+	The terminal could not be started: {}	A terminált nem sikerült elindítani: {}
+	The text changed while the server was working. Try again.	A szöveg megváltozott, miközben a kiszolgáló dolgozott. Próbáld újra.
+	The text to replace is in the file {} times, so it is not clear which one.	A lecserélendő szöveg {} alkalommal szerepel a fájlban, ezért nem egyértelmű, melyik.
+	The text to replace is not in the file any more. Ask again.	A lecserélendő szöveg már nincs a fájlban. Kérdezz újra.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	A token a rendszer kulcstartójában van tárolva, soha nem fájlban, és csak ennek a kiszolgálónak lesz elküldve. Az api hatókör kell hozzá.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	A token a rendszer kulcstartójában van tárolva, soha nem fájlban. A repo hatókör kell hozzá.
+	Theme	Téma
+	There are no recent folders yet.	Még nincsenek legutóbbi mappák.
+	There is no code to ask about.	Nincs kód, amiről kérdezhetnél.
+	There is no language server for this file.	Ehhez a fájlhoz nincs nyelvi kiszolgáló.
+	There is nothing stashed.	Nincs semmi félretéve.
+	These files have changes that are not saved.	Ezekben a fájlokban nem mentett módosítások vannak.
+	Thin vertical lines at each level of indentation.	Vékony függőleges vonalak minden behúzási szinten.
+	Thinking…	Gondolkodik…
+	This block is copied from {}	Ez a blokk innen van másolva: {}
+	This can panic and stop the program	Ez pánikot okozhat, és leállíthatja a programot
+	This could lose work or reach outside the project. Allow it?	Ez munkát veszíthet el, vagy a projekten kívülre nyúlhat. Engedélyezed?
+	This document has no file yet.	Ennek a dokumentumnak még nincs fájlja.
+	This encoding cannot write the character {}. Nothing was saved.	Ez a kódolás nem tudja leírni a(z) {} karaktert. Semmi sem lett mentve.
+	This file changed on disk while you had unsaved edits.	Ez a fájl megváltozott a lemezen, miközben nem mentett szerkesztéseid voltak.
+	This file is not UTF-8 text.	Ez a fájl nem UTF-8 szöveg.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	Ennek a mappának nincs GitHub-remote-ja. Nyiss meg egy klónozott tárházat, vagy nézd meg a saját pull requestjeidet.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	Ennek a mappának nincs remote-ja itt: {}. Nyiss meg egy klónozott projektet, vagy nézd meg a saját merge requestjeidet.
+	This folder is not a GitHub repository.	Ez a mappa nem GitHub-tárház.
+	This folder is not a GitLab project.	Ez a mappa nem GitLab-projekt.
+	This folder is not a git repository.	Ez a mappa nem git-tárház.
+	This language has no line comments.	Ennek a nyelvnek nincsenek sormegjegyzései.
+	This looks like a binary file, so it was not opened.	Ez bináris fájlnak tűnik, ezért nem lett megnyitva.
+	Title	Cím
+	To review	Áttekintendő
+	Toggle breakpoint	Töréspont be/ki
+	Toggle line comment	Sormegjegyzés be/ki
+	Tools and assistant	Eszközök és asszisztens
+	Transform to lower case	Átalakítás kisbetűssé
+	Transform to title case	Átalakítás címszerű írásmóddá
+	Transform to upper case	Átalakítás nagybetűssé
+	Transpose characters	Karakterek felcserélése
+	Trim trailing whitespace	Záró szóközök levágása
+	Trim trailing whitespace on save	Záró szóközök levágása mentéskor
+	Try again	Próbáld újra
+	Turns the animations off.	Kikapcsolja az animációkat.
+	Type a command…	Írj be egy parancsot…
+	Type a path.	Írj be egy elérési utat.
+	Types	Típusok
+	Typing	Gépelés
+	Underline	Aláhúzás
+	Undo	Visszavonás
+	Unfold	Kibontás
+	Unfold all	Mindent kibont
+	Unsafe C function {}	Nem biztonságos C-függvény: {}
+	Unsafe code	Nem biztonságos kód
+	Unsaved changes	Nem mentett módosítások
+	Unstage	Előkészítés visszavonása
+	Unstage hunk	Szakasz előkészítésének visszavonása
+	Untitled	Névtelen
+	Updates	Frissítések
+	Use	Használ
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Használj SHA-256-ot vagy jobbat, jelszavakhoz pedig jelszó-hash-t (argon2, bcrypt).
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Használj korlátos változatot (snprintf, strncpy, fgets), és ellenőrizd a méreteket.
+	Use bound parameters so input can never become part of the query.	Használj kötött paramétereket, hogy a bemenet sose válhasson a lekérdezés részévé.
+	Use https:// unless this really is a local address.	Használj https://-t, hacsak ez tényleg nem helyi cím.
+	Use language servers for diagnostics when one is installed	Nyelvi kiszolgálók használata diagnosztikához, ha van telepítve
+	Use letters, digits and spaces, starting with a letter.	Használj betűket, számjegyeket és szóközöket, betűvel kezdve.
+	Use the GitHub CLI session	A GitHub CLI munkamenetének használata
+	Use the built-in font	A beépített betűtípus használata
+	Use the desktop's own window buttons	Az asztal saját ablakgombjainak használata
+	Use yaml.safe_load, JSON or another format that cannot run code.	Használj yaml.safe_load-ot, JSON-t vagy más, kódot futtatni nem képes formátumot.
+	Variables	Változók
+	Version {}	{} verzió
+	View	Nézet
+	Vulnerability	Sebezhetőség
+	Waiting for you to authorise…	Várakozás az engedélyezésedre…
+	Website	Weboldal
+	What is listed above goes to {} with your question.	Ami fent szerepel, a kérdéseddel együtt ide kerül: {}.
+	What should the debugger start?	Mit indítson el a hibakereső?
+	When the window loses focus	Amikor az ablak elveszíti a fókuszt
+	When: {}	Mikor: {}
+	Which model answers, and where. Keys are kept in the system's keyring.	Melyik modell válaszol, és hol. A kulcsok a rendszer kulcstartójában vannak tárolva.
+	Who last changed the line the cursor is on, at the end of the line.	Ki módosította utoljára a kurzor alatti sort, a sor végén megjelenítve.
+	Whole word	Teljes szó
+	Window theme	Ablaktéma
+	Word wrap	Sortörés
+	Working…	Dolgozik…
+	Wrap the unsafe part in a small safe function and say why it is sound.	Csomagold a nem biztonságos részt egy kis biztonságos függvénybe, és indokold, miért megbízható.
+	Write a comment…	Írj egy hozzászólást…
+	Write a commit message first.	Előbb írj egy commitüzenetet.
+	Write a reply…	Írj egy választ…
+	Write tests for	Tesztek írása ehhez:
+	Write tests for this code	Tesztek írása ehhez a kódhoz
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	Írj angolul a tr() vagy trf() függvénnyel, és add hozzá a spanyol fordítást a SPANISH táblához.
+	Writing {}	{} írása
+	You	Te
+	Your question goes to {}.	A kérdésed ide megy: {}.
+	Zoom in	Nagyítás
+	Zoom out	Kicsinyítés
+	approved	jóváhagyta
+	build/app, main.py…	build/app, main.py…
+	by {}	szerző: {}
+	class	osztály
+	constant	konstans
+	constructor	konstruktor
+	detached	leválasztva
+	dismissed	elvetve
+	draft	piszkozat
+	enum	enum
+	enum member	enum-tag
+	event	esemény
+	field	mező
+	for example i > 3	például i > 3
+	for example i is {i}	például i értéke {i}
+	function	függvény
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com, vagy a saját GitLab-kiszolgálód címe. A token csak azon a kiszolgálón működik, amelyhez készült.
+	interface	interfész
+	internal	belső
+	just now	épp most
+	keybindings.json: {}	keybindings.json: {}
+	method	metódus
+	module	modul
+	namespace	névtér
+	not published yet	még nincs közzétéve
+	npm run dev, python3 app.py, make run…	npm run dev, python3 app.py, make run…
+	optional	opcionális
+	optional, run before debugging	opcionális, a hibakeresés előtt fut le
+	private	privát
+	property	tulajdonság
+	requested changes	módosításokat kért
+	reviewed	átnézte
+	staged	előkészítve
+	struct	struct
+	the project's file list	a projekt fájllistája
+	the selection	a kijelölés
+	type parameter	típusparaméter
+	variable	változó
+	{} already exists.	A(z) {} már létezik.
+	{} cursors	{} kurzor
+	{} days ago	{} napja
+	{} errors, {} warnings	{} hiba, {} figyelmeztetés
+	{} files changed, +{} −{}	{} fájl módosult, +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} fájl érintetlen maradt: nem mentett módosításaik vannak, vagy nem UTF-8 kódolásúak.
+	{} files, {} lines	{} fájl, {} sor
+	{} hours ago	{} órája
+	{} into {}	{} beolvasztása ide: {}
+	{} is a folder.	A(z) {} egy mappa.
+	{} is not a file.	A(z) {} nem fájl.
+	{} is not a folder.	A(z) {} nem mappa.
+	{} is not installed	A(z) {} nincs telepítve
+	{} is starting…	A(z) {} indul…
+	{} matches	{} találat
+	{} minutes ago	{} perce
+	{} months ago	{} hónapja
+	{} of {}	{} / {}
+	{} references to “{}”	{} hivatkozás erre: „{}”
+	{} results	{} találat
+	{} stopped	A(z) {} leállt
+	{} to pull	{} pullolandó
+	{} to push	{} pusholandó
+	{} years ago	{} éve
