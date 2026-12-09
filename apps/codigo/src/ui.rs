@@ -229,16 +229,15 @@ pub fn eng_look(look: &Look) -> eng::Look {
     eng::Look::new(look.palette)
 }
 
+/// An island at exactly `rect`. The surface is painted at that size and the content is clipped to
+/// it, so a row wider than the island can never stretch the surface over the gap and into its
+/// neighbour (a frame that wraps its content grows with it).
 pub fn island(ui: &mut Ui, look: &Look, rect: Rect, id: &str, add: impl FnOnce(&mut Ui)) {
-    ui.scope_builder(UiBuilder::new().max_rect(rect).id_salt(id), |ui| {
-        eng::island(&eng_look(look))
-            .inner_margin(Margin::ZERO)
-            .show(ui, |ui| {
-                ui.set_min_size(rect.size());
-                ui.set_max_size(rect.size());
-                add(ui);
-            });
-    });
+    let surface = eng::island(&eng_look(look)).inner_margin(Margin::ZERO);
+    ui.painter().add(surface.paint(rect));
+    let mut content = ui.new_child(UiBuilder::new().max_rect(rect).id_salt(id));
+    content.set_clip_rect(rect.intersect(ui.clip_rect()));
+    add(&mut content);
 }
 
 // --- Top bar -----------------------------------------------------------------------------------
@@ -1969,5 +1968,60 @@ mod tab_tests {
         });
         out.textures_delta.clear();
         assert!(checked);
+    }
+}
+
+#[cfg(test)]
+mod island_tests {
+    use super::*;
+    use nodalia_theme::Accent;
+
+    /// A row wider than its island once stretched the island's surface over the gap and into the
+    /// editor next to it (the sidebar's nine panel icons did, with GitLab and the assistant added).
+    /// The surface stays at its rectangle and the content is clipped to it.
+    #[test]
+    fn an_island_never_grows_with_content_wider_than_itself() {
+        let look = Look::new(Mode::Dark.palette_with(Accent::Codigo));
+        let ctx = egui::Context::default();
+        let rect = Rect::from_min_size(pos2(8.0, 40.0), vec2(280.0, 300.0));
+        let marker = Color32::from_rgb(1, 2, 3);
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+            island(ui, &look, rect, "wide", |ui| {
+                ui.horizontal(|ui| {
+                    for _ in 0..12 {
+                        ui.allocate_exact_size(vec2(28.0, 28.0), Sense::hover());
+                    }
+                });
+                // Something drawn far past the edge, to see what the island does to it.
+                let wide = Rect::from_min_size(rect.min, vec2(2000.0, 10.0));
+                ui.painter().rect_filled(wide, 0.0, marker);
+            });
+        });
+        out.textures_delta.clear();
+        let right = rect.right();
+        let surface = color(look.palette.surface_panel);
+        let (mut saw_marker, mut saw_surface) = (false, false);
+        for shape in &out.shapes {
+            let egui::epaint::Shape::Rect(r) = &shape.shape else {
+                continue;
+            };
+            if r.fill == marker {
+                saw_marker = true;
+                assert!(
+                    shape.clip_rect.right() <= right + 0.5,
+                    "not clipped: {}",
+                    shape.clip_rect
+                );
+            }
+            if r.fill == surface {
+                saw_surface = true;
+                assert!(
+                    r.rect.right() <= right + 0.5,
+                    "the surface grew to {}",
+                    r.rect
+                );
+            }
+        }
+        assert!(saw_marker && saw_surface);
     }
 }
