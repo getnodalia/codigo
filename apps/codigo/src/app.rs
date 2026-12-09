@@ -63,6 +63,29 @@ pub enum Msg {
 /// Files above this size are read on a worker thread; smaller ones open before the next frame.
 const OPEN_IN_BACKGROUND_BYTES: u64 = 192 * 1024;
 
+/// `SF_DATALESS` from macOS's `<sys/stat.h>`: the file's contents are not on this disk (iCloud
+/// Drive, another File Provider) and reading it first downloads them.
+const SF_DATALESS: u32 = 0x4000_0000;
+
+/// Whether a file has to be read off the window thread: it is big, or reading it starts a
+/// download that can take minutes (or never end offline).
+fn read_in_background(len: u64, flags: u32) -> bool {
+    len > OPEN_IN_BACKGROUND_BYTES || flags & SF_DATALESS != 0
+}
+
+/// The BSD file flags, which only macOS has; `0` elsewhere.
+fn file_flags(meta: &std::fs::Metadata) -> u32 {
+    #[cfg(target_os = "macos")]
+    {
+        std::os::macos::fs::MetadataExt::st_flags(meta)
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = meta;
+        0
+    }
+}
+
 /// A file being read in the background, and what to do when it is there.
 #[derive(Clone)]
 pub struct Opening {
@@ -647,7 +670,8 @@ impl App {
             return true;
         } else {
             let id = self.new_id();
-            let big = std::fs::metadata(&path).is_ok_and(|m| m.len() > OPEN_IN_BACKGROUND_BYTES);
+            let big =
+                std::fs::metadata(&path).is_ok_and(|m| read_in_background(m.len(), file_flags(&m)));
             if big {
                 let job = Opening {
                     id,
@@ -731,7 +755,13 @@ impl App {
                 if self.tabs.iter().any(|t| t.doc.path() == doc.path()) {
                     return;
                 }
+                // A tab restored from the last session must not pull you away from the one
+                // you are looking at.
+                let keep = (!focus && !self.tabs.is_empty()).then_some(self.active);
                 self.add_tab(doc);
+                if let Some(active) = keep {
+                    self.active = active;
+                }
                 self.after_open(&job.path, line, focus);
             }
             Err(e) => {
@@ -2463,5 +2493,34 @@ impl eframe::App for App {
 
     fn clear_color(&self, visuals: &egui::Visuals) -> [f32; 4] {
         visuals.window_fill.to_normalized_gamma_f32()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Codigo 0.16.0 hung for 38 s at launch on macOS: a small restored tab lived in iCloud
+    /// Drive, and `read` on a dataless file blocks until it is downloaded, on the window thread.
+    #[test]
+    fn a_dataless_file_is_never_read_on_the_window_thread() {
+        assert!(read_in_background(10, SF_DATALESS));
+        assert!(read_in_background(0, SF_DATALESS | 0x2));
+    }
+
+    #[test]
+    fn big_files_go_to_the_background_and_small_local_ones_do_not() {
+        assert!(!read_in_background(10, 0));
+        assert!(!read_in_background(OPEN_IN_BACKGROUND_BYTES, 0x2));
+        assert!(read_in_background(OPEN_IN_BACKGROUND_BYTES + 1, 0));
+    }
+
+    #[test]
+    fn an_ordinary_local_file_has_no_dataless_flag() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let path = dir.path().join("a.txt");
+        std::fs::write(&path, b"hi").expect("write");
+        let meta = std::fs::metadata(&path).expect("metadata");
+        assert!(!read_in_background(meta.len(), file_flags(&meta)));
     }
 }
