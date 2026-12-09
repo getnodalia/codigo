@@ -54,6 +54,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Fai una domanda sul tuo codice, oppure usa il menu Assistente su una selezione. Può vedere il file aperto e proporre modifiche che puoi accettare o rifiutare. Cita un file con @nome. Non viene inviato nulla finché non lo chiedi.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Fai una domanda sul tuo codice, oppure usa il menu Assistente su una selezione. Non viene inviato nulla finché non lo chiedi.
 	Ask before	Chiedi prima di
+	Ask the assistant about the selected output	Chiedi all'assistente dell'output selezionato
 	Ask the assistant…	Chiedi all'assistente…
 	Assistant	Assistente
 	Assistant provider and key	Provider e chiave dell'assistente
@@ -227,6 +228,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Tutto: prima di ogni modifica e comando. Operazioni pericolose: prima di eliminare file, eseguire push, usare sudo o agire fuori dal progetto. Nulla: non chiede mai, ma i comandi che potrebbero cancellare i tuoi file vengono comunque rifiutati.
 	Expand selection	Espandi selezione
 	Explain	Spiega
+	Explain the output of {}	Spiega l'output di {}
 	Explain this code	Spiega questo codice
 	Expression, then Enter	Espressione, poi Invio
 	Failed	Non riuscito
@@ -243,7 +245,10 @@
 	Find previous	Trova precedente
 	Finished	Terminato
 	Fix	Correggi
+	Fix the error in the console with AI	Correggi l'errore nella console con l'IA
+	Fix the error in {}	Correggi l'errore in {}
 	Fix this code	Correggi questo codice
+	Fix this error with AI	Correggi questo errore con l'IA
 	Fixed-width only	Solo larghezza fissa
 	Focus editor	Porta il focus sull'editor
 	Focus explorer	Porta il focus su Esplora risorse
@@ -757,6 +762,7 @@
 	There are no recent folders yet.	Non ci sono ancora cartelle recenti.
 	There is no code to ask about.	Non c'è codice su cui fare domande.
 	There is no language server for this file.	Non c'è alcun language server per questo file.
+	There is no output to ask about.	Non c'è nessun output su cui chiedere.
 	There is no suggestion here.	Qui non c'è nessun suggerimento.
 	There is nothing stashed.	Non c'è nulla in stash.
 	These files have changes that are not saved.	Questi file hanno modifiche non salvate.

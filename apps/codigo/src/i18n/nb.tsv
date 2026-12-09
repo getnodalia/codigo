@@ -54,6 +54,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Spør om koden din, eller bruk Assistent-menyen på et utvalg. Den kan se den åpne filen og foreslå endringer som du godtar eller avviser. Nevn en fil med @navn. Ingenting sendes før du spør.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Spør om koden din, eller bruk Assistent-menyen på et utvalg. Ingenting sendes før du spør.
 	Ask before	Spør før
+	Ask the assistant about the selected output	Spør assistenten om de valgte utdataene
 	Ask the assistant…	Spør assistenten…
 	Assistant	Assistent
 	Assistant provider and key	Assistentleverandør og nøkkel
@@ -227,6 +228,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Alt: før hver endring og kommando. Farlige ting: før sletting av filer, push, sudo eller tilgang utenfor prosjektet. Ingenting: spør aldri, men kommandoer som kan slette filene dine blir fortsatt avvist.
 	Expand selection	Utvid utvalg
 	Explain	Forklar
+	Explain the output of {}	Forklar utdataene fra {}
 	Explain this code	Forklar denne koden
 	Expression, then Enter	Uttrykk, deretter Enter
 	Failed	Mislyktes
@@ -243,7 +245,10 @@
 	Find previous	Finn forrige
 	Finished	Fullført
 	Fix	Rett
+	Fix the error in the console with AI	Rett feilen i konsollen med KI
+	Fix the error in {}	Rett feilen i {}
 	Fix this code	Rett denne koden
+	Fix this error with AI	Rett denne feilen med KI
 	Fixed-width only	Bare fast bredde
 	Focus editor	Fokuser editoren
 	Focus explorer	Fokuser utforskeren
@@ -757,6 +762,7 @@
 	There are no recent folders yet.	Det finnes ingen nylige mapper ennå.
 	There is no code to ask about.	Det er ingen kode å spørre om.
 	There is no language server for this file.	Det finnes ingen språkserver for denne filen.
+	There is no output to ask about.	Det finnes ingen utdata å spørre om.
 	There is no suggestion here.	Det er ikke noe forslag her.
 	There is nothing stashed.	Ingenting er stashet.
 	These files have changes that are not saved.	Disse filene har endringer som ikke er lagret.

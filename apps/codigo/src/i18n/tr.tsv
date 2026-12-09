@@ -54,6 +54,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Kodunuz hakkında soru sorun veya bir seçimde Asistan menüsünü kullanın. Açık dosyayı görebilir, kabul edebileceğiniz veya reddedebileceğiniz değişiklikler önerebilir. Bir dosyayı @ad ile anın. Siz sormadıkça hiçbir şey gönderilmez.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Kodunuz hakkında soru sorun veya bir seçimde Asistan menüsünü kullanın. Siz sormadıkça hiçbir şey gönderilmez.
 	Ask before	Önce sor
+	Ask the assistant about the selected output	Seçili çıktı hakkında asistana sor
 	Ask the assistant…	Asistana sorun…
 	Assistant	Asistan
 	Assistant provider and key	Asistan sağlayıcısı ve anahtarı
@@ -227,6 +228,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Her şey: her değişiklikten ve komuttan önce. Tehlikeli işlemler: dosya silmeden, push etmeden, sudo kullanmadan veya proje dışına erişmeden önce. Hiçbiri: hiç sormaz, ancak dosyalarınızı silebilecek komutlar yine de reddedilir.
 	Expand selection	Seçimi genişlet
 	Explain	Açıkla
+	Explain the output of {}	{} çıktısını açıkla
 	Explain this code	Bu kodu açıkla
 	Expression, then Enter	İfade yazıp Enter'a basın
 	Failed	Başarısız
@@ -243,7 +245,10 @@
 	Find previous	Öncekini bul
 	Finished	Tamamlandı
 	Fix	Düzelt
+	Fix the error in the console with AI	Konsoldaki hatayı yapay zekâyla düzelt
+	Fix the error in {}	{} içindeki hatayı düzelt
 	Fix this code	Bu kodu düzelt
+	Fix this error with AI	Bu hatayı yapay zekâyla düzelt
 	Fixed-width only	Yalnızca sabit genişlikli
 	Focus editor	Düzenleyiciye odaklan
 	Focus explorer	Gezgine odaklan
@@ -757,6 +762,7 @@
 	There are no recent folders yet.	Henüz son klasör yok.
 	There is no code to ask about.	Hakkında soru sorulacak kod yok.
 	There is no language server for this file.	Bu dosya için dil sunucusu yok.
+	There is no output to ask about.	Hakkında soru sorulacak bir çıktı yok.
 	There is no suggestion here.	Burada öneri yok.
 	There is nothing stashed.	Stash'lenmiş bir şey yok.
 	These files have changes that are not saved.	Bu dosyalarda kaydedilmemiş değişiklikler var.

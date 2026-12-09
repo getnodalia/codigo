@@ -54,6 +54,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Întrebați despre codul dvs. sau folosiți meniul Asistent pe o selecție. Poate vedea fișierul deschis și poate propune modificări pe care le acceptați sau le respingeți. Menționați un fișier cu @nume. Nu se trimite nimic până nu întrebați.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Întrebați despre codul dvs. sau folosiți meniul Asistent pe o selecție. Nu se trimite nimic până nu întrebați.
 	Ask before	Întreabă înainte
+	Ask the assistant about the selected output	Întreabă asistentul despre ieșirea selectată
 	Ask the assistant…	Întrebați asistentul…
 	Assistant	Asistent
 	Assistant provider and key	Furnizorul și cheia asistentului
@@ -227,6 +228,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Tot: înainte de fiecare modificare și comandă. Lucruri periculoase: înainte de ștergerea fișierelor, push, sudo sau accesarea din afara proiectului. Nimic: nu mai întreabă niciodată, deși comenzile care ar putea șterge fișierele dvs. sunt refuzate în continuare.
 	Expand selection	Extinde selecția
 	Explain	Explică
+	Explain the output of {}	Explică ieșirea din {}
 	Explain this code	Explică acest cod
 	Expression, then Enter	Expresie, apoi Enter
 	Failed	Eșuat
@@ -243,7 +245,10 @@
 	Find previous	Rezultatul anterior
 	Finished	Terminat
 	Fix	Repară
+	Fix the error in the console with AI	Remediază eroarea din consolă cu IA
+	Fix the error in {}	Remediază eroarea din {}
 	Fix this code	Repară acest cod
+	Fix this error with AI	Remediază această eroare cu IA
 	Fixed-width only	Doar lățime fixă
 	Focus editor	Focalizează editorul
 	Focus explorer	Focalizează exploratorul
@@ -757,6 +762,7 @@
 	There are no recent folders yet.	Nu există încă foldere recente.
 	There is no code to ask about.	Nu există cod despre care să întrebați.
 	There is no language server for this file.	Nu există server de limbaj pentru acest fișier.
+	There is no output to ask about.	Nu există ieșire despre care să întrebi.
 	There is no suggestion here.	Aici nu există nicio sugestie.
 	There is nothing stashed.	Nu există nimic în stash.
 	These files have changes that are not saved.	Aceste fișiere au modificări nesalvate.

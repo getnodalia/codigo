@@ -54,6 +54,7 @@
 	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	Kysy koodistasi tai käytä Avustaja-valikkoa valinnalle. Se näkee avoimen tiedoston ja voi ehdottaa muutoksia, jotka hyväksyt tai hylkäät. Mainitse tiedosto muodossa @nimi. Mitään ei lähetetä, ennen kuin kysyt.
 	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	Kysy koodistasi tai käytä Avustaja-valikkoa valinnalle. Mitään ei lähetetä, ennen kuin kysyt.
 	Ask before	Kysy ennen
+	Ask the assistant about the selected output	Kysy avustajalta valitusta tulosteesta
 	Ask the assistant…	Kysy avustajalta…
 	Assistant	Avustaja
 	Assistant provider and key	Avustajan palveluntarjoaja ja avain
@@ -227,6 +228,7 @@
 	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	Kaikki: ennen jokaista muutosta ja komentoa. Vaaralliset asiat: ennen tiedostojen poistamista, pushausta, sudoa tai projektin ulkopuolelle ulottumista. Ei mitään: ei kysy koskaan, vaikka tiedostosi tuhoavat komennot torjutaan silti.
 	Expand selection	Laajenna valintaa
 	Explain	Selitä
+	Explain the output of {}	Selitä tuloste: {}
 	Explain this code	Selitä tämä koodi
 	Expression, then Enter	Lauseke, sitten Enter
 	Failed	Epäonnistui
@@ -243,7 +245,10 @@
 	Find previous	Etsi edellinen
 	Finished	Valmis
 	Fix	Korjaa
+	Fix the error in the console with AI	Korjaa konsolin virhe tekoälyllä
+	Fix the error in {}	Korjaa virhe: {}
 	Fix this code	Korjaa tämä koodi
+	Fix this error with AI	Korjaa tämä virhe tekoälyllä
 	Fixed-width only	Vain tasalevyiset
 	Focus editor	Kohdista editoriin
 	Focus explorer	Kohdista tiedostoselaimeen
@@ -757,6 +762,7 @@
 	There are no recent folders yet.	Viimeaikaisia kansioita ei vielä ole.
 	There is no code to ask about.	Ei koodia, josta kysyä.
 	There is no language server for this file.	Tälle tiedostolle ei ole kielipalvelinta.
+	There is no output to ask about.	Ei tulostetta, josta kysyä.
 	There is no suggestion here.	Tässä ei ole ehdotusta.
 	There is nothing stashed.	Mitään ei ole stashattu.
 	These files have changes that are not saved.	Näissä tiedostoissa on tallentamattomia muutoksia.

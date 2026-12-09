@@ -253,6 +253,7 @@ pub fn tree() -> Vec<(&'static str, Vec<Entry>)> {
                 some(AiSuggest),
                 some(AiCommitMessage),
                 some(AiReviewChanges),
+                some(AiFixOutput),
                 some(AiSettings),
             ]),
         ),
