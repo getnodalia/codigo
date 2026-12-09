@@ -691,7 +691,7 @@ dependencies = [
  "nodalia-open",
  "nodalia-theme",
  "nodalia-update",
- "png 0.18.0-dev6",
+ "png 0.17.16",
  "pulldown-cmark",
  "read-fonts",
  "rfd",
@@ -3173,7 +3173,7 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
 
 [[package]]
 name = "png"
-version = "0.18.0-dev6"
+version = "0.17.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "82151a2fc869e011c153adc57cf2789ccb8d9906ce52c0b39a6b5697749d7526"
 dependencies = [
@@ -3515,7 +3515,7 @@ dependencies = [
 
 [[package]]
 name = "ring"
-version = "0.18.0-dev4"
+version = "0.17.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7"
 dependencies = [
