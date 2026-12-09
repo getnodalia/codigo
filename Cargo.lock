@@ -658,7 +658,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-ai"
-version = "0.17.1"
+version = "0.18.0-dev"
 dependencies = [
  "codigo-secret",
  "ignore",
@@ -671,7 +671,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-app"
-version = "0.17.1"
+version = "0.18.0-dev"
 dependencies = [
  "codigo-ai",
  "codigo-dap",
@@ -691,7 +691,7 @@ dependencies = [
  "nodalia-open",
  "nodalia-theme",
  "nodalia-update",
- "png 0.17.16",
+ "png 0.18.0-dev6",
  "pulldown-cmark",
  "read-fonts",
  "rfd",
@@ -707,7 +707,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-dap"
-version = "0.17.1"
+version = "0.18.0-dev"
 dependencies = [
  "codigo-lsp",
  "serde",
@@ -719,7 +719,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-engine"
-version = "0.17.1"
+version = "0.18.0-dev"
 dependencies = [
  "codigo-lsp",
  "codigo-syntax",
@@ -735,7 +735,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-git"
-version = "0.17.1"
+version = "0.18.0-dev"
 dependencies = [
  "tempfile",
  "thiserror 2.0.21",
@@ -743,7 +743,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-github"
-version = "0.17.1"
+version = "0.18.0-dev"
 dependencies = [
  "codigo-secret",
  "serde_json",
@@ -753,7 +753,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-gitlab"
-version = "0.17.1"
+version = "0.18.0-dev"
 dependencies = [
  "codigo-secret",
  "serde_json",
@@ -763,7 +763,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-lsp"
-version = "0.17.1"
+version = "0.18.0-dev"
 dependencies = [
  "serde",
  "serde_json",
@@ -774,7 +774,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-nodalia"
-version = "0.17.1"
+version = "0.18.0-dev"
 dependencies = [
  "nodalia-theme",
  "tempfile",
@@ -782,7 +782,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-quality"
-version = "0.17.1"
+version = "0.18.0-dev"
 dependencies = [
  "codigo-syntax",
  "codigo-workspace",
@@ -794,7 +794,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-secret"
-version = "0.17.1"
+version = "0.18.0-dev"
 dependencies = [
  "keyring",
  "nodalia-secrets",
@@ -802,7 +802,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-syntax"
-version = "0.17.1"
+version = "0.18.0-dev"
 dependencies = [
  "codigo-text",
  "ropey",
@@ -827,7 +827,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-term"
-version = "0.17.1"
+version = "0.18.0-dev"
 dependencies = [
  "portable-pty",
  "thiserror 2.0.21",
@@ -837,7 +837,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-text"
-version = "0.17.1"
+version = "0.18.0-dev"
 dependencies = [
  "encoding_rs",
  "regex",
@@ -848,7 +848,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-workspace"
-version = "0.17.1"
+version = "0.18.0-dev"
 dependencies = [
  "codigo-text",
  "ignore",
@@ -3173,7 +3173,7 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
 
 [[package]]
 name = "png"
-version = "0.17.16"
+version = "0.18.0-dev6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "82151a2fc869e011c153adc57cf2789ccb8d9906ce52c0b39a6b5697749d7526"
 dependencies = [
@@ -3515,7 +3515,7 @@ dependencies = [
 
 [[package]]
 name = "ring"
-version = "0.17.14"
+version = "0.18.0-dev4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7"
 dependencies = [
