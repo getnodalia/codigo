@@ -832,13 +832,22 @@ fn explorer(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
     let selected = project.explorer.selected.clone();
     let git: Option<&GitInfo> = project.git.as_ref();
     let can_paste = app.file_clip.is_some();
+    let ctx = ui.ctx().clone();
+    let area = ui.available_rect_before_wrap();
+    let root = project.root.clone();
+    // Something being dragged: a row of this tree, or files from another program.
+    let dragging = egui::DragAndDrop::payload::<crate::file_ui::Item>(&ctx);
+    let external = ctx.input(|i| !i.raw.hovered_files.is_empty());
+    let pointer = ctx.input(|i| i.pointer.hover_pos());
+    let copy = ctx.input(|i| i.modifiers.alt || i.modifiers.command);
+    // F2 and Delete are for the explorer from a click in it until a click anywhere else.
+    let mut focus = ctx
+        .input(|i| i.pointer.any_pressed().then(|| i.pointer.interact_pos()))
+        .flatten()
+        .map(|pos| area.contains(pos));
     // The empty space under the rows has its own menu; the rows, drawn after it, take the clicks
     // that land on them.
-    let background = ui.interact(
-        ui.available_rect_before_wrap(),
-        ui.scope_id().with("explorer-empty"),
-        Sense::click(),
-    );
+    let background = ui.interact(area, ui.scope_id().with("explorer-empty"), Sense::click());
     if let Some(action) = crate::file_ui::context_menu(
         &background,
         look,
@@ -847,14 +856,91 @@ fn explorer(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
     ) {
         acts.push(Act::File(action));
     }
+    let mut zones: Vec<(Rect, std::path::PathBuf)> = Vec::new();
+    let mut dir_rects: std::collections::HashMap<std::path::PathBuf, Rect> =
+        std::collections::HashMap::new();
+    let mut targets: Vec<Rect> = Vec::new();
+    let mut over_row = false;
+    if let Some(pos) = pointer.filter(|_| dragging.is_some()) {
+        // Near the top or bottom edge a drag scrolls the tree, so a deep folder can be reached.
+        let edge = 28.0;
+        let speed = if pos.y < area.top() + edge && area.contains(pos) {
+            8.0
+        } else if pos.y > area.bottom() - edge && area.contains(pos) {
+            -8.0
+        } else {
+            0.0
+        };
+        if speed != 0.0 {
+            ui.scroll_with_delta(vec2(0.0, speed));
+            ctx.request_repaint();
+        }
+    }
     ScrollArea::vertical()
         .auto_shrink(false)
         .id_salt("explorer")
         .show_rows(ui, ROW_H, rows.len(), |ui, range| {
             ui.spacing_mut().item_spacing.y = 0.0;
             for row in rows.get(range).unwrap_or_default() {
-                let (rect, response) =
-                    ui.allocate_exact_size(vec2(ui.available_width(), ROW_H), Sense::click());
+                let (rect, response) = ui
+                    .allocate_exact_size(vec2(ui.available_width(), ROW_H), Sense::click_and_drag());
+                let item = crate::file_ui::Item {
+                    path: row.entry.path.clone(),
+                    is_dir: row.entry.is_dir,
+                };
+                response.dnd_set_drag_payload(item.clone());
+                // A drop on a folder goes into it; on a file, into the folder the file is in.
+                let drop_dir = if row.entry.is_dir {
+                    row.entry.path.clone()
+                } else {
+                    row.entry
+                        .path
+                        .parent()
+                        .map_or_else(|| root.clone(), std::path::Path::to_path_buf)
+                };
+                zones.push((rect, drop_dir.clone()));
+                if row.entry.is_dir {
+                    dir_rects.insert(row.entry.path.clone(), rect);
+                }
+                over_row |= response.contains_pointer();
+                let held = response.dnd_hover_payload::<crate::file_ui::Item>();
+                let external_here = external && pointer.is_some_and(|p| rect.contains(p));
+                let accepts = held
+                    .as_ref()
+                    .is_some_and(|it| crate::file_ui::can_drop(it, &drop_dir))
+                    || external_here;
+                if accepts {
+                    targets.push(dir_rects.get(&drop_dir).copied().unwrap_or(rect));
+                }
+                if let Some(it) = response.dnd_release_payload::<crate::file_ui::Item>() {
+                    if crate::file_ui::can_drop(&it, &drop_dir) {
+                        acts.push(Act::File(crate::file_ui::Action::DropOn {
+                            item: (*it).clone(),
+                            dir: drop_dir.clone(),
+                            copy,
+                        }));
+                    }
+                }
+                // Holding a drag over a closed folder opens it after a moment.
+                if row.entry.is_dir && !row.open && (held.is_some() || external_here) {
+                    let key = ui.scope_id().with("explorer-drag-open");
+                    let now = ui.ctx().input(|i| i.time);
+                    let (was, since): (std::path::PathBuf, f64) = ui
+                        .ctx()
+                        .data(|d| d.get_temp(key))
+                        .unwrap_or_default();
+                    if was != row.entry.path {
+                        ui.ctx()
+                            .data_mut(|d| d.insert_temp(key, (row.entry.path.clone(), now)));
+                    } else if now - since > 0.7 {
+                        acts.push(Act::Toggle(row.entry.path.clone()));
+                        ui.ctx().data_mut(|d| {
+                            d.insert_temp(key, (std::path::PathBuf::new(), now));
+                        });
+                    }
+                    ui.ctx()
+                        .request_repaint_after(std::time::Duration::from_millis(100));
+                }
                 let is_active = active_path.as_ref() == Some(&row.entry.path)
                     || selected.as_ref() == Some(&row.entry.path);
                 if is_active {
@@ -955,10 +1041,6 @@ fn explorer(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
                 if response.secondary_clicked() {
                     acts.push(Act::Select(row.entry.path.clone()));
                 }
-                let item = crate::file_ui::Item {
-                    path: row.entry.path.clone(),
-                    is_dir: row.entry.is_dir,
-                };
                 if let Some(action) = crate::file_ui::context_menu(
                     &response,
                     look,
@@ -969,6 +1051,69 @@ fn explorer(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
                 }
             }
         });
+    // Dropping on the empty space under the rows goes into the project folder.
+    if !over_row {
+        let held = background.dnd_hover_payload::<crate::file_ui::Item>();
+        if held
+            .as_ref()
+            .is_some_and(|it| crate::file_ui::can_drop(it, &root))
+            || (external && pointer.is_some_and(|p| area.contains(p)))
+        {
+            targets.push(area.shrink(1.0));
+        }
+        if let Some(it) = background.dnd_release_payload::<crate::file_ui::Item>() {
+            if crate::file_ui::can_drop(&it, &root) {
+                acts.push(Act::File(crate::file_ui::Action::DropOn {
+                    item: (*it).clone(),
+                    dir: root.clone(),
+                    copy,
+                }));
+            }
+        }
+    }
+    let painter = ui.painter();
+    for rect in targets {
+        painter.rect_stroke(
+            rect,
+            CornerRadius::same(7),
+            egui::Stroke::new(1.5, color(p.border_focus)),
+            egui::StrokeKind::Inside,
+        );
+    }
+    if let (Some(item), Some(pos)) = (dragging.as_ref(), pointer) {
+        ctx.set_cursor_icon(if copy {
+            egui::CursorIcon::Copy
+        } else {
+            egui::CursorIcon::Grabbing
+        });
+        let name = item
+            .path
+            .file_name()
+            .map_or_else(String::new, |n| n.to_string_lossy().into_owned());
+        let layer = egui::LayerId::new(egui::Order::Tooltip, ui.scope_id().with("explorer-drag"));
+        let tip = ctx.layer_painter(layer);
+        let galley = tip.layout_no_wrap(
+            name,
+            FontId::proportional(font_size::BODY),
+            color(p.text_primary),
+        );
+        let frame = Rect::from_min_size(pos + vec2(14.0, 14.0), galley.size() + vec2(18.0, 8.0));
+        tip.rect_filled(frame, CornerRadius::same(7), color(p.surface_window));
+        tip.rect_stroke(
+            frame,
+            CornerRadius::same(7),
+            egui::Stroke::new(1.0, color(p.border_default)),
+            egui::StrokeKind::Inside,
+        );
+        tip.galley(frame.min + vec2(9.0, 4.0), galley, color(p.text_primary));
+    }
+    app.drop_zones = crate::file_ui::DropZones {
+        area: Some(area),
+        rows: zones,
+    };
+    if let Some(focus) = focus.take() {
+        app.explorer_focus = focus;
+    }
 }
 
 /// One line of `text` that never grows past `room` points: what does not fit is replaced by `…`,

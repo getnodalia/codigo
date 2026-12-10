@@ -7,7 +7,7 @@ use egui::{Align2, CornerRadius, FontId, Id, LayerId, Order, Stroke, StrokeKind}
 use nodalia_theme::for_egui::color;
 
 use crate::app::App;
-use crate::i18n::tr;
+use crate::i18n::{tr, trf};
 
 /// What a drop holds, sorted by what each path is.
 #[derive(Debug, Default, PartialEq, Eq)]
@@ -53,6 +53,13 @@ pub fn handle(app: &mut App, ctx: &egui::Context) {
             .collect()
     });
     if !paths.is_empty() {
+        // Dropped on the explorer, files and folders are copied into the project (into the
+        // folder under the pointer); anywhere else they are opened.
+        if let Some((_, dir)) = explorer_target(app, ctx) {
+            let paths: Vec<PathBuf> = paths.into_iter().filter(|p| p.exists()).collect();
+            crate::file_ui::import(app, paths, dir);
+            return;
+        }
         let dropped = Dropped::sort(paths);
         if let Some(folder) = dropped.folder {
             app.open_project(folder, true);
@@ -70,9 +77,48 @@ pub fn handle(app: &mut App, ctx: &egui::Context) {
     }
 }
 
+/// The project folder and the folder inside it that the pointer is over, when it is over the
+/// explorer; `None` when it is anywhere else or the position is not known.
+fn explorer_target(app: &App, ctx: &egui::Context) -> Option<(PathBuf, PathBuf)> {
+    let root = app.project.as_ref()?.root.clone();
+    let pos = ctx.input(|i| i.pointer.hover_pos())?;
+    let dir = app.drop_zones.target(pos, &root)?;
+    Some((root, dir))
+}
+
 fn hint(app: &App, ctx: &egui::Context) {
     let (look, _) = app.look(ctx);
     let p = &look.palette;
+    if let Some((_, dir)) = explorer_target(app, ctx) {
+        // Over the explorer the tree shows the folder; the rest of the window stays quiet.
+        let name = dir
+            .file_name()
+            .map_or_else(String::new, |n| n.to_string_lossy().into_owned());
+        let painter = ctx.layer_painter(LayerId::new(
+            Order::Tooltip,
+            Id::unique("codigo-drop-copy"),
+        ));
+        if let Some(pos) = ctx.input(|i| i.pointer.hover_pos()) {
+            let galley = painter.layout_no_wrap(
+                trf("Drop to copy into {}", &[&name]),
+                FontId::proportional(13.0),
+                color(p.text_primary),
+            );
+            let frame = egui::Rect::from_min_size(
+                pos + egui::vec2(14.0, 14.0),
+                galley.size() + egui::vec2(18.0, 8.0),
+            );
+            painter.rect_filled(frame, CornerRadius::same(7), color(p.surface_window));
+            painter.rect_stroke(
+                frame,
+                CornerRadius::same(7),
+                Stroke::new(1.0, color(p.border_default)),
+                StrokeKind::Inside,
+            );
+            painter.galley(frame.min + egui::vec2(9.0, 4.0), galley, color(p.text_primary));
+        }
+        return;
+    }
     let painter = ctx.layer_painter(LayerId::new(
         Order::Foreground,
         Id::unique("codigo-drop-hint"),

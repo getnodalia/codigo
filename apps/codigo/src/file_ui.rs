@@ -11,7 +11,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 use codigo_workspace::fileops;
-use egui::{Align, Align2, FontId, Key, Layout, Modifiers, Response};
+use egui::{Align, Align2, FontId, Key, Layout, Modifiers, Pos2, Rect, Response};
 use nodalia_theme::creator::{self as cr, Look};
 use nodalia_theme::engineering::menu;
 use nodalia_theme::font_size;
@@ -64,6 +64,12 @@ pub enum Action {
     Delete(Item),
     /// `None` is the whole project.
     Analyze(Option<PathBuf>),
+    /// A row was dragged onto a folder: moved there, or copied when a modifier was held.
+    DropOn {
+        item: Item,
+        dir: PathBuf,
+        copy: bool,
+    },
 }
 
 /// The file or folder that Cut or Copy picked, waiting for Paste.
@@ -214,11 +220,105 @@ pub fn run(app: &mut App, ctx: &egui::Context, action: Action) {
                 is_dir: item.is_dir,
             });
         }
+        Action::DropOn { item, dir, copy } => {
+            if can_drop(&item, &dir) {
+                spawn(
+                    app,
+                    if copy {
+                        Job::Copy(item.path, dir)
+                    } else {
+                        Job::Move(item.path, dir)
+                    },
+                );
+            }
+        }
         Action::Analyze(path) => {
             let scope = path.map(|p| p.strip_prefix(&root).map_or(p.clone(), Path::to_path_buf));
             app.run_quality_scoped(scope.filter(|s| !s.as_os_str().is_empty()));
         }
     }
+}
+
+// --- Dragging ---------------------------------------------------------------------------------
+
+/// Whether `item` may be dropped into `dir`: not into itself or anything below itself, and not
+/// into the folder it is already in.
+pub fn can_drop(item: &Item, dir: &Path) -> bool {
+    dir != item.path
+        && !(item.is_dir && dir.starts_with(&item.path))
+        && item.path.parent() != Some(dir)
+}
+
+/// Where the explorer was drawn on the last frame, so a drop that arrives from another program
+/// (which only carries a position) can tell which folder it landed on.
+#[derive(Default)]
+pub struct DropZones {
+    /// The whole list of rows and the empty space under it.
+    pub area: Option<Rect>,
+    /// Each visible row with the folder a drop on it goes into: the folder itself, or the one a
+    /// file is in.
+    pub rows: Vec<(Rect, PathBuf)>,
+}
+
+impl DropZones {
+    /// The folder a drop at `pos` goes into, or `None` when `pos` is outside the explorer.
+    pub fn target(&self, pos: Pos2, root: &Path) -> Option<PathBuf> {
+        if !self.area?.contains(pos) {
+            return None;
+        }
+        Some(
+            self.rows
+                .iter()
+                .find(|(rect, _)| rect.contains(pos))
+                .map_or_else(|| root.to_path_buf(), |(_, dir)| dir.clone()),
+        )
+    }
+}
+
+/// Copy what other programs dropped on the explorer into `dir`.
+pub fn import(app: &App, paths: Vec<PathBuf>, dir: PathBuf) {
+    if !paths.is_empty() {
+        spawn(app, Job::Import(paths, dir));
+    }
+}
+
+/// F2 renames and Delete deletes what is selected in the explorer, once the person has clicked
+/// in it (and until they click somewhere else).
+pub fn keys(app: &mut App, ctx: &egui::Context) {
+    if !app.explorer_focus
+        || app.panel != crate::app::Panel::Explorer
+        || !matches!(app.overlay, Overlay::None)
+    {
+        return;
+    }
+    let Some(path) = app
+        .project
+        .as_ref()
+        .and_then(|p| p.explorer.selected.clone())
+    else {
+        return;
+    };
+    let rename = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::F2));
+    let delete = ctx.input_mut(|i| {
+        i.consume_key(Modifiers::NONE, Key::Delete)
+            || i.consume_key(Modifiers::COMMAND, Key::Backspace)
+    });
+    if !rename && !delete {
+        return;
+    }
+    let item = Item {
+        is_dir: path.is_dir(),
+        path,
+    };
+    run(
+        app,
+        ctx,
+        if rename {
+            Action::Rename(item)
+        } else {
+            Action::Delete(item)
+        },
+    );
 }
 
 // --- Asking for a name ------------------------------------------------------------------------
@@ -404,6 +504,7 @@ enum Job {
     Move(PathBuf, PathBuf),
     Duplicate(PathBuf),
     Delete(PathBuf, PathBuf),
+    Import(Vec<PathBuf>, PathBuf),
 }
 
 /// What changed on disk.
@@ -412,6 +513,11 @@ pub enum Change {
     Moved { from: PathBuf, to: PathBuf },
     Copied { to: PathBuf },
     Deleted { path: PathBuf },
+    /// Things from other programs copied in: where the last one went, and why one failed.
+    Imported {
+        to: Option<PathBuf>,
+        failed: Option<String>,
+    },
 }
 
 /// What the worker brings back: the change, or why it did not happen.
@@ -444,6 +550,19 @@ fn perform(job: Job) -> io::Result<Change> {
         Job::Delete(path, root) => {
             fileops::delete(&path, &root)?;
             Change::Deleted { path }
+        }
+        Job::Import(paths, dir) => {
+            let mut to = None;
+            let mut failed = None;
+            for path in &paths {
+                match fileops::copy_into(path, &dir) {
+                    Ok(copy) => to = Some(copy),
+                    Err(e) => {
+                        failed.get_or_insert_with(|| e.to_string());
+                    }
+                }
+            }
+            Change::Imported { to, failed }
         }
     })
 }
@@ -488,6 +607,12 @@ pub fn on_done(app: &mut App, done: Done) {
             Some(path.clone())
         }
         Change::Copied { to } => Some(to.clone()),
+        Change::Imported { to, failed } => {
+            if let Some(why) = failed {
+                app.toast(trf("That did not work: {}", &[why]));
+            }
+            to.clone()
+        }
         Change::Moved { from, to } => {
             follow_move(app, from, to);
             if app
@@ -568,6 +693,111 @@ fn forget(app: &mut App, path: &Path) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn item(path: &str, is_dir: bool) -> Item {
+        Item {
+            path: PathBuf::from(path),
+            is_dir,
+        }
+    }
+
+    #[test]
+    fn a_row_cannot_be_dropped_into_itself_below_itself_or_where_it_is() {
+        let folder = item("/p/src", true);
+        assert!(!can_drop(&folder, Path::new("/p/src")), "into itself");
+        assert!(!can_drop(&folder, Path::new("/p/src/deep")), "below itself");
+        assert!(!can_drop(&folder, Path::new("/p")), "where it already is");
+        assert!(can_drop(&folder, Path::new("/p/docs")));
+        // A file is not a folder: a folder with a similar name is a different place.
+        let file = item("/p/src/a.rs", false);
+        assert!(!can_drop(&file, Path::new("/p/src")));
+        assert!(can_drop(&file, Path::new("/p")));
+        assert!(can_drop(&item("/p/src2", true), Path::new("/p/src")));
+    }
+
+    #[test]
+    fn a_drop_from_another_program_goes_to_the_row_under_the_pointer() {
+        let zones = DropZones {
+            area: Some(Rect::from_min_size(Pos2::new(0.0, 0.0), egui::vec2(200.0, 400.0))),
+            rows: vec![
+                (
+                    Rect::from_min_size(Pos2::new(0.0, 0.0), egui::vec2(200.0, 24.0)),
+                    PathBuf::from("/p/src"),
+                ),
+                (
+                    Rect::from_min_size(Pos2::new(0.0, 24.0), egui::vec2(200.0, 24.0)),
+                    PathBuf::from("/p"),
+                ),
+            ],
+        };
+        let root = Path::new("/p");
+        assert_eq!(
+            zones.target(Pos2::new(10.0, 10.0), root),
+            Some(PathBuf::from("/p/src"))
+        );
+        assert_eq!(
+            zones.target(Pos2::new(10.0, 300.0), root),
+            Some(PathBuf::from("/p")),
+            "the empty space is the project folder"
+        );
+        assert_eq!(zones.target(Pos2::new(500.0, 10.0), root), None, "outside");
+        assert_eq!(DropZones::default().target(Pos2::ZERO, root), None);
+    }
+
+    #[test]
+    fn importing_copies_what_it_can_and_reports_what_it_could_not() {
+        let dir = tempfile::tempdir().unwrap();
+        let project = dir.path().join("project");
+        let outside = dir.path().join("outside");
+        std::fs::create_dir_all(&project).unwrap();
+        std::fs::create_dir_all(outside.join("folder")).unwrap();
+        std::fs::write(outside.join("a.txt"), "a").unwrap();
+        std::fs::write(outside.join("folder").join("b.txt"), "b").unwrap();
+        std::fs::write(project.join("a.txt"), "mine").unwrap();
+
+        let change = perform(Job::Import(
+            vec![
+                outside.join("a.txt"),
+                outside.join("folder"),
+                outside.join("missing.txt"),
+            ],
+            project.clone(),
+        ))
+        .unwrap();
+        let Change::Imported { to, failed } = change else {
+            panic!("an import reports an import");
+        };
+        assert!(failed.is_some(), "the missing file is reported");
+        assert!(to.is_some());
+        assert_eq!(
+            std::fs::read_to_string(project.join("a.txt")).unwrap(),
+            "mine",
+            "what was there is never overwritten"
+        );
+        assert_eq!(
+            std::fs::read_to_string(project.join("a copy.txt")).unwrap(),
+            "a"
+        );
+        assert_eq!(
+            std::fs::read_to_string(project.join("folder").join("b.txt")).unwrap(),
+            "b"
+        );
+    }
+
+    #[test]
+    fn dragging_a_row_onto_a_folder_moves_it_there() {
+        let dir = tempfile::tempdir().unwrap();
+        let a = dir.path().join("a.txt");
+        let sub = dir.path().join("sub");
+        std::fs::write(&a, "a").unwrap();
+        std::fs::create_dir(&sub).unwrap();
+        let Change::Moved { from, to } = perform(Job::Move(a.clone(), sub.clone())).unwrap() else {
+            panic!("a move reports a move");
+        };
+        assert_eq!(from, a);
+        assert_eq!(to, sub.join("a.txt"));
+        assert!(!a.exists() && to.exists());
+    }
 
     #[test]
     fn renaming_selects_the_name_without_its_extension() {
