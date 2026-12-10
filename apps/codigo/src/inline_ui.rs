@@ -16,7 +16,7 @@ use codigo_text::Buffer;
 use egui::{Key, Modifiers};
 
 use crate::ai_ui::AiMsg;
-use crate::app::{App, Msg};
+use crate::app::App;
 use crate::editor::Ghost;
 use crate::i18n::tr;
 use crate::overlays::Overlay;
@@ -197,52 +197,27 @@ pub fn request(app: &mut App, ctx: &egui::Context, manual: bool) {
         return;
     }
     let (doc, revision) = (tab.doc.id().0, b.revision());
-    let mut cfg = crate::ai_ui::config(app);
-    if !app.settings.ai_inline_model.trim().is_empty() {
-        cfg.model = app.settings.ai_inline_model.trim().to_owned();
-    }
     app.inline.serial += 1;
     let serial = app.inline.serial;
-    let known = app
-        .ai
-        .session_keys
-        .get(&cfg.provider)
-        .or_else(|| app.inline.keys.get(&cfg.provider))
-        .cloned();
-    let tx = app.sender();
-    let repaint = app.egui_ctx().clone();
-    let _ = std::thread::Builder::new()
-        .name("codigo-inline".into())
-        .spawn(move || {
-            let mut fetched = None;
-            let key = if cfg.provider.needs_key() {
-                match known {
-                    Some(k) => Some(k),
-                    None => {
-                        let k = codigo_ai::secret::load(cfg.provider);
-                        fetched = k.clone().map(|k| (cfg.provider, k));
-                        k
-                    }
-                }
-            } else {
-                None
-            };
-            let result = if cfg.provider.needs_key() && key.is_none() {
-                Err(tr("Add your API key in the assistant settings first.").to_owned())
-            } else {
-                inline::suggest(&cfg, key.as_deref(), &request).map_err(|e| e.to_string())
-            };
-            let _ = tx.send(Msg::Ai(AiMsg::Inline(Done {
+    let keys = std::mem::take(&mut app.inline.keys);
+    crate::ai_ui::spawn_short(
+        app,
+        "codigo-inline",
+        &keys,
+        move |cfg, key| inline::suggest(cfg, key, &request).map_err(|e| e.to_string()),
+        move |key, result| {
+            AiMsg::Inline(Done {
                 serial,
                 doc,
                 revision,
                 caret: head,
                 manual,
-                key: fetched,
+                key,
                 result,
-            })));
-            repaint.request_repaint();
-        });
+            })
+        },
+    );
+    app.inline.keys = keys;
 }
 
 pub fn on_done(app: &mut App, done: Done) {
