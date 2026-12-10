@@ -38,6 +38,7 @@
 	An http:// address sends data in the clear	Alamat http:// mengirim data tanpa enkripsi
 	An overview of the whole file beside the editor.	Ikhtisar seluruh file di samping editor.
 	Analyze	Analisis
+	Analyze quality	Analisis kualitas
 	Analyze the code quality and security	Analisis kualitas dan keamanan kode
 	Analyzing…	Menganalisis…
 	Analyzing… {} of {} files	Menganalisis… {} dari {} berkas
@@ -160,6 +161,8 @@
 	Copied.	Disalin.
 	Copy	Salin
 	Copy code	Salin kode
+	Copy path	Salin jalur
+	Copy relative path	Salin jalur relatif
 	Copy the code	Salin kode
 	Copy the command	Salin perintah
 	Copy the file's path	Salin path file
@@ -196,7 +199,9 @@
 	Data is loaded in a way that can run code	Data dimuat dengan cara yang dapat menjalankan kode
 	Debug	Debug
 	Debug output left in the code	Output debug tertinggal di dalam kode
+	Delete	Hapus
 	Delete line	Hapus baris
+	Delete {}?	Hapus {}?
 	Describe the change	Jelaskan perubahannya
 	Describe the change…	Jelaskan perubahannya…
 	Discard changes	Buang perubahan
@@ -210,6 +215,7 @@
 	Don't save	Jangan simpan
 	Drop the stash	Hapus stash
 	Drop to open	Letakkan untuk membuka
+	Duplicate	Gandakan
 	Duplicate line down	Duplikat baris ke bawah
 	Duplicate line up	Duplikat baris ke atas
 	Edit	Edit
@@ -400,6 +406,9 @@
 	New Nodalia app	Aplikasi Nodalia baru
 	New Nodalia app…	Aplikasi Nodalia baru…
 	New file	File baru
+	New file…	Berkas baru…
+	New folder	Folder baru
+	New folder…	Folder baru…
 	New name	Nama baru
 	New terminal	Terminal baru
 	Next match	Kecocokan berikutnya
@@ -458,6 +467,8 @@
 	Ollama runs on this computer: nothing leaves it.	Ollama berjalan di komputer ini: tidak ada yang keluar darinya.
 	Only the worst findings are shown.	Hanya temuan terburuk yang ditampilkan.
 	Only what you type is sent.	Hanya yang Anda ketik yang dikirim.
+	Only {}	Hanya {}
+	Open	Buka
 	Open a file and the assistant can see it.	Buka sebuah file agar asisten dapat melihatnya.
 	Open a file first.	Buka file terlebih dahulu.
 	Open a folder first.	Buka folder terlebih dahulu.
@@ -543,8 +554,10 @@
 	Remove it, or use the project's logging.	Hapus, atau gunakan logging proyek.
 	Remove key	Hapus kunci
 	Remove the key, rotate it, and load it from a file or a secret store.	Hapus kunci, rotasi, lalu muat dari file atau penyimpanan rahasia.
+	Rename	Ganti nama
 	Rename symbol	Ganti nama simbol
 	Rename symbol…	Ganti nama simbol…
+	Rename…	Ganti nama…
 	Reopen closed tab	Buka kembali tab yang ditutup
 	Reopen with encoding…	Buka kembali dengan encoding…
 	Reopened as {}.	Dibuka kembali sebagai {}.
@@ -662,6 +675,7 @@
 	Signed out of GitLab.	Sudah keluar dari GitLab.
 	Single cursor	Kursor tunggal
 	Some of what you dropped could not be opened.	Sebagian yang Anda jatuhkan tidak dapat dibuka.
+	Something with that name already exists here.	Sudah ada sesuatu dengan nama itu di sini.
 	Sort lines ascending	Urutkan baris naik
 	Sort lines descending	Urutkan baris turun
 	Source code	Kode sumber
@@ -712,12 +726,14 @@
 	Terminal {}	Terminal {}
 	Text	Teks
 	Text without Spanish: {}	Teks tanpa bahasa Spanyol: {}
+	That did not work: {}	Gagal: {}
 	That file already exists.	File itu sudah ada.
 	That file does not exist.	File itu tidak ada.
 	That file is closed.	File itu sudah ditutup.
 	That file is not a theme: {}	File itu bukan tema: {}
 	That folder no longer exists.	Folder itu sudah tidak ada.
 	That is not a server address such as gitlab.com.	Itu bukan alamat server seperti gitlab.com.
+	That name is not valid.	Nama itu tidak valid.
 	That path is outside the project.	Path itu berada di luar proyek.
 	The answer had no code to put in.	Jawabannya tidak berisi kode untuk dimasukkan.
 	The assistant is asking before it goes on.	Asisten bertanya sebelum melanjutkan.
@@ -736,9 +752,11 @@
 	The file could not be read.	File tidak dapat dibaca.
 	The file could not be saved.	File tidak dapat disimpan.
 	The file has no licence header	File tidak memiliki header lisensi
+	The file is removed from the disk for good. This cannot be undone.	Berkas dihapus dari disk secara permanen. Ini tidak dapat dibatalkan.
 	The file is still opening. Try again in a moment.	File masih dibuka. Coba lagi sebentar lagi.
 	The file is too big to be a theme.	File terlalu besar untuk menjadi tema.
 	The file is too large to open (the limit is 64 MB).	File terlalu besar untuk dibuka (batasnya 64 MB).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	Folder dan semua isinya dihapus dari disk secara permanen. Ini tidak dapat dibatalkan.
 	The folder of {} does not exist.	Folder {} tidak ada.
 	The font {} could not be loaded.	Font {} tidak dapat dimuat.
 	The key is kept in the system keyring and is sent only to the provider.	Kunci disimpan di keyring sistem dan hanya dikirim ke penyedia.
@@ -838,6 +856,7 @@
 	When: {}	Kapan: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Model mana yang menjawab, dan di mana. Kunci disimpan di keyring sistem.
 	Who last changed the line the cursor is on, at the end of the line.	Siapa yang terakhir mengubah baris tempat kursor berada, di akhir baris.
+	Whole project	Seluruh proyek
 	Whole word	Kata utuh
 	Window theme	Tema jendela
 	Word wrap	Bungkus baris

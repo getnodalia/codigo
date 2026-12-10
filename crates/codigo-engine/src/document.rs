@@ -232,6 +232,26 @@ impl Document {
         Ok(())
     }
 
+    /// The file was renamed or moved on disk: follow it, without writing anything. The language
+    /// follows the new name, and the unsaved edits stay as they are.
+    pub fn moved_to(&mut self, path: &Path) {
+        self.path = Some(path.to_path_buf());
+        if let Ok(meta) = fs::metadata(path) {
+            self.disk = Some(DiskState {
+                modified: meta.modified().ok(),
+                len: meta.len(),
+            });
+        }
+        let name = path
+            .file_name()
+            .map_or(String::new(), |n| n.to_string_lossy().into_owned());
+        let first = self.buffer.line_text(0);
+        let language = detect_with_first_line(&name, &first);
+        if language.id != self.language.id {
+            self.set_language(language);
+        }
+    }
+
     fn write_to(&mut self, path: &Path) -> Result<(), SaveError> {
         let bytes = encode_as(
             &self.buffer.text(),
@@ -707,5 +727,21 @@ mod tests {
             Indent::Spaces(3)
         );
         assert_eq!(detect_indent("", Indent::Tabs), Indent::Tabs);
+    }
+
+    #[test]
+    fn a_renamed_file_keeps_its_unsaved_edits_and_follows_its_new_name() {
+        let d = tempfile::tempdir().expect("tempdir");
+        let old = write(d.path(), "a.txt", b"hello\n");
+        let mut doc = Document::open(DocId(1), &old).expect("open");
+        doc.apply(|b| b.insert_text("x"));
+        let new = d.path().join("b.py");
+        fs::rename(&old, &new).expect("rename");
+        doc.moved_to(&new);
+        assert_eq!(doc.path(), Some(new.as_path()));
+        assert_eq!(doc.language().id, "python");
+        assert!(doc.is_dirty(), "the edits were not saved by the move");
+        assert!(doc.buffer().text().starts_with('x'));
+        assert!(!doc.conflict);
     }
 }

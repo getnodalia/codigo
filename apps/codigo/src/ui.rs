@@ -61,6 +61,11 @@ enum Act {
     CloseFind,
     RefreshExplorer,
     ResolveConflict(usize),
+    File(crate::file_ui::Action),
+    /// A row of the file tree was right-clicked: select it.
+    Select(PathBuf),
+    /// Analyse again what the Quality panel is about (a scope, or the whole project).
+    Quality,
 }
 
 pub fn show(ui: &mut Ui, app: &mut App) {
@@ -247,6 +252,13 @@ fn apply(ctx: &egui::Context, app: &mut App, act: Act) {
             app.list_files();
         }
         Act::ResolveConflict(i) => app.overlay = Overlay::Confirm(Confirm::Conflict(i)),
+        Act::File(action) => crate::file_ui::run(app, ctx, action),
+        Act::Quality => app.run_quality(),
+        Act::Select(path) => {
+            if let Some(p) = app.project.as_mut() {
+                p.explorer.selected = Some(path);
+            }
+        }
     }
 }
 
@@ -720,8 +732,10 @@ fn sidebar_content(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>)
                 no_project(ui, app, look, acts);
             } else {
                 let outcome = crate::quality_ui::panel(ui, app, look);
-                if outcome.analyze {
+                if outcome.whole {
                     acts.push(Act::Run(Cmd::AnalyzeProject));
+                } else if outcome.analyze {
+                    acts.push(Act::Quality);
                 }
                 if let Some((rel, line, start, end)) = outcome.open {
                     if let Some(root) = app.project.as_ref().map(|p| p.root.clone()) {
@@ -817,6 +831,22 @@ fn explorer(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
         .and_then(|d| d.path().map(std::path::Path::to_path_buf));
     let selected = project.explorer.selected.clone();
     let git: Option<&GitInfo> = project.git.as_ref();
+    let can_paste = app.file_clip.is_some();
+    // The empty space under the rows has its own menu; the rows, drawn after it, take the clicks
+    // that land on them.
+    let background = ui.interact(
+        ui.available_rect_before_wrap(),
+        ui.scope_id().with("explorer-empty"),
+        Sense::click(),
+    );
+    if let Some(action) = crate::file_ui::context_menu(
+        &background,
+        look,
+        &crate::file_ui::Target::Empty(&project.root),
+        can_paste,
+    ) {
+        acts.push(Act::File(action));
+    }
     ScrollArea::vertical()
         .auto_shrink(false)
         .id_salt("explorer")
@@ -921,6 +951,21 @@ fn explorer(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
                     } else {
                         acts.push(Act::OpenFile(row.entry.path.clone()));
                     }
+                }
+                if response.secondary_clicked() {
+                    acts.push(Act::Select(row.entry.path.clone()));
+                }
+                let item = crate::file_ui::Item {
+                    path: row.entry.path.clone(),
+                    is_dir: row.entry.is_dir,
+                };
+                if let Some(action) = crate::file_ui::context_menu(
+                    &response,
+                    look,
+                    &crate::file_ui::Target::Row(&item),
+                    can_paste,
+                ) {
+                    acts.push(Act::File(action));
                 }
             }
         });

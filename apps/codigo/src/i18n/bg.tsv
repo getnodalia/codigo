@@ -38,6 +38,7 @@
 	An http:// address sends data in the clear	Адрес с http:// изпраща данните некриптирани
 	An overview of the whole file beside the editor.	Преглед на целия файл до редактора.
 	Analyze	Анализиране
+	Analyze quality	Анализ на качеството
 	Analyze the code quality and security	Анализ на качеството и сигурността на кода
 	Analyzing…	Анализиране…
 	Analyzing… {} of {} files	Анализ… {} от {} файла
@@ -160,6 +161,8 @@
 	Copied.	Копирано.
 	Copy	Копиране
 	Copy code	Копиране на кода
+	Copy path	Копирай пътя
+	Copy relative path	Копирай относителния път
 	Copy the code	Копиране на кода
 	Copy the command	Копиране на командата
 	Copy the file's path	Копиране на пътя до файла
@@ -196,7 +199,9 @@
 	Data is loaded in a way that can run code	Данните се зареждат по начин, който може да изпълни код
 	Debug	Дебъгване
 	Debug output left in the code	Остатъчен дебъг изход в кода
+	Delete	Изтрий
 	Delete line	Изтриване на реда
+	Delete {}?	Да се изтрие ли {}?
 	Describe the change	Опишете промяната
 	Describe the change…	Опишете промяната…
 	Discard changes	Отхвърляне на промените
@@ -210,6 +215,7 @@
 	Don't save	Не запазвай
 	Drop the stash	Изхвърляне на отложените промени
 	Drop to open	Пуснете, за да отворите
+	Duplicate	Дублирай
 	Duplicate line down	Дублиране на реда надолу
 	Duplicate line up	Дублиране на реда нагоре
 	Edit	Редактиране
@@ -400,6 +406,9 @@
 	New Nodalia app	Ново приложение на Nodalia
 	New Nodalia app…	Ново приложение на Nodalia…
 	New file	Нов файл
+	New file…	Нов файл…
+	New folder	Нова папка
+	New folder…	Нова папка…
 	New name	Ново име
 	New terminal	Нов терминал
 	Next match	Следващо съвпадение
@@ -458,6 +467,8 @@
 	Ollama runs on this computer: nothing leaves it.	Ollama работи на този компютър: нищо не го напуска.
 	Only the worst findings are shown.	Показват се само най-сериозните находки.
 	Only what you type is sent.	Изпраща се само това, което напишете.
+	Only {}	Само {}
+	Open	Отвори
 	Open a file and the assistant can see it.	Отворете файл и асистентът ще го вижда.
 	Open a file first.	Първо отворете файл.
 	Open a folder first.	Първо отворете папка.
@@ -543,8 +554,10 @@
 	Remove it, or use the project's logging.	Премахнете го или използвайте журналирането на проекта.
 	Remove key	Премахване на ключа
 	Remove the key, rotate it, and load it from a file or a secret store.	Премахнете ключа, сменете го и го зареждайте от файл или от хранилище за тайни.
+	Rename	Преименувай
 	Rename symbol	Преименуване на символ
 	Rename symbol…	Преименуване на символ…
+	Rename…	Преименувай…
 	Reopen closed tab	Повторно отваряне на затворения раздел
 	Reopen with encoding…	Повторно отваряне с кодиране…
 	Reopened as {}.	Отворено повторно като {}.
@@ -662,6 +675,7 @@
 	Signed out of GitLab.	Излязохте от GitLab.
 	Single cursor	Единичен курсор
 	Some of what you dropped could not be opened.	Част от пуснатото не можа да се отвори.
+	Something with that name already exists here.	Тук вече има нещо с това име.
 	Sort lines ascending	Сортиране на редовете във възходящ ред
 	Sort lines descending	Сортиране на редовете в низходящ ред
 	Source code	Изходен код
@@ -712,12 +726,14 @@
 	Terminal {}	Терминал {}
 	Text	Текст
 	Text without Spanish: {}	Текст без испански превод: {}
+	That did not work: {}	Не се получи: {}
 	That file already exists.	Този файл вече съществува.
 	That file does not exist.	Този файл не съществува.
 	That file is closed.	Този файл е затворен.
 	That file is not a theme: {}	Този файл не е тема: {}
 	That folder no longer exists.	Тази папка вече не съществува.
 	That is not a server address such as gitlab.com.	Това не е адрес на сървър като gitlab.com.
+	That name is not valid.	Това име не е валидно.
 	That path is outside the project.	Този път е извън проекта.
 	The answer had no code to put in.	Отговорът не съдържаше код за вмъкване.
 	The assistant is asking before it goes on.	Асистентът пита, преди да продължи.
@@ -736,9 +752,11 @@
 	The file could not be read.	Файлът не можа да бъде прочетен.
 	The file could not be saved.	Файлът не можа да бъде запазен.
 	The file has no licence header	Файлът няма заглавен коментар с лиценз
+	The file is removed from the disk for good. This cannot be undone.	Файлът се изтрива от диска завинаги. Това не може да се отмени.
 	The file is still opening. Try again in a moment.	Файлът още се отваря. Опитайте отново след малко.
 	The file is too big to be a theme.	Файлът е твърде голям, за да бъде тема.
 	The file is too large to open (the limit is 64 MB).	Файлът е твърде голям за отваряне (ограничението е 64 MB).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	Папката и всичко в нея се изтриват от диска завинаги. Това не може да се отмени.
 	The folder of {} does not exist.	Папката на {} не съществува.
 	The font {} could not be loaded.	Шрифтът {} не можа да бъде зареден.
 	The key is kept in the system keyring and is sent only to the provider.	Ключът се пази в ключодържателя на системата и се изпраща само до доставчика.
@@ -838,6 +856,7 @@
 	When: {}	Когато: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Кой модел отговаря и къде. Ключовете се пазят в ключодържателя на системата.
 	Who last changed the line the cursor is on, at the end of the line.	Кой последно е променил реда, на който е курсорът, в края на реда.
+	Whole project	Целият проект
 	Whole word	Цяла дума
 	Window theme	Тема на прозореца
 	Word wrap	Пренасяне на думите

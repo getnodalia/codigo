@@ -38,6 +38,7 @@
 	An http:// address sends data in the clear	Az http:// cím titkosítatlanul küldi az adatokat
 	An overview of the whole file beside the editor.	A teljes fájl áttekintése a szerkesztő mellett.
 	Analyze	Elemzés
+	Analyze quality	Minőség elemzése
 	Analyze the code quality and security	A kód minőségének és biztonságának elemzése
 	Analyzing…	Elemzés…
 	Analyzing… {} of {} files	Elemzés… {} / {} fájl
@@ -160,6 +161,8 @@
 	Copied.	Másolva.
 	Copy	Másolás
 	Copy code	Kód másolása
+	Copy path	Útvonal másolása
+	Copy relative path	Relatív útvonal másolása
 	Copy the code	A kód másolása
 	Copy the command	A parancs másolása
 	Copy the file's path	A fájl elérési útjának másolása
@@ -196,7 +199,9 @@
 	Data is loaded in a way that can run code	Az adatok olyan módon töltődnek be, hogy kódot futtathatnak
 	Debug	Hibakeresés
 	Debug output left in the code	Hibakeresési kimenet maradt a kódban
+	Delete	Törlés
 	Delete line	Sor törlése
+	Delete {}?	Törli: {}?
 	Describe the change	Írd le a módosítást
 	Describe the change…	Írja le a módosítást…
 	Discard changes	Módosítások elvetése
@@ -210,6 +215,7 @@
 	Don't save	Ne mentse
 	Drop the stash	A félretett változtatás eldobása
 	Drop to open	Ejtsd ide a megnyitáshoz
+	Duplicate	Kettőzés
 	Duplicate line down	Sor kettőzése lefelé
 	Duplicate line up	Sor kettőzése felfelé
 	Edit	Szerkesztés
@@ -400,6 +406,9 @@
 	New Nodalia app	Új Nodalia-alkalmazás
 	New Nodalia app…	Új Nodalia-alkalmazás…
 	New file	Új fájl
+	New file…	Új fájl…
+	New folder	Új mappa
+	New folder…	Új mappa…
 	New name	Új név
 	New terminal	Új terminál
 	Next match	Következő találat
@@ -458,6 +467,8 @@
 	Ollama runs on this computer: nothing leaves it.	Az Ollama ezen a számítógépen fut: semmi nem hagyja el.
 	Only the worst findings are shown.	Csak a legrosszabb találatok jelennek meg.
 	Only what you type is sent.	Csak az kerül elküldésre, amit beírsz.
+	Only {}	Csak {}
+	Open	Megnyitás
 	Open a file and the assistant can see it.	Nyiss meg egy fájlt, és az asszisztens látni fogja.
 	Open a file first.	Előbb nyiss meg egy fájlt.
 	Open a folder first.	Előbb nyiss meg egy mappát.
@@ -543,8 +554,10 @@
 	Remove it, or use the project's logging.	Távolítsd el, vagy használd a projekt naplózását.
 	Remove key	Kulcs eltávolítása
 	Remove the key, rotate it, and load it from a file or a secret store.	Távolítsd el a kulcsot, cseréld le, és fájlból vagy titoktárból töltsd be.
+	Rename	Átnevezés
 	Rename symbol	Szimbólum átnevezése
 	Rename symbol…	Szimbólum átnevezése…
+	Rename…	Átnevezés…
 	Reopen closed tab	Bezárt lap újranyitása
 	Reopen with encoding…	Újranyitás kódolással…
 	Reopened as {}.	Újranyitva mint {}.
@@ -662,6 +675,7 @@
 	Signed out of GitLab.	Kijelentkezve a GitLabról.
 	Single cursor	Egyetlen kurzor
 	Some of what you dropped could not be opened.	A ráejtett fájlok egy részét nem sikerült megnyitni.
+	Something with that name already exists here.	Itt már van ilyen nevű elem.
 	Sort lines ascending	Sorok rendezése növekvően
 	Sort lines descending	Sorok rendezése csökkenően
 	Source code	Forráskód
@@ -712,12 +726,14 @@
 	Terminal {}	{}. terminál
 	Text	Szöveg
 	Text without Spanish: {}	Spanyol fordítás nélküli szöveg: {}
+	That did not work: {}	Nem sikerült: {}
 	That file already exists.	Ez a fájl már létezik.
 	That file does not exist.	Ez a fájl nem létezik.
 	That file is closed.	Ez a fájl be van zárva.
 	That file is not a theme: {}	Ez a fájl nem téma: {}
 	That folder no longer exists.	Ez a mappa már nem létezik.
 	That is not a server address such as gitlab.com.	Ez nem kiszolgálócím, például gitlab.com.
+	That name is not valid.	Ez a név érvénytelen.
 	That path is outside the project.	Ez az elérési út a projekten kívül van.
 	The answer had no code to put in.	A válasz nem tartalmazott beillesztendő kódot.
 	The assistant is asking before it goes on.	Az asszisztens rákérdez, mielőtt folytatja.
@@ -736,9 +752,11 @@
 	The file could not be read.	A fájlt nem sikerült beolvasni.
 	The file could not be saved.	A fájl nem menthető.
 	The file has no licence header	A fájlnak nincs licencfejléce
+	The file is removed from the disk for good. This cannot be undone.	A fájl véglegesen törlődik a lemezről. Ez nem vonható vissza.
 	The file is still opening. Try again in a moment.	A fájl még nyílik. Próbáld újra egy pillanat múlva.
 	The file is too big to be a theme.	A fájl túl nagy ahhoz, hogy téma legyen.
 	The file is too large to open (the limit is 64 MB).	A fájl túl nagy a megnyitáshoz (a határ 64 MB).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	A mappa és minden tartalma véglegesen törlődik a lemezről. Ez nem vonható vissza.
 	The folder of {} does not exist.	A(z) {} mappája nem létezik.
 	The font {} could not be loaded.	A(z) {} betűtípust nem sikerült betölteni.
 	The key is kept in the system keyring and is sent only to the provider.	A kulcs a rendszer kulcstartójában van tárolva, és csak a szolgáltatónak lesz elküldve.
@@ -838,6 +856,7 @@
 	When: {}	Mikor: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Melyik modell válaszol, és hol. A kulcsok a rendszer kulcstartójában vannak tárolva.
 	Who last changed the line the cursor is on, at the end of the line.	Ki módosította utoljára a kurzor alatti sort, a sor végén megjelenítve.
+	Whole project	A teljes projekt
 	Whole word	Teljes szó
 	Window theme	Ablaktéma
 	Word wrap	Sortörés

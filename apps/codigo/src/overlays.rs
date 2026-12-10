@@ -60,6 +60,10 @@ pub enum Overlay {
     GlItem(Box<crate::gitlab_ui::ItemView>),
     GlNewMr(crate::gitlab_ui::MrSetup),
     Rename(crate::lsp_ui::RenameSetup),
+    /// A name for a new file or folder, or the new name of one in the tree.
+    Name(crate::file_ui::NameSetup),
+    /// Ask before deleting a file or folder of the tree.
+    Delete(crate::file_ui::DeleteAsk),
     Breakpoint(crate::debug_ui::BpSetup),
     References(crate::lsp_ui::RefsView),
     Actions(crate::lsp_ui::ActionsView),
@@ -327,6 +331,8 @@ pub fn show(ctx: &egui::Context, app: &mut App, look: &Look) {
         Overlay::GlItem(v) => crate::gitlab_ui::item_overlay(ctx, app, look, v),
         Overlay::GlNewMr(s) => crate::gitlab_ui::mr_overlay(ctx, app, look, s),
         Overlay::Rename(s) => crate::lsp_ui::rename_overlay(ctx, app, look, s),
+        Overlay::Name(s) => crate::file_ui::name_overlay(ctx, app, look, s),
+        Overlay::Delete(s) => crate::file_ui::delete_overlay(ctx, app, look, s),
         Overlay::Breakpoint(s) => crate::debug_ui::bp_overlay(ctx, app, look, s),
         Overlay::References(v) => crate::lsp_ui::references_overlay(ctx, app, look, v),
         Overlay::Actions(v) => crate::lsp_ui::actions_overlay(ctx, app, look, v),

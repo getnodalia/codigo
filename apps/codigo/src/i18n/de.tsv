@@ -38,6 +38,7 @@
 	An http:// address sends data in the clear	Eine http://-Adresse sendet Daten unverschlüsselt
 	An overview of the whole file beside the editor.	Eine Übersicht der gesamten Datei neben dem Editor.
 	Analyze	Analysieren
+	Analyze quality	Qualität analysieren
 	Analyze the code quality and security	Codequalität und Sicherheit analysieren
 	Analyzing…	Analyse läuft…
 	Analyzing… {} of {} files	Analysiere… {} von {} Dateien
@@ -160,6 +161,8 @@
 	Copied.	Kopiert.
 	Copy	Kopieren
 	Copy code	Code kopieren
+	Copy path	Pfad kopieren
+	Copy relative path	Relativen Pfad kopieren
 	Copy the code	Den Code kopieren
 	Copy the command	Den Befehl kopieren
 	Copy the file's path	Den Pfad der Datei kopieren
@@ -196,7 +199,9 @@
 	Data is loaded in a way that can run code	Daten werden so geladen, dass Code ausgeführt werden kann
 	Debug	Debuggen
 	Debug output left in the code	Debug-Ausgabe im Code zurückgelassen
+	Delete	Löschen
 	Delete line	Zeile löschen
+	Delete {}?	{} löschen?
 	Describe the change	Beschreiben Sie die Änderung
 	Describe the change…	Beschreiben Sie die Änderung…
 	Discard changes	Änderungen verwerfen
@@ -210,6 +215,7 @@
 	Don't save	Nicht speichern
 	Drop the stash	Stash verwerfen
 	Drop to open	Zum Öffnen hierher ziehen
+	Duplicate	Duplizieren
 	Duplicate line down	Zeile nach unten duplizieren
 	Duplicate line up	Zeile nach oben duplizieren
 	Edit	Bearbeiten
@@ -400,6 +406,9 @@
 	New Nodalia app	Neue Nodalia-App
 	New Nodalia app…	Neue Nodalia-App…
 	New file	Neue Datei
+	New file…	Neue Datei…
+	New folder	Neuer Ordner
+	New folder…	Neuer Ordner…
 	New name	Neuer Name
 	New terminal	Neues Terminal
 	Next match	Nächster Treffer
@@ -458,6 +467,8 @@
 	Ollama runs on this computer: nothing leaves it.	Ollama läuft auf diesem Computer: Nichts verlässt ihn.
 	Only the worst findings are shown.	Nur die schwerwiegendsten Funde werden angezeigt.
 	Only what you type is sent.	Nur was Sie eintippen, wird gesendet.
+	Only {}	Nur {}
+	Open	Öffnen
 	Open a file and the assistant can see it.	Öffnen Sie eine Datei, dann kann der Assistent sie sehen.
 	Open a file first.	Öffnen Sie zuerst eine Datei.
 	Open a folder first.	Öffnen Sie zuerst einen Ordner.
@@ -543,8 +554,10 @@
 	Remove it, or use the project's logging.	Entfernen Sie es oder verwenden Sie das Logging des Projekts.
 	Remove key	Schlüssel entfernen
 	Remove the key, rotate it, and load it from a file or a secret store.	Entfernen Sie den Schlüssel, rotieren Sie ihn und laden Sie ihn aus einer Datei oder einem Secret Store.
+	Rename	Umbenennen
 	Rename symbol	Symbol umbenennen
 	Rename symbol…	Symbol umbenennen…
+	Rename…	Umbenennen…
 	Reopen closed tab	Geschlossenen Tab wieder öffnen
 	Reopen with encoding…	Mit Kodierung erneut öffnen…
 	Reopened as {}.	Als {} erneut geöffnet.
@@ -662,6 +675,7 @@
 	Signed out of GitLab.	Von GitLab abgemeldet.
 	Single cursor	Einzelner Cursor
 	Some of what you dropped could not be opened.	Einige der abgelegten Dateien konnten nicht geöffnet werden.
+	Something with that name already exists here.	Hier gibt es bereits etwas mit diesem Namen.
 	Sort lines ascending	Zeilen aufsteigend sortieren
 	Sort lines descending	Zeilen absteigend sortieren
 	Source code	Quellcode
@@ -712,12 +726,14 @@
 	Terminal {}	Terminal {}
 	Text	Text
 	Text without Spanish: {}	Text ohne Spanisch: {}
+	That did not work: {}	Das hat nicht geklappt: {}
 	That file already exists.	Diese Datei existiert bereits.
 	That file does not exist.	Diese Datei existiert nicht.
 	That file is closed.	Diese Datei ist geschlossen.
 	That file is not a theme: {}	Diese Datei ist kein Theme: {}
 	That folder no longer exists.	Dieser Ordner existiert nicht mehr.
 	That is not a server address such as gitlab.com.	Das ist keine Serveradresse wie gitlab.com.
+	That name is not valid.	Dieser Name ist ungültig.
 	That path is outside the project.	Dieser Pfad liegt außerhalb des Projekts.
 	The answer had no code to put in.	Die Antwort enthielt keinen Code zum Einfügen.
 	The assistant is asking before it goes on.	Der Assistent fragt nach, bevor er fortfährt.
@@ -736,9 +752,11 @@
 	The file could not be read.	Die Datei konnte nicht gelesen werden.
 	The file could not be saved.	Die Datei konnte nicht gespeichert werden.
 	The file has no licence header	Der Datei fehlt der Lizenzheader
+	The file is removed from the disk for good. This cannot be undone.	Die Datei wird endgültig von der Festplatte gelöscht. Das lässt sich nicht rückgängig machen.
 	The file is still opening. Try again in a moment.	Die Datei wird noch geöffnet. Versuchen Sie es gleich noch einmal.
 	The file is too big to be a theme.	Die Datei ist zu groß für ein Theme.
 	The file is too large to open (the limit is 64 MB).	Die Datei ist zu groß zum Öffnen (das Limit liegt bei 64 MB).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	Der Ordner und alles darin wird endgültig von der Festplatte gelöscht. Das lässt sich nicht rückgängig machen.
 	The folder of {} does not exist.	Der Ordner von {} existiert nicht.
 	The font {} could not be loaded.	Die Schriftart {} konnte nicht geladen werden.
 	The key is kept in the system keyring and is sent only to the provider.	Der Schlüssel wird im Schlüsselbund des Systems gespeichert und nur an den Anbieter gesendet.
@@ -838,6 +856,7 @@
 	When: {}	Wann: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Welches Modell antwortet und wo. Schlüssel werden im Schlüsselbund des Systems gespeichert.
 	Who last changed the line the cursor is on, at the end of the line.	Wer die Zeile mit dem Cursor zuletzt geändert hat, am Zeilenende.
+	Whole project	Ganzes Projekt
 	Whole word	Ganzes Wort
 	Window theme	Fenster-Theme
 	Word wrap	Zeilenumbruch

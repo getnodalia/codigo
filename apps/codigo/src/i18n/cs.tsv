@@ -38,6 +38,7 @@
 	An http:// address sends data in the clear	Adresa http:// posílá data nezašifrovaně
 	An overview of the whole file beside the editor.	Přehled celého souboru vedle editoru.
 	Analyze	Analyzovat
+	Analyze quality	Analyzovat kvalitu
 	Analyze the code quality and security	Analyzovat kvalitu a bezpečnost kódu
 	Analyzing…	Analyzuji…
 	Analyzing… {} of {} files	Analyzuji… {} z {} souborů
@@ -160,6 +161,8 @@
 	Copied.	Zkopírováno.
 	Copy	Kopírovat
 	Copy code	Kopírovat kód
+	Copy path	Kopírovat cestu
+	Copy relative path	Kopírovat relativní cestu
 	Copy the code	Zkopírovat kód
 	Copy the command	Zkopírovat příkaz
 	Copy the file's path	Zkopírovat cestu k souboru
@@ -196,7 +199,9 @@
 	Data is loaded in a way that can run code	Data se načítají způsobem, který může spustit kód
 	Debug	Ladit
 	Debug output left in the code	Ladicí výstup ponechaný v kódu
+	Delete	Smazat
 	Delete line	Odstranit řádek
+	Delete {}?	Smazat {}?
 	Describe the change	Popište změnu
 	Describe the change…	Popište změnu…
 	Discard changes	Zahodit změny
@@ -210,6 +215,7 @@
 	Don't save	Neukládat
 	Drop the stash	Zahodit stash
 	Drop to open	Přetažením otevřete
+	Duplicate	Duplikovat
 	Duplicate line down	Duplikovat řádek dolů
 	Duplicate line up	Duplikovat řádek nahoru
 	Edit	Úpravy
@@ -400,6 +406,9 @@
 	New Nodalia app	Nová aplikace Nodalia
 	New Nodalia app…	Nová aplikace Nodalia…
 	New file	Nový soubor
+	New file…	Nový soubor…
+	New folder	Nová složka
+	New folder…	Nová složka…
 	New name	Nový název
 	New terminal	Nový terminál
 	Next match	Další shoda
@@ -458,6 +467,8 @@
 	Ollama runs on this computer: nothing leaves it.	Ollama běží na tomto počítači: nic jej neopouští.
 	Only the worst findings are shown.	Zobrazují se jen nejzávažnější nálezy.
 	Only what you type is sent.	Odesílá se pouze to, co napíšete.
+	Only {}	Pouze {}
+	Open	Otevřít
 	Open a file and the assistant can see it.	Otevřete soubor a asistent jej uvidí.
 	Open a file first.	Nejprve otevřete soubor.
 	Open a folder first.	Nejprve otevřete složku.
@@ -543,8 +554,10 @@
 	Remove it, or use the project's logging.	Odstraňte jej, nebo použijte protokolování projektu.
 	Remove key	Odebrat klíč
 	Remove the key, rotate it, and load it from a file or a secret store.	Odeberte klíč, změňte jej a načítejte jej ze souboru nebo z úložiště tajných údajů.
+	Rename	Přejmenovat
 	Rename symbol	Přejmenovat symbol
 	Rename symbol…	Přejmenovat symbol…
+	Rename…	Přejmenovat…
 	Reopen closed tab	Znovu otevřít zavřenou kartu
 	Reopen with encoding…	Znovu otevřít s kódováním…
 	Reopened as {}.	Znovu otevřeno jako {}.
@@ -662,6 +675,7 @@
 	Signed out of GitLab.	Odhlášeno z GitLabu.
 	Single cursor	Jediný kurzor
 	Some of what you dropped could not be opened.	Něco z toho, co jste přetáhli, se nepodařilo otevřít.
+	Something with that name already exists here.	Něco s tímto názvem tu už existuje.
 	Sort lines ascending	Seřadit řádky vzestupně
 	Sort lines descending	Seřadit řádky sestupně
 	Source code	Zdrojový kód
@@ -712,12 +726,14 @@
 	Terminal {}	Terminál {}
 	Text	Text
 	Text without Spanish: {}	Text bez španělštiny: {}
+	That did not work: {}	Nepodařilo se: {}
 	That file already exists.	Tento soubor již existuje.
 	That file does not exist.	Tento soubor neexistuje.
 	That file is closed.	Tento soubor je zavřený.
 	That file is not a theme: {}	Tento soubor není motiv: {}
 	That folder no longer exists.	Tato složka již neexistuje.
 	That is not a server address such as gitlab.com.	To není adresa serveru, například gitlab.com.
+	That name is not valid.	Tento název není platný.
 	That path is outside the project.	Tato cesta je mimo projekt.
 	The answer had no code to put in.	Odpověď neobsahovala žádný kód k vložení.
 	The assistant is asking before it goes on.	Asistent se ptá, než bude pokračovat.
@@ -736,9 +752,11 @@
 	The file could not be read.	Soubor se nepodařilo přečíst.
 	The file could not be saved.	Soubor se nepodařilo uložit.
 	The file has no licence header	Soubor nemá hlavičku licence
+	The file is removed from the disk for good. This cannot be undone.	Soubor se z disku smaže navždy. Nelze to vrátit zpět.
 	The file is still opening. Try again in a moment.	Soubor se stále otevírá. Zkuste to za chvíli znovu.
 	The file is too big to be a theme.	Soubor je příliš velký na to, aby byl motivem.
 	The file is too large to open (the limit is 64 MB).	Soubor je příliš velký na otevření (limit je 64 MB).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	Složka a vše v ní se z disku smaže navždy. Nelze to vrátit zpět.
 	The folder of {} does not exist.	Složka pro {} neexistuje.
 	The font {} could not be loaded.	Písmo {} se nepodařilo načíst.
 	The key is kept in the system keyring and is sent only to the provider.	Klíč je uložen v systémovém úložišti klíčů a odesílá se pouze poskytovateli.
@@ -838,6 +856,7 @@
 	When: {}	Kdy: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Který model odpovídá a kde. Klíče jsou uloženy v systémovém úložišti klíčů.
 	Who last changed the line the cursor is on, at the end of the line.	Kdo naposledy změnil řádek, na kterém je kurzor, zobrazeno na konci řádku.
+	Whole project	Celý projekt
 	Whole word	Celá slova
 	Window theme	Motiv okna
 	Word wrap	Zalamování řádků

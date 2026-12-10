@@ -37,6 +37,8 @@ pub enum Msg {
     /// Who last changed each line of a file, read for this revision of its text.
     Blame(PathBuf, u64, Vec<codigo_git::BlameLine>),
     Quality(u64, codigo_quality::Report),
+    /// A file operation from the tree's context menu finished.
+    FileOp(crate::file_ui::Done),
     /// The program to debug was built and a debugger found, or why not.
     DebugSpec(
         u64,
@@ -196,6 +198,8 @@ pub struct QualityPanel {
     pub running: bool,
     pub serial: u64,
     pub report: Option<codigo_quality::Report>,
+    /// The file or folder (relative to the project) the report is about; `None` is all of it.
+    pub scope: Option<PathBuf>,
     /// Files done and listed so far, for the panel while it runs.
     pub progress: Arc<codigo_quality::Progress>,
     cancel: Arc<AtomicBool>,
@@ -207,6 +211,7 @@ impl Default for QualityPanel {
             running: false,
             serial: 0,
             report: None,
+            scope: None,
             progress: Arc::default(),
             cancel: Arc::new(AtomicBool::new(false)),
         }
@@ -274,6 +279,8 @@ pub struct App {
     pub find: Find,
     pub psearch: ProjectSearch,
     pub quality: QualityPanel,
+    /// What Cut or Copy picked in the file tree, for Paste.
+    pub file_clip: Option<crate::file_ui::Clip>,
     pub files: Option<(PathBuf, Arc<Vec<String>>)>,
     /// Stops the walk that lists the folder's files when another folder is opened.
     files_cancel: Arc<AtomicBool>,
@@ -388,6 +395,7 @@ impl App {
             find: Find::default(),
             psearch: ProjectSearch::default(),
             quality: QualityPanel::default(),
+            file_clip: None,
             files: None,
             files_cancel: Arc::new(AtomicBool::new(false)),
             closed: Vec::new(),
@@ -1212,6 +1220,18 @@ impl App {
         }
     }
 
+    /// Analyse just `scope` (a file or folder of the project, relative to it), or all of it for
+    /// `None`, and show the Quality panel.
+    pub fn run_quality_scoped(&mut self, scope: Option<PathBuf>) {
+        if self.project.is_none() {
+            return;
+        }
+        self.quality.scope = scope;
+        self.panel = Panel::Quality;
+        self.sidebar_visible = true;
+        self.run_quality();
+    }
+
     /// Analyse the folder for quality and security problems, off the UI thread.
     pub fn run_quality(&mut self) {
         let Some(root) = self.project.as_ref().map(|p| p.root.clone()) else {
@@ -1227,12 +1247,13 @@ impl App {
         self.quality.running = true;
         let progress = Arc::new(codigo_quality::Progress::default());
         self.quality.progress = progress.clone();
+        let scope = self.quality.scope.clone().unwrap_or_default();
         let (tx, ctx) = (self.tx.clone(), self.ctx.clone());
         std::thread::spawn(move || {
             // Whatever happens inside, the panel gets an answer: a stuck "Analyzing…" is worse
             // than an incomplete report.
             let report = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                codigo_quality::analyze_project_with(&root, &cancel, &progress)
+                codigo_quality::analyze_scope(&root, &scope, &cancel, &progress)
             }))
             .unwrap_or_else(|_| codigo_quality::Report {
                 truncated: true,
@@ -1312,6 +1333,7 @@ impl App {
                         self.quality.report = Some(report);
                     }
                 }
+                Msg::FileOp(done) => crate::file_ui::on_done(self, done),
                 Msg::DebugSpec(serial, spec) => crate::debug_ui::launch(self, serial, spec),
                 Msg::DebugAsk(serial, note) => crate::debug_ui::ask(self, serial, note),
                 Msg::Search(serial, result) => {
@@ -1419,9 +1441,7 @@ impl App {
             Replace => self.open_find(true),
             AnalyzeProject => {
                 if self.project.is_some() {
-                    self.panel = Panel::Quality;
-                    self.sidebar_visible = true;
-                    self.run_quality();
+                    self.run_quality_scoped(None);
                 } else {
                     self.toast(tr("Open a folder first."));
                 }

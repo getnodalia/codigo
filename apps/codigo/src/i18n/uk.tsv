@@ -38,6 +38,7 @@
 	An http:// address sends data in the clear	Адреса http:// передає дані відкритим текстом
 	An overview of the whole file beside the editor.	Огляд усього файлу поруч із редактором.
 	Analyze	Аналізувати
+	Analyze quality	Проаналізувати якість
 	Analyze the code quality and security	Проаналізувати якість і безпеку коду
 	Analyzing…	Аналіз…
 	Analyzing… {} of {} files	Аналіз… {} з {} файлів
@@ -160,6 +161,8 @@
 	Copied.	Скопійовано.
 	Copy	Копіювати
 	Copy code	Копіювати код
+	Copy path	Копіювати шлях
+	Copy relative path	Копіювати відносний шлях
 	Copy the code	Копіювати код
 	Copy the command	Копіювати команду
 	Copy the file's path	Копіювати шлях до файлу
@@ -196,7 +199,9 @@
 	Data is loaded in a way that can run code	Дані завантажуються способом, який може виконати код
 	Debug	Налагодження
 	Debug output left in the code	У коді залишився налагоджувальний вивід
+	Delete	Видалити
 	Delete line	Видалити рядок
+	Delete {}?	Видалити {}?
 	Describe the change	Опишіть зміну
 	Describe the change…	Опишіть зміну…
 	Discard changes	Відхилити зміни
@@ -210,6 +215,7 @@
 	Don't save	Не зберігати
 	Drop the stash	Видалити сховок
 	Drop to open	Перетягніть, щоб відкрити
+	Duplicate	Дублювати
 	Duplicate line down	Дублювати рядок вниз
 	Duplicate line up	Дублювати рядок вгору
 	Edit	Редагування
@@ -400,6 +406,9 @@
 	New Nodalia app	Новий застосунок Nodalia
 	New Nodalia app…	Новий застосунок Nodalia…
 	New file	Новий файл
+	New file…	Новий файл…
+	New folder	Нова тека
+	New folder…	Нова тека…
 	New name	Нова назва
 	New terminal	Новий термінал
 	Next match	Наступний збіг
@@ -458,6 +467,8 @@
 	Ollama runs on this computer: nothing leaves it.	Ollama працює на цьому комп’ютері: нічого не залишає його межі.
 	Only the worst findings are shown.	Показано лише найгірші знахідки.
 	Only what you type is sent.	Надсилається лише те, що ви вводите.
+	Only {}	Лише {}
+	Open	Відкрити
 	Open a file and the assistant can see it.	Відкрийте файл, і асистент його побачить.
 	Open a file first.	Спершу відкрийте файл.
 	Open a folder first.	Спершу відкрийте теку.
@@ -543,8 +554,10 @@
 	Remove it, or use the project's logging.	Видаліть його або скористайтеся журналюванням проєкту.
 	Remove key	Видалити ключ
 	Remove the key, rotate it, and load it from a file or a secret store.	Видаліть ключ, змініть його та завантажуйте з файлу чи сховища секретів.
+	Rename	Перейменувати
 	Rename symbol	Перейменувати символ
 	Rename symbol…	Перейменувати символ…
+	Rename…	Перейменувати…
 	Reopen closed tab	Відкрити закриту вкладку знову
 	Reopen with encoding…	Відкрити знову з кодуванням…
 	Reopened as {}.	Знову відкрито як {}.
@@ -662,6 +675,7 @@
 	Signed out of GitLab.	Ви вийшли з GitLab.
 	Single cursor	Один курсор
 	Some of what you dropped could not be opened.	Деякі з перетягнутих елементів не вдалося відкрити.
+	Something with that name already exists here.	Тут уже є щось із таким ім’ям.
 	Sort lines ascending	Сортувати рядки за зростанням
 	Sort lines descending	Сортувати рядки за спаданням
 	Source code	Вихідний код
@@ -712,12 +726,14 @@
 	Terminal {}	Термінал {}
 	Text	Текст
 	Text without Spanish: {}	Текст без іспанської: {}
+	That did not work: {}	Не вдалося: {}
 	That file already exists.	Цей файл уже існує.
 	That file does not exist.	Цього файлу не існує.
 	That file is closed.	Цей файл закрито.
 	That file is not a theme: {}	Цей файл не є темою: {}
 	That folder no longer exists.	Цієї теки більше не існує.
 	That is not a server address such as gitlab.com.	Це не адреса сервера на кшталт gitlab.com.
+	That name is not valid.	Це ім’я недійсне.
 	That path is outside the project.	Цей шлях поза проєктом.
 	The answer had no code to put in.	У відповіді не було коду для вставки.
 	The assistant is asking before it goes on.	Асистент запитує, перш ніж продовжити.
@@ -736,9 +752,11 @@
 	The file could not be read.	Не вдалося прочитати файл.
 	The file could not be saved.	Не вдалося зберегти файл.
 	The file has no licence header	У файлі немає заголовка ліцензії
+	The file is removed from the disk for good. This cannot be undone.	Файл буде назавжди видалено з диска. Це не можна скасувати.
 	The file is still opening. Try again in a moment.	Файл ще відкривається. Спробуйте за мить.
 	The file is too big to be a theme.	Файл завеликий для теми.
 	The file is too large to open (the limit is 64 MB).	Файл завеликий для відкриття (ліміт — 64 МБ).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	Теку і все в ній буде назавжди видалено з диска. Це не можна скасувати.
 	The folder of {} does not exist.	Теки {} не існує.
 	The font {} could not be loaded.	Не вдалося завантажити шрифт {}.
 	The key is kept in the system keyring and is sent only to the provider.	Ключ зберігається в системній звʼязці ключів і надсилається лише постачальнику.
@@ -838,6 +856,7 @@
 	When: {}	Коли: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Яка модель відповідає і де. Ключі зберігаються в системній звʼязці ключів.
 	Who last changed the line the cursor is on, at the end of the line.	Хто востаннє змінив рядок із курсором, наприкінці рядка.
+	Whole project	Увесь проєкт
 	Whole word	Ціле слово
 	Window theme	Тема вікна
 	Word wrap	Перенесення слів

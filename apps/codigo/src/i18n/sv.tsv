@@ -38,6 +38,7 @@
 	An http:// address sends data in the clear	En http://-adress skickar data i klartext
 	An overview of the whole file beside the editor.	En överblick över hela filen bredvid redigeraren.
 	Analyze	Analysera
+	Analyze quality	Analysera kvaliteten
 	Analyze the code quality and security	Analysera kodkvalitet och säkerhet
 	Analyzing…	Analyserar…
 	Analyzing… {} of {} files	Analyserar… {} av {} filer
@@ -160,6 +161,8 @@
 	Copied.	Kopierat.
 	Copy	Kopiera
 	Copy code	Kopiera kod
+	Copy path	Kopiera sökväg
+	Copy relative path	Kopiera relativ sökväg
 	Copy the code	Kopiera koden
 	Copy the command	Kopiera kommandot
 	Copy the file's path	Kopiera filens sökväg
@@ -196,7 +199,9 @@
 	Data is loaded in a way that can run code	Data läses in på ett sätt som kan köra kod
 	Debug	Felsök
 	Debug output left in the code	Felsökningsutskrift kvar i koden
+	Delete	Ta bort
 	Delete line	Ta bort rad
+	Delete {}?	Ta bort {}?
 	Describe the change	Beskriv ändringen
 	Describe the change…	Beskriv ändringen …
 	Discard changes	Förkasta ändringar
@@ -210,6 +215,7 @@
 	Don't save	Spara inte
 	Drop the stash	Ta bort stashen
 	Drop to open	Släpp för att öppna
+	Duplicate	Duplicera
 	Duplicate line down	Duplicera rad nedåt
 	Duplicate line up	Duplicera rad uppåt
 	Edit	Redigera
@@ -400,6 +406,9 @@
 	New Nodalia app	Ny Nodalia-app
 	New Nodalia app…	Ny Nodalia-app…
 	New file	Ny fil
+	New file…	Ny fil…
+	New folder	Ny mapp
+	New folder…	Ny mapp…
 	New name	Nytt namn
 	New terminal	Ny terminal
 	Next match	Nästa träff
@@ -458,6 +467,8 @@
 	Ollama runs on this computer: nothing leaves it.	Ollama körs på den här datorn: ingenting lämnar den.
 	Only the worst findings are shown.	Endast de värsta fynden visas.
 	Only what you type is sent.	Endast det du skriver skickas.
+	Only {}	Bara {}
+	Open	Öppna
 	Open a file and the assistant can see it.	Öppna en fil så kan assistenten se den.
 	Open a file first.	Öppna en fil först.
 	Open a folder first.	Öppna en mapp först.
@@ -543,8 +554,10 @@
 	Remove it, or use the project's logging.	Ta bort den, eller använd projektets loggning.
 	Remove key	Ta bort nyckeln
 	Remove the key, rotate it, and load it from a file or a secret store.	Ta bort nyckeln, byt ut den och läs in den från en fil eller ett hemlighetsförråd.
+	Rename	Byt namn
 	Rename symbol	Byt namn på symbol
 	Rename symbol…	Byt namn på symbol…
+	Rename…	Byt namn…
 	Reopen closed tab	Öppna stängd flik igen
 	Reopen with encoding…	Öppna igen med teckenkodning…
 	Reopened as {}.	Öppnades igen som {}.
@@ -662,6 +675,7 @@
 	Signed out of GitLab.	Utloggad från GitLab.
 	Single cursor	Enkel markör
 	Some of what you dropped could not be opened.	En del av det du släppte kunde inte öppnas.
+	Something with that name already exists here.	Det finns redan något med det namnet här.
 	Sort lines ascending	Sortera rader stigande
 	Sort lines descending	Sortera rader fallande
 	Source code	Källkod
@@ -712,12 +726,14 @@
 	Terminal {}	Terminal {}
 	Text	Text
 	Text without Spanish: {}	Text utan spanska: {}
+	That did not work: {}	Det gick inte: {}
 	That file already exists.	Den filen finns redan.
 	That file does not exist.	Den filen finns inte.
 	That file is closed.	Den filen är stängd.
 	That file is not a theme: {}	Den filen är inte ett tema: {}
 	That folder no longer exists.	Den mappen finns inte längre.
 	That is not a server address such as gitlab.com.	Det är inte en serveradress som gitlab.com.
+	That name is not valid.	Det namnet är inte giltigt.
 	That path is outside the project.	Den sökvägen ligger utanför projektet.
 	The answer had no code to put in.	Svaret innehöll ingen kod att sätta in.
 	The assistant is asking before it goes on.	Assistenten frågar innan den fortsätter.
@@ -736,9 +752,11 @@
 	The file could not be read.	Filen kunde inte läsas.
 	The file could not be saved.	Det gick inte att spara filen.
 	The file has no licence header	Filen saknar licenshuvud
+	The file is removed from the disk for good. This cannot be undone.	Filen tas bort från disken för gott. Det går inte att ångra.
 	The file is still opening. Try again in a moment.	Filen öppnas fortfarande. Försök igen om ett ögonblick.
 	The file is too big to be a theme.	Filen är för stor för att vara ett tema.
 	The file is too large to open (the limit is 64 MB).	Filen är för stor för att öppnas (gränsen är 64 MB).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	Mappen och allt i den tas bort från disken för gott. Det går inte att ångra.
 	The folder of {} does not exist.	Mappen för {} finns inte.
 	The font {} could not be loaded.	Typsnittet {} kunde inte läsas in.
 	The key is kept in the system keyring and is sent only to the provider.	Nyckeln sparas i systemets nyckelring och skickas bara till leverantören.
@@ -838,6 +856,7 @@
 	When: {}	När: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Vilken modell som svarar, och var. Nycklar sparas i systemets nyckelring.
 	Who last changed the line the cursor is on, at the end of the line.	Vem som senast ändrade raden där markören står, i slutet av raden.
+	Whole project	Hela projektet
 	Whole word	Helt ord
 	Window theme	Fönstertema
 	Word wrap	Radbrytning

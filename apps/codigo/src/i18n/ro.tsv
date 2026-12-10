@@ -38,6 +38,7 @@
 	An http:// address sends data in the clear	O adresă http:// trimite datele necriptat
 	An overview of the whole file beside the editor.	O privire de ansamblu asupra întregului fișier, lângă editor.
 	Analyze	Analizează
+	Analyze quality	Analizează calitatea
 	Analyze the code quality and security	Analizează calitatea și securitatea codului
 	Analyzing…	Se analizează…
 	Analyzing… {} of {} files	Se analizează… {} din {} fișiere
@@ -160,6 +161,8 @@
 	Copied.	Copiat.
 	Copy	Copiază
 	Copy code	Copiază codul
+	Copy path	Copiază calea
+	Copy relative path	Copiază calea relativă
 	Copy the code	Copiază codul
 	Copy the command	Copiază comanda
 	Copy the file's path	Copiază calea fișierului
@@ -196,7 +199,9 @@
 	Data is loaded in a way that can run code	Datele sunt încărcate într-un mod care poate executa cod
 	Debug	Depanare
 	Debug output left in the code	Ieșire de depanare rămasă în cod
+	Delete	Șterge
 	Delete line	Șterge linia
+	Delete {}?	Ștergi {}?
 	Describe the change	Descrieți modificarea
 	Describe the change…	Descrie modificarea…
 	Discard changes	Renunță la modificări
@@ -210,6 +215,7 @@
 	Don't save	Nu salva
 	Drop the stash	Elimină stash-ul
 	Drop to open	Trageți aici pentru a deschide
+	Duplicate	Duplică
 	Duplicate line down	Duplică linia în jos
 	Duplicate line up	Duplică linia în sus
 	Edit	Editare
@@ -400,6 +406,9 @@
 	New Nodalia app	Aplicație Nodalia nouă
 	New Nodalia app…	Aplicație Nodalia nouă…
 	New file	Fișier nou
+	New file…	Fișier nou…
+	New folder	Dosar nou
+	New folder…	Dosar nou…
 	New name	Nume nou
 	New terminal	Terminal nou
 	Next match	Următorul rezultat
@@ -458,6 +467,8 @@
 	Ollama runs on this computer: nothing leaves it.	Ollama rulează pe acest computer: nimic nu îl părăsește.
 	Only the worst findings are shown.	Sunt afișate doar cele mai grave constatări.
 	Only what you type is sent.	Se trimite doar ce tastați.
+	Only {}	Doar {}
+	Open	Deschide
 	Open a file and the assistant can see it.	Deschideți un fișier și asistentul îl poate vedea.
 	Open a file first.	Deschideți mai întâi un fișier.
 	Open a folder first.	Deschideți mai întâi un folder.
@@ -543,8 +554,10 @@
 	Remove it, or use the project's logging.	Eliminați-l sau folosiți sistemul de jurnalizare al proiectului.
 	Remove key	Elimină cheia
 	Remove the key, rotate it, and load it from a file or a secret store.	Eliminați cheia, schimbați-o și încărcați-o dintr-un fișier sau dintr-un seif de secrete.
+	Rename	Redenumește
 	Rename symbol	Redenumește simbolul
 	Rename symbol…	Redenumește simbolul…
+	Rename…	Redenumește…
 	Reopen closed tab	Redeschide fila închisă
 	Reopen with encoding…	Redeschide cu codificarea…
 	Reopened as {}.	Redeschis ca {}.
@@ -662,6 +675,7 @@
 	Signed out of GitLab.	Deconectat de la GitLab.
 	Single cursor	Cursor unic
 	Some of what you dropped could not be opened.	O parte din ce ați tras nu a putut fi deschisă.
+	Something with that name already exists here.	Există deja ceva cu acest nume aici.
 	Sort lines ascending	Sortează liniile crescător
 	Sort lines descending	Sortează liniile descrescător
 	Source code	Cod sursă
@@ -712,12 +726,14 @@
 	Terminal {}	Terminal {}
 	Text	Text
 	Text without Spanish: {}	Text fără spaniolă: {}
+	That did not work: {}	Nu a reușit: {}
 	That file already exists.	Acel fișier există deja.
 	That file does not exist.	Acel fișier nu există.
 	That file is closed.	Acel fișier este închis.
 	That file is not a theme: {}	Acel fișier nu este o temă: {}
 	That folder no longer exists.	Acel folder nu mai există.
 	That is not a server address such as gitlab.com.	Aceasta nu este o adresă de server precum gitlab.com.
+	That name is not valid.	Numele acesta nu este valid.
 	That path is outside the project.	Acea cale se află în afara proiectului.
 	The answer had no code to put in.	Răspunsul nu avea cod de inserat.
 	The assistant is asking before it goes on.	Asistentul vă întreabă înainte de a continua.
@@ -736,9 +752,11 @@
 	The file could not be read.	Fișierul nu a putut fi citit.
 	The file could not be saved.	Fișierul nu a putut fi salvat.
 	The file has no licence header	Fișierul nu are antet de licență
+	The file is removed from the disk for good. This cannot be undone.	Fișierul este șters definitiv de pe disc. Acțiunea nu poate fi anulată.
 	The file is still opening. Try again in a moment.	Fișierul încă se deschide. Încercați din nou într-o clipă.
 	The file is too big to be a theme.	Fișierul este prea mare pentru a fi o temă.
 	The file is too large to open (the limit is 64 MB).	Fișierul este prea mare pentru a fi deschis (limita este de 64 MB).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	Dosarul și tot ce conține sunt șterse definitiv de pe disc. Acțiunea nu poate fi anulată.
 	The folder of {} does not exist.	Folderul lui {} nu există.
 	The font {} could not be loaded.	Fontul {} nu a putut fi încărcat.
 	The key is kept in the system keyring and is sent only to the provider.	Cheia este păstrată în keyring-ul sistemului și este trimisă doar furnizorului.
@@ -838,6 +856,7 @@
 	When: {}	Când: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Ce model răspunde și unde. Cheile sunt păstrate în keyring-ul sistemului.
 	Who last changed the line the cursor is on, at the end of the line.	Cine a modificat ultima oară linia pe care se află cursorul, la sfârșitul liniei.
+	Whole project	Tot proiectul
 	Whole word	Cuvânt întreg
 	Window theme	Tema ferestrei
 	Word wrap	Încadrare text

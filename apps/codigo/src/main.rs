@@ -27,6 +27,7 @@ mod drop_files;
 mod editor;
 mod explorer;
 mod file_icons;
+mod file_ui;
 mod fonts;
 mod github_ui;
 mod gitlab_ui;

@@ -21,6 +21,8 @@ const ROW_H: f32 = 52.0;
 #[derive(Default)]
 pub struct Outcome {
     pub analyze: bool,
+    /// Analyse the whole project again, after a scoped analysis.
+    pub whole: bool,
     /// A finding to open: file, 0-based line, and the byte columns to select.
     pub open: Option<(PathBuf, usize, usize, usize)>,
 }
@@ -90,6 +92,21 @@ pub fn panel(ui: &mut Ui, app: &App, look: &Look) -> Outcome {
             out.analyze = true;
         }
     });
+    if let Some(scope) = state.scope.as_ref() {
+        ui.add_space(4.0);
+        ui.horizontal(|ui| {
+            ui.label(
+                RichText::new(trf("Only {}", &[&scope.display().to_string()]))
+                    .size(font_size::SMALL)
+                    .color(color(p.text_secondary)),
+            );
+            if !state.running
+                && crate::widgets::secondary_button(ui, look, tr("Whole project"), true).clicked()
+            {
+                out.whole = true;
+            }
+        });
+    }
     ui.add_space(6.0);
     let Some(report) = state.report.as_ref() else {
         if !state.running {

@@ -171,9 +171,45 @@ pub fn analyze_project(root: &Path, cancel: &AtomicBool) -> Report {
 /// [`analyze_project`], counting the files done in `progress` as it goes. The files are analysed
 /// on every core: a folder of thousands of files takes seconds, not minutes.
 pub fn analyze_project_with(root: &Path, cancel: &AtomicBool, progress: &Progress) -> Report {
+    analyze_scope(root, Path::new(""), cancel, progress)
+}
+
+/// The files to analyse: everything under `root` for an empty `scope`, else the one file or the
+/// folder `scope` names. Paths are relative to `root`. A scope that climbs out of `root`, or does
+/// not exist, selects nothing.
+fn scoped_files(root: &Path, scope: &Path, cancel: &AtomicBool) -> Vec<PathBuf> {
+    if scope.as_os_str().is_empty() {
+        return codigo_workspace::list_files(root, MAX_FILES, cancel);
+    }
+    if scope
+        .components()
+        .any(|c| !matches!(c, std::path::Component::Normal(_)))
+    {
+        return Vec::new();
+    }
+    let absolute = root.join(scope);
+    match std::fs::symlink_metadata(&absolute) {
+        Ok(meta) if meta.is_file() => vec![scope.to_path_buf()],
+        Ok(meta) if meta.is_dir() => codigo_workspace::list_files(&absolute, MAX_FILES, cancel)
+            .into_iter()
+            .map(|file| scope.join(file))
+            .collect(),
+        _ => Vec::new(),
+    }
+}
+
+/// [`analyze_project_with`] for one file or folder of the project (`scope`, relative to `root`;
+/// empty for all of it). The paths in the report stay relative to `root`, so a finding opens the
+/// same way whatever was analysed.
+pub fn analyze_scope(
+    root: &Path,
+    scope: &Path,
+    cancel: &AtomicBool,
+    progress: &Progress,
+) -> Report {
     let mut report = Report::default();
     let is_nodalia = nodalia::detect(root);
-    let files = codigo_workspace::list_files(root, MAX_FILES, cancel);
+    let files = scoped_files(root, scope, cancel);
     progress.total.store(files.len(), Ordering::Relaxed);
     let next = AtomicUsize::new(0);
     let results: Mutex<Vec<(usize, Analysed)>> = Mutex::new(Vec::new());
@@ -413,5 +449,21 @@ mod tests {
         let second = analyze_project(d.path(), &AtomicBool::new(false));
         assert_eq!(first.files, 60);
         assert_eq!(first.findings, second.findings);
+    }
+
+    #[test]
+    fn a_scope_limits_the_analysis_to_one_file_or_folder_and_cannot_leave_the_project() {
+        let d = project();
+        let none = AtomicBool::new(false);
+        let one = analyze_scope(d.path(), Path::new("src/a.py"), &none, &Progress::default());
+        assert_eq!(one.files, 1);
+        assert!(one.findings.iter().all(|f| f.path == Path::new("src/a.py")));
+        let folder = analyze_scope(d.path(), Path::new("src"), &none, &Progress::default());
+        assert_eq!(folder.files, 2);
+        assert!(folder.findings.iter().all(|f| f.path.starts_with("src")));
+        for escape in ["../x", "/etc", "src/../src", "missing"] {
+            let r = analyze_scope(d.path(), Path::new(escape), &none, &Progress::default());
+            assert_eq!(r.files, 0, "{escape}");
+        }
     }
 }
