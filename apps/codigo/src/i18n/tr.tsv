@@ -30,6 +30,7 @@
 	Address, or owner/name on GitHub	Adres veya GitHub'da sahip/ad
 	Advanced	Gelişmiş
 	After a delay	Bir gecikmeden sonra
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	Bir duraklamadan sonra, az önce yaptığınız değişiklik başka bir satırda da gerekli görünüyorsa (aşağıda hâlâ kullanılan yeniden adlandırılmış bir ad, güncellenecek bir çağrı), o satırın yeni metni sonunda belirir ve Tab onu uygular. Her duraklamadan sonra açık dosyayı sağlayıcıya gönderir, bu yüzden siz açana kadar kapalıdır.
 	Allow	İzin ver
 	Allow this step?	Bu adıma izin verilsin mi?
 	Already formatted.	Zaten biçimlendirilmiş.
@@ -695,6 +696,7 @@
 	Suggest code as you type	Yazarken kod öner
 	Suggest code at the caret	İmleçte kod öner
 	Suggest completions	Tamamlama öner
+	Suggest the next edit	Sonraki düzenlemeyi öner
 	Switch branch	Dalı değiştir
 	Switch or create a branch	Dal değiştir veya oluştur
 	Switch or create a branch…	Dal değiştir veya oluştur…

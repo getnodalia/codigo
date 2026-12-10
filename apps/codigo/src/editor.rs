@@ -127,6 +127,15 @@ pub struct Ghost {
     pub text: String,
 }
 
+/// The next edit, offered at the end of the line it would replace: valid for one text only.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct NextEdit {
+    pub revision: u64,
+    /// The line (from zero) that `text` replaces.
+    pub line: usize,
+    pub text: String,
+}
+
 /// Where a suggestion is drawn: after the frame's rows, so the text below cannot paint over it.
 struct GhostPaint {
     /// Left of the text column, and where the caret is, on its row.
@@ -143,6 +152,10 @@ struct GhostPaint {
 pub struct View {
     /// The suggestion for the caret, if there is one.
     pub ghost: Option<Ghost>,
+    /// The next edit on another line, if one is offered.
+    pub next_edit: Option<NextEdit>,
+    /// The line of the next edit was drawn last frame, so `Tab` may apply it.
+    pub next_edit_shown: bool,
     cache: Cache,
     /// Scroll the caret into view on the next frame.
     pub reveal: bool,
@@ -901,6 +914,12 @@ fn show_text(
                 })
                 .map(|g| g.text.clone());
             let mut ghost_paint: Option<GhostPaint> = None;
+            let next_edit = view
+                .next_edit
+                .clone()
+                .filter(|n| n.revision == buffer.revision());
+            // Where the end of the next edit's line is on screen, if the line is.
+            let mut next_paint: Option<(f32, f32)> = None;
 
             for line in first_line..last_line {
                 if view.folds.is_hidden(line) {
@@ -937,6 +956,11 @@ fn show_text(
                         let cell = laid.cells.get(idx).copied().unwrap_or(base_cell);
                         text_x + (cell.saturating_sub(base_cell)) as f32 * m.cw
                     };
+                    if next_edit.as_ref().is_some_and(|n| n.line == line)
+                        && ri + 1 == laid.rows.len()
+                    {
+                        next_paint = Some((x_of(b.min(chars)), y));
+                    }
                     let row_rect = Rect::from_min_size(
                         pos2(clip.left() + m.gutter, y),
                         vec2(clip.width() - m.gutter, m.row_h),
@@ -1212,6 +1236,11 @@ fn show_text(
             view.chips = chips;
             if let Some(g) = ghost_paint {
                 paint_ghost(&painter, look, &m, &g, clip.right());
+            }
+            view.next_edit_shown = false;
+            if let (Some(n), Some((x, y))) = (&next_edit, next_paint) {
+                paint_next_edit(&painter, look, &m, n, x, y, clip.right());
+                view.next_edit_shown = true;
             }
             // The gutter stays at the left edge whatever the horizontal scroll.
             let gx = clip.left();
@@ -1588,6 +1617,50 @@ fn paint_ghost(painter: &egui::Painter, look: &Look, m: &Metrics, g: &GhostPaint
             ink,
         );
     }
+}
+
+/// The next edit after the end of its line: a small "Tab" key, then the line it would become.
+fn paint_next_edit(
+    painter: &egui::Painter,
+    look: &Look,
+    m: &Metrics,
+    n: &NextEdit,
+    x: f32,
+    y: f32,
+    right: f32,
+) {
+    let p = &look.palette;
+    let text = n.text.replace('\t', "    ");
+    let text = text.trim_start();
+    let key_w = 3.0 * m.cw + 8.0;
+    let start = x + 2.0 * m.cw;
+    let width = key_w + 6.0 + (text.chars().count() as f32 + 1.0) * m.cw;
+    let rect = Rect::from_min_max(
+        pos2(start, y + 1.0),
+        pos2((start + width).min(right), y + m.row_h - 1.0),
+    );
+    let painter = painter.with_clip_rect(rect);
+    painter.rect_filled(
+        rect,
+        CornerRadius::same(4),
+        color(p.accent_default).gamma_multiply(0.14),
+    );
+    let key = Rect::from_min_size(pos2(start + 3.0, y + 3.0), vec2(key_w, m.row_h - 6.0));
+    painter.rect_filled(key, CornerRadius::same(3), color(p.accent_default));
+    painter.text(
+        key.center(),
+        Align2::CENTER_CENTER,
+        "Tab",
+        FontId::monospace(m.font.size * 0.8),
+        color(p.text_on_accent),
+    );
+    painter.text(
+        pos2(start + key_w + 9.0, y + m.row_h / 2.0),
+        Align2::LEFT_CENTER,
+        text,
+        m.font.clone(),
+        color(p.text_primary),
+    );
 }
 
 fn severity_ink(look: &Look, severity: Severity) -> Color32 {

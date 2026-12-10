@@ -30,6 +30,7 @@
 	Address, or owner/name on GitHub	Adresse, ou propriétaire/nom sur GitHub
 	Advanced	Avancé
 	After a delay	Après un délai
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	Après une pause, quand le changement que vous venez de faire semble nécessaire sur une autre ligne (un nom renommé encore utilisé plus bas, un appel à mettre à jour), le nouveau texte de cette ligne apparaît à sa fin et Tab l'applique. Après chaque pause, elle envoie le fichier ouvert au fournisseur ; elle reste donc désactivée tant que vous ne l'activez pas.
 	Allow	Autoriser
 	Allow this step?	Autoriser cette étape ?
 	Already formatted.	Déjà formaté.
@@ -695,6 +696,7 @@
 	Suggest code as you type	Suggérer du code en tapant
 	Suggest code at the caret	Suggérer du code au curseur
 	Suggest completions	Suggérer des complétions
+	Suggest the next edit	Suggérer la modification suivante
 	Switch branch	Changer de branche
 	Switch or create a branch	Changer de branche ou en créer une
 	Switch or create a branch…	Changer de branche ou en créer une…

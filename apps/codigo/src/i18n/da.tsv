@@ -30,6 +30,7 @@
 	Address, or owner/name on GitHub	Adresse eller ejer/navn på GitHub
 	Advanced	Avanceret
 	After a delay	Efter en forsinkelse
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	Efter en pause, når den ændring du lige har lavet ser ud til at være nødvendig på en anden linje (et omdøbt navn der stadig bruges længere nede, et kald der skal opdateres), vises linjens nye tekst i slutningen af den, og Tab anvender den. Efter hver pause sender den den åbne fil til udbyderen, så den er slået fra, indtil du slår den til.
 	Allow	Tillad
 	Allow this step?	Tillad dette trin?
 	Already formatted.	Allerede formateret.
@@ -695,6 +696,7 @@
 	Suggest code as you type	Foreslå kode, mens du skriver
 	Suggest code at the caret	Foreslå kode ved markøren
 	Suggest completions	Foreslå fuldførelser
+	Suggest the next edit	Foreslå den næste redigering
 	Switch branch	Skift branch
 	Switch or create a branch	Skift eller opret en branch
 	Switch or create a branch…	Skift eller opret en branch…

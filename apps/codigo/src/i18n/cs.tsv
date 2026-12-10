@@ -30,6 +30,7 @@
 	Address, or owner/name on GitHub	Adresa nebo vlastník/název na GitHubu
 	Advanced	Pokročilé
 	After a delay	Po prodlevě
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	Po pauze, když se změna, kterou jste právě provedli, zdá potřebná i na jiném řádku (přejmenovaný název, který se níže stále používá, volání k aktualizaci), se nový text onoho řádku zobrazí na jeho konci a Tab jej použije. Po každé pauze posílá otevřený soubor poskytovateli, takže je vypnuto, dokud to nezapnete.
 	Allow	Povolit
 	Allow this step?	Povolit tento krok?
 	Already formatted.	Již naformátováno.
@@ -695,6 +696,7 @@
 	Suggest code as you type	Navrhovat kód při psaní
 	Suggest code at the caret	Navrhnout kód u kurzoru
 	Suggest completions	Navrhovat doplnění
+	Suggest the next edit	Navrhovat další úpravu
 	Switch branch	Přepnout větev
 	Switch or create a branch	Přepnout nebo vytvořit větev
 	Switch or create a branch…	Přepnout nebo vytvořit větev…

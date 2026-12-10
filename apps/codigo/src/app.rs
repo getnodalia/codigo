@@ -260,6 +260,7 @@ pub struct App {
     /// Snippets: the person's own, and the one being filled in.
     pub snippets: crate::snippets_ui::State,
     pub inline: crate::inline_ui::State,
+    pub next_edit: crate::nextedit_ui::State,
     pub panel: Panel,
     pub sidebar_visible: bool,
     pub sidebar_width: f32,
@@ -374,6 +375,7 @@ impl App {
             popup: crate::lsp_ui::Popup::None,
             snippets: crate::snippets_ui::State::new(),
             inline: crate::inline_ui::State::default(),
+            next_edit: crate::nextedit_ui::State::default(),
             panel: Panel::Explorer,
             sidebar_visible: true,
             sidebar_width: 300.0,
@@ -2323,6 +2325,7 @@ impl App {
         crate::lsp_ui::update(self, out.edited);
         crate::snippets_ui::update(self);
         crate::inline_ui::update(self, out.edited);
+        crate::nextedit_ui::update(self, out.edited);
         if let Some(line) = out.gutter_click {
             if let Some(path) = self
                 .tabs
@@ -2462,7 +2465,9 @@ impl eframe::App for App {
             .is_some_and(|t| ctx.memory(|m| m.has_focus(editor::editor_id(t.doc.id().0, pane))));
         crate::lsp_ui::keys(self, &ctx);
         crate::inline_ui::keys(self, &ctx, editor_focus);
+        crate::nextedit_ui::keys(self, &ctx, editor_focus);
         crate::inline_ui::poll(self, &ctx);
+        crate::nextedit_ui::poll(self, &ctx);
         crate::snippets_ui::keys(self, &ctx, editor_focus);
         crate::terminal_ui::input(self, &ctx);
         crate::drop_files::handle(self, &ctx);

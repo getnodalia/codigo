@@ -129,6 +129,9 @@ pub struct Settings {
     /// The model for suggestions as you type; empty for the assistant's model. A small, fast one
     /// suits it best.
     pub ai_inline_model: String,
+    /// After a pause, offer the next edit on another line when the last change needs it there
+    /// too. Off by default: it sends the file to the provider after every pause.
+    pub ai_next_edit: bool,
     pub recent_projects: Vec<PathBuf>,
 }
 
@@ -177,6 +180,7 @@ impl Default for Settings {
             ai_policy: "balanced".into(),
             ai_inline: false,
             ai_inline_model: String::new(),
+            ai_next_edit: false,
             recent_projects: Vec::new(),
         }
     }

@@ -30,6 +30,7 @@
 	Address, or owner/name on GitHub	Adres, of eigenaar/naam op GitHub
 	Advanced	Geavanceerd
 	After a delay	Na een vertraging
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	Na een pauze, als de wijziging die je net deed ook op een andere regel nodig lijkt (een hernoemde naam die verderop nog wordt gebruikt, een aanroep om bij te werken), verschijnt de nieuwe tekst van die regel aan het einde ervan en past Tab hem toe. Na elke pauze stuurt het de geopende file naar de aanbieder, dus het staat uit totdat je het aanzet.
 	Allow	Toestaan
 	Allow this step?	Deze stap toestaan?
 	Already formatted.	Al opgemaakt.
@@ -695,6 +696,7 @@
 	Suggest code as you type	Code voorstellen tijdens het typen
 	Suggest code at the caret	Code voorstellen bij de cursor
 	Suggest completions	Aanvullingen voorstellen
+	Suggest the next edit	Volgende bewerking voorstellen
 	Switch branch	Van branch wisselen
 	Switch or create a branch	Van branch wisselen of een branch aanmaken
 	Switch or create a branch…	Van branch wisselen of een branch aanmaken…

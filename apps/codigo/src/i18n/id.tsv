@@ -30,6 +30,7 @@
 	Address, or owner/name on GitHub	Alamat, atau pemilik/nama di GitHub
 	Advanced	Lanjutan
 	After a delay	Setelah jeda
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	Setelah jeda, saat perubahan yang baru Anda buat tampak diperlukan juga di baris lain (nama yang diganti tetapi masih dipakai di bawah, panggilan yang perlu diperbarui), teks baru baris itu muncul di ujungnya dan Tab menerapkannya. Setelah setiap jeda, fitur ini mengirim berkas yang terbuka ke penyedia, jadi dimatikan sampai Anda menyalakannya.
 	Allow	Izinkan
 	Allow this step?	Izinkan langkah ini?
 	Already formatted.	Sudah diformat.
@@ -695,6 +696,7 @@
 	Suggest code as you type	Sarankan kode saat mengetik
 	Suggest code at the caret	Sarankan kode di kursor
 	Suggest completions	Sarankan pelengkapan
+	Suggest the next edit	Sarankan penyuntingan berikutnya
 	Switch branch	Pindah branch
 	Switch or create a branch	Pindah atau buat branch
 	Switch or create a branch…	Pindah atau buat branch…

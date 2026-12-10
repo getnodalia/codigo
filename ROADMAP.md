@@ -44,9 +44,11 @@ restore, language server diagnostics, hover, completion, go to definition, type 
    (`Ctrl+K`, one undo step), a commit message written from the staged changes, a review of the
    staged or working changes, `@codebase` to search the whole project for the question, and a
    sparkle button on a failed run in the console that asks the assistant to fix the error (it
-   also works on the lines you select, and as a palette command).
-   Still to do: next-edit prediction, an embeddings index, and trying the real Anthropic and
-   OpenAI services and the keyring.
+   also works on the lines you select, and as a palette command), and the next edit: after a
+   pause, when your change looks needed on one other line, that line's new text shows at its end
+   and `Tab` applies it (off by default, one line at a time, one undo step, and the next one is
+   offered after you accept). Still to do: next edits of more than one line, an embeddings index,
+   and trying the real Anthropic and OpenAI services and the keyring.
 6. **Git in the editor** is in (changes, diffs, stage by hunk, commit, branches, push and pull,
    stash, merge and conflict resolution, blame at the end of the line, and GitHub pull requests,
    issues, cloning, creating a pull request and line comments on a diff); still to do: trying the

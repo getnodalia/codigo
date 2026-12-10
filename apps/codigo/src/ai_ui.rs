@@ -140,6 +140,7 @@ impl AiPanel {
 pub enum AiMsg {
     /// A suggestion for the caret, or why there is none.
     Inline(crate::inline_ui::Done),
+    NextEdit(crate::nextedit_ui::Done),
     /// The message written for the staged changes, or why not.
     CommitMessage(Result<String, String>),
     /// The changes to review, ready to go to the assistant.
@@ -845,6 +846,7 @@ fn send_chat(
 pub fn on_msg(app: &mut App, msg: AiMsg) {
     match msg {
         AiMsg::Inline(done) => crate::inline_ui::on_done(app, done),
+        AiMsg::NextEdit(done) => crate::nextedit_ui::on_done(app, done),
         AiMsg::CommitMessage(result) => {
             app.ai.writing_commit = false;
             match result {

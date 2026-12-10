@@ -30,6 +30,7 @@
 	Address, or owner/name on GitHub	Osoite tai omistaja/nimi GitHubissa
 	Advanced	Lisäasetukset
 	After a delay	Viiveellä
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	Tauon jälkeen, kun juuri tekemäsi muutos näyttää tarpeelliselta myös toisella rivillä (uudelleennimetty nimi, jota käytetään vielä alempana, päivitettävä kutsu), kyseisen rivin uusi teksti ilmestyy sen loppuun ja Tab ottaa sen käyttöön. Jokaisen tauon jälkeen se lähettää avoimen tiedoston palveluntarjoajalle, joten se on pois päältä, kunnes otat sen käyttöön.
 	Allow	Salli
 	Allow this step?	Sallitaanko tämä vaihe?
 	Already formatted.	Jo muotoiltu.
@@ -695,6 +696,7 @@
 	Suggest code as you type	Ehdota koodia kirjoittaessa
 	Suggest code at the caret	Ehdota koodia kohdistimen kohdalle
 	Suggest completions	Ehdota täydennyksiä
+	Suggest the next edit	Ehdota seuraavaa muokkausta
 	Switch branch	Vaihda haaraa
 	Switch or create a branch	Vaihda haaraa tai luo haara
 	Switch or create a branch…	Vaihda haaraa tai luo haara…

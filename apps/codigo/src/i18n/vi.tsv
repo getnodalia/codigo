@@ -30,6 +30,7 @@
 	Address, or owner/name on GitHub	Địa chỉ, hoặc chủ sở hữu/tên trên GitHub
 	Advanced	Nâng cao
 	After a delay	Sau một khoảng trễ
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	Sau một lúc ngừng, khi thay đổi bạn vừa làm có vẻ cũng cần ở một dòng khác (một tên đã đổi vẫn còn được dùng bên dưới, một lệnh gọi cần cập nhật), văn bản mới của dòng đó hiện ở cuối dòng và Tab sẽ áp dụng. Sau mỗi lần ngừng, tính năng này gửi tệp đang mở tới nhà cung cấp, nên mặc định tắt cho đến khi bạn bật.
 	Allow	Cho phép
 	Allow this step?	Cho phép bước này?
 	Already formatted.	Đã được định dạng.
@@ -695,6 +696,7 @@
 	Suggest code as you type	Gợi ý mã khi bạn gõ
 	Suggest code at the caret	Gợi ý mã tại con trỏ
 	Suggest completions	Gợi ý hoàn thành
+	Suggest the next edit	Gợi ý chỉnh sửa tiếp theo
 	Switch branch	Chuyển nhánh
 	Switch or create a branch	Chuyển hoặc tạo nhánh
 	Switch or create a branch…	Chuyển hoặc tạo nhánh…
