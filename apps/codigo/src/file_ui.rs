@@ -509,10 +509,20 @@ enum Job {
 
 /// What changed on disk.
 pub enum Change {
-    Created { path: PathBuf, is_dir: bool },
-    Moved { from: PathBuf, to: PathBuf },
-    Copied { to: PathBuf },
-    Deleted { path: PathBuf },
+    Created {
+        path: PathBuf,
+        is_dir: bool,
+    },
+    Moved {
+        from: PathBuf,
+        to: PathBuf,
+    },
+    Copied {
+        to: PathBuf,
+    },
+    Deleted {
+        path: PathBuf,
+    },
     /// Things from other programs copied in: where the last one went, and why one failed.
     Imported {
         to: Option<PathBuf>,
@@ -718,7 +728,10 @@ mod tests {
     #[test]
     fn a_drop_from_another_program_goes_to_the_row_under_the_pointer() {
         let zones = DropZones {
-            area: Some(Rect::from_min_size(Pos2::new(0.0, 0.0), egui::vec2(200.0, 400.0))),
+            area: Some(Rect::from_min_size(
+                Pos2::new(0.0, 0.0),
+                egui::vec2(200.0, 400.0),
+            )),
             rows: vec![
                 (
                     Rect::from_min_size(Pos2::new(0.0, 0.0), egui::vec2(200.0, 24.0)),

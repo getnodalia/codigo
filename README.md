@@ -91,7 +91,7 @@ line icons in Código's green, and the suite's own window controls on Linux.
   suggestions as you type, until you turn them on).
 - **Tools for building Nodalia apps.** *New Nodalia app* creates a Rust egui app in Nodalia Design,
   and the Quality tab also checks Nodalia's engineering rules in a folder that uses the theme.
-- **Projects and workspace.** A file explorer that respects `.gitignore` and has a right-click menu on files, folders and the empty space (new file or folder, rename, cut, copy, paste, duplicate, copy path, show in the file manager, delete, and analyse the quality of just that file or folder), quick open (`Ctrl+P`),
+- **Projects and workspace.** A file explorer that respects `.gitignore` and has a right-click menu on files, folders and the empty space (new file or folder, rename, cut, copy, paste, duplicate, copy path, show in the file manager, delete, and analyse the quality of just that file or folder), drag and drop to move or copy (also from other programs), `F2` and `Del`, quick open (`Ctrl+P`),
   search across the project, a command palette and a minimap, with tabs and folders restored at the
   next launch. Drop files on the window to open them, or a folder to make it the project.
 - **Yours to customise.** A large Preferences window with a search: colour themes (Dracula, One

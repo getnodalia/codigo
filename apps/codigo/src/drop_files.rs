@@ -94,10 +94,8 @@ fn hint(app: &App, ctx: &egui::Context) {
         let name = dir
             .file_name()
             .map_or_else(String::new, |n| n.to_string_lossy().into_owned());
-        let painter = ctx.layer_painter(LayerId::new(
-            Order::Tooltip,
-            Id::unique("codigo-drop-copy"),
-        ));
+        let painter =
+            ctx.layer_painter(LayerId::new(Order::Tooltip, Id::unique("codigo-drop-copy")));
         if let Some(pos) = ctx.input(|i| i.pointer.hover_pos()) {
             let galley = painter.layout_no_wrap(
                 trf("Drop to copy into {}", &[&name]),
@@ -115,7 +113,11 @@ fn hint(app: &App, ctx: &egui::Context) {
                 Stroke::new(1.0, color(p.border_default)),
                 StrokeKind::Inside,
             );
-            painter.galley(frame.min + egui::vec2(9.0, 4.0), galley, color(p.text_primary));
+            painter.galley(
+                frame.min + egui::vec2(9.0, 4.0),
+                galley,
+                color(p.text_primary),
+            );
         }
         return;
     }

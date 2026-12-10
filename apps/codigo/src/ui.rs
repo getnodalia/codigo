@@ -882,8 +882,10 @@ fn explorer(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
         .show_rows(ui, ROW_H, rows.len(), |ui, range| {
             ui.spacing_mut().item_spacing.y = 0.0;
             for row in rows.get(range).unwrap_or_default() {
-                let (rect, response) = ui
-                    .allocate_exact_size(vec2(ui.available_width(), ROW_H), Sense::click_and_drag());
+                let (rect, response) = ui.allocate_exact_size(
+                    vec2(ui.available_width(), ROW_H),
+                    Sense::click_and_drag(),
+                );
                 let item = crate::file_ui::Item {
                     path: row.entry.path.clone(),
                     is_dir: row.entry.is_dir,
@@ -925,10 +927,8 @@ fn explorer(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
                 if row.entry.is_dir && !row.open && (held.is_some() || external_here) {
                     let key = ui.scope_id().with("explorer-drag-open");
                     let now = ui.ctx().input(|i| i.time);
-                    let (was, since): (std::path::PathBuf, f64) = ui
-                        .ctx()
-                        .data(|d| d.get_temp(key))
-                        .unwrap_or_default();
+                    let (was, since): (std::path::PathBuf, f64) =
+                        ui.ctx().data(|d| d.get_temp(key)).unwrap_or_default();
                     if was != row.entry.path {
                         ui.ctx()
                             .data_mut(|d| d.insert_temp(key, (row.entry.path.clone(), now)));
