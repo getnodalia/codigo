@@ -2,7 +2,8 @@
 //! Analysing a whole folder and summing it up.
 
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use std::sync::{Mutex, PoisonError};
 
 use crate::duplication::{self, Source};
 use crate::rules::{Finding, Severity};
@@ -90,40 +91,130 @@ fn skipped(path: &str) -> bool {
             .any(|c| matches!(c, "node_modules" | "vendor" | "dist" | "target" | "build"))
 }
 
+/// How far an analysis has got, for a panel that shows it. Both counts are 0 while the folder is
+/// still being listed.
+#[derive(Debug, Default)]
+pub struct Progress {
+    pub done: AtomicUsize,
+    pub total: AtomicUsize,
+}
+
+/// A file's analysis: what to keep of it for the project-wide checks.
+struct Analysed {
+    rel: PathBuf,
+    lines: usize,
+    findings: Vec<Finding>,
+    /// The text and language when copied code is looked for in this one.
+    code: Option<(String, &'static codigo_syntax::LanguageDef)>,
+}
+
+/// Data files (JSON, CSV, lock files, generated tables) over this size are not source: reading
+/// them through every rule costs more than anything they could tell.
+const MAX_DATA_BYTES: u64 = 192 * 1024;
+
+/// `SF_DATALESS` from macOS's `<sys/stat.h>`: the contents are in iCloud Drive (or another File
+/// Provider), and reading the file first downloads it, which can take minutes or never end.
+const SF_DATALESS: u32 = 0x4000_0000;
+
+fn is_remote(meta: &std::fs::Metadata) -> bool {
+    #[cfg(target_os = "macos")]
+    {
+        std::os::macos::fs::MetadataExt::st_flags(meta) & SF_DATALESS != 0
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = (meta, SF_DATALESS);
+        false
+    }
+}
+
+/// Analyse one file, or `None` when it is skipped (remote, binary, too big or a data file) or
+/// the analysis itself failed. A bug in a rule costs that file, never the whole run.
+fn analyse_file(root: &Path, rel: &Path, is_nodalia: bool) -> Option<Analysed> {
+    let name = rel.to_string_lossy().into_owned();
+    if skipped(&name) {
+        return None;
+    }
+    let path = root.join(rel);
+    let meta = std::fs::metadata(&path).ok()?;
+    if !meta.is_file() || is_remote(&meta) {
+        return None;
+    }
+    let text = read_text(&path, meta.len())?;
+    let file_name = rel
+        .file_name()
+        .map_or_else(String::new, |n| n.to_string_lossy().into_owned());
+    let lang = codigo_syntax::detect_with_first_line(&file_name, text.lines().next().unwrap_or(""));
+    let is_code = CODE.contains(&lang.id);
+    if !is_code && meta.len() > MAX_DATA_BYTES {
+        return None;
+    }
+    let lines = text.lines().count();
+    let findings = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        analyze_text_with(lang, &name, &text, is_nodalia)
+    }))
+    .ok()?;
+    Some(Analysed {
+        rel: rel.to_path_buf(),
+        lines,
+        findings,
+        code: is_code.then_some((text, lang)),
+    })
+}
+
 /// Analyse every file under `root` that ignore rules do not hide. Binary and big files are
 /// skipped. Stops early, with `truncated` set, when `cancel` is.
 pub fn analyze_project(root: &Path, cancel: &AtomicBool) -> Report {
+    analyze_project_with(root, cancel, &Progress::default())
+}
+
+/// [`analyze_project`], counting the files done in `progress` as it goes. The files are analysed
+/// on every core: a folder of thousands of files takes seconds, not minutes.
+pub fn analyze_project_with(root: &Path, cancel: &AtomicBool, progress: &Progress) -> Report {
     let mut report = Report::default();
     let is_nodalia = nodalia::detect(root);
     let files = codigo_workspace::list_files(root, MAX_FILES, cancel);
+    progress.total.store(files.len(), Ordering::Relaxed);
+    let next = AtomicUsize::new(0);
+    let results: Mutex<Vec<(usize, Analysed)>> = Mutex::new(Vec::new());
+    let workers = std::thread::available_parallelism()
+        .map_or(2, std::num::NonZeroUsize::get)
+        .clamp(1, 8);
+    std::thread::scope(|scope| {
+        for _ in 0..workers {
+            scope.spawn(|| loop {
+                let i = next.fetch_add(1, Ordering::Relaxed);
+                let Some(rel) = files.get(i) else { break };
+                if cancel.load(Ordering::Relaxed) {
+                    break;
+                }
+                if let Some(done) = analyse_file(root, rel, is_nodalia) {
+                    results
+                        .lock()
+                        .unwrap_or_else(PoisonError::into_inner)
+                        .push((i, done));
+                }
+                progress.done.fetch_add(1, Ordering::Relaxed);
+            });
+        }
+    });
+    if cancel.load(Ordering::Relaxed) {
+        report.truncated = true;
+    }
+    let mut analysed = results.into_inner().unwrap_or_else(PoisonError::into_inner);
+    analysed.sort_by_key(|(i, _)| *i);
     let mut loaded: Vec<(PathBuf, String, &'static codigo_syntax::LanguageDef)> = Vec::new();
-    for rel in files {
-        if cancel.load(Ordering::Relaxed) {
-            report.truncated = true;
-            break;
-        }
-        let name = rel.to_string_lossy().into_owned();
-        if skipped(&name) {
-            continue;
-        }
-        let Some(text) = read_text(&root.join(&rel)) else {
-            continue;
-        };
-        let file_name = rel
-            .file_name()
-            .map_or_else(String::new, |n| n.to_string_lossy().into_owned());
-        let lang =
-            codigo_syntax::detect_with_first_line(&file_name, text.lines().next().unwrap_or(""));
+    for (_, file) in analysed {
         report.files += 1;
-        report.lines += text.lines().count();
-        for finding in analyze_text_with(lang, &name, &text, is_nodalia) {
+        report.lines += file.lines;
+        for finding in file.findings {
             report.findings.push(ProjectFinding {
-                path: rel.clone(),
+                path: file.rel.clone(),
                 finding,
             });
         }
-        if CODE.contains(&lang.id) {
-            loaded.push((rel, text, lang));
+        if let Some((text, lang)) = file.code {
+            loaded.push((file.rel, text, lang));
         }
     }
     if is_nodalia && !report.truncated {
@@ -185,12 +276,12 @@ pub fn analyze_project(root: &Path, cancel: &AtomicBool) -> Report {
     report
 }
 
-fn read_text(path: &Path) -> Option<String> {
+fn read_text(path: &Path, len: u64) -> Option<String> {
     use std::io::Read;
-    let mut file = std::fs::File::open(path).ok()?;
-    if file.metadata().ok()?.len() > MAX_FILE_BYTES as u64 {
+    if len > MAX_FILE_BYTES as u64 {
         return None;
     }
+    let mut file = std::fs::File::open(path).ok()?;
     let mut bytes = Vec::new();
     file.by_ref()
         .take(MAX_FILE_BYTES as u64 + 1)
@@ -297,5 +388,30 @@ mod tests {
         ] {
             assert!(ids.contains(&id), "{id} in {ids:?}");
         }
+    }
+
+    #[test]
+    fn progress_counts_every_listed_file_and_big_data_files_are_skipped() {
+        let d = project();
+        let big = format!("{{\"k\": [{}]}}", "1,".repeat(200_000));
+        fs::write(d.path().join("src/big.json"), big).expect("big");
+        let progress = Progress::default();
+        let report = analyze_project_with(d.path(), &AtomicBool::new(false), &progress);
+        let total = progress.total.load(Ordering::Relaxed);
+        assert!(total >= 4, "the listing counts the data file too: {total}");
+        assert_eq!(progress.done.load(Ordering::Relaxed), total);
+        assert_eq!(report.files, 3, "the 400 KB json is not analysed");
+    }
+
+    #[test]
+    fn many_files_give_the_same_report_on_every_run() {
+        let d = tempfile::tempdir().expect("tempdir");
+        for i in 0..60 {
+            fs::write(d.path().join(format!("f{i}.py")), "eval(x)\n").expect("file");
+        }
+        let first = analyze_project(d.path(), &AtomicBool::new(false));
+        let second = analyze_project(d.path(), &AtomicBool::new(false));
+        assert_eq!(first.files, 60);
+        assert_eq!(first.findings, second.findings);
     }
 }

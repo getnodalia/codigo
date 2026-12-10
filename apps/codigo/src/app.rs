@@ -196,6 +196,8 @@ pub struct QualityPanel {
     pub running: bool,
     pub serial: u64,
     pub report: Option<codigo_quality::Report>,
+    /// Files done and listed so far, for the panel while it runs.
+    pub progress: Arc<codigo_quality::Progress>,
     cancel: Arc<AtomicBool>,
 }
 
@@ -205,6 +207,7 @@ impl Default for QualityPanel {
             running: false,
             serial: 0,
             report: None,
+            progress: Arc::default(),
             cancel: Arc::new(AtomicBool::new(false)),
         }
     }
@@ -1222,9 +1225,19 @@ impl App {
         let cancel = Arc::new(AtomicBool::new(false));
         self.quality.cancel = cancel.clone();
         self.quality.running = true;
+        let progress = Arc::new(codigo_quality::Progress::default());
+        self.quality.progress = progress.clone();
         let (tx, ctx) = (self.tx.clone(), self.ctx.clone());
         std::thread::spawn(move || {
-            let report = codigo_quality::analyze_project(&root, &cancel);
+            // Whatever happens inside, the panel gets an answer: a stuck "Analyzing…" is worse
+            // than an incomplete report.
+            let report = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                codigo_quality::analyze_project_with(&root, &cancel, &progress)
+            }))
+            .unwrap_or_else(|_| codigo_quality::Report {
+                truncated: true,
+                ..Default::default()
+            });
             let _ = tx.send(Msg::Quality(serial, report));
             ctx.request_repaint();
         });

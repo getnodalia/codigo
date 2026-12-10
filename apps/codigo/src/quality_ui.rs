@@ -3,6 +3,8 @@
 //! last analysis, worst first. A click on a finding opens the file at that place.
 
 use std::path::PathBuf;
+use std::sync::atomic::Ordering;
+use std::time::Duration;
 
 use codigo_quality::{Finding, Gate, Kind, Severity};
 use egui::{pos2, vec2, CornerRadius, FontId, RichText, ScrollArea, Sense, Ui};
@@ -68,11 +70,23 @@ pub fn panel(ui: &mut Ui, app: &App, look: &Look) -> Outcome {
     let state = &app.quality;
     ui.horizontal(|ui| {
         let label = if state.running {
-            tr("Analyzing…")
+            let total = state.progress.total.load(Ordering::Relaxed);
+            if total == 0 {
+                tr("Analyzing…").to_owned()
+            } else {
+                let done = state.progress.done.load(Ordering::Relaxed).min(total);
+                trf(
+                    "Analyzing… {} of {} files",
+                    &[&done.to_string(), &total.to_string()],
+                )
+            }
         } else {
-            tr("Analyze")
+            tr("Analyze").to_owned()
         };
-        if crate::widgets::primary_button(ui, look, label, !state.running).clicked() {
+        if state.running {
+            ui.ctx().request_repaint_after(Duration::from_millis(200));
+        }
+        if crate::widgets::primary_button(ui, look, &label, !state.running).clicked() {
             out.analyze = true;
         }
     });
