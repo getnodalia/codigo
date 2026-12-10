@@ -30,6 +30,7 @@
 	Address, or owner/name on GitHub	Adresa, ili vlasnik/naziv na GitHubu
 	Advanced	Napredno
 	After a delay	Nakon kašnjenja
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	Nakon pauze, kad se promjena koju ste upravo napravili čini potrebnom i u drugom retku (preimenovano ime koje se još koristi ispod, poziv za ažuriranje), novi tekst tog retka pojavljuje se na njegovom kraju i Tab ga primjenjuje. Nakon svake pauze šalje otvorenu datoteku pružatelju, pa je isključeno dok ga ne uključite.
 	Allow	Dozvoli
 	Allow this step?	Dozvoliti ovaj korak?
 	Already formatted.	Već je formatirano.
@@ -39,6 +40,7 @@
 	Analyze	Analiziraj
 	Analyze the code quality and security	Analiziraj kvalitet i sigurnost koda
 	Analyzing…	Analiza…
+	Analyzing… {} of {} files	Analiza… {} od {} datoteka
 	Another program changed this file while you were editing it.	Drugi program je promijenio ovu datoteku dok ste je uređivali.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Bilo koji font instaliran na ovom računaru. Fontovi fiksne širine su najbolji za kod.
 	Appearance	Izgled
@@ -695,6 +697,7 @@
 	Suggest code as you type	Predlaži kod dok kucaš
 	Suggest code at the caret	Predloži kod na kursoru
 	Suggest completions	Predloži dopune
+	Suggest the next edit	Predloži sljedeću izmjenu
 	Switch branch	Promijeni granu
 	Switch or create a branch	Promijeni ili kreiraj granu
 	Switch or create a branch…	Promijeni ili kreiraj granu…

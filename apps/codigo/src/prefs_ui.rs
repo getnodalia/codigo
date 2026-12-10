@@ -1352,6 +1352,14 @@ fn tools(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
         cx,
         ui,
         look,
+        "Suggest the next edit",
+        "After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.",
+        |ui| switch(ui, &mut s.ai_next_edit),
+    );
+    env.changed |= row(
+        cx,
+        ui,
+        look,
         "Let the assistant work on its own",
         "It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.",
         |ui| switch(ui, &mut s.ai_agent),

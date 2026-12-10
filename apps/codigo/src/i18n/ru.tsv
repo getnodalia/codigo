@@ -30,6 +30,7 @@
 	Address, or owner/name on GitHub	Адрес или владелец/имя на GitHub
 	Advanced	Дополнительно
 	After a delay	Через некоторое время
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	После паузы, когда только что сделанное изменение, похоже, нужно и в другой строке (переименованное имя, которое ниже ещё используется, вызов, который нужно обновить), новый текст этой строки появляется в её конце, а Tab применяет его. После каждой паузы функция отправляет открытый файл провайдеру, поэтому она выключена, пока вы её не включите.
 	Allow	Разрешить
 	Allow this step?	Разрешить этот шаг?
 	Already formatted.	Уже отформатировано.
@@ -39,6 +40,7 @@
 	Analyze	Анализировать
 	Analyze the code quality and security	Проанализировать качество и безопасность кода
 	Analyzing…	Анализ…
+	Analyzing… {} of {} files	Анализ… {} из {} файлов
 	Another program changed this file while you were editing it.	Другая программа изменила этот файл, пока вы его редактировали.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Любой шрифт, установленный на этом компьютере. Для кода лучше всего подходят моноширинные.
 	Appearance	Оформление
@@ -695,6 +697,7 @@
 	Suggest code as you type	Предлагать код при вводе
 	Suggest code at the caret	Предложить код у курсора
 	Suggest completions	Предлагать автодополнение
+	Suggest the next edit	Предлагать следующую правку
 	Switch branch	Переключить ветку
 	Switch or create a branch	Переключить или создать ветку
 	Switch or create a branch…	Переключить или создать ветку…

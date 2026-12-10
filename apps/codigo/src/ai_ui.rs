@@ -140,6 +140,7 @@ impl AiPanel {
 pub enum AiMsg {
     /// A suggestion for the caret, or why there is none.
     Inline(crate::inline_ui::Done),
+    NextEdit(crate::nextedit_ui::Done),
     /// The message written for the staged changes, or why not.
     CommitMessage(Result<String, String>),
     /// The changes to review, ready to go to the assistant.
@@ -195,6 +196,55 @@ pub(crate) fn config(app: &App) -> Config {
 
 fn policy(app: &App) -> Policy {
     Policy::from_id(&app.settings.ai_policy)
+}
+
+/// Run a short request off the UI thread with the provider chosen for suggestions: the model for
+/// suggestions as you type when one is set, the key from this session, `cache` or the keyring.
+/// `work` gets the provider's settings and key; `done` turns what it returns, and the key that had
+/// to be read from the keyring (to remember in `cache`), into the message for the UI.
+pub fn spawn_short<T: Send + 'static>(
+    app: &App,
+    name: &str,
+    cache: &std::collections::HashMap<Provider, String>,
+    work: impl FnOnce(&Config, Option<&str>) -> Result<T, String> + Send + 'static,
+    done: impl FnOnce(Option<(Provider, String)>, Result<T, String>) -> AiMsg + Send + 'static,
+) {
+    let mut cfg = config(app);
+    if !app.settings.ai_inline_model.trim().is_empty() {
+        cfg.model = app.settings.ai_inline_model.trim().to_owned();
+    }
+    let known = app
+        .ai
+        .session_keys
+        .get(&cfg.provider)
+        .or_else(|| cache.get(&cfg.provider))
+        .cloned();
+    let tx = app.sender();
+    let repaint = app.egui_ctx().clone();
+    let _ = std::thread::Builder::new()
+        .name(name.to_owned())
+        .spawn(move || {
+            let mut fetched = None;
+            let key = if cfg.provider.needs_key() {
+                match known {
+                    Some(k) => Some(k),
+                    None => {
+                        let k = codigo_ai::secret::load(cfg.provider);
+                        fetched = k.clone().map(|k| (cfg.provider, k));
+                        k
+                    }
+                }
+            } else {
+                None
+            };
+            let result = if cfg.provider.needs_key() && key.is_none() {
+                Err(tr("Add your API key in the assistant settings first.").to_owned())
+            } else {
+                work(&cfg, key.as_deref())
+            };
+            let _ = tx.send(Msg::Ai(done(fetched, result)));
+            repaint.request_repaint();
+        });
 }
 
 fn spawn(app: &App, work: impl FnOnce() -> AiMsg + Send + 'static) {
@@ -845,6 +895,7 @@ fn send_chat(
 pub fn on_msg(app: &mut App, msg: AiMsg) {
     match msg {
         AiMsg::Inline(done) => crate::inline_ui::on_done(app, done),
+        AiMsg::NextEdit(done) => crate::nextedit_ui::on_done(app, done),
         AiMsg::CommitMessage(result) => {
             app.ai.writing_commit = false;
             match result {

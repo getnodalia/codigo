@@ -23,7 +23,7 @@ mod project;
 mod rules;
 mod structure;
 
-pub use project::{analyze_project, Gate, ProjectFinding, Report};
+pub use project::{analyze_project, analyze_project_with, Gate, Progress, ProjectFinding, Report};
 pub use rules::{rule, Finding, Kind, Rule, Severity, RULES};
 
 use codigo_syntax::LanguageDef;

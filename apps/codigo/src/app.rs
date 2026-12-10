@@ -196,6 +196,8 @@ pub struct QualityPanel {
     pub running: bool,
     pub serial: u64,
     pub report: Option<codigo_quality::Report>,
+    /// Files done and listed so far, for the panel while it runs.
+    pub progress: Arc<codigo_quality::Progress>,
     cancel: Arc<AtomicBool>,
 }
 
@@ -205,6 +207,7 @@ impl Default for QualityPanel {
             running: false,
             serial: 0,
             report: None,
+            progress: Arc::default(),
             cancel: Arc::new(AtomicBool::new(false)),
         }
     }
@@ -260,6 +263,7 @@ pub struct App {
     /// Snippets: the person's own, and the one being filled in.
     pub snippets: crate::snippets_ui::State,
     pub inline: crate::inline_ui::State,
+    pub next_edit: crate::nextedit_ui::State,
     pub panel: Panel,
     pub sidebar_visible: bool,
     pub sidebar_width: f32,
@@ -374,6 +378,7 @@ impl App {
             popup: crate::lsp_ui::Popup::None,
             snippets: crate::snippets_ui::State::new(),
             inline: crate::inline_ui::State::default(),
+            next_edit: crate::nextedit_ui::State::default(),
             panel: Panel::Explorer,
             sidebar_visible: true,
             sidebar_width: 300.0,
@@ -1220,9 +1225,19 @@ impl App {
         let cancel = Arc::new(AtomicBool::new(false));
         self.quality.cancel = cancel.clone();
         self.quality.running = true;
+        let progress = Arc::new(codigo_quality::Progress::default());
+        self.quality.progress = progress.clone();
         let (tx, ctx) = (self.tx.clone(), self.ctx.clone());
         std::thread::spawn(move || {
-            let report = codigo_quality::analyze_project(&root, &cancel);
+            // Whatever happens inside, the panel gets an answer: a stuck "Analyzing…" is worse
+            // than an incomplete report.
+            let report = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                codigo_quality::analyze_project_with(&root, &cancel, &progress)
+            }))
+            .unwrap_or_else(|_| codigo_quality::Report {
+                truncated: true,
+                ..Default::default()
+            });
             let _ = tx.send(Msg::Quality(serial, report));
             ctx.request_repaint();
         });
@@ -2323,6 +2338,7 @@ impl App {
         crate::lsp_ui::update(self, out.edited);
         crate::snippets_ui::update(self);
         crate::inline_ui::update(self, out.edited);
+        crate::nextedit_ui::update(self, out.edited);
         if let Some(line) = out.gutter_click {
             if let Some(path) = self
                 .tabs
@@ -2462,7 +2478,9 @@ impl eframe::App for App {
             .is_some_and(|t| ctx.memory(|m| m.has_focus(editor::editor_id(t.doc.id().0, pane))));
         crate::lsp_ui::keys(self, &ctx);
         crate::inline_ui::keys(self, &ctx, editor_focus);
+        crate::nextedit_ui::keys(self, &ctx, editor_focus);
         crate::inline_ui::poll(self, &ctx);
+        crate::nextedit_ui::poll(self, &ctx);
         crate::snippets_ui::keys(self, &ctx, editor_focus);
         crate::terminal_ui::input(self, &ctx);
         crate::drop_files::handle(self, &ctx);

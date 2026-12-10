@@ -30,6 +30,7 @@
 	Address, or owner/name on GitHub	Adres lub właściciel/nazwa w GitHubie
 	Advanced	Zaawansowane
 	After a delay	Po upływie czasu
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	Po przerwie, gdy zmiana, którą właśnie wprowadzono, wydaje się potrzebna także w innym wierszu (zmieniona nazwa, której dalej nadal używano, wywołanie do zaktualizowania), nowy tekst tego wiersza pojawia się na jego końcu, a Tab go stosuje. Po każdej przerwie wysyła otwarty plik dostawcy, więc jest wyłączone, dopóki go nie włączysz.
 	Allow	Zezwól
 	Allow this step?	Zezwolić na ten krok?
 	Already formatted.	Już sformatowano.
@@ -39,6 +40,7 @@
 	Analyze	Analizuj
 	Analyze the code quality and security	Analizuj jakość i bezpieczeństwo kodu
 	Analyzing…	Analizowanie…
+	Analyzing… {} of {} files	Analizuję… {} z {} plików
 	Another program changed this file while you were editing it.	Inny program zmienił ten plik podczas jego edycji.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Dowolna czcionka zainstalowana na tym komputerze. Do kodu najlepsze są czcionki o stałej szerokości.
 	Appearance	Wygląd
@@ -695,6 +697,7 @@
 	Suggest code as you type	Podpowiadaj kod podczas pisania
 	Suggest code at the caret	Podpowiadaj kod przy kursorze
 	Suggest completions	Sugeruj uzupełnienia
+	Suggest the next edit	Podpowiadaj następną edycję
 	Switch branch	Przełącz gałąź
 	Switch or create a branch	Przełącz lub utwórz gałąź
 	Switch or create a branch…	Przełącz lub utwórz gałąź…

@@ -30,6 +30,7 @@
 	Address, or owner/name on GitHub	Cím, vagy tulajdonos/név a GitHubon
 	Advanced	Speciális
 	After a delay	Késleltetés után
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	Szünet után, ha az imént végzett módosítás egy másik sorban is szükségesnek tűnik (egy átnevezett név, amelyet lejjebb még használnak, egy frissítendő hívás), annak a sornak az új szövege megjelenik a végén, és a Tab alkalmazza. Minden szünet után elküldi a megnyitott fájlt a szolgáltatónak, ezért kikapcsolt, amíg be nem kapcsolja.
 	Allow	Engedélyezés
 	Allow this step?	Engedélyezed ezt a lépést?
 	Already formatted.	Már formázva van.
@@ -39,6 +40,7 @@
 	Analyze	Elemzés
 	Analyze the code quality and security	A kód minőségének és biztonságának elemzése
 	Analyzing…	Elemzés…
+	Analyzing… {} of {} files	Elemzés… {} / {} fájl
 	Another program changed this file while you were editing it.	Egy másik program módosította ezt a fájlt, miközben szerkesztetted.
 	Any font installed on this computer. Fixed-width ones are the best for code.	A számítógépre telepített bármely betűtípus. Kódhoz a fix szélességűek a legjobbak.
 	Appearance	Megjelenés
@@ -695,6 +697,7 @@
 	Suggest code as you type	Kódjavaslat gépelés közben
 	Suggest code at the caret	Kódjavaslat a kurzornál
 	Suggest completions	Kiegészítések javaslata
+	Suggest the next edit	A következő szerkesztés javaslata
 	Switch branch	Ág váltása
 	Switch or create a branch	Ág váltása vagy létrehozása
 	Switch or create a branch…	Ág váltása vagy létrehozása…

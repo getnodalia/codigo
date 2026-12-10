@@ -30,6 +30,7 @@
 	Address, or owner/name on GitHub	Adresă sau proprietar/nume pe GitHub
 	Advanced	Avansat
 	After a delay	După o întârziere
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	După o pauză, când modificarea tocmai făcută pare necesară și pe altă linie (un nume redenumit care încă e folosit mai jos, un apel de actualizat), noul text al acelei linii apare la sfârșitul ei, iar Tab îl aplică. După fiecare pauză trimite fișierul deschis furnizorului, așa că rămâne dezactivată până o activezi.
 	Allow	Permite
 	Allow this step?	Permiteți acest pas?
 	Already formatted.	Deja formatat.
@@ -39,6 +40,7 @@
 	Analyze	Analizează
 	Analyze the code quality and security	Analizează calitatea și securitatea codului
 	Analyzing…	Se analizează…
+	Analyzing… {} of {} files	Se analizează… {} din {} fișiere
 	Another program changed this file while you were editing it.	Un alt program a modificat acest fișier în timp ce îl editați.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Orice font instalat pe acest computer. Cele cu lățime fixă sunt cele mai bune pentru cod.
 	Appearance	Aspect
@@ -695,6 +697,7 @@
 	Suggest code as you type	Sugerează cod în timp ce scrii
 	Suggest code at the caret	Sugerează cod la cursor
 	Suggest completions	Sugerează completări
+	Suggest the next edit	Sugerează următoarea editare
 	Switch branch	Schimbă ramura
 	Switch or create a branch	Schimbă sau creează o ramură
 	Switch or create a branch…	Schimbă sau creează o ramură…

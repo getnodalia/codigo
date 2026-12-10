@@ -21,6 +21,7 @@ mod chat;
 pub mod context;
 pub mod edits;
 pub mod inline;
+pub mod nextedit;
 pub mod normalize;
 pub mod output;
 pub mod prompts;

@@ -30,6 +30,7 @@
 	Address, or owner/name on GitHub	Адрес или собственик/име в GitHub
 	Advanced	Разширени
 	After a delay	След забавяне
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	След пауза, когато току-що направената промяна изглежда нужна и на друг ред (преименувано име, което още се ползва по-надолу, извикване за обновяване), новият текст на този ред се показва в края му и Tab го прилага. След всяка пауза изпраща отворения файл на доставчика, затова е изключено, докато не го включите.
 	Allow	Разрешаване
 	Allow this step?	Да се разреши ли тази стъпка?
 	Already formatted.	Вече е форматирано.
@@ -39,6 +40,7 @@
 	Analyze	Анализиране
 	Analyze the code quality and security	Анализ на качеството и сигурността на кода
 	Analyzing…	Анализиране…
+	Analyzing… {} of {} files	Анализ… {} от {} файла
 	Another program changed this file while you were editing it.	Друга програма промени този файл, докато го редактирахте.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Всеки шрифт, инсталиран на този компютър. Шрифтовете с фиксирана ширина са най-подходящи за код.
 	Appearance	Външен вид
@@ -695,6 +697,7 @@
 	Suggest code as you type	Предлагай код при писане
 	Suggest code at the caret	Предложи код при курсора
 	Suggest completions	Предлагане на довършвания
+	Suggest the next edit	Предлагай следващата редакция
 	Switch branch	Смяна на клона
 	Switch or create a branch	Смяна или създаване на клон
 	Switch or create a branch…	Смяна или създаване на клон…
