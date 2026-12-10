@@ -281,6 +281,10 @@ pub struct App {
     pub quality: QualityPanel,
     /// What Cut or Copy picked in the file tree, for Paste.
     pub file_clip: Option<crate::file_ui::Clip>,
+    /// The last click was in the explorer, so F2 and Delete are for its selection.
+    pub explorer_focus: bool,
+    /// Where the explorer's rows were drawn, for drops that arrive from other programs.
+    pub drop_zones: crate::file_ui::DropZones,
     pub files: Option<(PathBuf, Arc<Vec<String>>)>,
     /// Stops the walk that lists the folder's files when another folder is opened.
     files_cancel: Arc<AtomicBool>,
@@ -396,6 +400,8 @@ impl App {
             psearch: ProjectSearch::default(),
             quality: QualityPanel::default(),
             file_clip: None,
+            explorer_focus: false,
+            drop_zones: crate::file_ui::DropZones::default(),
             files: None,
             files_cancel: Arc::new(AtomicBool::new(false)),
             closed: Vec::new(),
@@ -2496,6 +2502,7 @@ impl eframe::App for App {
             .tabs
             .get(self.active)
             .is_some_and(|t| ctx.memory(|m| m.has_focus(editor::editor_id(t.doc.id().0, pane))));
+        crate::file_ui::keys(self, &ctx);
         crate::lsp_ui::keys(self, &ctx);
         crate::inline_ui::keys(self, &ctx, editor_focus);
         crate::nextedit_ui::keys(self, &ctx, editor_focus);
