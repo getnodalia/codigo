@@ -38,6 +38,7 @@
 	An http:// address sends data in the clear	Адреса http:// шаље податке у чистом тексту
 	An overview of the whole file beside the editor.	Преглед целе датотеке поред уређивача.
 	Analyze	Анализирај
+	Analyze quality	Анализирај квалитет
 	Analyze the code quality and security	Анализирај квалитет и безбедност кода
 	Analyzing…	Анализирање…
 	Analyzing… {} of {} files	Анализа… {} од {} датотека
@@ -160,6 +161,8 @@
 	Copied.	Копирано.
 	Copy	Копирај
 	Copy code	Копирај код
+	Copy path	Копирај путању
+	Copy relative path	Копирај релативну путању
 	Copy the code	Копирај код
 	Copy the command	Копирај команду
 	Copy the file's path	Копирај путању датотеке
@@ -196,7 +199,9 @@
 	Data is loaded in a way that can run code	Подаци се учитавају на начин који може да изврши код
 	Debug	Дебагуј
 	Debug output left in the code	Излаз за отклањање грешака остао је у коду
+	Delete	Обриши
 	Delete line	Обриши линију
+	Delete {}?	Обрисати {}?
 	Describe the change	Опишите измену
 	Describe the change…	Опишите измену…
 	Discard changes	Одбаци измене
@@ -210,6 +215,7 @@
 	Don't save	Не чувај
 	Drop the stash	Одбаци stash
 	Drop to open	Превуците да отворите
+	Duplicate	Дуплирај
 	Duplicate line down	Дуплирај линију надоле
 	Duplicate line up	Дуплирај линију нагоре
 	Edit	Уреди
@@ -400,6 +406,9 @@
 	New Nodalia app	Нова Nodalia апликација
 	New Nodalia app…	Нова Nodalia апликација…
 	New file	Нова датотека
+	New file…	Нова датотека…
+	New folder	Нова фасцикла
+	New folder…	Нова фасцикла…
 	New name	Нови назив
 	New terminal	Нови терминал
 	Next match	Следеће подударање
@@ -458,6 +467,8 @@
 	Ollama runs on this computer: nothing leaves it.	Ollama ради на овом рачунару: ништа не излази из њега.
 	Only the worst findings are shown.	Приказују се само најгори налази.
 	Only what you type is sent.	Шаље се само оно што унесете.
+	Only {}	Само {}
+	Open	Отвори
 	Open a file and the assistant can see it.	Отворите датотеку и асистент ће моћи да је види.
 	Open a file first.	Прво отворите датотеку.
 	Open a folder first.	Прво отворите фасциклу.
@@ -543,8 +554,10 @@
 	Remove it, or use the project's logging.	Уклоните га или користите логовање пројекта.
 	Remove key	Уклони кључ
 	Remove the key, rotate it, and load it from a file or a secret store.	Уклоните кључ, замените га новим и учитавајте га из датотеке или складишта тајни.
+	Rename	Преименуј
 	Rename symbol	Преименуј симбол
 	Rename symbol…	Преименуј симбол…
+	Rename…	Преименуј…
 	Reopen closed tab	Поново отвори затворену картицу
 	Reopen with encoding…	Поново отвори са кодирањем…
 	Reopened as {}.	Поново отворено као {}.
@@ -662,6 +675,7 @@
 	Signed out of GitLab.	Одјављени сте са GitLab-а.
 	Single cursor	Један курсор
 	Some of what you dropped could not be opened.	Нешто од превученог није могло бити отворено.
+	Something with that name already exists here.	Овде већ постоји нешто са тим именом.
 	Sort lines ascending	Сортирај линије растуће
 	Sort lines descending	Сортирај линије опадајуће
 	Source code	Изворни код
@@ -712,12 +726,14 @@
 	Terminal {}	Терминал {}
 	Text	Текст
 	Text without Spanish: {}	Текст без шпанског: {}
+	That did not work: {}	Није успело: {}
 	That file already exists.	Та датотека већ постоји.
 	That file does not exist.	Та датотека не постоји.
 	That file is closed.	Та датотека је затворена.
 	That file is not a theme: {}	Та датотека није тема: {}
 	That folder no longer exists.	Та фасцикла више не постоји.
 	That is not a server address such as gitlab.com.	То није адреса сервера као што је gitlab.com.
+	That name is not valid.	То име није важеће.
 	That path is outside the project.	Та путања је ван пројекта.
 	The answer had no code to put in.	Одговор није садржао код за уметање.
 	The assistant is asking before it goes on.	Асистент пита пре него што настави.
@@ -736,9 +752,11 @@
 	The file could not be read.	Датотека није могла бити прочитана.
 	The file could not be saved.	Datoteka nije mogla da se sačuva.
 	The file has no licence header	Датотека нема заглавље лиценце
+	The file is removed from the disk for good. This cannot be undone.	Датотека се трајно брише са диска. Ово се не може поништити.
 	The file is still opening. Try again in a moment.	Датотека се још отвара. Покушајте поново за тренутак.
 	The file is too big to be a theme.	Датотека је превелика да би била тема.
 	The file is too large to open (the limit is 64 MB).	Датотека је превелика за отварање (ограничење је 64 MB).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	Фасцикла и све у њој трајно се бришу са диска. Ово се не може поништити.
 	The folder of {} does not exist.	Фасцикла за {} не постоји.
 	The font {} could not be loaded.	Фонт {} није могао бити учитан.
 	The key is kept in the system keyring and is sent only to the provider.	Кључ се чува у системском привеску кључева и шаље се само провајдеру.
@@ -838,6 +856,7 @@
 	When: {}	Када: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Који модел одговара и где. Кључеви се чувају у системском привеску кључева.
 	Who last changed the line the cursor is on, at the end of the line.	Ко је последњи променио линију на којој је курсор, на крају линије.
+	Whole project	Цео пројекат
 	Whole word	Цела реч
 	Window theme	Тема прозора
 	Word wrap	Прелом редова

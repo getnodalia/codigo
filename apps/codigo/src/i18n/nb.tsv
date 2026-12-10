@@ -38,6 +38,7 @@
 	An http:// address sends data in the clear	En http://-adresse sender data i klartekst
 	An overview of the whole file beside the editor.	En oversikt over hele filen ved siden av editoren.
 	Analyze	Analyser
+	Analyze quality	Analyser kvaliteten
 	Analyze the code quality and security	Analyser kodekvaliteten og sikkerheten
 	Analyzing…	Analyserer…
 	Analyzing… {} of {} files	Analyserer… {} av {} filer
@@ -160,6 +161,8 @@
 	Copied.	Kopiert.
 	Copy	Kopier
 	Copy code	Kopier kode
+	Copy path	Kopier sti
+	Copy relative path	Kopier relativ sti
 	Copy the code	Kopier koden
 	Copy the command	Kopier kommandoen
 	Copy the file's path	Kopier filens sti
@@ -196,7 +199,9 @@
 	Data is loaded in a way that can run code	Data lastes på en måte som kan kjøre kode
 	Debug	Feilsøk
 	Debug output left in the code	Feilsøkingsutdata igjen i koden
+	Delete	Slett
 	Delete line	Slett linje
+	Delete {}?	Slette {}?
 	Describe the change	Beskriv endringen
 	Describe the change…	Beskriv endringen …
 	Discard changes	Forkast endringer
@@ -210,6 +215,7 @@
 	Don't save	Ikke lagre
 	Drop the stash	Fjern stashen
 	Drop to open	Slipp for å åpne
+	Duplicate	Dupliser
 	Duplicate line down	Dupliser linje nedover
 	Duplicate line up	Dupliser linje oppover
 	Edit	Rediger
@@ -400,6 +406,9 @@
 	New Nodalia app	Ny Nodalia-app
 	New Nodalia app…	Ny Nodalia-app…
 	New file	Ny fil
+	New file…	Ny fil…
+	New folder	Ny mappe
+	New folder…	Ny mappe…
 	New name	Nytt navn
 	New terminal	Ny terminal
 	Next match	Neste treff
@@ -458,6 +467,8 @@
 	Ollama runs on this computer: nothing leaves it.	Ollama kjører på denne datamaskinen: ingenting forlater den.
 	Only the worst findings are shown.	Bare de verste funnene vises.
 	Only what you type is sent.	Bare det du skriver, sendes.
+	Only {}	Bare {}
+	Open	Åpne
 	Open a file and the assistant can see it.	Åpne en fil, så kan assistenten se den.
 	Open a file first.	Åpne en fil først.
 	Open a folder first.	Åpne en mappe først.
@@ -543,8 +554,10 @@
 	Remove it, or use the project's logging.	Fjern det, eller bruk prosjektets logging.
 	Remove key	Fjern nøkkel
 	Remove the key, rotate it, and load it from a file or a secret store.	Fjern nøkkelen, roter den og last den fra en fil eller et hemmelighetslager.
+	Rename	Gi nytt navn
 	Rename symbol	Gi symbolet nytt navn
 	Rename symbol…	Gi symbolet nytt navn…
+	Rename…	Gi nytt navn…
 	Reopen closed tab	Åpne lukket fane på nytt
 	Reopen with encoding…	Åpne på nytt med koding…
 	Reopened as {}.	Åpnet på nytt som {}.
@@ -662,6 +675,7 @@
 	Signed out of GitLab.	Logget ut av GitLab.
 	Single cursor	Én markør
 	Some of what you dropped could not be opened.	Noe av det du slapp, kunne ikke åpnes.
+	Something with that name already exists here.	Det finnes allerede noe med det navnet her.
 	Sort lines ascending	Sorter linjer stigende
 	Sort lines descending	Sorter linjer synkende
 	Source code	Kildekode
@@ -712,12 +726,14 @@
 	Terminal {}	Terminal {}
 	Text	Tekst
 	Text without Spanish: {}	Tekst uten spansk: {}
+	That did not work: {}	Det gikk ikke: {}
 	That file already exists.	Den filen finnes allerede.
 	That file does not exist.	Den filen finnes ikke.
 	That file is closed.	Den filen er lukket.
 	That file is not a theme: {}	Den filen er ikke et tema: {}
 	That folder no longer exists.	Den mappen finnes ikke lenger.
 	That is not a server address such as gitlab.com.	Det er ikke en serveradresse som gitlab.com.
+	That name is not valid.	Det navnet er ikke gyldig.
 	That path is outside the project.	Den stien ligger utenfor prosjektet.
 	The answer had no code to put in.	Svaret hadde ingen kode å sette inn.
 	The assistant is asking before it goes on.	Assistenten spør før den fortsetter.
@@ -736,9 +752,11 @@
 	The file could not be read.	Filen kunne ikke leses.
 	The file could not be saved.	Filen kunne ikke lagres.
 	The file has no licence header	Filen har ingen lisensheader
+	The file is removed from the disk for good. This cannot be undone.	Filen fjernes fra disken for godt. Dette kan ikke angres.
 	The file is still opening. Try again in a moment.	Filen åpnes fortsatt. Prøv igjen om et øyeblikk.
 	The file is too big to be a theme.	Filen er for stor til å være et tema.
 	The file is too large to open (the limit is 64 MB).	Filen er for stor til å åpnes (grensen er 64 MB).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	Mappen og alt i den fjernes fra disken for godt. Dette kan ikke angres.
 	The folder of {} does not exist.	Mappen til {} finnes ikke.
 	The font {} could not be loaded.	Skrifttypen {} kunne ikke lastes.
 	The key is kept in the system keyring and is sent only to the provider.	Nøkkelen lagres i systemets nøkkelring og sendes bare til leverandøren.
@@ -838,6 +856,7 @@
 	When: {}	Når: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Hvilken modell som svarer, og hvor. Nøklene lagres i systemets nøkkelring.
 	Who last changed the line the cursor is on, at the end of the line.	Hvem som sist endret linjen markøren står på, vist på slutten av linjen.
+	Whole project	Hele prosjektet
 	Whole word	Helt ord
 	Window theme	Vindustema
 	Word wrap	Linjebryting

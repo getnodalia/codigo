@@ -38,6 +38,7 @@
 	An http:// address sends data in the clear	http:// adresi veriyi açık metin olarak gönderir
 	An overview of the whole file beside the editor.	Düzenleyicinin yanında tüm dosyaya genel bakış.
 	Analyze	Çözümle
+	Analyze quality	Kaliteyi çözümle
 	Analyze the code quality and security	Kod kalitesini ve güvenliğini çözümle
 	Analyzing…	Çözümleniyor…
 	Analyzing… {} of {} files	Çözümleniyor… {} / {} dosya
@@ -160,6 +161,8 @@
 	Copied.	Kopyalandı.
 	Copy	Kopyala
 	Copy code	Kodu kopyala
+	Copy path	Yolu kopyala
+	Copy relative path	Göreli yolu kopyala
 	Copy the code	Kodu kopyala
 	Copy the command	Komutu kopyala
 	Copy the file's path	Dosyanın yolunu kopyala
@@ -196,7 +199,9 @@
 	Data is loaded in a way that can run code	Veri, kod çalıştırabilecek bir biçimde yükleniyor
 	Debug	Hata ayıkla
 	Debug output left in the code	Kodda bırakılmış hata ayıklama çıktısı
+	Delete	Sil
 	Delete line	Satırı sil
+	Delete {}?	{} silinsin mi?
 	Describe the change	Değişikliği açıklayın
 	Describe the change…	Değişikliği anlatın…
 	Discard changes	Değişiklikleri at
@@ -210,6 +215,7 @@
 	Don't save	Kaydetme
 	Drop the stash	Stash'i sil
 	Drop to open	Açmak için bırakın
+	Duplicate	Çoğalt
 	Duplicate line down	Satırı aşağıya çoğalt
 	Duplicate line up	Satırı yukarıya çoğalt
 	Edit	Düzenle
@@ -400,6 +406,9 @@
 	New Nodalia app	Yeni Nodalia uygulaması
 	New Nodalia app…	Yeni Nodalia uygulaması…
 	New file	Yeni dosya
+	New file…	Yeni dosya…
+	New folder	Yeni klasör
+	New folder…	Yeni klasör…
 	New name	Yeni ad
 	New terminal	Yeni terminal
 	Next match	Sonraki eşleşme
@@ -458,6 +467,8 @@
 	Ollama runs on this computer: nothing leaves it.	Ollama bu bilgisayarda çalışır: hiçbir şey dışarı çıkmaz.
 	Only the worst findings are shown.	Yalnızca en kötü bulgular gösterilir.
 	Only what you type is sent.	Yalnızca yazdıklarınız gönderilir.
+	Only {}	Yalnızca {}
+	Open	Aç
 	Open a file and the assistant can see it.	Bir dosya açın, asistan onu görebilsin.
 	Open a file first.	Önce bir dosya açın.
 	Open a folder first.	Önce bir klasör açın.
@@ -543,8 +554,10 @@
 	Remove it, or use the project's logging.	Kaldırın veya projenin günlüklemesini kullanın.
 	Remove key	Anahtarı kaldır
 	Remove the key, rotate it, and load it from a file or a secret store.	Anahtarı kaldırın, değiştirin ve bir dosyadan veya gizli bilgi deposundan yükleyin.
+	Rename	Yeniden adlandır
 	Rename symbol	Sembolü yeniden adlandır
 	Rename symbol…	Sembolü yeniden adlandır…
+	Rename…	Yeniden adlandır…
 	Reopen closed tab	Kapatılan sekmeyi yeniden aç
 	Reopen with encoding…	Kodlamayla yeniden aç…
 	Reopened as {}.	{} olarak yeniden açıldı.
@@ -662,6 +675,7 @@
 	Signed out of GitLab.	GitLab oturumu kapatıldı.
 	Single cursor	Tek imleç
 	Some of what you dropped could not be opened.	Bıraktıklarınızın bir kısmı açılamadı.
+	Something with that name already exists here.	Burada bu adla zaten bir şey var.
 	Sort lines ascending	Satırları artan sırala
 	Sort lines descending	Satırları azalan sırala
 	Source code	Kaynak kodu
@@ -712,12 +726,14 @@
 	Terminal {}	Terminal {}
 	Text	Metin
 	Text without Spanish: {}	İspanyolcası olmayan metin: {}
+	That did not work: {}	Olmadı: {}
 	That file already exists.	Bu dosya zaten var.
 	That file does not exist.	Bu dosya yok.
 	That file is closed.	Bu dosya kapalı.
 	That file is not a theme: {}	Bu dosya bir tema değil: {}
 	That folder no longer exists.	Bu klasör artık yok.
 	That is not a server address such as gitlab.com.	Bu, gitlab.com gibi bir sunucu adresi değil.
+	That name is not valid.	Bu ad geçerli değil.
 	That path is outside the project.	Bu yol projenin dışında.
 	The answer had no code to put in.	Yanıtta eklenecek kod yoktu.
 	The assistant is asking before it goes on.	Asistan devam etmeden önce soruyor.
@@ -736,9 +752,11 @@
 	The file could not be read.	Dosya okunamadı.
 	The file could not be saved.	Dosya kaydedilemedi.
 	The file has no licence header	Dosyanın lisans başlığı yok
+	The file is removed from the disk for good. This cannot be undone.	Dosya diskten kalıcı olarak silinir. Bu geri alınamaz.
 	The file is still opening. Try again in a moment.	Dosya hâlâ açılıyor. Birazdan yeniden deneyin.
 	The file is too big to be a theme.	Dosya bir tema olamayacak kadar büyük.
 	The file is too large to open (the limit is 64 MB).	Dosya açılamayacak kadar büyük (sınır 64 MB).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	Klasör ve içindeki her şey diskten kalıcı olarak silinir. Bu geri alınamaz.
 	The folder of {} does not exist.	{} klasörü yok.
 	The font {} could not be loaded.	{} yazı tipi yüklenemedi.
 	The key is kept in the system keyring and is sent only to the provider.	Anahtar sistem anahtarlığında saklanır ve yalnızca sağlayıcıya gönderilir.
@@ -838,6 +856,7 @@
 	When: {}	Ne zaman: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Hangi modelin, nerede yanıt vereceği. Anahtarlar sistem anahtarlığında saklanır.
 	Who last changed the line the cursor is on, at the end of the line.	İmlecin bulunduğu satırı en son kimin değiştirdiği, satırın sonunda.
+	Whole project	Tüm proje
 	Whole word	Tam sözcük
 	Window theme	Pencere teması
 	Word wrap	Sözcük kaydırma

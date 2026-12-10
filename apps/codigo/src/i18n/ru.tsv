@@ -38,6 +38,7 @@
 	An http:// address sends data in the clear	Адрес http:// передаёт данные в открытом виде
 	An overview of the whole file beside the editor.	Обзор всего файла рядом с редактором.
 	Analyze	Анализировать
+	Analyze quality	Проанализировать качество
 	Analyze the code quality and security	Проанализировать качество и безопасность кода
 	Analyzing…	Анализ…
 	Analyzing… {} of {} files	Анализ… {} из {} файлов
@@ -160,6 +161,8 @@
 	Copied.	Скопировано.
 	Copy	Копировать
 	Copy code	Копировать код
+	Copy path	Копировать путь
+	Copy relative path	Копировать относительный путь
 	Copy the code	Скопировать код
 	Copy the command	Скопировать команду
 	Copy the file's path	Скопировать путь к файлу
@@ -196,7 +199,9 @@
 	Data is loaded in a way that can run code	Данные загружаются способом, который может выполнить код
 	Debug	Отладка
 	Debug output left in the code	В коде остался отладочный вывод
+	Delete	Удалить
 	Delete line	Удалить строку
+	Delete {}?	Удалить {}?
 	Describe the change	Опишите изменение
 	Describe the change…	Опишите изменение…
 	Discard changes	Отменить изменения
@@ -210,6 +215,7 @@
 	Don't save	Не сохранять
 	Drop the stash	Удалить спрятанные изменения
 	Drop to open	Перетащите, чтобы открыть
+	Duplicate	Дублировать
 	Duplicate line down	Дублировать строку вниз
 	Duplicate line up	Дублировать строку вверх
 	Edit	Правка
@@ -400,6 +406,9 @@
 	New Nodalia app	Новое приложение Nodalia
 	New Nodalia app…	Новое приложение Nodalia…
 	New file	Новый файл
+	New file…	Новый файл…
+	New folder	Новая папка
+	New folder…	Новая папка…
 	New name	Новое имя
 	New terminal	Новый терминал
 	Next match	Следующее совпадение
@@ -458,6 +467,8 @@
 	Ollama runs on this computer: nothing leaves it.	Ollama работает на этом компьютере: ничего не покидает его.
 	Only the worst findings are shown.	Показаны только самые серьёзные находки.
 	Only what you type is sent.	Отправляется только то, что вы вводите.
+	Only {}	Только {}
+	Open	Открыть
 	Open a file and the assistant can see it.	Откройте файл, и ассистент его увидит.
 	Open a file first.	Сначала откройте файл.
 	Open a folder first.	Сначала откройте папку.
@@ -543,8 +554,10 @@
 	Remove it, or use the project's logging.	Удалите это или используйте журналирование проекта.
 	Remove key	Удалить ключ
 	Remove the key, rotate it, and load it from a file or a secret store.	Удалите ключ, замените его и загружайте из файла или хранилища секретов.
+	Rename	Переименовать
 	Rename symbol	Переименовать символ
 	Rename symbol…	Переименовать символ…
+	Rename…	Переименовать…
 	Reopen closed tab	Открыть закрытую вкладку снова
 	Reopen with encoding…	Открыть снова в кодировке…
 	Reopened as {}.	Открыто снова в кодировке {}.
@@ -662,6 +675,7 @@
 	Signed out of GitLab.	Выполнен выход из GitLab.
 	Single cursor	Один курсор
 	Some of what you dropped could not be opened.	Часть перетащенного не удалось открыть.
+	Something with that name already exists here.	Здесь уже есть что-то с таким именем.
 	Sort lines ascending	Сортировать строки по возрастанию
 	Sort lines descending	Сортировать строки по убыванию
 	Source code	Исходный код
@@ -712,12 +726,14 @@
 	Terminal {}	Терминал {}
 	Text	Текст
 	Text without Spanish: {}	Текст без испанского перевода: {}
+	That did not work: {}	Не получилось: {}
 	That file already exists.	Этот файл уже существует.
 	That file does not exist.	Этого файла не существует.
 	That file is closed.	Этот файл закрыт.
 	That file is not a theme: {}	Этот файл не является темой: {}
 	That folder no longer exists.	Этой папки больше нет.
 	That is not a server address such as gitlab.com.	Это не адрес сервера, такой как gitlab.com.
+	That name is not valid.	Это имя недопустимо.
 	That path is outside the project.	Этот путь находится за пределами проекта.
 	The answer had no code to put in.	В ответе не было кода для вставки.
 	The assistant is asking before it goes on.	Ассистент спрашивает, прежде чем продолжить.
@@ -736,9 +752,11 @@
 	The file could not be read.	Не удалось прочитать файл.
 	The file could not be saved.	Не удалось сохранить файл.
 	The file has no licence header	В файле нет заголовка лицензии
+	The file is removed from the disk for good. This cannot be undone.	Файл будет навсегда удалён с диска. Это нельзя отменить.
 	The file is still opening. Try again in a moment.	Файл ещё открывается. Повторите через мгновение.
 	The file is too big to be a theme.	Файл слишком велик для темы.
 	The file is too large to open (the limit is 64 MB).	Файл слишком велик для открытия (предел — 64 МБ).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	Папка и всё в ней будут навсегда удалены с диска. Это нельзя отменить.
 	The folder of {} does not exist.	Папка {} не существует.
 	The font {} could not be loaded.	Не удалось загрузить шрифт {}.
 	The key is kept in the system keyring and is sent only to the provider.	Ключ хранится в системной связке ключей и отправляется только поставщику.
@@ -838,6 +856,7 @@
 	When: {}	Когда: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Какая модель отвечает и где. Ключи хранятся в системной связке ключей.
 	Who last changed the line the cursor is on, at the end of the line.	Кто последним изменил строку с курсором, — в конце строки.
+	Whole project	Весь проект
 	Whole word	Целое слово
 	Window theme	Тема окна
 	Word wrap	Перенос строк

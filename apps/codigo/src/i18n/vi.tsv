@@ -38,6 +38,7 @@
 	An http:// address sends data in the clear	Địa chỉ http:// gửi dữ liệu dưới dạng không mã hóa
 	An overview of the whole file beside the editor.	Tổng quan toàn bộ tệp bên cạnh trình soạn thảo.
 	Analyze	Phân tích
+	Analyze quality	Phân tích chất lượng
 	Analyze the code quality and security	Phân tích chất lượng và bảo mật của mã
 	Analyzing…	Đang phân tích…
 	Analyzing… {} of {} files	Đang phân tích… {} trên {} tệp
@@ -160,6 +161,8 @@
 	Copied.	Đã sao chép.
 	Copy	Sao chép
 	Copy code	Sao chép mã
+	Copy path	Sao chép đường dẫn
+	Copy relative path	Sao chép đường dẫn tương đối
 	Copy the code	Sao chép mã
 	Copy the command	Sao chép lệnh
 	Copy the file's path	Sao chép đường dẫn của tệp
@@ -196,7 +199,9 @@
 	Data is loaded in a way that can run code	Dữ liệu được tải theo cách có thể chạy mã
 	Debug	Gỡ lỗi
 	Debug output left in the code	Đầu ra gỡ lỗi còn sót lại trong mã
+	Delete	Xóa
 	Delete line	Xóa dòng
+	Delete {}?	Xóa {}?
 	Describe the change	Mô tả thay đổi
 	Describe the change…	Mô tả thay đổi…
 	Discard changes	Loại bỏ thay đổi
@@ -210,6 +215,7 @@
 	Don't save	Không lưu
 	Drop the stash	Bỏ stash
 	Drop to open	Thả vào để mở
+	Duplicate	Nhân đôi
 	Duplicate line down	Nhân đôi dòng xuống dưới
 	Duplicate line up	Nhân đôi dòng lên trên
 	Edit	Chỉnh sửa
@@ -400,6 +406,9 @@
 	New Nodalia app	Ứng dụng Nodalia mới
 	New Nodalia app…	Ứng dụng Nodalia mới…
 	New file	Tệp mới
+	New file…	Tệp mới…
+	New folder	Thư mục mới
+	New folder…	Thư mục mới…
 	New name	Tên mới
 	New terminal	Terminal mới
 	Next match	Kết quả tiếp theo
@@ -458,6 +467,8 @@
 	Ollama runs on this computer: nothing leaves it.	Ollama chạy trên máy tính này: không có gì rời khỏi máy.
 	Only the worst findings are shown.	Chỉ hiển thị những phát hiện nghiêm trọng nhất.
 	Only what you type is sent.	Chỉ những gì bạn nhập mới được gửi đi.
+	Only {}	Chỉ {}
+	Open	Mở
 	Open a file and the assistant can see it.	Hãy mở một tệp và trợ lý có thể xem nó.
 	Open a file first.	Hãy mở một tệp trước.
 	Open a folder first.	Hãy mở một thư mục trước.
@@ -543,8 +554,10 @@
 	Remove it, or use the project's logging.	Hãy xóa nó, hoặc dùng cơ chế ghi nhật ký của dự án.
 	Remove key	Xóa khóa
 	Remove the key, rotate it, and load it from a file or a secret store.	Hãy xóa khóa, thay khóa mới, và tải nó từ một tệp hoặc kho bí mật.
+	Rename	Đổi tên
 	Rename symbol	Đổi tên ký hiệu
 	Rename symbol…	Đổi tên ký hiệu…
+	Rename…	Đổi tên…
 	Reopen closed tab	Mở lại thẻ đã đóng
 	Reopen with encoding…	Mở lại với bảng mã…
 	Reopened as {}.	Đã mở lại dưới dạng {}.
@@ -662,6 +675,7 @@
 	Signed out of GitLab.	Đã đăng xuất khỏi GitLab.
 	Single cursor	Một con trỏ
 	Some of what you dropped could not be opened.	Một số mục bạn thả vào không thể mở được.
+	Something with that name already exists here.	Ở đây đã có thứ mang tên đó.
 	Sort lines ascending	Sắp xếp dòng tăng dần
 	Sort lines descending	Sắp xếp dòng giảm dần
 	Source code	Mã nguồn
@@ -712,12 +726,14 @@
 	Terminal {}	Terminal {}
 	Text	Văn bản
 	Text without Spanish: {}	Văn bản chưa có tiếng Tây Ban Nha: {}
+	That did not work: {}	Không thực hiện được: {}
 	That file already exists.	Tệp đó đã tồn tại.
 	That file does not exist.	Tệp đó không tồn tại.
 	That file is closed.	Tệp đó đã đóng.
 	That file is not a theme: {}	Tệp đó không phải giao diện màu: {}
 	That folder no longer exists.	Thư mục đó không còn tồn tại.
 	That is not a server address such as gitlab.com.	Đó không phải địa chỉ máy chủ như gitlab.com.
+	That name is not valid.	Tên đó không hợp lệ.
 	That path is outside the project.	Đường dẫn đó nằm ngoài dự án.
 	The answer had no code to put in.	Câu trả lời không có mã để chèn.
 	The assistant is asking before it goes on.	Trợ lý đang hỏi trước khi tiếp tục.
@@ -736,9 +752,11 @@
 	The file could not be read.	Không thể đọc tệp.
 	The file could not be saved.	Không thể lưu tệp.
 	The file has no licence header	Tệp không có phần đầu giấy phép
+	The file is removed from the disk for good. This cannot be undone.	Tệp bị xóa vĩnh viễn khỏi ổ đĩa. Không thể hoàn tác.
 	The file is still opening. Try again in a moment.	Tệp vẫn đang mở. Hãy thử lại sau giây lát.
 	The file is too big to be a theme.	Tệp quá lớn để là giao diện màu.
 	The file is too large to open (the limit is 64 MB).	Tệp quá lớn để mở (giới hạn là 64 MB).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	Thư mục và mọi thứ trong đó bị xóa vĩnh viễn khỏi ổ đĩa. Không thể hoàn tác.
 	The folder of {} does not exist.	Thư mục của {} không tồn tại.
 	The font {} could not be loaded.	Không thể tải phông chữ {}.
 	The key is kept in the system keyring and is sent only to the provider.	Khóa được giữ trong kho khóa của hệ thống và chỉ được gửi đến nhà cung cấp.
@@ -838,6 +856,7 @@
 	When: {}	Khi: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Mô hình nào trả lời và ở đâu. Các khóa được giữ trong kho khóa của hệ thống.
 	Who last changed the line the cursor is on, at the end of the line.	Ai đã thay đổi dòng chứa con trỏ gần nhất, hiện ở cuối dòng.
+	Whole project	Toàn bộ dự án
 	Whole word	Khớp toàn từ
 	Window theme	Giao diện cửa sổ
 	Word wrap	Ngắt dòng

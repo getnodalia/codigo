@@ -38,6 +38,7 @@
 	An http:// address sends data in the clear	Een http://-adres verstuurt gegevens onversleuteld
 	An overview of the whole file beside the editor.	Een overzicht van het hele bestand naast de editor.
 	Analyze	Analyseren
+	Analyze quality	Kwaliteit analyseren
 	Analyze the code quality and security	Codekwaliteit en beveiliging analyseren
 	Analyzing…	Analyseren…
 	Analyzing… {} of {} files	Analyseren… {} van {} bestanden
@@ -160,6 +161,8 @@
 	Copied.	Gekopieerd.
 	Copy	Kopiëren
 	Copy code	Code kopiëren
+	Copy path	Pad kopiëren
+	Copy relative path	Relatief pad kopiëren
 	Copy the code	De code kopiëren
 	Copy the command	De opdracht kopiëren
 	Copy the file's path	Het pad van het bestand kopiëren
@@ -196,7 +199,9 @@
 	Data is loaded in a way that can run code	Gegevens worden geladen op een manier waarmee code kan worden uitgevoerd
 	Debug	Debuggen
 	Debug output left in the code	Debuguitvoer in de code achtergelaten
+	Delete	Verwijderen
 	Delete line	Regel verwijderen
+	Delete {}?	{} verwijderen?
 	Describe the change	Beschrijf de wijziging
 	Describe the change…	Beschrijf de wijziging…
 	Discard changes	Wijzigingen verwerpen
@@ -210,6 +215,7 @@
 	Don't save	Niet opslaan
 	Drop the stash	De stash verwijderen
 	Drop to open	Hierheen slepen om te openen
+	Duplicate	Dupliceren
 	Duplicate line down	Regel naar beneden dupliceren
 	Duplicate line up	Regel naar boven dupliceren
 	Edit	Bewerken
@@ -400,6 +406,9 @@
 	New Nodalia app	Nieuwe Nodalia-app
 	New Nodalia app…	Nieuwe Nodalia-app…
 	New file	Nieuw bestand
+	New file…	Nieuw bestand…
+	New folder	Nieuwe map
+	New folder…	Nieuwe map…
 	New name	Nieuwe naam
 	New terminal	Nieuwe terminal
 	Next match	Volgende overeenkomst
@@ -458,6 +467,8 @@
 	Ollama runs on this computer: nothing leaves it.	Ollama draait op deze computer: er verlaat niets de computer.
 	Only the worst findings are shown.	Alleen de ergste bevindingen worden getoond.
 	Only what you type is sent.	Alleen wat je typt wordt verstuurd.
+	Only {}	Alleen {}
+	Open	Openen
 	Open a file and the assistant can see it.	Open een bestand en de assistent kan het zien.
 	Open a file first.	Open eerst een bestand.
 	Open a folder first.	Open eerst een map.
@@ -543,8 +554,10 @@
 	Remove it, or use the project's logging.	Verwijder het, of gebruik de logging van het project.
 	Remove key	Sleutel verwijderen
 	Remove the key, rotate it, and load it from a file or a secret store.	Verwijder de sleutel, roteer hem en laad hem uit een bestand of een geheimenopslag.
+	Rename	Hernoemen
 	Rename symbol	Symbool hernoemen
 	Rename symbol…	Symbool hernoemen…
+	Rename…	Hernoemen…
 	Reopen closed tab	Gesloten tabblad heropenen
 	Reopen with encoding…	Heropenen met codering…
 	Reopened as {}.	Heropend als {}.
@@ -662,6 +675,7 @@
 	Signed out of GitLab.	Afgemeld bij GitLab.
 	Single cursor	Enkele cursor
 	Some of what you dropped could not be opened.	Sommige van de neergezette items konden niet worden geopend.
+	Something with that name already exists here.	Er bestaat hier al iets met die naam.
 	Sort lines ascending	Regels oplopend sorteren
 	Sort lines descending	Regels aflopend sorteren
 	Source code	Broncode
@@ -712,12 +726,14 @@
 	Terminal {}	Terminal {}
 	Text	Tekst
 	Text without Spanish: {}	Tekst zonder Spaans: {}
+	That did not work: {}	Dat is niet gelukt: {}
 	That file already exists.	Dat bestand bestaat al.
 	That file does not exist.	Dat bestand bestaat niet.
 	That file is closed.	Dat bestand is gesloten.
 	That file is not a theme: {}	Dat bestand is geen thema: {}
 	That folder no longer exists.	Die map bestaat niet meer.
 	That is not a server address such as gitlab.com.	Dat is geen serveradres zoals gitlab.com.
+	That name is not valid.	Die naam is niet geldig.
 	That path is outside the project.	Dat pad ligt buiten het project.
 	The answer had no code to put in.	Het antwoord bevatte geen code om in te voegen.
 	The assistant is asking before it goes on.	De assistent vraagt toestemming voordat hij verdergaat.
@@ -736,9 +752,11 @@
 	The file could not be read.	Het bestand kon niet worden gelezen.
 	The file could not be saved.	Het bestand kan niet worden opgeslagen.
 	The file has no licence header	Het bestand heeft geen licentiekop
+	The file is removed from the disk for good. This cannot be undone.	Het bestand wordt definitief van de schijf verwijderd. Dit kan niet ongedaan worden gemaakt.
 	The file is still opening. Try again in a moment.	Het bestand wordt nog geopend. Probeer het zo opnieuw.
 	The file is too big to be a theme.	Het bestand is te groot om een thema te zijn.
 	The file is too large to open (the limit is 64 MB).	Het bestand is te groot om te openen (de limiet is 64 MB).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	De map en alles erin worden definitief van de schijf verwijderd. Dit kan niet ongedaan worden gemaakt.
 	The folder of {} does not exist.	De map van {} bestaat niet.
 	The font {} could not be loaded.	Het lettertype {} kon niet worden geladen.
 	The key is kept in the system keyring and is sent only to the provider.	De sleutel wordt bewaard in de sleutelhanger van het systeem en alleen naar de provider verstuurd.
@@ -838,6 +856,7 @@
 	When: {}	Wanneer: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Welk model antwoordt, en waar. Sleutels worden bewaard in de sleutelhanger van het systeem.
 	Who last changed the line the cursor is on, at the end of the line.	Wie de regel waarop de cursor staat het laatst heeft gewijzigd, aan het einde van de regel.
+	Whole project	Hele project
 	Whole word	Heel woord
 	Window theme	Venstertheema
 	Word wrap	Regelterugloop

@@ -38,6 +38,7 @@
 	An http:// address sends data in the clear	http://-osoite lähettää tiedot salaamattomina
 	An overview of the whole file beside the editor.	Yleiskuva koko tiedostosta editorin vieressä.
 	Analyze	Analysoi
+	Analyze quality	Analysoi laatu
 	Analyze the code quality and security	Analysoi koodin laatu ja tietoturva
 	Analyzing…	Analysoidaan…
 	Analyzing… {} of {} files	Analysoidaan… {} / {} tiedostoa
@@ -160,6 +161,8 @@
 	Copied.	Kopioitu.
 	Copy	Kopioi
 	Copy code	Kopioi koodi
+	Copy path	Kopioi polku
+	Copy relative path	Kopioi suhteellinen polku
 	Copy the code	Kopioi koodi
 	Copy the command	Kopioi komento
 	Copy the file's path	Kopioi tiedoston polku
@@ -196,7 +199,9 @@
 	Data is loaded in a way that can run code	Data ladataan tavalla, joka voi ajaa koodia
 	Debug	Virheenjäljitys
 	Debug output left in the code	Koodiin jäänyt virheenjäljitystuloste
+	Delete	Poista
 	Delete line	Poista rivi
+	Delete {}?	Poistetaanko {}?
 	Describe the change	Kuvaile muutos
 	Describe the change…	Kuvaile muutos…
 	Discard changes	Hylkää muutokset
@@ -210,6 +215,7 @@
 	Don't save	Älä tallenna
 	Drop the stash	Hylkää stash
 	Drop to open	Pudota avataksesi
+	Duplicate	Monista
 	Duplicate line down	Kahdenna rivi alas
 	Duplicate line up	Kahdenna rivi ylös
 	Edit	Muokkaa
@@ -400,6 +406,9 @@
 	New Nodalia app	Uusi Nodalia-sovellus
 	New Nodalia app…	Uusi Nodalia-sovellus…
 	New file	Uusi tiedosto
+	New file…	Uusi tiedosto…
+	New folder	Uusi kansio
+	New folder…	Uusi kansio…
 	New name	Uusi nimi
 	New terminal	Uusi pääte
 	Next match	Seuraava osuma
@@ -458,6 +467,8 @@
 	Ollama runs on this computer: nothing leaves it.	Ollama toimii tällä tietokoneella: mikään ei poistu sieltä.
 	Only the worst findings are shown.	Vain pahimmat havainnot näytetään.
 	Only what you type is sent.	Vain kirjoittamasi lähetetään.
+	Only {}	Vain {}
+	Open	Avaa
 	Open a file and the assistant can see it.	Avaa tiedosto, niin avustaja näkee sen.
 	Open a file first.	Avaa ensin tiedosto.
 	Open a folder first.	Avaa ensin kansio.
@@ -543,8 +554,10 @@
 	Remove it, or use the project's logging.	Poista se tai käytä projektin lokitusta.
 	Remove key	Poista avain
 	Remove the key, rotate it, and load it from a file or a secret store.	Poista avain, vaihda se uuteen ja lataa se tiedostosta tai salaisuuksien säilytyksestä.
+	Rename	Nimeä uudelleen
 	Rename symbol	Nimeä symboli uudelleen
 	Rename symbol…	Nimeä symboli uudelleen…
+	Rename…	Nimeä uudelleen…
 	Reopen closed tab	Avaa suljettu välilehti uudelleen
 	Reopen with encoding…	Avaa uudelleen merkistökoodauksella…
 	Reopened as {}.	Avattu uudelleen koodauksella {}.
@@ -662,6 +675,7 @@
 	Signed out of GitLab.	Kirjauduttu ulos GitLabista.
 	Single cursor	Yksi kohdistin
 	Some of what you dropped could not be opened.	Osaa pudottamistasi ei voitu avata.
+	Something with that name already exists here.	Tässä on jo jotain tällä nimellä.
 	Sort lines ascending	Lajittele rivit nousevasti
 	Sort lines descending	Lajittele rivit laskevasti
 	Source code	Lähdekoodi
@@ -712,12 +726,14 @@
 	Terminal {}	Pääte {}
 	Text	Teksti
 	Text without Spanish: {}	Teksti ilman espanjaa: {}
+	That did not work: {}	Se ei onnistunut: {}
 	That file already exists.	Tiedosto on jo olemassa.
 	That file does not exist.	Tiedostoa ei ole olemassa.
 	That file is closed.	Tiedosto on suljettu.
 	That file is not a theme: {}	Tiedosto ei ole teema: {}
 	That folder no longer exists.	Kansiota ei ole enää olemassa.
 	That is not a server address such as gitlab.com.	Tämä ei ole palvelinosoite, kuten gitlab.com.
+	That name is not valid.	Tämä nimi ei kelpaa.
 	That path is outside the project.	Polku on projektin ulkopuolella.
 	The answer had no code to put in.	Vastauksessa ei ollut koodia lisättäväksi.
 	The assistant is asking before it goes on.	Avustaja kysyy lupaa ennen kuin jatkaa.
@@ -736,9 +752,11 @@
 	The file could not be read.	Tiedostoa ei voitu lukea.
 	The file could not be saved.	Tiedostoa ei voitu tallentaa.
 	The file has no licence header	Tiedostossa ei ole lisenssiotsikkoa
+	The file is removed from the disk for good. This cannot be undone.	Tiedosto poistetaan levyltä pysyvästi. Tätä ei voi perua.
 	The file is still opening. Try again in a moment.	Tiedostoa avataan vielä. Yritä hetken kuluttua uudelleen.
 	The file is too big to be a theme.	Tiedosto on liian suuri ollakseen teema.
 	The file is too large to open (the limit is 64 MB).	Tiedosto on liian suuri avattavaksi (raja on 64 Mt).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	Kansio ja kaikki sen sisältö poistetaan levyltä pysyvästi. Tätä ei voi perua.
 	The folder of {} does not exist.	Kohteen {} kansiota ei ole olemassa.
 	The font {} could not be loaded.	Fonttia {} ei voitu ladata.
 	The key is kept in the system keyring and is sent only to the provider.	Avain säilytetään järjestelmän avainnipussa, ja se lähetetään vain palveluntarjoajalle.
@@ -838,6 +856,7 @@
 	When: {}	Milloin: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Mikä malli vastaa ja missä. Avaimet säilytetään järjestelmän avainnipussa.
 	Who last changed the line the cursor is on, at the end of the line.	Kuka muutti viimeksi kohdistimen alla olevan rivin, rivin lopussa.
+	Whole project	Koko projekti
 	Whole word	Koko sana
 	Window theme	Ikkunan teema
 	Word wrap	Rivitys

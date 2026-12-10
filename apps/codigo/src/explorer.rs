@@ -122,6 +122,20 @@ impl Explorer {
         self.rebuild();
     }
 
+    /// `from` was renamed or moved to `to`: folders that were open stay open under the new name,
+    /// and the selection follows.
+    pub fn renamed(&mut self, from: &Path, to: &Path) {
+        let remap = |p: &Path| p.strip_prefix(from).ok().map(|rest| to.join(rest));
+        self.expanded = self
+            .expanded
+            .iter()
+            .map(|p| remap(p).unwrap_or_else(|| p.clone()))
+            .collect();
+        if let Some(new) = self.selected.as_deref().and_then(remap) {
+            self.selected = Some(new);
+        }
+    }
+
     pub fn reveal(&mut self, file: &Path) {
         let mut chain = Vec::new();
         let mut cur = file.parent();

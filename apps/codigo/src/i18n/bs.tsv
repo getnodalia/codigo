@@ -38,6 +38,7 @@
 	An http:// address sends data in the clear	Adresa http:// šalje podatke nešifrirano
 	An overview of the whole file beside the editor.	Pregled cijele datoteke pored uređivača.
 	Analyze	Analiziraj
+	Analyze quality	Analiziraj kvalitet
 	Analyze the code quality and security	Analiziraj kvalitet i sigurnost koda
 	Analyzing…	Analiza…
 	Analyzing… {} of {} files	Analiza… {} od {} datoteka
@@ -160,6 +161,8 @@
 	Copied.	Kopirano.
 	Copy	Kopiraj
 	Copy code	Kopiraj kod
+	Copy path	Kopiraj putanju
+	Copy relative path	Kopiraj relativnu putanju
 	Copy the code	Kopiraj kod
 	Copy the command	Kopiraj naredbu
 	Copy the file's path	Kopiraj putanju datoteke
@@ -196,7 +199,9 @@
 	Data is loaded in a way that can run code	Podaci se učitavaju na način koji može izvršiti kod
 	Debug	Debugiranje
 	Debug output left in the code	Debug ispis ostavljen u kodu
+	Delete	Izbriši
 	Delete line	Obriši liniju
+	Delete {}?	Izbrisati {}?
 	Describe the change	Opišite promjenu
 	Describe the change…	Opišite izmjenu…
 	Discard changes	Odbaci promjene
@@ -210,6 +215,7 @@
 	Don't save	Ne čuvaj
 	Drop the stash	Odbaci stash
 	Drop to open	Ispustite za otvaranje
+	Duplicate	Dupliciraj
 	Duplicate line down	Dupliraj liniju nadolje
 	Duplicate line up	Dupliraj liniju nagore
 	Edit	Uredi
@@ -400,6 +406,9 @@
 	New Nodalia app	Nova Nodalia aplikacija
 	New Nodalia app…	Nova Nodalia aplikacija…
 	New file	Nova datoteka
+	New file…	Nova datoteka…
+	New folder	Nova mapa
+	New folder…	Nova mapa…
 	New name	Novi naziv
 	New terminal	Novi terminal
 	Next match	Sljedeće podudaranje
@@ -458,6 +467,8 @@
 	Ollama runs on this computer: nothing leaves it.	Ollama radi na ovom računaru: ništa ga ne napušta.
 	Only the worst findings are shown.	Prikazuju se samo najgori nalazi.
 	Only what you type is sent.	Šalje se samo ono što upišete.
+	Only {}	Samo {}
+	Open	Otvori
 	Open a file and the assistant can see it.	Otvorite datoteku i asistent će je moći vidjeti.
 	Open a file first.	Prvo otvorite datoteku.
 	Open a folder first.	Prvo otvorite folder.
@@ -543,8 +554,10 @@
 	Remove it, or use the project's logging.	Uklonite ga ili koristite zapisivanje projekta.
 	Remove key	Ukloni ključ
 	Remove the key, rotate it, and load it from a file or a secret store.	Uklonite ključ, rotirajte ga i učitavajte iz datoteke ili skladišta tajni.
+	Rename	Preimenuj
 	Rename symbol	Preimenuj simbol
 	Rename symbol…	Preimenuj simbol…
+	Rename…	Preimenuj…
 	Reopen closed tab	Ponovo otvori zatvorenu karticu
 	Reopen with encoding…	Ponovo otvori s kodiranjem…
 	Reopened as {}.	Ponovo otvoreno kao {}.
@@ -662,6 +675,7 @@
 	Signed out of GitLab.	Odjavljeni s GitLaba.
 	Single cursor	Jedan kursor
 	Some of what you dropped could not be opened.	Neki od ispuštenih elemenata nisu mogli biti otvoreni.
+	Something with that name already exists here.	Ovdje već postoji nešto s tim nazivom.
 	Sort lines ascending	Sortiraj linije uzlazno
 	Sort lines descending	Sortiraj linije silazno
 	Source code	Izvorni kod
@@ -712,12 +726,14 @@
 	Terminal {}	Terminal {}
 	Text	Tekst
 	Text without Spanish: {}	Tekst bez španskog prijevoda: {}
+	That did not work: {}	Nije uspjelo: {}
 	That file already exists.	Ta datoteka već postoji.
 	That file does not exist.	Ta datoteka ne postoji.
 	That file is closed.	Ta datoteka je zatvorena.
 	That file is not a theme: {}	Ta datoteka nije tema: {}
 	That folder no longer exists.	Taj folder više ne postoji.
 	That is not a server address such as gitlab.com.	To nije adresa servera poput gitlab.com.
+	That name is not valid.	Taj naziv nije valjan.
 	That path is outside the project.	Ta putanja je izvan projekta.
 	The answer had no code to put in.	Odgovor nije sadržavao kod za umetanje.
 	The assistant is asking before it goes on.	Asistent pita prije nego što nastavi.
@@ -736,9 +752,11 @@
 	The file could not be read.	Datoteka nije mogla biti pročitana.
 	The file could not be saved.	Datoteku nije moguće sačuvati.
 	The file has no licence header	Datoteka nema zaglavlje licence
+	The file is removed from the disk for good. This cannot be undone.	Datoteka se trajno briše s diska. To se ne može poništiti.
 	The file is still opening. Try again in a moment.	Datoteka se još otvara. Pokušajte ponovo za trenutak.
 	The file is too big to be a theme.	Datoteka je prevelika da bi bila tema.
 	The file is too large to open (the limit is 64 MB).	Datoteka je prevelika za otvaranje (ograničenje je 64 MB).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	Mapa i sve u njoj trajno se brišu s diska. To se ne može poništiti.
 	The folder of {} does not exist.	Folder za {} ne postoji.
 	The font {} could not be loaded.	Font {} nije mogao biti učitan.
 	The key is kept in the system keyring and is sent only to the provider.	Ključ se čuva u sistemskom skladištu ključeva i šalje se samo provajderu.
@@ -838,6 +856,7 @@
 	When: {}	Kada: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Koji model odgovara i gdje. Ključevi se čuvaju u sistemskom skladištu ključeva.
 	Who last changed the line the cursor is on, at the end of the line.	Ko je posljednji promijenio liniju na kojoj je kursor, na kraju linije.
+	Whole project	Cijeli projekt
 	Whole word	Cijela riječ
 	Window theme	Tema prozora
 	Word wrap	Prelamanje riječi
