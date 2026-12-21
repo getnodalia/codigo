@@ -19,6 +19,7 @@
 	A weak hash function is used	Zayıf bir karma işlevi kullanılıyor
 	Abort the merge	Birleştirmeyi iptal et
 	About Código	Código hakkında
+	Accept suggestions with Enter	Önerileri Enter ile kabul et
 	Accounts	Hesaplar
 	Add cursor above	Yukarıya imleç ekle
 	Add cursor below	Aşağıya imleç ekle
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Derleniyor ve hata ayıklayıcı başlatılıyor…
 	Built-in	Yerleşik
 	Built-in types	Yerleşik türler
+	By language	Dile göre
 	Call stack	Çağrı yığını
 	Cancel	İptal
 	Certificate checks are turned off	Sertifika denetimleri kapatılmış
@@ -204,6 +206,7 @@
 	Delete {}?	{} silinsin mi?
 	Describe the change	Değişikliği açıklayın
 	Describe the change…	Değişikliği anlatın…
+	Development	Geliştirme
 	Discard changes	Değişiklikleri at
 	Discard hunk	Parçayı at
 	Display	Ekran
@@ -239,6 +242,7 @@
 	Explain	Açıkla
 	Explain the output of {}	{} çıktısını açıkla
 	Explain this code	Bu kodu açıkla
+	Explorer	Gezgin
 	Expression, then Enter	İfade yazıp Enter'a basın
 	Failed	Başarısız
 	Fetch	Fetch
@@ -267,6 +271,9 @@
 	Follow the system, or always light or dark.	Sistemi izleyin ya da hep açık veya koyu seçin.
 	Font	Yazı tipi
 	Font size	Yazı tipi boyutu
+	For the terminals opened from now on.	Bundan sonra açılan terminaller için.
+	Forget	Unut
+	Forget the recent folders	Son klasörleri unut
 	Format document	Belgeyi biçimlendir
 	Formatted.	Biçimlendirildi.
 	Function {} is too complex	{} işlevi çok karmaşık
@@ -322,6 +329,7 @@
 	Incoming	Gelen
 	Indent	Girintile
 	Indent guides	Girinti kılavuzları
+	Indentation of new files	Yeni dosyaların girintisi
 	Info	Bilgi
 	Initialise repository	Depoyu başlat
 	Initialised	Başlatıldı
@@ -334,6 +342,7 @@
 	Install the debugger from a terminal, then press F6 again.	Hata ayıklayıcıyı bir terminalden yükleyin, sonra yeniden F6'ya basın.
 	Install the developer tools	Geliştirici araçlarını yükle
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	Yuvarlak Nodalia düğmeleri yerine. Código yeniden başladığında etkili olur.
+	Interface	Arayüz
 	Interface text does not go through tr()	Arayüz metni tr() üzerinden geçmiyor
 	Interface zoom	Arayüz yakınlaştırması
 	Into this folder	Bu klasöre
@@ -357,14 +366,17 @@
 	Leave a comment	Yorum bırak
 	Let the assistant see the open file and the project	Asistanın açık dosyayı ve projeyi görmesine izin ver
 	Let the assistant work on its own	Asistanın kendi başına çalışmasına izin ver
+	Letters before suggesting	Öneriden önceki harf sayısı
 	Light	Açık
 	Line	Satır
+	Line endings of new files	Yeni dosyaların satır sonları
 	Line height	Satır yüksekliği
 	Line number (1–{})	Satır numarası (1–{})
 	Line numbers	Satır numaraları
 	Line {}	Satır {}
 	Line {} (before the change)	Satır {} (değişiklikten önce)
 	Line {}, column {}	Satır {}, sütun {}
+	Lines the terminal remembers	Terminalin hatırladığı satırlar
 	Links	Bağlantılar
 	Listing the project	Proje listeleniyor
 	Listing {}	{} listeleniyor
@@ -493,6 +505,7 @@
 	Outdent	Girintiyi azalt
 	Output	Çıkış
 	Overwrite	Üzerine yaz
+	Own text size for the terminal	Terminal için ayrı metin boyutu
 	Parameters	Parametreler
 	Part of Nodalia · Engineering	Nodalia'nın parçası · Mühendislik
 	Pass the program and its arguments as a list and skip the shell.	Programı ve bağımsız değişkenlerini liste olarak verin ve kabuğu atlayın.
@@ -539,6 +552,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Bir tema dosyasını (.json) okur ve renklerini düzenleyici için kullanır.
 	Reason: {}	Neden: {}
 	Recent folders	Son klasörler
+	Recent folders to remember	Hatırlanacak son klasör sayısı
 	Redo	Yinele
 	Reduce motion	Hareketi azalt
 	Refactor	Yeniden düzenle
@@ -612,6 +626,8 @@
 	Saves changed files by itself.	Değişen dosyaları kendiliğinden kaydeder.
 	Saving	Kaydetme
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Hangi programda hata ayıklanacağını belirtin. Código bunu projenin .codigo klasöründe hatırlar. Yerel bir yürütülebilir dosya, bir Python betiği veya bir Go dosyası olur.
+	Scroll past the end of the file	Dosyanın sonundan öteye kaydır
+	Scrolling	Kaydırma
 	Search	Ara
 	Search files and commands	Dosyalarda ve komutlarda ara
 	Search fonts	Yazı tiplerinde ara
@@ -638,6 +654,7 @@
 	Shell program	Kabuk programı
 	Show GitHub pull requests and issues	GitHub çekme isteklerini ve sorunlarını göster
 	Show GitLab merge requests and issues	GitLab birleştirme isteklerini ve sorunlarını göster
+	Show hidden files	Gizli dosyaları göster
 	Show in file manager	Dosya yöneticisinde göster
 	Show information about the symbol	Sembol hakkındaki bilgiyi göster
 	Show minimap	Mini haritayı göster
@@ -649,6 +666,7 @@
 	Show source control	Kaynak denetimini göster
 	Show the assistant	Asistanı göster
 	Show the debugger	Hata ayıklayıcıyı göster
+	Show the files Git ignores	Git’in yok saydığı dosyaları göster
 	Show the minimap	Mini haritayı göster
 	Show the problems	Sorunları göster
 	Show whitespace	Boşlukları göster
@@ -681,7 +699,9 @@
 	Sort lines descending	Satırları azalan sırala
 	Source code	Kaynak kodu
 	Source control	Kaynak denetimi
+	Spaces	Boşluklar
 	Spaces and tabs as dots and arrows.	Boşluklar ve sekmeler nokta ve ok olarak.
+	Spaces per level	Düzey başına boşluk
 	Spaces: {}	Boşluk: {}
 	Split it into smaller functions that each do one thing.	Her biri tek bir iş yapan daha küçük işlevlere bölün.
 	Split the editor	Düzenleyiciyi böl
@@ -713,6 +733,8 @@
 	Suggest code at the caret	İmleçte kod öner
 	Suggest completions	Tamamlama öner
 	Suggest the next edit	Sonraki düzenlemeyi öner
+	Suggest while typing	Yazarken öner
+	Suggestions	Öneriler
 	Switch branch	Dalı değiştir
 	Switch or create a branch	Dal değiştir veya oluştur
 	Switch or create a branch…	Dal değiştir veya oluştur…
@@ -853,12 +875,14 @@
 	Website	Web sitesi
 	What is listed above goes to {} with your question.	Yukarıda listelenenler sorunuzla birlikte {} hizmetine gider.
 	What should the debugger start?	Hata ayıklayıcı neyi başlatsın?
+	Wheel speed	Tekerlek hızı
 	When the window loses focus	Pencere odağı kaybettiğinde
 	When: {}	Ne zaman: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Hangi modelin, nerede yanıt vereceği. Anahtarlar sistem anahtarlığında saklanır.
 	Who last changed the line the cursor is on, at the end of the line.	İmlecin bulunduğu satırı en son kimin değiştirdiği, satırın sonunda.
 	Whole project	Tüm proje
 	Whole word	Tam sözcük
+	Width of a tab	Sekme genişliği
 	Window theme	Pencere teması
 	Word wrap	Sözcük kaydırma
 	Working…	Çalışıyor…

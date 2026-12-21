@@ -19,6 +19,7 @@
 	A weak hash function is used	Використано слабку хеш-функцію
 	Abort the merge	Скасувати злиття
 	About Código	Про Código
+	Accept suggestions with Enter	Приймати підказки клавішею Enter
 	Accounts	Облікові записи
 	Add cursor above	Додати курсор вище
 	Add cursor below	Додати курсор нижче
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Збирання та запуск налагоджувача…
 	Built-in	Вбудовані
 	Built-in types	Вбудовані типи
+	By language	За мовою
 	Call stack	Стек викликів
 	Cancel	Скасувати
 	Certificate checks are turned off	Перевірку сертифікатів вимкнено
@@ -204,6 +206,7 @@
 	Delete {}?	Видалити {}?
 	Describe the change	Опишіть зміну
 	Describe the change…	Опишіть зміну…
+	Development	Розробка
 	Discard changes	Відхилити зміни
 	Discard hunk	Відхилити фрагмент
 	Display	Відображення
@@ -239,6 +242,7 @@
 	Explain	Пояснити
 	Explain the output of {}	Пояснити вивід {}
 	Explain this code	Пояснити цей код
+	Explorer	Провідник
 	Expression, then Enter	Вираз, потім Enter
 	Failed	Не вдалося
 	Fetch	Отримати
@@ -267,6 +271,9 @@
 	Follow the system, or always light or dark.	Слідувати системі або завжди світла чи темна.
 	Font	Шрифт
 	Font size	Розмір шрифту
+	For the terminals opened from now on.	Для терміналів, відкритих відтепер.
+	Forget	Забути
+	Forget the recent folders	Забути недавні теки
 	Format document	Форматувати документ
 	Formatted.	Відформатовано.
 	Function {} is too complex	Функція {} надто складна
@@ -322,6 +329,7 @@
 	Incoming	Вхідні
 	Indent	Відступ
 	Indent guides	Напрямні відступів
+	Indentation of new files	Відступи в нових файлах
 	Info	Інформація
 	Initialise repository	Ініціалізувати репозиторій
 	Initialised	Ініціалізовано
@@ -334,6 +342,7 @@
 	Install the debugger from a terminal, then press F6 again.	Установіть налагоджувач із термінала, потім знову натисніть F6.
 	Install the developer tools	Установити інструменти розробника
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	Замість круглих кнопок Nodalia. Набуває чинності після перезапуску Código.
+	Interface	Інтерфейс
 	Interface text does not go through tr()	Текст інтерфейсу не проходить через tr()
 	Interface zoom	Масштаб інтерфейсу
 	Into this folder	У цю теку
@@ -357,14 +366,17 @@
 	Leave a comment	Залишити коментар
 	Let the assistant see the open file and the project	Дозволити асистенту бачити відкритий файл і проєкт
 	Let the assistant work on its own	Дозволити асистенту працювати самостійно
+	Letters before suggesting	Літер до підказки
 	Light	Світла
 	Line	Лінія
+	Line endings of new files	Закінчення рядків у нових файлах
 	Line height	Висота рядка
 	Line number (1–{})	Номер рядка (1–{})
 	Line numbers	Номери рядків
 	Line {}	Рядок {}
 	Line {} (before the change)	Рядок {} (до зміни)
 	Line {}, column {}	Рядок {}, стовпець {}
+	Lines the terminal remembers	Рядків у пам’яті термінала
 	Links	Зв’язки
 	Listing the project	Перегляд проєкту
 	Listing {}	Перегляд {}
@@ -493,6 +505,7 @@
 	Outdent	Зменшити відступ
 	Output	Вивід
 	Overwrite	Перезаписати
+	Own text size for the terminal	Власний розмір тексту в терміналі
 	Parameters	Параметри
 	Part of Nodalia · Engineering	Частина Nodalia · Інженерія
 	Pass the program and its arguments as a list and skip the shell.	Передайте програму та її аргументи списком і не використовуйте оболонку.
@@ -539,6 +552,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Читає файл теми (.json) і використовує її кольори для редактора.
 	Reason: {}	Причина: {}
 	Recent folders	Нещодавні теки
+	Recent folders to remember	Скільки недавніх тек пам’ятати
 	Redo	Повторити
 	Reduce motion	Зменшити рух
 	Refactor	Рефакторинг
@@ -612,6 +626,8 @@
 	Saves changed files by itself.	Сам зберігає змінені файли.
 	Saving	Збереження
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Укажіть, яку програму налагоджувати. Código запамʼятовує її в теці .codigo проєкту. Підійде нативний виконуваний файл, скрипт Python або файл Go.
+	Scroll past the end of the file	Прокручувати за кінець файлу
+	Scrolling	Прокручування
 	Search	Пошук
 	Search files and commands	Пошук файлів і команд
 	Search fonts	Пошук шрифтів
@@ -638,6 +654,7 @@
 	Shell program	Програма оболонки
 	Show GitHub pull requests and issues	Показувати пул-реквести та задачі GitHub
 	Show GitLab merge requests and issues	Показувати запити на злиття та задачі GitLab
+	Show hidden files	Показувати приховані файли
 	Show in file manager	Показати у файловому менеджері
 	Show information about the symbol	Показати відомості про символ
 	Show minimap	Показувати міні-карту
@@ -649,6 +666,7 @@
 	Show source control	Показати систему керування версіями
 	Show the assistant	Показати асистента
 	Show the debugger	Показати налагоджувач
+	Show the files Git ignores	Показувати файли, які ігнорує Git
 	Show the minimap	Показати міні-карту
 	Show the problems	Показати проблеми
 	Show whitespace	Показувати пробільні символи
@@ -681,7 +699,9 @@
 	Sort lines descending	Сортувати рядки за спаданням
 	Source code	Вихідний код
 	Source control	Керування версіями
+	Spaces	Пробіли
 	Spaces and tabs as dots and arrows.	Пробіли й табуляції як крапки та стрілки.
+	Spaces per level	Пробілів на рівень
 	Spaces: {}	Пробіли: {}
 	Split it into smaller functions that each do one thing.	Розділіть на менші функції, кожна з яких робить одне.
 	Split the editor	Розділити редактор
@@ -713,6 +733,8 @@
 	Suggest code at the caret	Запропонувати код біля курсора
 	Suggest completions	Пропонувати доповнення
 	Suggest the next edit	Пропонувати наступну правку
+	Suggest while typing	Підказувати під час введення
+	Suggestions	Підказки
 	Switch branch	Перемкнути гілку
 	Switch or create a branch	Перемкнути або створити гілку
 	Switch or create a branch…	Перемкнути або створити гілку…
@@ -853,12 +875,14 @@
 	Website	Вебсайт
 	What is listed above goes to {} with your question.	Усе перелічене вище надсилається до {} разом із вашим запитанням.
 	What should the debugger start?	Що має запустити налагоджувач?
+	Wheel speed	Швидкість коліщатка
 	When the window loses focus	Коли вікно втрачає фокус
 	When: {}	Коли: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Яка модель відповідає і де. Ключі зберігаються в системній звʼязці ключів.
 	Who last changed the line the cursor is on, at the end of the line.	Хто востаннє змінив рядок із курсором, наприкінці рядка.
 	Whole project	Увесь проєкт
 	Whole word	Ціле слово
+	Width of a tab	Ширина табуляції
 	Window theme	Тема вікна
 	Word wrap	Перенесення слів
 	Working…	Виконується…

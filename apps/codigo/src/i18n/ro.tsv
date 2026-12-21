@@ -19,6 +19,7 @@
 	A weak hash function is used	Se folosește o funcție hash slabă
 	Abort the merge	Renunță la îmbinare
 	About Código	Despre Código
+	Accept suggestions with Enter	Acceptă sugestiile cu Enter
 	Accounts	Conturi
 	Add cursor above	Adaugă cursor deasupra
 	Add cursor below	Adaugă cursor dedesubt
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Se compilează și se pornește depanatorul…
 	Built-in	Încorporat
 	Built-in types	Tipuri încorporate
+	By language	După limbaj
 	Call stack	Stivă de apeluri
 	Cancel	Anulează
 	Certificate checks are turned off	Verificarea certificatelor este dezactivată
@@ -204,6 +206,7 @@
 	Delete {}?	Ștergi {}?
 	Describe the change	Descrieți modificarea
 	Describe the change…	Descrie modificarea…
+	Development	Dezvoltare
 	Discard changes	Renunță la modificări
 	Discard hunk	Renunță la hunk
 	Display	Afișare
@@ -239,6 +242,7 @@
 	Explain	Explică
 	Explain the output of {}	Explică ieșirea din {}
 	Explain this code	Explică acest cod
+	Explorer	Explorator
 	Expression, then Enter	Expresie, apoi Enter
 	Failed	Eșuat
 	Fetch	Fetch
@@ -267,6 +271,9 @@
 	Follow the system, or always light or dark.	Urmați sistemul sau alegeți mereu luminos ori întunecat.
 	Font	Font
 	Font size	Dimensiunea fontului
+	For the terminals opened from now on.	Pentru terminalele deschise de acum înainte.
+	Forget	Uită
+	Forget the recent folders	Uită dosarele recente
 	Format document	Formatează documentul
 	Formatted.	Formatat.
 	Function {} is too complex	Funcția {} este prea complexă
@@ -322,6 +329,7 @@
 	Incoming	Primit
 	Indent	Indentează
 	Indent guides	Ghiduri de indentare
+	Indentation of new files	Indentarea fișierelor noi
 	Info	Informații
 	Initialise repository	Inițializează depozitul
 	Initialised	Inițializat
@@ -334,6 +342,7 @@
 	Install the debugger from a terminal, then press F6 again.	Instalați depanatorul dintr-un terminal, apoi apăsați din nou F6.
 	Install the developer tools	Instalează instrumentele pentru dezvoltatori
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	În locul celor rotunde Nodalia. Se aplică la repornirea Código.
+	Interface	Interfață
 	Interface text does not go through tr()	Textul interfeței nu trece prin tr()
 	Interface zoom	Zoom interfață
 	Into this folder	În acest folder
@@ -357,14 +366,17 @@
 	Leave a comment	Lăsați un comentariu
 	Let the assistant see the open file and the project	Permite asistentului să vadă fișierul deschis și proiectul
 	Let the assistant work on its own	Permite asistentului să lucreze singur
+	Letters before suggesting	Litere înainte de sugestie
 	Light	Luminos
 	Line	Linie
+	Line endings of new files	Sfârșitul de linie al fișierelor noi
 	Line height	Înălțimea liniei
 	Line number (1–{})	Numărul liniei (1–{})
 	Line numbers	Numere de linie
 	Line {}	Linia {}
 	Line {} (before the change)	Linia {} (înainte de modificare)
 	Line {}, column {}	Linia {}, coloana {}
+	Lines the terminal remembers	Linii reținute de terminal
 	Links	Linkuri
 	Listing the project	Se listează proiectul
 	Listing {}	Se listează {}
@@ -493,6 +505,7 @@
 	Outdent	Reduce indentarea
 	Output	Ieșire
 	Overwrite	Suprascrie
+	Own text size for the terminal	Dimensiune proprie a textului din terminal
 	Parameters	Parametri
 	Part of Nodalia · Engineering	Parte din Nodalia · Engineering
 	Pass the program and its arguments as a list and skip the shell.	Transmiteți programul și argumentele ca listă și ocoliți shellul.
@@ -539,6 +552,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Citește un fișier de temă (.json) și îi folosește culorile pentru editor.
 	Reason: {}	Motiv: {}
 	Recent folders	Foldere recente
+	Recent folders to remember	Dosare recente de reținut
 	Redo	Refă
 	Reduce motion	Redu mișcarea
 	Refactor	Refactorizează
@@ -612,6 +626,8 @@
 	Saves changed files by itself.	Salvează automat fișierele modificate.
 	Saving	Salvare
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Spuneți ce program să fie depanat. Código îl reține în folderul .codigo al proiectului. Funcționează un executabil nativ, un script Python sau un fișier Go.
+	Scroll past the end of the file	Derulează dincolo de sfârșitul fișierului
+	Scrolling	Derulare
 	Search	Căutare
 	Search files and commands	Caută fișiere și comenzi
 	Search fonts	Caută fonturi
@@ -638,6 +654,7 @@
 	Shell program	Program shell
 	Show GitHub pull requests and issues	Afișează pull requests și issues de pe GitHub
 	Show GitLab merge requests and issues	Afișează merge requests și issues de pe GitLab
+	Show hidden files	Arată fișierele ascunse
 	Show in file manager	Arată în managerul de fișiere
 	Show information about the symbol	Afișează informații despre simbol
 	Show minimap	Afișează minihărța
@@ -649,6 +666,7 @@
 	Show source control	Afișează controlul versiunilor
 	Show the assistant	Afișează asistentul
 	Show the debugger	Afișează depanatorul
+	Show the files Git ignores	Arată fișierele ignorate de Git
 	Show the minimap	Afișează minihărța
 	Show the problems	Afișează problemele
 	Show whitespace	Afișează spațiile albe
@@ -681,7 +699,9 @@
 	Sort lines descending	Sortează liniile descrescător
 	Source code	Cod sursă
 	Source control	Controlul versiunilor
+	Spaces	Spații
 	Spaces and tabs as dots and arrows.	Spațiile și tab-urile ca puncte și săgeți.
+	Spaces per level	Spații pe nivel
 	Spaces: {}	Spații: {}
 	Split it into smaller functions that each do one thing.	Împărțiți-o în funcții mai mici, fiecare cu un singur scop.
 	Split the editor	Împarte editorul
@@ -713,6 +733,8 @@
 	Suggest code at the caret	Sugerează cod la cursor
 	Suggest completions	Sugerează completări
 	Suggest the next edit	Sugerează următoarea editare
+	Suggest while typing	Sugerează în timpul scrierii
+	Suggestions	Sugestii
 	Switch branch	Schimbă ramura
 	Switch or create a branch	Schimbă sau creează o ramură
 	Switch or create a branch…	Schimbă sau creează o ramură…
@@ -853,12 +875,14 @@
 	Website	Site web
 	What is listed above goes to {} with your question.	Ce este listat mai sus este trimis la {} împreună cu întrebarea dvs.
 	What should the debugger start?	Ce ar trebui să pornească depanatorul?
+	Wheel speed	Viteza rotiței
 	When the window loses focus	Când fereastra pierde focalizarea
 	When: {}	Când: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Ce model răspunde și unde. Cheile sunt păstrate în keyring-ul sistemului.
 	Who last changed the line the cursor is on, at the end of the line.	Cine a modificat ultima oară linia pe care se află cursorul, la sfârșitul liniei.
 	Whole project	Tot proiectul
 	Whole word	Cuvânt întreg
+	Width of a tab	Lățimea unui tab
 	Window theme	Tema ferestrei
 	Word wrap	Încadrare text
 	Working…	Se lucrează…

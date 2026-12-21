@@ -47,7 +47,7 @@ pub enum Msg {
     /// Nothing to debug was recognised: ask the person what to start.
     DebugAsk(u64, String),
     /// A big file was read off the window thread.
-    Opened(Opening, Result<Document, OpenError>),
+    Opened(Opening, Box<Result<Document, OpenError>>),
     /// Git ran on a worker thread.
     Vcs(crate::vcs_ui::GitMsg),
     /// GitHub answered on a worker thread.
@@ -574,6 +574,21 @@ impl App {
             }
         }
         self.sync_blame();
+        self.follow_settings();
+    }
+
+    /// Bring what is already open in line with the preferences.
+    fn follow_settings(&mut self) {
+        let prefs = self.settings.document_prefs();
+        for tab in &mut self.tabs {
+            tab.doc.set_prefs(prefs);
+        }
+        if let Some(project) = self.project.as_mut() {
+            project.explorer.set_filter(
+                self.settings.show_hidden_files,
+                self.settings.show_ignored_files,
+            );
+        }
     }
 
     /// Read blame for the files that have none yet when it is on, and drop it when it is off.
@@ -655,10 +670,9 @@ impl App {
         let id = self.new_id();
         let mut view = editor::View::new();
         view.reveal = true;
-        self.tabs.push(Tab {
-            doc: Document::untitled(id),
-            view,
-        });
+        let mut doc = Document::untitled(id);
+        doc.set_prefs(self.settings.document_prefs());
+        self.tabs.push(Tab { doc, view });
         self.active = self.tabs.len() - 1;
         self.focus_editor = true;
         self.session_dirty = true;
@@ -712,7 +726,7 @@ impl App {
                     .name("codigo-open".into())
                     .spawn(move || {
                         let result = Document::open(job.id, &job.path);
-                        let _ = tx.send(Msg::Opened(job, result));
+                        let _ = tx.send(Msg::Opened(job, Box::new(result)));
                         ctx.request_repaint();
                     });
                 if spawned.is_err() {
@@ -731,7 +745,8 @@ impl App {
         true
     }
 
-    fn add_tab(&mut self, doc: Document) {
+    fn add_tab(&mut self, mut doc: Document) {
+        doc.set_prefs(self.settings.document_prefs());
         let path = doc.path().map(Path::to_path_buf);
         self.tabs.push(Tab {
             doc,
@@ -1007,6 +1022,7 @@ impl App {
             root: root.clone(),
             git: None,
         });
+        self.follow_settings();
         self.sidebar_visible = true;
         self.panel = Panel::Explorer;
         self.vcs = crate::vcs_ui::GitPanel::default();
@@ -1304,7 +1320,7 @@ impl App {
                         self.files = Some((root, Arc::new(files)));
                     }
                 }
-                Msg::Opened(job, result) => self.opened(job, result),
+                Msg::Opened(job, result) => self.opened(job, *result),
                 Msg::Vcs(msg) => crate::vcs_ui::on_msg(self, msg),
                 Msg::Gh(msg) => crate::github_ui::on_msg(self, msg),
                 Msg::Gl(msg) => crate::gitlab_ui::on_msg(self, msg),
@@ -2349,6 +2365,8 @@ impl App {
             bracket_matching: self.settings.bracket_matching,
             highlight_occurrences: self.settings.highlight_occurrences,
             sticky_scroll: self.settings.sticky_scroll,
+            scroll_past_end: self.settings.scroll_past_end,
+            wheel_speed: self.settings.wheel_speed,
             auto_close_pairs: self.settings.auto_close_pairs,
         }
     }

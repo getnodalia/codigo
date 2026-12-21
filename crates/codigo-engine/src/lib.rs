@@ -30,7 +30,7 @@ pub use codigo_lsp::CompletionItem;
 pub use codigo_lsp::Severity;
 pub use codigo_lsp::{SignatureHelp, Symbol};
 pub use command::{Category, Cmd, Key, Shortcut};
-pub use document::{detect_indent, DocId, Document, OpenError, SaveError};
+pub use document::{detect_indent, DocId, Document, DocumentPrefs, OpenError, SaveError};
 pub use keymap::Keymap;
 pub use lsp::{
     char_in_line, edits_for, Answer, CodeAction, Counts, FileChange, Hub, Mark, Place, PlaceEdit,

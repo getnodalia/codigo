@@ -8,6 +8,9 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
+use codigo_text::{Indent, LineEnding};
+
+use crate::document::DocumentPrefs;
 use crate::paths::config_dir;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -39,6 +42,26 @@ pub enum CursorStyle {
     Underline,
 }
 
+/// What a file with no indentation of its own is indented with.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum IndentStyle {
+    /// What the file's language usually uses.
+    #[default]
+    Language,
+    Spaces,
+    Tabs,
+}
+
+/// How the lines of a new file end.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum NewLines {
+    #[default]
+    Lf,
+    Crlf,
+}
+
 pub const MIN_LINE_HEIGHT: f32 = 1.1;
 pub const MAX_LINE_HEIGHT: f32 = 2.4;
 pub const MIN_UI_SCALE: f32 = 0.75;
@@ -49,7 +72,13 @@ const MAX_RULER_COLUMN: u16 = 500;
 const MAX_OVERRIDES: usize = 64;
 pub const MIN_FONT_SIZE: f32 = 8.0;
 pub const MAX_FONT_SIZE: f32 = 40.0;
-const MAX_RECENT: usize = 12;
+pub const MIN_RECENT: usize = 3;
+pub const MAX_RECENT: usize = 30;
+pub const MAX_INDENT: u8 = 8;
+pub const MIN_WHEEL_SPEED: f32 = 0.25;
+pub const MAX_WHEEL_SPEED: f32 = 3.0;
+pub const MIN_SCROLLBACK: usize = 500;
+pub const MAX_SCROLLBACK: usize = 100_000;
 
 /// Every field has a default, so a settings file from an older or newer version still loads.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -132,6 +161,34 @@ pub struct Settings {
     /// After a pause, offer the next edit on another line when the last change needs it there
     /// too. Off by default: it sends the file to the provider after every pause.
     pub ai_next_edit: bool,
+    /// What files with no indentation of their own are indented with.
+    pub indent_style: IndentStyle,
+    /// Spaces per level when `indent_style` is `spaces`.
+    pub indent_size: u8,
+    /// How many columns a tab takes on screen; 0 for what the language usually uses.
+    pub tab_width: u8,
+    /// How the lines of new files end.
+    pub new_lines: NewLines,
+    /// Offer completions while typing. Ctrl+Space asks for them whatever this says.
+    pub suggest_while_typing: bool,
+    /// How many letters of a word start the completions.
+    pub suggest_after: u8,
+    /// Enter accepts the selected completion, as Tab always does.
+    pub suggest_enter: bool,
+    /// Let the last line scroll up to the top of the editor.
+    pub scroll_past_end: bool,
+    /// How fast the mouse wheel scrolls the code.
+    pub wheel_speed: f32,
+    /// Show files whose name starts with a dot in the explorer.
+    pub show_hidden_files: bool,
+    /// Show the files the ignore rules leave out in the explorer.
+    pub show_ignored_files: bool,
+    /// The size of the terminal's text; 0 for the size of the code.
+    pub terminal_font_size: f32,
+    /// How many lines a terminal remembers.
+    pub terminal_scrollback: usize,
+    /// How many recent folders are remembered.
+    pub recent_limit: usize,
     pub recent_projects: Vec<PathBuf>,
 }
 
@@ -181,6 +238,20 @@ impl Default for Settings {
             ai_inline: false,
             ai_inline_model: String::new(),
             ai_next_edit: false,
+            indent_style: IndentStyle::Language,
+            indent_size: 4,
+            tab_width: 0,
+            new_lines: NewLines::Lf,
+            suggest_while_typing: true,
+            suggest_after: 2,
+            suggest_enter: true,
+            scroll_past_end: true,
+            wheel_speed: 1.0,
+            show_hidden_files: true,
+            show_ignored_files: true,
+            terminal_font_size: 0.0,
+            terminal_scrollback: 5_000,
+            recent_limit: 12,
             recent_projects: Vec::new(),
         }
     }
@@ -236,7 +307,20 @@ impl Settings {
         if self.language.trim().is_empty() {
             self.language = "auto".into();
         }
-        self.recent_projects.truncate(MAX_RECENT);
+        self.indent_size = self.indent_size.clamp(1, MAX_INDENT);
+        self.tab_width = self.tab_width.min(MAX_INDENT);
+        self.suggest_after = self.suggest_after.clamp(1, 5);
+        self.wheel_speed = clamp(self.wheel_speed, MIN_WHEEL_SPEED, MAX_WHEEL_SPEED, 1.0);
+        if !self.terminal_font_size.is_finite() || self.terminal_font_size <= 0.0 {
+            self.terminal_font_size = 0.0;
+        } else {
+            self.terminal_font_size = self.terminal_font_size.clamp(MIN_FONT_SIZE, MAX_FONT_SIZE);
+        }
+        self.terminal_scrollback = self
+            .terminal_scrollback
+            .clamp(MIN_SCROLLBACK, MAX_SCROLLBACK);
+        self.recent_limit = self.recent_limit.clamp(MIN_RECENT, MAX_RECENT);
+        self.recent_projects.truncate(self.recent_limit);
         self.ai_model.truncate(200);
         self.ai_inline_model.truncate(200);
         self.ai_base_url.truncate(500);
@@ -249,7 +333,32 @@ impl Settings {
     pub fn remember_project(&mut self, path: &Path) {
         self.recent_projects.retain(|p| p != path);
         self.recent_projects.insert(0, path.to_path_buf());
-        self.recent_projects.truncate(MAX_RECENT);
+        self.recent_projects.truncate(self.recent_limit);
+    }
+
+    /// How documents are set up with these preferences.
+    pub fn document_prefs(&self) -> DocumentPrefs {
+        DocumentPrefs {
+            indent: match self.indent_style {
+                IndentStyle::Language => None,
+                IndentStyle::Spaces => Some(Indent::Spaces(usize::from(self.indent_size))),
+                IndentStyle::Tabs => Some(Indent::Tabs),
+            },
+            tab_width: (self.tab_width > 0).then_some(usize::from(self.tab_width)),
+            new_lines: match self.new_lines {
+                NewLines::Lf => LineEnding::Lf,
+                NewLines::Crlf => LineEnding::CrLf,
+            },
+        }
+    }
+
+    /// The size the terminal's text is drawn at.
+    pub fn terminal_text_size(&self) -> f32 {
+        if self.terminal_font_size > 0.0 {
+            self.terminal_font_size
+        } else {
+            self.font_size
+        }
     }
 
     pub fn file() -> Option<PathBuf> {
@@ -393,7 +502,7 @@ mod tests {
             s.remember_project(Path::new(&format!("/p{i}")));
         }
         s.remember_project(Path::new("/p5"));
-        assert_eq!(s.recent_projects.len(), MAX_RECENT);
+        assert_eq!(s.recent_projects.len(), s.recent_limit);
         assert_eq!(s.recent_projects[0], Path::new("/p5"));
         assert_eq!(
             s.recent_projects
@@ -402,6 +511,44 @@ mod tests {
                 .count(),
             1
         );
+    }
+
+    #[test]
+    fn the_new_preferences_are_repaired_and_survive_a_round_trip() {
+        let mut s = Settings {
+            indent_size: 0,
+            tab_width: 200,
+            suggest_after: 0,
+            wheel_speed: f32::NAN,
+            terminal_font_size: 900.0,
+            terminal_scrollback: 0,
+            recent_limit: 0,
+            recent_projects: (0..9).map(|i| PathBuf::from(format!("/p{i}"))).collect(),
+            ..Settings::default()
+        };
+        s.sanitize();
+        assert_eq!((s.indent_size, s.tab_width, s.suggest_after), (1, 8, 1));
+        assert_eq!((s.wheel_speed, s.terminal_font_size), (1.0, MAX_FONT_SIZE));
+        assert_eq!(s.terminal_scrollback, MIN_SCROLLBACK);
+        assert_eq!(s.recent_projects.len(), MIN_RECENT);
+        s.indent_style = IndentStyle::Tabs;
+        s.new_lines = NewLines::Crlf;
+        s.show_hidden_files = false;
+        let d = tempfile::tempdir().expect("tempdir");
+        let p = d.path().join("s.json");
+        s.save_to(&p).expect("save");
+        assert_eq!(Settings::load_from(&p), s);
+    }
+
+    #[test]
+    fn the_terminal_follows_the_code_size_until_it_has_its_own() {
+        let mut s = Settings {
+            font_size: 17.0,
+            ..Settings::default()
+        };
+        assert_eq!(s.terminal_text_size(), 17.0);
+        s.terminal_font_size = 12.0;
+        assert_eq!(s.terminal_text_size(), 12.0);
     }
 
     #[test]

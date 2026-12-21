@@ -3,8 +3,9 @@
 //! page of settings for each category. Every change is applied and saved as it is made.
 
 use codigo_engine::settings::{
-    Appearance, AutoSave, CursorStyle, Settings, MAX_FONT_SIZE, MAX_LINE_HEIGHT, MAX_UI_SCALE,
-    MIN_FONT_SIZE, MIN_LINE_HEIGHT, MIN_UI_SCALE,
+    Appearance, AutoSave, CursorStyle, IndentStyle, NewLines, Settings, MAX_FONT_SIZE,
+    MAX_LINE_HEIGHT, MAX_RECENT, MAX_SCROLLBACK, MAX_UI_SCALE, MAX_WHEEL_SPEED, MIN_FONT_SIZE,
+    MIN_LINE_HEIGHT, MIN_RECENT, MIN_SCROLLBACK, MIN_UI_SCALE, MIN_WHEEL_SPEED,
 };
 use codigo_engine::theme::{self, Colors, Rgb, Slot};
 use codigo_syntax::Scope;
@@ -35,13 +36,21 @@ impl Page {
     const ALL: [Page; 8] = [
         Page::Appearance,
         Page::Colors,
+        Page::Accounts,
+        Page::Advanced,
         Page::Editor,
         Page::Files,
         Page::Terminal,
-        Page::Accounts,
         Page::Tools,
-        Page::Advanced,
     ];
+
+    /// The heading the page is listed under, the same two in every app of the suite.
+    fn group(self) -> &'static str {
+        match self {
+            Page::Appearance | Page::Colors | Page::Accounts | Page::Advanced => tr("Interface"),
+            Page::Editor | Page::Files | Page::Terminal | Page::Tools => tr("Development"),
+        }
+    }
 
     fn label(self) -> &'static str {
         match self {
@@ -92,6 +101,20 @@ impl PrefsState {
     }
 }
 
+/// Width of the list of pages.
+const SIDEBAR_WIDTH: f32 = 220.0;
+/// Height of the line of text in a field.
+const FIELD_LINE: f32 = 20.0;
+
+/// A small heading in capitals: a group of pages or of settings.
+fn caption(ui: &mut Ui, look: &Look, text: &str) {
+    ui.label(
+        RichText::new(text.to_uppercase())
+            .font(nodalia_theme::engineering::caption())
+            .color(color(look.palette.text_tertiary)),
+    );
+}
+
 fn rulers_text(rulers: &[u16]) -> String {
     rulers
         .iter()
@@ -120,8 +143,11 @@ enum Action {
 pub fn overlay(ctx: &egui::Context, app: &mut App, look: &Look, mut st: Box<PrefsState>) -> Shown {
     let mut changed = false;
     let mut action: Option<Action> = None;
-    let height = (ctx.content_rect().height() - 150.0).clamp(300.0, 640.0);
-    let closed = modal(ctx, look, "preferences", 900.0, false, |ui| {
+    // The size every Preferences window of the Engineering suite has.
+    let screen = ctx.content_rect();
+    let height = (screen.height() - 190.0).clamp(280.0, 520.0);
+    let width = (screen.width() - 80.0).clamp(560.0, 860.0);
+    let closed = modal(ctx, look, "preferences", width, false, |ui| {
         if heading(ui, look, tr("Preferences"), "prefs") {
             action = Some(Action::Close);
         }
@@ -135,13 +161,29 @@ pub fn overlay(ctx: &egui::Context, app: &mut App, look: &Look, mut st: Box<Pref
         let settings = &mut app.settings;
         ui.horizontal_top(|ui| {
             ui.allocate_ui_with_layout(
-                egui::vec2(190.0, height),
+                egui::vec2(SIDEBAR_WIDTH, height),
                 Layout::top_down(Align::Min),
                 |ui| {
-                    cr::search_field(ui, look, &mut st.query, tr("Search settings"), 190.0);
-                    ui.add_space(8.0);
+                    ui.scope(|ui| {
+                        // One line high: the field centres nothing taller than its text.
+                        ui.spacing_mut().interact_size.y = FIELD_LINE;
+                        cr::search_field(
+                            ui,
+                            look,
+                            &mut st.query,
+                            tr("Search settings"),
+                            SIDEBAR_WIDTH,
+                        );
+                    });
                     let searching = !st.query.trim().is_empty();
+                    let mut group = "";
                     for page in Page::ALL {
+                        if page.group() != group {
+                            group = page.group();
+                            ui.add_space(8.0);
+                            caption(ui, look, group);
+                            ui.add_space(2.0);
+                        }
                         let selected = !searching && st.page == page;
                         if cr::nav_row(ui, look, page.label(), selected, false).clicked() {
                             st.page = page;
@@ -150,7 +192,7 @@ pub fn overlay(ctx: &egui::Context, app: &mut App, look: &Look, mut st: Box<Pref
                     }
                 },
             );
-            ui.add_space(8.0);
+            ui.add_space(12.0);
             ui.allocate_ui_with_layout(
                 egui::vec2(ui.available_width(), height),
                 Layout::top_down(Align::Min),
@@ -285,24 +327,16 @@ impl Cx {
     fn flush(&mut self, ui: &mut Ui, look: &Look) {
         let p = &look.palette;
         if let Some(title) = self.title.take() {
-            ui.add_space(10.0);
             ui.label(
                 RichText::new(title)
-                    .strong()
-                    .size(font_size::BODY + 4.0)
+                    .font(nodalia_theme::engineering::panel_title())
                     .color(color(p.text_primary)),
             );
         }
         if let Some(section) = self.section.take() {
-            ui.add_space(16.0);
-            ui.label(
-                RichText::new(section)
-                    .strong()
-                    .size(font_size::BODY)
-                    .color(color(p.text_secondary)),
-            );
-            ui.add_space(2.0);
-            ui.separator();
+            ui.add_space(14.0);
+            caption(ui, look, section);
+            ui.add_space(4.0);
         }
         self.drawn += 1;
     }
@@ -372,27 +406,50 @@ fn row(
     cx.flush(ui, look);
     let p = &look.palette;
     ui.add_space(6.0);
-    let mut changed = false;
-    ui.horizontal(|ui| {
-        let w = ui.available_width();
-        ui.allocate_ui_with_layout(
-            egui::vec2(w * 0.55, 0.0),
-            Layout::top_down(Align::Min),
-            |ui| {
-                ui.label(RichText::new(label).color(color(p.text_primary)));
-                if !hint.is_empty() {
-                    ui.label(
-                        RichText::new(hint)
-                            .size(font_size::BODY - 1.0)
-                            .color(color(p.text_tertiary)),
-                    );
-                }
-            },
-        );
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            changed = add(ui);
-        });
-    });
+    // The text is measured first, so the label and the control share the row's middle. It wraps
+    // before the control, whose width is the one it had in the last frame.
+    let width = ui.available_width();
+    let id = ui.scope_id().with(("setting", label));
+    let taken: f32 = ui.data(|d| d.get_temp(id)).unwrap_or(0.0);
+    let wrap = (width * 0.55).min(width - taken - 16.0).max(80.0);
+    let text = |ui: &Ui, text: &str, size: f32, ink| {
+        let font = egui::FontId::proportional(size);
+        ui.painter().layout(text.to_owned(), font, color(ink), wrap)
+    };
+    let title = text(ui, label, font_size::BODY, p.text_primary);
+    let note = (!hint.is_empty()).then(|| text(ui, hint, font_size::BODY - 1.0, p.text_tertiary));
+    let words = title.size().y + note.as_ref().map_or(0.0, |n| n.size().y + 6.0);
+    let height = words.max(32.0);
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(width, height), egui::Sense::hover());
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, label));
+    let mut at = egui::pos2(rect.left(), rect.center().y - words / 2.0);
+    let below = title.size().y + 6.0;
+    ui.painter().galley(at, title, color(p.text_primary));
+    if let Some(note) = note {
+        at.y += below;
+        ui.painter().galley(at, note, color(p.text_tertiary));
+    }
+    let control = ui.scope_builder(
+        egui::UiBuilder::new()
+            .max_rect(rect.with_min_x(rect.left() + 80.0))
+            .layout(Layout::right_to_left(Align::Center)),
+        |ui| {
+            let changed = add(ui);
+            (changed, rect.right() - ui.min_rect().left())
+        },
+    );
+    let (changed, used) = control.inner;
+    if (used - taken).abs() > 0.5 {
+        ui.data_mut(|d| d.insert_temp(id, used));
+        ui.ctx().request_repaint();
+    }
+    ui.add_space(8.0);
+    let y = ui.cursor().top();
+    ui.painter().hline(
+        ui.min_rect().x_range(),
+        y,
+        Stroke::new(1.0, color(p.border_subtle)),
+    );
     changed
 }
 
@@ -433,19 +490,25 @@ fn switch(ui: &mut Ui, value: &mut bool) -> bool {
 }
 
 fn text_field(ui: &mut Ui, look: &Look, text: &mut String, hint: &str, width: f32) -> bool {
-    cr::field_frame(look)
-        .inner_margin(egui::Margin::symmetric(8, 4))
-        .show(ui, |ui| {
-            ui.add(
-                egui::TextEdit::singleline(text)
-                    .frame(egui::Frame::NONE)
-                    .hint_text(hint)
-                    .align(egui::Align2::LEFT_CENTER)
-                    .desired_width(width),
-            )
-            .changed()
-        })
-        .inner
+    // A box of its own height: in the middle of a row the frame would take the whole of it.
+    let size = egui::vec2(width + 18.0, FIELD_LINE + 10.0);
+    ui.allocate_ui_with_layout(size, Layout::top_down(Align::Min), |ui| {
+        ui.spacing_mut().interact_size.y = FIELD_LINE;
+        cr::field_frame(look)
+            .inner_margin(egui::Margin::symmetric(8, 4))
+            .show(ui, |ui| {
+                ui.add(
+                    egui::TextEdit::singleline(text)
+                        .frame(egui::Frame::NONE)
+                        .hint_text(hint)
+                        .align(egui::Align2::LEFT_CENTER)
+                        .desired_width(width),
+                )
+                .changed()
+            })
+            .inner
+    })
+    .inner
 }
 
 fn slider(
@@ -1085,6 +1148,70 @@ fn editor(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
         "",
         |ui| switch(ui, &mut s.auto_close_pairs),
     );
+    env.changed |= row(cx, ui, look, "Indentation of new files", "", |ui| {
+        choice(
+            ui,
+            &mut s.indent_style,
+            &[
+                (IndentStyle::Language, tr("By language")),
+                (IndentStyle::Spaces, tr("Spaces")),
+                (IndentStyle::Tabs, tr("Tabs")),
+            ],
+        )
+    });
+    if s.indent_style == IndentStyle::Spaces {
+        env.changed |= row(cx, ui, look, "Spaces per level", "", |ui| {
+            choice(
+                ui,
+                &mut s.indent_size,
+                &[(2, "2"), (3, "3"), (4, "4"), (8, "8")],
+            )
+        });
+    }
+    env.changed |= row(cx, ui, look, "Width of a tab", "", |ui| {
+        choice(
+            ui,
+            &mut s.tab_width,
+            &[
+                (0, tr("By language")),
+                (2, "2"),
+                (3, "3"),
+                (4, "4"),
+                (8, "8"),
+            ],
+        )
+    });
+
+    section(cx, "Suggestions");
+    env.changed |= row(cx, ui, look, "Suggest while typing", "", |ui| {
+        switch(ui, &mut s.suggest_while_typing)
+    });
+    if s.suggest_while_typing {
+        env.changed |= row(cx, ui, look, "Letters before suggesting", "", |ui| {
+            choice(
+                ui,
+                &mut s.suggest_after,
+                &[(1, "1"), (2, "2"), (3, "3"), (4, "4"), (5, "5")],
+            )
+        });
+    }
+    env.changed |= row(cx, ui, look, "Accept suggestions with Enter", "", |ui| {
+        switch(ui, &mut s.suggest_enter)
+    });
+
+    section(cx, "Scrolling");
+    env.changed |= row(cx, ui, look, "Scroll past the end of the file", "", |ui| {
+        switch(ui, &mut s.scroll_past_end)
+    });
+    env.changed |= row(cx, ui, look, "Wheel speed", "", |ui| {
+        slider(
+            ui,
+            &mut s.wheel_speed,
+            MIN_WHEEL_SPEED..=MAX_WHEEL_SPEED,
+            "×",
+        )
+        .changed()
+    });
 }
 
 /// The code font: the one in use, and a list of the installed ones to pick from.
@@ -1216,6 +1343,45 @@ fn files(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
     env.changed |= row(cx, ui, look, "Insert a final newline on save", "", |ui| {
         switch(ui, &mut s.insert_final_newline_on_save)
     });
+    env.changed |= row(cx, ui, look, "Line endings of new files", "", |ui| {
+        choice(
+            ui,
+            &mut s.new_lines,
+            &[
+                (NewLines::Lf, "LF · Linux, macOS"),
+                (NewLines::Crlf, "CRLF · Windows"),
+            ],
+        )
+    });
+
+    section(cx, "Explorer");
+    env.changed |= row(cx, ui, look, "Show hidden files", "", |ui| {
+        switch(ui, &mut s.show_hidden_files)
+    });
+    env.changed |= row(cx, ui, look, "Show the files Git ignores", "", |ui| {
+        switch(ui, &mut s.show_ignored_files)
+    });
+
+    section(cx, "Recent folders");
+    env.changed |= row(cx, ui, look, "Recent folders to remember", "", |ui| {
+        let slider = ui.add(egui::Slider::new(
+            &mut s.recent_limit,
+            MIN_RECENT..=MAX_RECENT,
+        ));
+        // Only once it is let go: dragging past a small number must not forget folders.
+        if slider.drag_stopped() || (slider.changed() && !slider.dragged()) {
+            s.recent_projects.truncate(s.recent_limit);
+        }
+        slider.changed() || slider.drag_stopped()
+    });
+    let any = !s.recent_projects.is_empty();
+    env.changed |= row(cx, ui, look, "Forget the recent folders", "", |ui| {
+        let clicked = cr::secondary_button(ui, look, tr("Forget"), any).clicked();
+        if clicked {
+            s.recent_projects.clear();
+        }
+        clicked
+    });
 }
 
 // --- Terminal -------------------------------------------------------------------------------
@@ -1231,6 +1397,40 @@ fn terminal(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
         "Shell program",
         "A path or a name such as fish or zsh. Empty uses your login shell.",
         |ui| text_field(ui, look, &mut s.terminal_shell, tr("Login shell"), 220.0),
+    );
+    section(cx, "Display");
+    let mut own_size = s.terminal_font_size > 0.0;
+    env.changed |= row(cx, ui, look, "Own text size for the terminal", "", |ui| {
+        let changed = switch(ui, &mut own_size);
+        if changed {
+            s.terminal_font_size = if own_size { s.font_size } else { 0.0 };
+        }
+        changed
+    });
+    if own_size {
+        env.changed |= row(cx, ui, look, "Font size", "", |ui| {
+            slider(
+                ui,
+                &mut s.terminal_font_size,
+                MIN_FONT_SIZE..=MAX_FONT_SIZE,
+                " pt",
+            )
+            .changed()
+        });
+    }
+    env.changed |= row(
+        cx,
+        ui,
+        look,
+        "Lines the terminal remembers",
+        "For the terminals opened from now on.",
+        |ui| {
+            ui.add(
+                egui::Slider::new(&mut s.terminal_scrollback, MIN_SCROLLBACK..=MAX_SCROLLBACK)
+                    .logarithmic(true),
+            )
+            .changed()
+        },
     );
 }
 

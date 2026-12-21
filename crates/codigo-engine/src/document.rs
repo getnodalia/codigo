@@ -58,6 +58,17 @@ struct DiskState {
     len: u64,
 }
 
+/// The person's choices for files that say nothing themselves.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct DocumentPrefs {
+    /// Indentation for a file that has none yet; `None` for the language's usual one.
+    pub indent: Option<Indent>,
+    /// Columns a tab takes; `None` for the language's usual number.
+    pub tab_width: Option<usize>,
+    /// How the lines of an empty file will end.
+    pub new_lines: LineEnding,
+}
+
 pub struct Document {
     id: DocId,
     path: Option<PathBuf>,
@@ -65,6 +76,9 @@ pub struct Document {
     language: &'static LanguageDef,
     syntax: Option<Syntax>,
     disk: Option<DiskState>,
+    prefs: DocumentPrefs,
+    /// The file had enough indentation to tell what it uses, so the preferences leave it alone.
+    indent_known: bool,
     /// The file changed on disk while this document had unsaved edits, and the user has not
     /// chosen yet.
     pub conflict: bool,
@@ -80,6 +94,8 @@ impl Document {
             language: codigo_syntax::plain(),
             syntax: None,
             disk: None,
+            prefs: DocumentPrefs::default(),
+            indent_known: false,
             conflict: false,
         };
         doc.set_language(doc.language);
@@ -100,7 +116,8 @@ impl Document {
             .map_or(String::new(), |n| n.to_string_lossy().into_owned());
         let language = detect_with_first_line(&name, first_line);
         let mut buffer = Buffer::from_decoded(&decoded);
-        buffer.indent = detect_indent(&decoded.text, default_indent(language));
+        let own_indent = find_indent(&decoded.text);
+        buffer.indent = own_indent.unwrap_or_else(|| default_indent(language));
         buffer.tab_width = language.indent.max(1);
         let mut doc = Self {
             id,
@@ -112,6 +129,8 @@ impl Document {
                 modified: meta.modified().ok(),
                 len: meta.len(),
             }),
+            prefs: DocumentPrefs::default(),
+            indent_known: own_indent.is_some(),
             conflict: false,
         };
         doc.set_language(language);
@@ -150,7 +169,30 @@ impl Document {
     pub fn set_language(&mut self, language: &'static LanguageDef) {
         self.language = language;
         self.syntax = Syntax::new(language);
-        self.buffer.tab_width = language.indent.max(1);
+        self.fit_tab_width();
+    }
+
+    fn fit_tab_width(&mut self) {
+        let width = self.prefs.tab_width.unwrap_or(self.language.indent);
+        self.buffer.tab_width = width.max(1);
+    }
+
+    /// Follow the person's preferences. A file that already has its own indentation or line
+    /// endings keeps them.
+    pub fn set_prefs(&mut self, prefs: DocumentPrefs) {
+        if prefs == self.prefs {
+            return;
+        }
+        if !self.indent_known && prefs.indent != self.prefs.indent {
+            self.buffer.indent = prefs
+                .indent
+                .unwrap_or_else(|| default_indent(self.language));
+        }
+        if self.buffer.len_chars() == 0 {
+            self.buffer.set_line_ending(prefs.new_lines);
+        }
+        self.prefs = prefs;
+        self.fit_tab_width();
     }
 
     /// Run an edit and keep the syntax tree in step with it. The closure is any `Buffer`
@@ -434,6 +476,11 @@ fn default_indent(language: &LanguageDef) -> Indent {
 /// the commonest step between a line's indent and the previous indented line's. `default` when
 /// the text has too little indentation to tell.
 pub fn detect_indent(text: &str, default: Indent) -> Indent {
+    find_indent(text).unwrap_or(default)
+}
+
+/// The indentation a text already uses, or `None` when it has too little to tell.
+fn find_indent(text: &str) -> Option<Indent> {
     let (mut tabs, mut spaces) = (0usize, 0usize);
     let mut steps = [0usize; 9];
     let mut previous = 0usize;
@@ -456,10 +503,10 @@ pub fn detect_indent(text: &str, default: Indent) -> Indent {
         previous = width;
     }
     if tabs + spaces < 3 {
-        return default;
+        return None;
     }
     if tabs > spaces {
-        return Indent::Tabs;
+        return Some(Indent::Tabs);
     }
     let best = steps
         .iter()
@@ -467,10 +514,7 @@ pub fn detect_indent(text: &str, default: Indent) -> Indent {
         .skip(1)
         .filter(|(step, count)| **count > 0 && matches!(step, 2 | 3 | 4 | 8))
         .max_by_key(|(step, count)| (**count, std::cmp::Reverse(*step)));
-    match best {
-        Some((step, _)) => Indent::Spaces(step),
-        None => default,
-    }
+    best.map(|(step, _)| Indent::Spaces(step))
 }
 
 #[cfg(test)]
@@ -712,6 +756,38 @@ mod tests {
         assert_eq!(doc.buffer().text(), "a\n\tb\nc\n");
         doc.apply(|b| b.undo());
         assert_eq!(doc.buffer().text(), "a  \n\tb\t\nc");
+    }
+
+    #[test]
+    fn preferences_fill_in_what_a_file_does_not_say() {
+        let d = tempfile::tempdir().expect("tempdir");
+        let prefs = DocumentPrefs {
+            indent: Some(Indent::Tabs),
+            tab_width: Some(3),
+            new_lines: LineEnding::CrLf,
+        };
+        let p = write(d.path(), "own.py", b"a:\n  b:\n    c\n  d\n");
+        let mut own = Document::open(DocId(1), &p).expect("open");
+        own.set_prefs(prefs);
+        assert_eq!(own.buffer().indent, Indent::Spaces(2));
+        assert_eq!(own.line_ending(), LineEnding::Lf);
+        assert_eq!(own.buffer().tab_width, 3);
+
+        let p = write(d.path(), "empty.py", b"");
+        let mut empty = Document::open(DocId(2), &p).expect("open");
+        empty.set_prefs(prefs);
+        assert_eq!(empty.buffer().indent, Indent::Tabs);
+        assert_eq!(empty.line_ending(), LineEnding::CrLf);
+        assert!(!empty.is_dirty());
+        // Another language keeps the chosen width, and the defaults bring the language's back.
+        empty.set_language(codigo_syntax::plain());
+        assert_eq!(empty.buffer().tab_width, 3);
+        empty.set_prefs(DocumentPrefs::default());
+        assert_eq!(
+            empty.buffer().tab_width,
+            codigo_syntax::plain().indent.max(1)
+        );
+        assert_eq!(empty.line_ending(), LineEnding::Lf);
     }
 
     #[test]

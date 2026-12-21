@@ -19,6 +19,7 @@
 	A weak hash function is used	Използва се слаба хеш функция
 	Abort the merge	Прекратяване на сливането
 	About Código	Относно Código
+	Accept suggestions with Enter	Приемане на предложенията с Enter
 	Accounts	Акаунти
 	Add cursor above	Добавяне на курсор отгоре
 	Add cursor below	Добавяне на курсор отдолу
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Компилиране и стартиране на дебъгера…
 	Built-in	Вградени
 	Built-in types	Вградени типове
+	By language	Според езика
 	Call stack	Стек на извикванията
 	Cancel	Отказ
 	Certificate checks are turned off	Проверките на сертификати са изключени
@@ -204,6 +206,7 @@
 	Delete {}?	Да се изтрие ли {}?
 	Describe the change	Опишете промяната
 	Describe the change…	Опишете промяната…
+	Development	Разработка
 	Discard changes	Отхвърляне на промените
 	Discard hunk	Отхвърляне на блока с промени
 	Display	Показване
@@ -239,6 +242,7 @@
 	Explain	Обясни
 	Explain the output of {}	Обясни изхода на {}
 	Explain this code	Обяснение на този код
+	Explorer	Файлов преглед
 	Expression, then Enter	Израз, после Enter
 	Failed	Неуспешно
 	Fetch	Извличане
@@ -267,6 +271,9 @@
 	Follow the system, or always light or dark.	Следва системата или винаги светла или тъмна.
 	Font	Шрифт
 	Font size	Размер на шрифта
+	For the terminals opened from now on.	За терминалите, отворени отсега нататък.
+	Forget	Забравяне
+	Forget the recent folders	Забравяне на скорошните папки
 	Format document	Форматиране на документа
 	Formatted.	Форматирано.
 	Function {} is too complex	Функцията {} е твърде сложна
@@ -322,6 +329,7 @@
 	Incoming	Входящи
 	Indent	Увеличаване на отстъпа
 	Indent guides	Водачи за отстъп
+	Indentation of new files	Отстъп в новите файлове
 	Info	Информация
 	Initialise repository	Инициализиране на хранилище
 	Initialised	Инициализирано
@@ -334,6 +342,7 @@
 	Install the debugger from a terminal, then press F6 again.	Инсталирайте дебъгера от терминал, след това натиснете F6 отново.
 	Install the developer tools	Инсталиране на инструментите за разработчици
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	Вместо кръглите на Nodalia. Влиза в сила при рестартиране на Código.
+	Interface	Интерфейс
 	Interface text does not go through tr()	Текстът на интерфейса не минава през tr()
 	Interface zoom	Мащаб на интерфейса
 	Into this folder	В тази папка
@@ -357,14 +366,17 @@
 	Leave a comment	Оставете коментар
 	Let the assistant see the open file and the project	Асистентът да вижда отворения файл и проекта
 	Let the assistant work on its own	Асистентът да работи самостоятелно
+	Letters before suggesting	Букви преди предлагане
 	Light	Светла
 	Line	Линия
+	Line endings of new files	Край на ред в новите файлове
 	Line height	Височина на реда
 	Line number (1–{})	Номер на реда (1–{})
 	Line numbers	Номера на редовете
 	Line {}	Ред {}
 	Line {} (before the change)	Ред {} (преди промяната)
 	Line {}, column {}	Ред {}, колона {}
+	Lines the terminal remembers	Редове, които терминалът помни
 	Links	Връзки
 	Listing the project	Изброяване на проекта
 	Listing {}	Изброяване на {}
@@ -493,6 +505,7 @@
 	Outdent	Намаляване на отстъпа
 	Output	Изход
 	Overwrite	Презаписване
+	Own text size for the terminal	Отделен размер на текста за терминала
 	Parameters	Параметри
 	Part of Nodalia · Engineering	Част от Nodalia · Инженерство
 	Pass the program and its arguments as a list and skip the shell.	Подайте програмата и аргументите ѝ като списък и заобиколете обвивката.
@@ -539,6 +552,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Чете файл с тема (.json) и използва цветовете ѝ за редактора.
 	Reason: {}	Причина: {}
 	Recent folders	Скорошни папки
+	Recent folders to remember	Брой запомнени скорошни папки
 	Redo	Повторение
 	Reduce motion	Намалено движение
 	Refactor	Рефакториране
@@ -612,6 +626,8 @@
 	Saves changed files by itself.	Запазва променените файлове автоматично.
 	Saving	Запазване
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Посочете коя програма да се дебъгва. Código я запомня в папката .codigo на проекта. Работи с нативен изпълним файл, скрипт на Python или файл на Go.
+	Scroll past the end of the file	Превъртане след края на файла
+	Scrolling	Превъртане
 	Search	Търсене
 	Search files and commands	Търсене на файлове и команди
 	Search fonts	Търсене на шрифтове
@@ -638,6 +654,7 @@
 	Shell program	Програма на обвивката
 	Show GitHub pull requests and issues	Показване на pull заявките и проблемите в GitHub
 	Show GitLab merge requests and issues	Показване на заявките за сливане и проблемите в GitLab
+	Show hidden files	Показване на скритите файлове
 	Show in file manager	Показване във файловия мениджър
 	Show information about the symbol	Показване на информация за символа
 	Show minimap	Показване на миникартата
@@ -649,6 +666,7 @@
 	Show source control	Показване на контрола на версиите
 	Show the assistant	Показване на асистента
 	Show the debugger	Показване на дебъгера
+	Show the files Git ignores	Показване на файловете, които Git игнорира
 	Show the minimap	Показване на миникартата
 	Show the problems	Показване на проблемите
 	Show whitespace	Показване на празните знаци
@@ -681,7 +699,9 @@
 	Sort lines descending	Сортиране на редовете в низходящ ред
 	Source code	Изходен код
 	Source control	Контрол на версиите
+	Spaces	Интервали
 	Spaces and tabs as dots and arrows.	Интервалите и табулациите като точки и стрелки.
+	Spaces per level	Интервали на ниво
 	Spaces: {}	Интервали: {}
 	Split it into smaller functions that each do one thing.	Разделете го на по-малки функции, всяка от които върши едно нещо.
 	Split the editor	Разделяне на редактора
@@ -713,6 +733,8 @@
 	Suggest code at the caret	Предложи код при курсора
 	Suggest completions	Предлагане на довършвания
 	Suggest the next edit	Предлагай следващата редакция
+	Suggest while typing	Предлагане при писане
+	Suggestions	Предложения
 	Switch branch	Смяна на клона
 	Switch or create a branch	Смяна или създаване на клон
 	Switch or create a branch…	Смяна или създаване на клон…
@@ -853,12 +875,14 @@
 	Website	Уебсайт
 	What is listed above goes to {} with your question.	Изброеното по-горе се изпраща до {} заедно с въпроса ви.
 	What should the debugger start?	Какво да стартира дебъгерът?
+	Wheel speed	Скорост на колелцето
 	When the window loses focus	Когато прозорецът загуби фокус
 	When: {}	Когато: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Кой модел отговаря и къде. Ключовете се пазят в ключодържателя на системата.
 	Who last changed the line the cursor is on, at the end of the line.	Кой последно е променил реда, на който е курсорът, в края на реда.
 	Whole project	Целият проект
 	Whole word	Цяла дума
+	Width of a tab	Ширина на табулацията
 	Window theme	Тема на прозореца
 	Word wrap	Пренасяне на думите
 	Working…	Работи…

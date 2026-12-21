@@ -19,6 +19,7 @@
 	A weak hash function is used	Eine schwache Hashfunktion wird verwendet
 	Abort the merge	Merge abbrechen
 	About Código	Über Código
+	Accept suggestions with Enter	Vorschläge mit Enter annehmen
 	Accounts	Konten
 	Add cursor above	Cursor oberhalb hinzufügen
 	Add cursor below	Cursor unterhalb hinzufügen
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Debugger wird gebaut und gestartet…
 	Built-in	Integriert
 	Built-in types	Eingebaute Typen
+	By language	Nach Sprache
 	Call stack	Aufrufliste
 	Cancel	Abbrechen
 	Certificate checks are turned off	Zertifikatsprüfungen sind deaktiviert
@@ -204,6 +206,7 @@
 	Delete {}?	{} löschen?
 	Describe the change	Beschreiben Sie die Änderung
 	Describe the change…	Beschreiben Sie die Änderung…
+	Development	Entwicklung
 	Discard changes	Änderungen verwerfen
 	Discard hunk	Änderungsblock verwerfen
 	Display	Anzeige
@@ -239,6 +242,7 @@
 	Explain	Erklären
 	Explain the output of {}	Ausgabe von {} erklären
 	Explain this code	Diesen Code erklären
+	Explorer	Explorer
 	Expression, then Enter	Ausdruck, dann Eingabetaste
 	Failed	Fehlgeschlagen
 	Fetch	Abrufen
@@ -267,6 +271,9 @@
 	Follow the system, or always light or dark.	Dem System folgen oder immer hell oder dunkel.
 	Font	Schriftart
 	Font size	Schriftgröße
+	For the terminals opened from now on.	Für ab jetzt geöffnete Terminals.
+	Forget	Vergessen
+	Forget the recent folders	Zuletzt geöffnete Ordner vergessen
 	Format document	Dokument formatieren
 	Formatted.	Formatiert.
 	Function {} is too complex	Funktion {} ist zu komplex
@@ -322,6 +329,7 @@
 	Incoming	Eingehend
 	Indent	Einrücken
 	Indent guides	Einrückungslinien
+	Indentation of new files	Einrückung neuer Dateien
 	Info	Info
 	Initialise repository	Repository initialisieren
 	Initialised	Initialisiert
@@ -334,6 +342,7 @@
 	Install the debugger from a terminal, then press F6 again.	Installieren Sie den Debugger in einem Terminal und drücken Sie danach erneut F6.
 	Install the developer tools	Entwicklerwerkzeuge installieren
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	Anstelle der runden Nodalia-Schaltflächen. Wird beim Neustart von Código wirksam.
+	Interface	Oberfläche
 	Interface text does not go through tr()	Oberflächentext läuft nicht über tr()
 	Interface zoom	Oberflächenzoom
 	Into this folder	In diesen Ordner
@@ -357,14 +366,17 @@
 	Leave a comment	Kommentar hinterlassen
 	Let the assistant see the open file and the project	Den Assistenten die geöffnete Datei und das Projekt sehen lassen
 	Let the assistant work on its own	Den Assistenten selbstständig arbeiten lassen
+	Letters before suggesting	Buchstaben bis zum Vorschlag
 	Light	Hell
 	Line	Linie
+	Line endings of new files	Zeilenenden neuer Dateien
 	Line height	Zeilenhöhe
 	Line number (1–{})	Zeilennummer (1–{})
 	Line numbers	Zeilennummern
 	Line {}	Zeile {}
 	Line {} (before the change)	Zeile {} (vor der Änderung)
 	Line {}, column {}	Zeile {}, Spalte {}
+	Lines the terminal remembers	Zeilen, die das Terminal behält
 	Links	Verknüpfungen
 	Listing the project	Projekt wird aufgelistet
 	Listing {}	{} wird aufgelistet
@@ -493,6 +505,7 @@
 	Outdent	Ausrücken
 	Output	Ausgabe
 	Overwrite	Überschreiben
+	Own text size for the terminal	Eigene Textgröße für das Terminal
 	Parameters	Parameter
 	Part of Nodalia · Engineering	Teil von Nodalia · Engineering
 	Pass the program and its arguments as a list and skip the shell.	Übergeben Sie das Programm und seine Argumente als Liste und verzichten Sie auf die Shell.
@@ -539,6 +552,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Liest eine Theme-Datei (.json) und verwendet deren Farben für den Editor.
 	Reason: {}	Grund: {}
 	Recent folders	Zuletzt verwendete Ordner
+	Recent folders to remember	Anzahl gemerkter Ordner
 	Redo	Wiederholen
 	Reduce motion	Bewegung reduzieren
 	Refactor	Refactoring
@@ -612,6 +626,8 @@
 	Saves changed files by itself.	Speichert geänderte Dateien selbstständig.
 	Saving	Speichern
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Geben Sie an, welches Programm debuggt werden soll. Código merkt es sich im .codigo-Ordner des Projekts. Eine native ausführbare Datei, ein Python-Skript oder eine Go-Datei funktionieren.
+	Scroll past the end of the file	Über das Dateiende hinaus scrollen
+	Scrolling	Scrollen
 	Search	Suchen
 	Search files and commands	Dateien und Befehle durchsuchen
 	Search fonts	Schriften suchen
@@ -638,6 +654,7 @@
 	Shell program	Shell-Programm
 	Show GitHub pull requests and issues	GitHub-Pull-Requests und -Issues anzeigen
 	Show GitLab merge requests and issues	GitLab-Merge-Requests und -Issues anzeigen
+	Show hidden files	Versteckte Dateien anzeigen
 	Show in file manager	Im Dateimanager anzeigen
 	Show information about the symbol	Informationen zum Symbol anzeigen
 	Show minimap	Minimap anzeigen
@@ -649,6 +666,7 @@
 	Show source control	Quellcodeverwaltung anzeigen
 	Show the assistant	Assistenten anzeigen
 	Show the debugger	Debugger anzeigen
+	Show the files Git ignores	Von Git ignorierte Dateien anzeigen
 	Show the minimap	Minimap anzeigen
 	Show the problems	Probleme anzeigen
 	Show whitespace	Leerraumzeichen anzeigen
@@ -681,7 +699,9 @@
 	Sort lines descending	Zeilen absteigend sortieren
 	Source code	Quellcode
 	Source control	Quellcodeverwaltung
+	Spaces	Leerzeichen
 	Spaces and tabs as dots and arrows.	Leerzeichen und Tabs als Punkte und Pfeile.
+	Spaces per level	Leerzeichen pro Ebene
 	Spaces: {}	Leerzeichen: {}
 	Split it into smaller functions that each do one thing.	Teilen Sie sie in kleinere Funktionen auf, die jeweils eine Sache erledigen.
 	Split the editor	Editor teilen
@@ -713,6 +733,8 @@
 	Suggest code at the caret	Code am Cursor vorschlagen
 	Suggest completions	Vervollständigungen vorschlagen
 	Suggest the next edit	Nächste Änderung vorschlagen
+	Suggest while typing	Beim Tippen vorschlagen
+	Suggestions	Vorschläge
 	Switch branch	Branch wechseln
 	Switch or create a branch	Branch wechseln oder erstellen
 	Switch or create a branch…	Branch wechseln oder erstellen…
@@ -853,12 +875,14 @@
 	Website	Website
 	What is listed above goes to {} with your question.	Was oben aufgelistet ist, geht mit Ihrer Frage an {}.
 	What should the debugger start?	Was soll der Debugger starten?
+	Wheel speed	Geschwindigkeit des Mausrads
 	When the window loses focus	Wenn das Fenster den Fokus verliert
 	When: {}	Wann: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Welches Modell antwortet und wo. Schlüssel werden im Schlüsselbund des Systems gespeichert.
 	Who last changed the line the cursor is on, at the end of the line.	Wer die Zeile mit dem Cursor zuletzt geändert hat, am Zeilenende.
 	Whole project	Ganzes Projekt
 	Whole word	Ganzes Wort
+	Width of a tab	Breite eines Tabulators
 	Window theme	Fenster-Theme
 	Word wrap	Zeilenumbruch
 	Working…	Arbeitet…

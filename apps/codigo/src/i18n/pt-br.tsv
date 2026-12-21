@@ -19,6 +19,7 @@
 	A weak hash function is used	Uma função de hash fraca é usada
 	Abort the merge	Abortar a mesclagem
 	About Código	Sobre o Código
+	Accept suggestions with Enter	Aceitar sugestões com Enter
 	Accounts	Contas
 	Add cursor above	Adicionar cursor acima
 	Add cursor below	Adicionar cursor abaixo
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Compilando e iniciando o depurador…
 	Built-in	Integrado
 	Built-in types	Tipos primitivos
+	By language	Conforme a linguagem
 	Call stack	Pilha de chamadas
 	Cancel	Cancelar
 	Certificate checks are turned off	As verificações de certificado estão desativadas
@@ -204,6 +206,7 @@
 	Delete {}?	Excluir {}?
 	Describe the change	Descreva a alteração
 	Describe the change…	Descreva a alteração…
+	Development	Desenvolvimento
 	Discard changes	Descartar alterações
 	Discard hunk	Descartar trecho
 	Display	Exibição
@@ -239,6 +242,7 @@
 	Explain	Explicar
 	Explain the output of {}	Explicar a saída de {}
 	Explain this code	Explicar este código
+	Explorer	Explorador
 	Expression, then Enter	Expressão e depois Enter
 	Failed	Falhou
 	Fetch	Fetch
@@ -267,6 +271,9 @@
 	Follow the system, or always light or dark.	Seguir o sistema, ou sempre claro ou escuro.
 	Font	Fonte
 	Font size	Tamanho da fonte
+	For the terminals opened from now on.	Para os terminais abertos a partir de agora.
+	Forget	Esquecer
+	Forget the recent folders	Esquecer as pastas recentes
 	Format document	Formatar documento
 	Formatted.	Formatado.
 	Function {} is too complex	A função {} é complexa demais
@@ -322,6 +329,7 @@
 	Incoming	Recebido
 	Indent	Aumentar recuo
 	Indent guides	Guias de indentação
+	Indentation of new files	Recuo dos arquivos novos
 	Info	Informações
 	Initialise repository	Inicializar repositório
 	Initialised	Inicializado
@@ -334,6 +342,7 @@
 	Install the debugger from a terminal, then press F6 again.	Instale o depurador em um terminal e pressione F6 novamente.
 	Install the developer tools	Instalar as ferramentas de desenvolvedor
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	Em vez dos botões redondos da Nodalia. Entra em vigor quando o Código for reiniciado.
+	Interface	Interface
 	Interface text does not go through tr()	O texto da interface não passa por tr()
 	Interface zoom	Zoom da interface
 	Into this folder	Nesta pasta
@@ -357,14 +366,17 @@
 	Leave a comment	Deixar um comentário
 	Let the assistant see the open file and the project	Permitir que o assistente veja o arquivo aberto e o projeto
 	Let the assistant work on its own	Permitir que o assistente trabalhe por conta própria
+	Letters before suggesting	Letras antes de sugerir
 	Light	Claro
 	Line	Linha
+	Line endings of new files	Fim de linha dos arquivos novos
 	Line height	Altura da linha
 	Line number (1–{})	Número da linha (1–{})
 	Line numbers	Números de linha
 	Line {}	Linha {}
 	Line {} (before the change)	Linha {} (antes da alteração)
 	Line {}, column {}	Linha {}, coluna {}
+	Lines the terminal remembers	Linhas que o terminal guarda
 	Links	Links
 	Listing the project	Listando o projeto
 	Listing {}	Listando {}
@@ -493,6 +505,7 @@
 	Outdent	Diminuir recuo
 	Output	Saída
 	Overwrite	Sobrescrever
+	Own text size for the terminal	Tamanho de texto próprio do terminal
 	Parameters	Parâmetros
 	Part of Nodalia · Engineering	Parte da Nodalia · Engenharia
 	Pass the program and its arguments as a list and skip the shell.	Passe o programa e seus argumentos como uma lista e dispense o shell.
@@ -539,6 +552,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Lê um arquivo de tema (.json) e usa suas cores no editor.
 	Reason: {}	Motivo: {}
 	Recent folders	Pastas recentes
+	Recent folders to remember	Pastas recentes a lembrar
 	Redo	Refazer
 	Reduce motion	Reduzir movimento
 	Refactor	Refatorar
@@ -612,6 +626,8 @@
 	Saves changed files by itself.	Salva os arquivos alterados automaticamente.
 	Saving	Salvamento
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Diga qual programa depurar. O Código o memoriza na pasta .codigo do projeto. Funciona com um executável nativo, um script Python ou um arquivo Go.
+	Scroll past the end of the file	Rolar além do fim do arquivo
+	Scrolling	Rolagem
 	Search	Pesquisar
 	Search files and commands	Pesquisar arquivos e comandos
 	Search fonts	Pesquisar fontes
@@ -638,6 +654,7 @@
 	Shell program	Programa de shell
 	Show GitHub pull requests and issues	Mostrar pull requests e issues do GitHub
 	Show GitLab merge requests and issues	Mostrar merge requests e issues do GitLab
+	Show hidden files	Mostrar arquivos ocultos
 	Show in file manager	Mostrar no gerenciador de arquivos
 	Show information about the symbol	Mostrar informações sobre o símbolo
 	Show minimap	Mostrar minimapa
@@ -649,6 +666,7 @@
 	Show source control	Mostrar controle de versão
 	Show the assistant	Mostrar o assistente
 	Show the debugger	Mostrar o depurador
+	Show the files Git ignores	Mostrar os arquivos que o Git ignora
 	Show the minimap	Mostrar o minimapa
 	Show the problems	Mostrar os problemas
 	Show whitespace	Mostrar espaços em branco
@@ -681,7 +699,9 @@
 	Sort lines descending	Ordenar linhas em ordem decrescente
 	Source code	Código-fonte
 	Source control	Controle de versão
+	Spaces	Espaços
 	Spaces and tabs as dots and arrows.	Espaços e tabulações como pontos e setas.
+	Spaces per level	Espaços por nível
 	Spaces: {}	Espaços: {}
 	Split it into smaller functions that each do one thing.	Divida em funções menores que façam uma única coisa cada.
 	Split the editor	Dividir o editor
@@ -713,6 +733,8 @@
 	Suggest code at the caret	Sugerir código no cursor
 	Suggest completions	Sugerir autocompletar
 	Suggest the next edit	Sugerir a próxima edição
+	Suggest while typing	Sugerir ao digitar
+	Suggestions	Sugestões
 	Switch branch	Trocar de branch
 	Switch or create a branch	Trocar ou criar uma branch
 	Switch or create a branch…	Trocar ou criar uma branch…
@@ -853,12 +875,14 @@
 	Website	Site
 	What is listed above goes to {} with your question.	O que está listado acima vai para {} junto com sua pergunta.
 	What should the debugger start?	O que o depurador deve iniciar?
+	Wheel speed	Velocidade da roda
 	When the window loses focus	Quando a janela perde o foco
 	When: {}	Quando: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Qual modelo responde e onde. As chaves são mantidas no chaveiro do sistema.
 	Who last changed the line the cursor is on, at the end of the line.	Quem alterou por último a linha onde está o cursor, exibido no fim da linha.
 	Whole project	Projeto inteiro
 	Whole word	Palavra inteira
+	Width of a tab	Largura da tabulação
 	Window theme	Tema da janela
 	Word wrap	Quebra de linha
 	Working…	Trabalhando…

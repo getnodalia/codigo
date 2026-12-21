@@ -19,6 +19,7 @@
 	A weak hash function is used	Een zwakke hashfunctie wordt gebruikt
 	Abort the merge	Samenvoegen afbreken
 	About Código	Over Código
+	Accept suggestions with Enter	Suggesties accepteren met Enter
 	Accounts	Accounts
 	Add cursor above	Cursor erboven toevoegen
 	Add cursor below	Cursor eronder toevoegen
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Bouwen en de debugger starten…
 	Built-in	Ingebouwd
 	Built-in types	Ingebouwde typen
+	By language	Volgens de taal
 	Call stack	Aanroepstack
 	Cancel	Annuleren
 	Certificate checks are turned off	Certificaatcontroles staan uit
@@ -204,6 +206,7 @@
 	Delete {}?	{} verwijderen?
 	Describe the change	Beschrijf de wijziging
 	Describe the change…	Beschrijf de wijziging…
+	Development	Ontwikkeling
 	Discard changes	Wijzigingen verwerpen
 	Discard hunk	Hunk verwerpen
 	Display	Weergave
@@ -239,6 +242,7 @@
 	Explain	Uitleggen
 	Explain the output of {}	De uitvoer van {} uitleggen
 	Explain this code	Deze code uitleggen
+	Explorer	Verkenner
 	Expression, then Enter	Expressie, daarna Enter
 	Failed	Mislukt
 	Fetch	Fetchen
@@ -267,6 +271,9 @@
 	Follow the system, or always light or dark.	Volg het systeem, of altijd licht of donker.
 	Font	Lettertype
 	Font size	Lettergrootte
+	For the terminals opened from now on.	Voor terminals die vanaf nu worden geopend.
+	Forget	Vergeten
+	Forget the recent folders	Recente mappen vergeten
 	Format document	Document opmaken
 	Formatted.	Opgemaakt.
 	Function {} is too complex	Functie {} is te complex
@@ -322,6 +329,7 @@
 	Incoming	Inkomend
 	Indent	Inspringen
 	Indent guides	Inspringhulplijnen
+	Indentation of new files	Inspringing van nieuwe bestanden
 	Info	Info
 	Initialise repository	Repository initialiseren
 	Initialised	Geïnitialiseerd
@@ -334,6 +342,7 @@
 	Install the debugger from a terminal, then press F6 again.	Installeer de debugger vanuit een terminal en druk daarna opnieuw op F6.
 	Install the developer tools	De ontwikkelaarstools installeren
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	In plaats van de ronde Nodalia-knoppen. Wordt van kracht na een herstart van Código.
+	Interface	Interface
 	Interface text does not go through tr()	Interfacetekst loopt niet via tr()
 	Interface zoom	Interfacezoom
 	Into this folder	In deze map
@@ -357,14 +366,17 @@
 	Leave a comment	Een opmerking achterlaten
 	Let the assistant see the open file and the project	De assistent het geopende bestand en het project laten zien
 	Let the assistant work on its own	De assistent zelfstandig laten werken
+	Letters before suggesting	Letters voor een suggestie
 	Light	Licht
 	Line	Lijn
+	Line endings of new files	Regeleinden van nieuwe bestanden
 	Line height	Regelhoogte
 	Line number (1–{})	Regelnummer (1–{})
 	Line numbers	Regelnummers
 	Line {}	Regel {}
 	Line {} (before the change)	Regel {} (vóór de wijziging)
 	Line {}, column {}	Regel {}, kolom {}
+	Lines the terminal remembers	Regels die de terminal onthoudt
 	Links	Koppelingen
 	Listing the project	Het project wordt weergegeven
 	Listing {}	{} wordt weergegeven
@@ -493,6 +505,7 @@
 	Outdent	Uitspringen
 	Output	Uitvoer
 	Overwrite	Overschrijven
+	Own text size for the terminal	Eigen tekstgrootte voor de terminal
 	Parameters	Parameters
 	Part of Nodalia · Engineering	Onderdeel van Nodalia · Engineering
 	Pass the program and its arguments as a list and skip the shell.	Geef het programma en de argumenten door als lijst en sla de shell over.
@@ -539,6 +552,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Leest een themabestand (.json) en gebruikt de kleuren ervan voor de editor.
 	Reason: {}	Reden: {}
 	Recent folders	Recente mappen
+	Recent folders to remember	Aantal onthouden recente mappen
 	Redo	Opnieuw
 	Reduce motion	Beweging verminderen
 	Refactor	Refactoren
@@ -612,6 +626,8 @@
 	Saves changed files by itself.	Slaat gewijzigde bestanden automatisch op.
 	Saving	Opslaan
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Zeg welk programma moet worden gedebugd. Código onthoudt het in de map .codigo van het project. Een native uitvoerbaar bestand, een Python-script of een Go-bestand werkt.
+	Scroll past the end of the file	Voorbij het einde van het bestand scrollen
+	Scrolling	Scrollen
 	Search	Zoeken
 	Search files and commands	Bestanden en opdrachten zoeken
 	Search fonts	Lettertypen zoeken
@@ -638,6 +654,7 @@
 	Shell program	Shellprogramma
 	Show GitHub pull requests and issues	GitHub pull requests en issues tonen
 	Show GitLab merge requests and issues	GitLab merge requests en issues tonen
+	Show hidden files	Verborgen bestanden tonen
 	Show in file manager	Tonen in bestandsbeheer
 	Show information about the symbol	Informatie over het symbool tonen
 	Show minimap	Minimap tonen
@@ -649,6 +666,7 @@
 	Show source control	Broncodebeheer tonen
 	Show the assistant	De assistent tonen
 	Show the debugger	De debugger tonen
+	Show the files Git ignores	Bestanden tonen die Git negeert
 	Show the minimap	De minimap tonen
 	Show the problems	De problemen tonen
 	Show whitespace	Witruimte tonen
@@ -681,7 +699,9 @@
 	Sort lines descending	Regels aflopend sorteren
 	Source code	Broncode
 	Source control	Broncodebeheer
+	Spaces	Spaties
 	Spaces and tabs as dots and arrows.	Spaties en tabs als punten en pijlen.
+	Spaces per level	Spaties per niveau
 	Spaces: {}	Spaties: {}
 	Split it into smaller functions that each do one thing.	Splits het op in kleinere functies die elk één ding doen.
 	Split the editor	De editor splitsen
@@ -713,6 +733,8 @@
 	Suggest code at the caret	Code voorstellen bij de cursor
 	Suggest completions	Aanvullingen voorstellen
 	Suggest the next edit	Volgende bewerking voorstellen
+	Suggest while typing	Suggesties tijdens het typen
+	Suggestions	Suggesties
 	Switch branch	Van branch wisselen
 	Switch or create a branch	Van branch wisselen of een branch aanmaken
 	Switch or create a branch…	Van branch wisselen of een branch aanmaken…
@@ -853,12 +875,14 @@
 	Website	Website
 	What is listed above goes to {} with your question.	Wat hierboven staat gaat samen met je vraag naar {}.
 	What should the debugger start?	Wat moet de debugger starten?
+	Wheel speed	Snelheid van het wiel
 	When the window loses focus	Wanneer het venster de focus verliest
 	When: {}	Wanneer: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Welk model antwoordt, en waar. Sleutels worden bewaard in de sleutelhanger van het systeem.
 	Who last changed the line the cursor is on, at the end of the line.	Wie de regel waarop de cursor staat het laatst heeft gewijzigd, aan het einde van de regel.
 	Whole project	Hele project
 	Whole word	Heel woord
+	Width of a tab	Breedte van een tab
 	Window theme	Venstertheema
 	Word wrap	Regelterugloop
 	Working…	Bezig…

@@ -19,6 +19,7 @@
 	A weak hash function is used	Fungsi hash yang lemah digunakan
 	Abort the merge	Batalkan merge
 	About Código	Tentang Código
+	Accept suggestions with Enter	Terima saran dengan Enter
 	Accounts	Akun
 	Add cursor above	Tambah kursor di atas
 	Add cursor below	Tambah kursor di bawah
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Membangun dan memulai debugger…
 	Built-in	Bawaan
 	Built-in types	Tipe bawaan
+	By language	Menurut bahasa
 	Call stack	Call stack
 	Cancel	Batal
 	Certificate checks are turned off	Pemeriksaan sertifikat dimatikan
@@ -204,6 +206,7 @@
 	Delete {}?	Hapus {}?
 	Describe the change	Jelaskan perubahannya
 	Describe the change…	Jelaskan perubahannya…
+	Development	Pengembangan
 	Discard changes	Buang perubahan
 	Discard hunk	Buang hunk
 	Display	Tampilan
@@ -239,6 +242,7 @@
 	Explain	Jelaskan
 	Explain the output of {}	Jelaskan keluaran {}
 	Explain this code	Jelaskan kode ini
+	Explorer	Penjelajah
 	Expression, then Enter	Ekspresi, lalu Enter
 	Failed	Gagal
 	Fetch	Fetch
@@ -267,6 +271,9 @@
 	Follow the system, or always light or dark.	Ikuti sistem, atau selalu terang atau gelap.
 	Font	Font
 	Font size	Ukuran font
+	For the terminals opened from now on.	Untuk terminal yang dibuka mulai sekarang.
+	Forget	Lupakan
+	Forget the recent folders	Lupakan folder terbaru
 	Format document	Format dokumen
 	Formatted.	Sudah diformat.
 	Function {} is too complex	Fungsi {} terlalu kompleks
@@ -322,6 +329,7 @@
 	Incoming	Masuk
 	Indent	Indentasi
 	Indent guides	Panduan indentasi
+	Indentation of new files	Indentasi berkas baru
 	Info	Info
 	Initialise repository	Inisialisasi repositori
 	Initialised	Diinisialisasi
@@ -334,6 +342,7 @@
 	Install the debugger from a terminal, then press F6 again.	Pasang debugger dari terminal, lalu tekan F6 lagi.
 	Install the developer tools	Pasang alat pengembang
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	Sebagai ganti tombol bulat Nodalia. Berlaku setelah Código dimulai ulang.
+	Interface	Antarmuka
 	Interface text does not go through tr()	Teks antarmuka tidak melewati tr()
 	Interface zoom	Zoom antarmuka
 	Into this folder	Ke folder ini
@@ -357,14 +366,17 @@
 	Leave a comment	Tinggalkan komentar
 	Let the assistant see the open file and the project	Biarkan asisten melihat file yang terbuka dan proyek
 	Let the assistant work on its own	Biarkan asisten bekerja sendiri
+	Letters before suggesting	Huruf sebelum saran
 	Light	Terang
 	Line	Garis
+	Line endings of new files	Akhir baris berkas baru
 	Line height	Tinggi baris
 	Line number (1–{})	Nomor baris (1–{})
 	Line numbers	Nomor baris
 	Line {}	Baris {}
 	Line {} (before the change)	Baris {} (sebelum perubahan)
 	Line {}, column {}	Baris {}, kolom {}
+	Lines the terminal remembers	Baris yang diingat terminal
 	Links	Tautan
 	Listing the project	Mendaftar isi proyek
 	Listing {}	Mendaftar {}
@@ -493,6 +505,7 @@
 	Outdent	Kurangi indentasi
 	Output	Keluaran
 	Overwrite	Timpa
+	Own text size for the terminal	Ukuran teks khusus terminal
 	Parameters	Parameter
 	Part of Nodalia · Engineering	Bagian dari Nodalia · Engineering
 	Pass the program and its arguments as a list and skip the shell.	Berikan program beserta argumennya sebagai daftar dan lewati shell.
@@ -539,6 +552,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Membaca file tema (.json) dan memakai warnanya untuk editor.
 	Reason: {}	Alasan: {}
 	Recent folders	Folder terbaru
+	Recent folders to remember	Folder terbaru yang diingat
 	Redo	Ulangi
 	Reduce motion	Kurangi gerakan
 	Refactor	Refaktor
@@ -612,6 +626,8 @@
 	Saves changed files by itself.	Menyimpan file yang berubah secara otomatis.
 	Saving	Penyimpanan
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Sebutkan program yang akan di-debug. Código mengingatnya di folder .codigo proyek. Executable native, skrip Python, atau file Go dapat digunakan.
+	Scroll past the end of the file	Gulir melewati akhir berkas
+	Scrolling	Pengguliran
 	Search	Cari
 	Search files and commands	Cari file dan perintah
 	Search fonts	Cari font
@@ -638,6 +654,7 @@
 	Shell program	Program shell
 	Show GitHub pull requests and issues	Tampilkan pull request dan issue GitHub
 	Show GitLab merge requests and issues	Tampilkan merge request dan issue GitLab
+	Show hidden files	Tampilkan berkas tersembunyi
 	Show in file manager	Tampilkan di pengelola file
 	Show information about the symbol	Tampilkan informasi tentang simbol
 	Show minimap	Tampilkan minimap
@@ -649,6 +666,7 @@
 	Show source control	Tampilkan source control
 	Show the assistant	Tampilkan asisten
 	Show the debugger	Tampilkan debugger
+	Show the files Git ignores	Tampilkan berkas yang diabaikan Git
 	Show the minimap	Tampilkan minimap
 	Show the problems	Tampilkan masalah
 	Show whitespace	Tampilkan spasi
@@ -681,7 +699,9 @@
 	Sort lines descending	Urutkan baris turun
 	Source code	Kode sumber
 	Source control	Source control
+	Spaces	Spasi
 	Spaces and tabs as dots and arrows.	Spasi dan tab sebagai titik dan panah.
+	Spaces per level	Spasi per tingkat
 	Spaces: {}	Spasi: {}
 	Split it into smaller functions that each do one thing.	Pecah menjadi fungsi yang lebih kecil yang masing-masing melakukan satu hal.
 	Split the editor	Pisahkan editor
@@ -713,6 +733,8 @@
 	Suggest code at the caret	Sarankan kode di kursor
 	Suggest completions	Sarankan pelengkapan
 	Suggest the next edit	Sarankan penyuntingan berikutnya
+	Suggest while typing	Beri saran saat mengetik
+	Suggestions	Saran
 	Switch branch	Pindah branch
 	Switch or create a branch	Pindah atau buat branch
 	Switch or create a branch…	Pindah atau buat branch…
@@ -853,12 +875,14 @@
 	Website	Situs web
 	What is listed above goes to {} with your question.	Yang tercantum di atas dikirim ke {} bersama pertanyaan Anda.
 	What should the debugger start?	Apa yang harus dimulai debugger?
+	Wheel speed	Kecepatan roda
 	When the window loses focus	Saat jendela kehilangan fokus
 	When: {}	Kapan: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Model mana yang menjawab, dan di mana. Kunci disimpan di keyring sistem.
 	Who last changed the line the cursor is on, at the end of the line.	Siapa yang terakhir mengubah baris tempat kursor berada, di akhir baris.
 	Whole project	Seluruh proyek
 	Whole word	Kata utuh
+	Width of a tab	Lebar tab
 	Window theme	Tema jendela
 	Word wrap	Bungkus baris
 	Working…	Bekerja…

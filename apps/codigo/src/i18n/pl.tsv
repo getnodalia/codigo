@@ -19,6 +19,7 @@
 	A weak hash function is used	Użyto słabej funkcji skrótu
 	Abort the merge	Przerwij scalanie
 	About Código	O programie Código
+	Accept suggestions with Enter	Przyjmuj podpowiedzi klawiszem Enter
 	Accounts	Konta
 	Add cursor above	Dodaj kursor powyżej
 	Add cursor below	Dodaj kursor poniżej
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Budowanie i uruchamianie debugera…
 	Built-in	Wbudowane
 	Built-in types	Typy wbudowane
+	By language	Według języka
 	Call stack	Stos wywołań
 	Cancel	Anuluj
 	Certificate checks are turned off	Sprawdzanie certyfikatów jest wyłączone
@@ -204,6 +206,7 @@
 	Delete {}?	Usunąć {}?
 	Describe the change	Opisz zmianę
 	Describe the change…	Opisz zmianę…
+	Development	Programowanie
 	Discard changes	Odrzuć zmiany
 	Discard hunk	Odrzuć fragment
 	Display	Wyświetlanie
@@ -239,6 +242,7 @@
 	Explain	Wyjaśnij
 	Explain the output of {}	Wyjaśnij dane wyjściowe {}
 	Explain this code	Wyjaśnij ten kod
+	Explorer	Eksplorator
 	Expression, then Enter	Wyrażenie, a następnie Enter
 	Failed	Niepowodzenie
 	Fetch	Pobierz
@@ -267,6 +271,9 @@
 	Follow the system, or always light or dark.	Zgodnie z systemem lub zawsze jasny albo ciemny.
 	Font	Czcionka
 	Font size	Rozmiar czcionki
+	For the terminals opened from now on.	Dla terminali otwieranych od teraz.
+	Forget	Zapomnij
+	Forget the recent folders	Zapomnij ostatnie foldery
 	Format document	Formatuj dokument
 	Formatted.	Sformatowano.
 	Function {} is too complex	Funkcja {} jest zbyt złożona
@@ -322,6 +329,7 @@
 	Incoming	Przychodzące
 	Indent	Zwiększ wcięcie
 	Indent guides	Prowadnice wcięć
+	Indentation of new files	Wcięcia w nowych plikach
 	Info	Informacje
 	Initialise repository	Zainicjuj repozytorium
 	Initialised	Zainicjowano
@@ -334,6 +342,7 @@
 	Install the debugger from a terminal, then press F6 again.	Zainstaluj debuger z terminala, a następnie naciśnij ponownie F6.
 	Install the developer tools	Zainstaluj narzędzia deweloperskie
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	Zamiast okrągłych przycisków Nodalia. Zacznie działać po ponownym uruchomieniu programu Código.
+	Interface	Interfejs
 	Interface text does not go through tr()	Tekst interfejsu nie przechodzi przez tr()
 	Interface zoom	Powiększenie interfejsu
 	Into this folder	Do tego folderu
@@ -357,14 +366,17 @@
 	Leave a comment	Dodaj komentarz
 	Let the assistant see the open file and the project	Pozwól asystentowi widzieć otwarty plik i projekt
 	Let the assistant work on its own	Pozwól asystentowi pracować samodzielnie
+	Letters before suggesting	Litery przed podpowiedzią
 	Light	Jasny
 	Line	Linia
+	Line endings of new files	Końce wierszy nowych plików
 	Line height	Wysokość wiersza
 	Line number (1–{})	Numer wiersza (1–{})
 	Line numbers	Numery wierszy
 	Line {}	Wiersz {}
 	Line {} (before the change)	Wiersz {} (przed zmianą)
 	Line {}, column {}	Wiersz {}, kolumna {}
+	Lines the terminal remembers	Wiersze pamiętane przez terminal
 	Links	Łącza
 	Listing the project	Listowanie projektu
 	Listing {}	Listowanie {}
@@ -493,6 +505,7 @@
 	Outdent	Zmniejsz wcięcie
 	Output	Wyjście
 	Overwrite	Nadpisz
+	Own text size for the terminal	Osobny rozmiar tekstu terminala
 	Parameters	Parametry
 	Part of Nodalia · Engineering	Część pakietu Nodalia · Engineering
 	Pass the program and its arguments as a list and skip the shell.	Przekaż program i jego argumenty jako listę i pomiń powłokę.
@@ -539,6 +552,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Odczytuje plik motywu (.json) i używa jego kolorów w edytorze.
 	Reason: {}	Powód: {}
 	Recent folders	Ostatnie foldery
+	Recent folders to remember	Liczba pamiętanych folderów
 	Redo	Ponów
 	Reduce motion	Ogranicz animacje
 	Refactor	Refaktoryzuj
@@ -612,6 +626,8 @@
 	Saves changed files by itself.	Samodzielnie zapisuje zmienione pliki.
 	Saving	Zapisywanie
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Podaj program do debugowania. Código zapamięta go w folderze .codigo projektu. Działa natywny plik wykonywalny, skrypt Pythona lub plik Go.
+	Scroll past the end of the file	Przewijaj poza koniec pliku
+	Scrolling	Przewijanie
 	Search	Szukaj
 	Search files and commands	Szukaj plików i poleceń
 	Search fonts	Szukaj czcionek
@@ -638,6 +654,7 @@
 	Shell program	Program powłoki
 	Show GitHub pull requests and issues	Pokaż pull requesty i zgłoszenia GitHuba
 	Show GitLab merge requests and issues	Pokaż merge requesty i zgłoszenia GitLaba
+	Show hidden files	Pokazuj ukryte pliki
 	Show in file manager	Pokaż w menedżerze plików
 	Show information about the symbol	Pokaż informacje o symbolu
 	Show minimap	Pokaż minimapę
@@ -649,6 +666,7 @@
 	Show source control	Pokaż kontrolę wersji
 	Show the assistant	Pokaż asystenta
 	Show the debugger	Pokaż debuger
+	Show the files Git ignores	Pokazuj pliki ignorowane przez Git
 	Show the minimap	Pokaż minimapę
 	Show the problems	Pokaż problemy
 	Show whitespace	Pokaż białe znaki
@@ -681,7 +699,9 @@
 	Sort lines descending	Sortuj wiersze malejąco
 	Source code	Kod źródłowy
 	Source control	Kontrola wersji
+	Spaces	Spacje
 	Spaces and tabs as dots and arrows.	Spacje i tabulatory jako kropki i strzałki.
+	Spaces per level	Spacji na poziom
 	Spaces: {}	Spacje: {}
 	Split it into smaller functions that each do one thing.	Podziel ją na mniejsze funkcje, z których każda robi jedną rzecz.
 	Split the editor	Podziel edytor
@@ -713,6 +733,8 @@
 	Suggest code at the caret	Podpowiadaj kod przy kursorze
 	Suggest completions	Sugeruj uzupełnienia
 	Suggest the next edit	Podpowiadaj następną edycję
+	Suggest while typing	Podpowiadaj podczas pisania
+	Suggestions	Podpowiedzi
 	Switch branch	Przełącz gałąź
 	Switch or create a branch	Przełącz lub utwórz gałąź
 	Switch or create a branch…	Przełącz lub utwórz gałąź…
@@ -853,12 +875,14 @@
 	Website	Strona internetowa
 	What is listed above goes to {} with your question.	To, co wymieniono powyżej, zostanie wysłane do {} wraz z pytaniem.
 	What should the debugger start?	Co ma uruchomić debuger?
+	Wheel speed	Szybkość kółka
 	When the window loses focus	Gdy okno straci fokus
 	When: {}	Kiedy: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Który model odpowiada i gdzie. Klucze są przechowywane w systemowym pęku kluczy.
 	Who last changed the line the cursor is on, at the end of the line.	Kto ostatnio zmienił wiersz z kursorem – na końcu wiersza.
 	Whole project	Cały projekt
 	Whole word	Całe wyrazy
+	Width of a tab	Szerokość tabulatora
 	Window theme	Motyw okna
 	Word wrap	Zawijanie wierszy
 	Working…	Pracuję…
