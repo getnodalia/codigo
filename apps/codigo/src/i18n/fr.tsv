@@ -194,6 +194,7 @@
 	Cut	Couper
 	Código can debug Rust, C, C++, Python and Go so far.	Pour l'instant, Código peut déboguer Rust, C, C++, Python et Go.
 	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código n'a pas reconnu ce projet. Saisissez la commande une fois : elle est enregistrée dans le dossier .codigo du projet et réutilisée ensuite.
+	Código's banner while the window gets ready.	La bannière de Código pendant la préparation de la fenêtre.
 	Dangerous things	Actions dangereuses
 	Dark	Sombre
 	Data is loaded in a way that can run code	Les données sont chargées d'une manière qui peut exécuter du code
@@ -484,6 +485,7 @@
 	Open github.com	Ouvrir github.com
 	Open on GitHub	Ouvrir sur GitHub
 	Open on GitLab	Ouvrir sur GitLab
+	Open on Home	Ouvrir sur l'accueil
 	Open recent folder…	Ouvrir un dossier récent…
 	Opening {}…	Ouverture de {}…
 	Operators	Opérateurs
@@ -649,6 +651,7 @@
 	Show source control	Afficher le contrôle de code source
 	Show the assistant	Afficher l'assistant
 	Show the debugger	Afficher le débogueur
+	Show the loading banner	Afficher la bannière de chargement
 	Show the minimap	Afficher la minimap
 	Show the problems	Afficher les problèmes
 	Show whitespace	Afficher les espaces
@@ -695,6 +698,8 @@
 	Start a new thread	Démarrer un nouveau fil
 	Start debugging	Démarrer le débogage
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Commencez le fichier par // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	Démarrage…
+	Startup	Démarrage
 	Stash the changes	Remiser les modifications
 	Stashes ({})	Remises ({})
 	Step into	Pas à pas détaillé
@@ -875,6 +880,7 @@
 	Writing {}	Écriture de {}
 	Writing…	Rédaction…
 	You	Vous
+	Your last tabs stay open behind it. Off, Código goes straight back to them.	Vos derniers onglets restent ouverts derrière. Désactivé, Código y revient directement.
 	Your question goes to {}.	Votre question est envoyée à {}.
 	Zoom in	Zoom avant
 	Zoom out	Zoom arrière

@@ -168,6 +168,9 @@ service or tool, it says so.
 - **Nodalia Design.** Light, dark and high-contrast themes, round window controls on Linux (native
   ones on macOS and Windows), a global menu over D-Bus on Linux, a reduced-motion option and an
   in-app update check.
+- **Quick to start.** A loading banner appears at once while the window gets ready in the
+  background, and Código opens on Home with the last project's tabs behind it. Both can be changed in
+  Preferences ▸ Startup.
 - **Make it look the way you want.** Preferences is a large window with categories and a search
   that looks through every setting. Pick a colour theme (Nodalia, which follows the window, or
   Dracula, One Dark, Monokai, Solarized, GitHub, Nord, Gruvbox, Tokyo Night and Catppuccin), then

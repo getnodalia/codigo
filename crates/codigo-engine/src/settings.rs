@@ -103,6 +103,10 @@ pub struct Settings {
     pub native_window_controls: bool,
     pub high_contrast: bool,
     pub reduced_motion: bool,
+    /// Open on Home, over the tabs of the last session; off goes straight back to them.
+    pub start_on_home: bool,
+    /// Show the loading banner while the app starts.
+    pub loading_banner: bool,
     pub check_updates: bool,
     /// Start language servers for the languages that have one on this computer.
     pub language_servers: bool,
@@ -169,6 +173,8 @@ impl Default for Settings {
             native_window_controls: false,
             high_contrast: false,
             reduced_motion: false,
+            start_on_home: true,
+            loading_banner: true,
             check_updates: true,
             language_servers: true,
             blame: false,

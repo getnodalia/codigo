@@ -658,7 +658,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-ai"
-version = "0.22.0-dev"
+version = "0.22.0"
 dependencies = [
  "codigo-secret",
  "ignore",
@@ -671,7 +671,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-app"
-version = "0.22.0-dev"
+version = "0.22.0"
 dependencies = [
  "codigo-ai",
  "codigo-dap",
@@ -689,6 +689,7 @@ dependencies = [
  "egui",
  "nodalia-global-menu",
  "nodalia-open",
+ "nodalia-splash",
  "nodalia-theme",
  "nodalia-update",
  "png 0.17.16",
@@ -707,7 +708,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-dap"
-version = "0.22.0-dev"
+version = "0.22.0"
 dependencies = [
  "codigo-lsp",
  "serde",
@@ -719,7 +720,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-engine"
-version = "0.22.0-dev"
+version = "0.22.0"
 dependencies = [
  "codigo-lsp",
  "codigo-syntax",
@@ -735,7 +736,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-git"
-version = "0.22.0-dev"
+version = "0.22.0"
 dependencies = [
  "tempfile",
  "thiserror 2.0.21",
@@ -743,7 +744,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-github"
-version = "0.22.0-dev"
+version = "0.22.0"
 dependencies = [
  "codigo-secret",
  "serde_json",
@@ -753,7 +754,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-gitlab"
-version = "0.22.0-dev"
+version = "0.22.0"
 dependencies = [
  "codigo-secret",
  "serde_json",
@@ -763,7 +764,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-lsp"
-version = "0.22.0-dev"
+version = "0.22.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -774,7 +775,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-nodalia"
-version = "0.22.0-dev"
+version = "0.22.0"
 dependencies = [
  "nodalia-theme",
  "tempfile",
@@ -782,7 +783,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-quality"
-version = "0.22.0-dev"
+version = "0.22.0"
 dependencies = [
  "codigo-syntax",
  "codigo-workspace",
@@ -794,7 +795,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-secret"
-version = "0.22.0-dev"
+version = "0.22.0"
 dependencies = [
  "keyring",
  "nodalia-secrets",
@@ -802,7 +803,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-syntax"
-version = "0.22.0-dev"
+version = "0.22.0"
 dependencies = [
  "codigo-text",
  "ropey",
@@ -827,7 +828,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-term"
-version = "0.22.0-dev"
+version = "0.22.0"
 dependencies = [
  "portable-pty",
  "thiserror 2.0.21",
@@ -837,7 +838,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-text"
-version = "0.22.0-dev"
+version = "0.22.0"
 dependencies = [
  "encoding_rs",
  "regex",
@@ -848,7 +849,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-workspace"
-version = "0.22.0-dev"
+version = "0.22.0"
 dependencies = [
  "codigo-text",
  "ignore",
@@ -2047,6 +2048,8 @@ dependencies = [
  "num-traits",
  "png 0.18.1",
  "tiff",
+ "zune-core",
+ "zune-jpeg",
 ]
 
 [[package]]
@@ -2478,6 +2481,16 @@ version = "0.1.0-alpha.1"
 source = "git+https://github.com/getnodalia/nodalia-design?rev=6c87950ab99b50e07fd9c9aa421de8b371c54305#6c87950ab99b50e07fd9c9aa421de8b371c54305"
 dependencies = [
  "security-framework",
+]
+
+[[package]]
+name = "nodalia-splash"
+version = "0.2.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=d8b2920ad19dc8a1684ed037fea18437dcc6ac99#d8b2920ad19dc8a1684ed037fea18437dcc6ac99"
+dependencies = [
+ "eframe",
+ "egui",
+ "image",
 ]
 
 [[package]]

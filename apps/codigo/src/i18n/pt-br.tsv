@@ -194,6 +194,7 @@
 	Cut	Recortar
 	Código can debug Rust, C, C++, Python and Go so far.	O Código consegue depurar Rust, C, C++, Python e Go por enquanto.
 	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	O Código não reconheceu este projeto. Digite o comando uma vez; ele é salvo na pasta .codigo do projeto e usado a partir de então.
+	Código's banner while the window gets ready.	O banner do Código enquanto a janela é preparada.
 	Dangerous things	Ações perigosas
 	Dark	Escuro
 	Data is loaded in a way that can run code	Os dados são carregados de um modo que pode executar código
@@ -484,6 +485,7 @@
 	Open github.com	Abrir github.com
 	Open on GitHub	Abrir no GitHub
 	Open on GitLab	Abrir no GitLab
+	Open on Home	Abrir na tela inicial
 	Open recent folder…	Abrir pasta recente…
 	Opening {}…	Abrindo {}…
 	Operators	Operadores
@@ -649,6 +651,7 @@
 	Show source control	Mostrar controle de versão
 	Show the assistant	Mostrar o assistente
 	Show the debugger	Mostrar o depurador
+	Show the loading banner	Mostrar o banner de carregamento
 	Show the minimap	Mostrar o minimapa
 	Show the problems	Mostrar os problemas
 	Show whitespace	Mostrar espaços em branco
@@ -695,6 +698,8 @@
 	Start a new thread	Iniciar uma nova conversa
 	Start debugging	Iniciar depuração
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Comece o arquivo com // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	Iniciando…
+	Startup	Inicialização
 	Stash the changes	Guardar as alterações em stash
 	Stashes ({})	Stashes ({})
 	Step into	Entrar na função
@@ -875,6 +880,7 @@
 	Writing {}	Gravando {}
 	Writing…	Escrevendo…
 	You	Você
+	Your last tabs stay open behind it. Off, Código goes straight back to them.	Suas últimas abas continuam abertas atrás. Desativado, o Código volta direto a elas.
 	Your question goes to {}.	Sua pergunta vai para {}.
 	Zoom in	Aumentar zoom
 	Zoom out	Diminuir zoom

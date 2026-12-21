@@ -194,6 +194,7 @@
 	Cut	Ausschneiden
 	Código can debug Rust, C, C++, Python and Go so far.	Código kann bisher Rust, C, C++, Python und Go debuggen.
 	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código hat dieses Projekt nicht erkannt. Geben Sie den Befehl einmal ein; er wird im .codigo-Ordner des Projekts gespeichert und künftig verwendet.
+	Código's banner while the window gets ready.	Das Banner von Código, während das Fenster vorbereitet wird.
 	Dangerous things	Gefährliche Aktionen
 	Dark	Dunkel
 	Data is loaded in a way that can run code	Daten werden so geladen, dass Code ausgeführt werden kann
@@ -484,6 +485,7 @@
 	Open github.com	github.com öffnen
 	Open on GitHub	Auf GitHub öffnen
 	Open on GitLab	Auf GitLab öffnen
+	Open on Home	Auf der Startseite öffnen
 	Open recent folder…	Zuletzt verwendeten Ordner öffnen…
 	Opening {}…	{} wird geöffnet…
 	Operators	Operatoren
@@ -649,6 +651,7 @@
 	Show source control	Quellcodeverwaltung anzeigen
 	Show the assistant	Assistenten anzeigen
 	Show the debugger	Debugger anzeigen
+	Show the loading banner	Ladebanner anzeigen
 	Show the minimap	Minimap anzeigen
 	Show the problems	Probleme anzeigen
 	Show whitespace	Leerraumzeichen anzeigen
@@ -695,6 +698,8 @@
 	Start a new thread	Neuen Thread beginnen
 	Start debugging	Debugging starten
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Beginnen Sie die Datei mit // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	Wird gestartet…
+	Startup	Start
 	Stash the changes	Änderungen stashen
 	Stashes ({})	Stashes ({})
 	Step into	Hineinspringen
@@ -875,6 +880,7 @@
 	Writing {}	{} wird geschrieben
 	Writing…	Schreibt …
 	You	Sie
+	Your last tabs stay open behind it. Off, Código goes straight back to them.	Deine letzten Tabs bleiben dahinter geöffnet. Ausgeschaltet kehrt Código direkt zu ihnen zurück.
 	Your question goes to {}.	Ihre Frage geht an {}.
 	Zoom in	Vergrößern
 	Zoom out	Verkleinern
