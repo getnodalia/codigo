@@ -723,17 +723,16 @@ fn tail(text: &str, max: usize) -> String {
 }
 
 fn kill_tree(child: &mut std::process::Child) {
-    let pid = child.id().to_string();
     #[cfg(unix)]
     {
-        let _ = Command::new("kill")
-            .args(["-KILL", &format!("-{pid}")])
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .status();
+        // The system call, never the `kill` program: procps 4.0.4 (Ubuntu 24.04) misreads a negative
+        // id and can end every process the person has.
+        use rustix::process::{kill_process_group, Pid, Signal};
+        let _ = kill_process_group(Pid::from_child(child), Signal::KILL);
     }
     #[cfg(windows)]
     {
+        let pid = child.id().to_string();
         let _ = Command::new("taskkill")
             .args(["/PID", &pid, "/T", "/F"])
             .stdout(Stdio::null())
@@ -912,6 +911,32 @@ mod tests {
         );
         assert!(done.error && done.text.contains("stopped after 1 seconds"));
         assert!(started.elapsed() < Duration::from_secs(10));
+    }
+
+    /// Stopping a command ends what it started and nothing else. Ubuntu 24.04's `kill` program reads
+    /// `-KILL -15000` as "every process of this person", and `-KILL -25000` as nobody.
+    #[cfg(unix)]
+    #[test]
+    fn stopping_ends_the_whole_group_and_nothing_else() {
+        let (d, sb) = sandbox();
+        let mut bystander = Command::new("sleep").arg("30").spawn().unwrap();
+        let done = run(
+            &sb,
+            "run_command",
+            json!({ "command": "(sleep 3; touch late) & wait", "timeout_secs": 1 }),
+        );
+        assert!(done.text.contains("stopped after 1 seconds"));
+        assert!(
+            bystander.try_wait().unwrap().is_none(),
+            "a process outside the command was killed"
+        );
+        std::thread::sleep(Duration::from_secs(3));
+        assert!(
+            !d.path().join("late").exists(),
+            "what the command started kept running"
+        );
+        bystander.kill().unwrap();
+        bystander.wait().unwrap();
     }
 
     #[cfg(unix)]
