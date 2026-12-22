@@ -196,6 +196,7 @@
 	Cut	Knippen
 	Código can debug Rust, C, C++, Python and Go so far.	Código kan tot nu toe Rust, C, C++, Python en Go debuggen.
 	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código herkende dit project niet. Typ de opdracht één keer; die wordt opgeslagen in de map .codigo van het project en voortaan gebruikt.
+	Código's banner while the window gets ready.	De banner van Código terwijl het venster wordt klaargemaakt.
 	Dangerous things	Gevaarlijke acties
 	Dark	Donker
 	Data is loaded in a way that can run code	Gegevens worden geladen op een manier waarmee code kan worden uitgevoerd
@@ -496,6 +497,7 @@
 	Open github.com	github.com openen
 	Open on GitHub	Openen op GitHub
 	Open on GitLab	Openen op GitLab
+	Open on Home	Openen op Start
 	Open recent folder…	Recente map openen…
 	Opening {}…	{} openen…
 	Operators	Operatoren
@@ -667,6 +669,7 @@
 	Show the assistant	De assistent tonen
 	Show the debugger	De debugger tonen
 	Show the files Git ignores	Bestanden tonen die Git negeert
+	Show the loading banner	Laadbanner tonen
 	Show the minimap	De minimap tonen
 	Show the problems	De problemen tonen
 	Show whitespace	Witruimte tonen
@@ -715,6 +718,8 @@
 	Start a new thread	Een nieuwe thread starten
 	Start debugging	Debuggen starten
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Begin het bestand met // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	Starten…
+	Startup	Opstarten
 	Stash the changes	De wijzigingen stashen
 	Stashes ({})	Stashes ({})
 	Step into	Instappen
@@ -899,6 +904,7 @@
 	Writing {}	{} wordt geschreven
 	Writing…	Bezig met schrijven…
 	You	Jij
+	Your last tabs stay open behind it. Off, Código goes straight back to them.	Je laatste tabbladen blijven erachter open. Uit: Código gaat er meteen naar terug.
 	Your question goes to {}.	Je vraag gaat naar {}.
 	Zoom in	Inzoomen
 	Zoom out	Uitzoomen

@@ -196,6 +196,7 @@
 	Cut	Leikkaa
 	Código can debug Rust, C, C++, Python and Go so far.	Código osaa toistaiseksi jäljittää virheitä Rust-, C-, C++-, Python- ja Go-koodista.
 	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código ei tunnistanut tätä projektia. Kirjoita komento kerran; se tallennetaan projektin .codigo-kansioon ja otetaan jatkossa käyttöön.
+	Código's banner while the window gets ready.	Códigon banneri, kun ikkunaa valmistellaan.
 	Dangerous things	Vaaralliset asiat
 	Dark	Tumma
 	Data is loaded in a way that can run code	Data ladataan tavalla, joka voi ajaa koodia
@@ -496,6 +497,7 @@
 	Open github.com	Avaa github.com
 	Open on GitHub	Avaa GitHubissa
 	Open on GitLab	Avaa GitLabissa
+	Open on Home	Avaa aloitussivulle
 	Open recent folder…	Avaa viimeaikainen kansio…
 	Opening {}…	Avataan: {}…
 	Operators	Operaattorit
@@ -667,6 +669,7 @@
 	Show the assistant	Näytä avustaja
 	Show the debugger	Näytä virheenjäljitin
 	Show the files Git ignores	Näytä Gitin ohittamat tiedostot
+	Show the loading banner	Näytä latausbanneri
 	Show the minimap	Näytä minikartta
 	Show the problems	Näytä ongelmat
 	Show whitespace	Näytä tyhjämerkit
@@ -715,6 +718,8 @@
 	Start a new thread	Aloita uusi säie
 	Start debugging	Aloita virheenjäljitys
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Aloita tiedosto rivillä // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	Käynnistetään…
+	Startup	Käynnistys
 	Stash the changes	Stashaa muutokset
 	Stashes ({})	Stashit ({})
 	Step into	Astu sisään
@@ -899,6 +904,7 @@
 	Writing {}	Kirjoitetaan: {}
 	Writing…	Kirjoitetaan…
 	You	Sinä
+	Your last tabs stay open behind it. Off, Código goes straight back to them.	Viimeisimmät välilehdet pysyvät auki sen takana. Kun tämä on pois päältä, Código palaa suoraan niihin.
 	Your question goes to {}.	Kysymyksesi lähetetään palveluun {}.
 	Zoom in	Lähennä
 	Zoom out	Loitonna

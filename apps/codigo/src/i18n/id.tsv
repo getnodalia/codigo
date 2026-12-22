@@ -196,6 +196,7 @@
 	Cut	Potong
 	Código can debug Rust, C, C++, Python and Go so far.	Código saat ini dapat men-debug Rust, C, C++, Python, dan Go.
 	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código tidak mengenali proyek ini. Ketik perintahnya sekali; perintah itu disimpan di folder .codigo proyek dan akan dipakai seterusnya.
+	Código's banner while the window gets ready.	Banner Código selagi jendela disiapkan.
 	Dangerous things	Hal berbahaya
 	Dark	Gelap
 	Data is loaded in a way that can run code	Data dimuat dengan cara yang dapat menjalankan kode
@@ -496,6 +497,7 @@
 	Open github.com	Buka github.com
 	Open on GitHub	Buka di GitHub
 	Open on GitLab	Buka di GitLab
+	Open on Home	Buka di Beranda
 	Open recent folder…	Buka folder terbaru…
 	Opening {}…	Membuka {}…
 	Operators	Operator
@@ -667,6 +669,7 @@
 	Show the assistant	Tampilkan asisten
 	Show the debugger	Tampilkan debugger
 	Show the files Git ignores	Tampilkan berkas yang diabaikan Git
+	Show the loading banner	Tampilkan banner pemuatan
 	Show the minimap	Tampilkan minimap
 	Show the problems	Tampilkan masalah
 	Show whitespace	Tampilkan spasi
@@ -715,6 +718,8 @@
 	Start a new thread	Mulai thread baru
 	Start debugging	Mulai debug
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Mulai file dengan // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	Memulai…
+	Startup	Memulai
 	Stash the changes	Stash perubahan
 	Stashes ({})	Stash ({})
 	Step into	Step into
@@ -899,6 +904,7 @@
 	Writing {}	Menulis {}
 	Writing…	Menulis…
 	You	Anda
+	Your last tabs stay open behind it. Off, Código goes straight back to them.	Tab terakhir Anda tetap terbuka di belakangnya. Jika nonaktif, Código langsung kembali ke tab itu.
 	Your question goes to {}.	Pertanyaan Anda dikirim ke {}.
 	Zoom in	Perbesar
 	Zoom out	Perkecil

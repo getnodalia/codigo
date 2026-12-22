@@ -196,6 +196,7 @@
 	Cut	Вирізати
 	Código can debug Rust, C, C++, Python and Go so far.	Código поки що вміє налагоджувати Rust, C, C++, Python і Go.
 	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código не розпізнав цей проєкт. Введіть команду один раз: її буде збережено в теці .codigo проєкту й використано надалі.
+	Código's banner while the window gets ready.	Банер Código, поки готується вікно.
 	Dangerous things	Небезпечні дії
 	Dark	Темна
 	Data is loaded in a way that can run code	Дані завантажуються способом, який може виконати код
@@ -496,6 +497,7 @@
 	Open github.com	Відкрити github.com
 	Open on GitHub	Відкрити на GitHub
 	Open on GitLab	Відкрити в GitLab
+	Open on Home	Відкривати початкову сторінку
 	Open recent folder…	Відкрити нещодавню теку…
 	Opening {}…	Відкриття {}…
 	Operators	Оператори
@@ -667,6 +669,7 @@
 	Show the assistant	Показати асистента
 	Show the debugger	Показати налагоджувач
 	Show the files Git ignores	Показувати файли, які ігнорує Git
+	Show the loading banner	Показувати банер завантаження
 	Show the minimap	Показати міні-карту
 	Show the problems	Показати проблеми
 	Show whitespace	Показувати пробільні символи
@@ -715,6 +718,8 @@
 	Start a new thread	Почати нову гілку обговорення
 	Start debugging	Почати налагодження
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Починайте файл із // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	Запуск…
+	Startup	Запуск
 	Stash the changes	Сховати зміни
 	Stashes ({})	Сховки ({})
 	Step into	Крок із заходом
@@ -899,6 +904,7 @@
 	Writing {}	Запис {}
 	Writing…	Пишу…
 	You	Ви
+	Your last tabs stay open behind it. Off, Código goes straight back to them.	Останні вкладки залишаються відкритими за нею. Якщо вимкнено, Código одразу повертається до них.
 	Your question goes to {}.	Ваше запитання надсилається до {}.
 	Zoom in	Збільшити
 	Zoom out	Зменшити

@@ -196,6 +196,7 @@
 	Cut	Klipp ut
 	Código can debug Rust, C, C++, Python and Go so far.	Código kan foreløpig feilsøke Rust, C, C++, Python og Go.
 	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código gjenkjente ikke dette prosjektet. Skriv kommandoen én gang. Den lagres i prosjektets .codigo-mappe og brukes fra nå av.
+	Código's banner while the window gets ready.	Códigos banner mens vinduet gjøres klart.
 	Dangerous things	Farlige ting
 	Dark	Mørk
 	Data is loaded in a way that can run code	Data lastes på en måte som kan kjøre kode
@@ -496,6 +497,7 @@
 	Open github.com	Åpne github.com
 	Open on GitHub	Åpne på GitHub
 	Open on GitLab	Åpne på GitLab
+	Open on Home	Åpne på Hjem
 	Open recent folder…	Åpne nylig brukt mappe…
 	Opening {}…	Åpner {}…
 	Operators	Operatorer
@@ -667,6 +669,7 @@
 	Show the assistant	Vis assistenten
 	Show the debugger	Vis feilsøkeren
 	Show the files Git ignores	Vis filene Git ignorerer
+	Show the loading banner	Vis lastebanneret
 	Show the minimap	Vis minikartet
 	Show the problems	Vis problemene
 	Show whitespace	Vis blanktegn
@@ -715,6 +718,8 @@
 	Start a new thread	Start en ny tråd
 	Start debugging	Start feilsøking
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Start filen med // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	Starter…
+	Startup	Oppstart
 	Stash the changes	Stash endringene
 	Stashes ({})	Stasher ({})
 	Step into	Gå inn i
@@ -899,6 +904,7 @@
 	Writing {}	Skriver {}
 	Writing…	Skriver …
 	You	Du
+	Your last tabs stay open behind it. Off, Código goes straight back to them.	De siste fanene dine forblir åpne bak. Av: Código går rett tilbake til dem.
 	Your question goes to {}.	Spørsmålet ditt sendes til {}.
 	Zoom in	Zoom inn
 	Zoom out	Zoom ut

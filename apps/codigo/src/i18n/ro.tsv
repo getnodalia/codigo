@@ -196,6 +196,7 @@
 	Cut	Decupează
 	Código can debug Rust, C, C++, Python and Go so far.	Deocamdată, Código poate depana Rust, C, C++, Python și Go.
 	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código nu a recunoscut acest proiect. Introduceți comanda o dată; este salvată în folderul .codigo al proiectului și folosită de acum înainte.
+	Código's banner while the window gets ready.	Bannerul Código cât timp se pregătește fereastra.
 	Dangerous things	Lucruri periculoase
 	Dark	Întunecat
 	Data is loaded in a way that can run code	Datele sunt încărcate într-un mod care poate executa cod
@@ -496,6 +497,7 @@
 	Open github.com	Deschide github.com
 	Open on GitHub	Deschide pe GitHub
 	Open on GitLab	Deschide pe GitLab
+	Open on Home	Deschide pe pagina de start
 	Open recent folder…	Deschide folder recent…
 	Opening {}…	Se deschide {}…
 	Operators	Operatori
@@ -667,6 +669,7 @@
 	Show the assistant	Afișează asistentul
 	Show the debugger	Afișează depanatorul
 	Show the files Git ignores	Arată fișierele ignorate de Git
+	Show the loading banner	Afișează bannerul de încărcare
 	Show the minimap	Afișează minihărța
 	Show the problems	Afișează problemele
 	Show whitespace	Afișează spațiile albe
@@ -715,6 +718,8 @@
 	Start a new thread	Începe un fir nou
 	Start debugging	Începe depanarea
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Începeți fișierul cu // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	Se pornește…
+	Startup	Pornire
 	Stash the changes	Pune modificările în stash
 	Stashes ({})	Stash-uri ({})
 	Step into	Intră în funcție
@@ -899,6 +904,7 @@
 	Writing {}	Se scrie {}
 	Writing…	Se scrie…
 	You	Dvs.
+	Your last tabs stay open behind it. Off, Código goes straight back to them.	Ultimele file rămân deschise în spate. Dezactivat, Código revine direct la ele.
 	Your question goes to {}.	Întrebarea dvs. este trimisă la {}.
 	Zoom in	Mărește
 	Zoom out	Micșorează

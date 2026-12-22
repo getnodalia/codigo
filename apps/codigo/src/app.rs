@@ -293,6 +293,8 @@ pub struct App {
     tx: Sender<Msg>,
     rx: Receiver<Msg>,
     pub updates: updates::Runtime,
+    /// Home is in front of the open tabs, until something is opened or picked.
+    pub home: bool,
     #[cfg(target_os = "linux")]
     menu: Option<crate::linux_menu::GlobalMenu>,
     applied: Option<(Appearance, bool, bool)>,
@@ -334,19 +336,28 @@ pub fn mode_for(dark: bool, high_contrast: bool) -> Mode {
     }
 }
 
+/// Whether `appearance` means dark on this computer now.
+pub fn is_dark(appearance: Appearance, ctx: &egui::Context) -> bool {
+    match appearance {
+        Appearance::System => ctx.theme() == egui::Theme::Dark,
+        Appearance::Light => false,
+        Appearance::Dark => true,
+    }
+}
+
 impl App {
     pub fn new(
-        cc: &eframe::CreationContext<'_>,
+        egui_ctx: &egui::Context,
+        settings: Settings,
         open: &[PathBuf],
         opener: nodalia_open::Opener,
     ) -> App {
-        let settings = Settings::load();
         i18n::set(Lang::from_setting(&settings.language));
         // The Engineering suite's type: IBM Plex Sans for the interface and Plex Mono for the
         // editor and every value, with egui's faces and the system's behind them.
-        nodalia_theme::engineering::install_fonts(&cc.egui_ctx);
+        nodalia_theme::engineering::install_fonts(egui_ctx);
         let (tx, rx) = channel();
-        let wake = cc.egui_ctx.clone();
+        let wake = egui_ctx.clone();
         opener.set_wake(move || wake.request_repaint());
         // Compiling a grammar's queries costs ~20 ms the first time; do it for
         // the common languages off the UI thread so the first open is instant.
@@ -368,7 +379,7 @@ impl App {
             }
         });
         let lsp = {
-            let ctx = cc.egui_ctx.clone();
+            let ctx = egui_ctx.clone();
             Hub::new(settings.language_servers, move || ctx.request_repaint())
         };
         let mut app = App {
@@ -411,7 +422,7 @@ impl App {
             updates: updates::Runtime::default(),
             #[cfg(target_os = "linux")]
             menu: crate::linux_menu::install(
-                &cc.egui_ctx,
+                egui_ctx,
                 std::env::var_os("WAYLAND_DISPLAY").is_some_and(|d| !d.is_empty()),
             ),
             applied: None,
@@ -429,18 +440,22 @@ impl App {
             keymap_read: false,
             last_edit: None,
             nav: Navigation::default(),
-            ctx: cc.egui_ctx.clone(),
+            ctx: egui_ctx.clone(),
             ignore_close: false,
+            home: false,
             pending_pick: None,
             opener,
             picking: false,
         };
-        app.apply_appearance(&cc.egui_ctx);
+        app.apply_appearance(egui_ctx);
         crate::github_ui::init(&mut app);
         if app.settings.check_updates {
             app.updates.start(false);
         }
         app.restore(SessionState::load());
+        // Launched on its own, Código shows Home over the restored tabs; a file or folder named by
+        // the person opens straight away.
+        app.home = app.settings.start_on_home && open.is_empty();
         for path in open {
             app.open_from_path(path);
         }
@@ -477,12 +492,10 @@ impl App {
 
     /// The colours to draw with, following the system theme when asked to.
     pub fn look(&self, ctx: &egui::Context) -> (Look, Mode) {
-        let dark = match self.settings.appearance {
-            Appearance::System => ctx.theme() == egui::Theme::Dark,
-            Appearance::Light => false,
-            Appearance::Dark => true,
-        };
-        let mode = mode_for(dark, self.settings.high_contrast);
+        let mode = mode_for(
+            is_dark(self.settings.appearance, ctx),
+            self.settings.high_contrast,
+        );
         (Look::new(mode.palette_with(Accent::Codigo)), mode)
     }
 
@@ -695,6 +708,7 @@ impl App {
     /// file is read on a worker thread and gets its tab when it is ready; the return value then
     /// only says it was started.
     pub fn open_path(&mut self, path: &Path, line: Option<usize>, focus: bool) -> bool {
+        self.home = false;
         let path = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
         if let Some(i) = self.tabs.iter().position(|t| {
             t.doc.path().is_some_and(|p| {
@@ -1004,6 +1018,7 @@ impl App {
     pub fn open_project(&mut self, root: PathBuf, save: bool) {
         let root = std::fs::canonicalize(&root).unwrap_or(root);
         self.settings.remember_project(&root);
+        self.home = false;
         if save {
             self.save_settings();
         }
@@ -1373,6 +1388,9 @@ impl App {
 
     pub fn run(&mut self, ctx: &egui::Context, cmd: Cmd) {
         use Cmd::*;
+        if !keeps_home(cmd) {
+            self.home = false;
+        }
         match cmd {
             NewFile => self.new_file(),
             OpenFile => {
@@ -2572,9 +2590,37 @@ impl eframe::App for App {
     }
 }
 
+/// A command works on what is open, so Home gives way to it; the ones about the window don't.
+fn keeps_home(cmd: Cmd) -> bool {
+    use Cmd::*;
+    matches!(
+        cmd,
+        CommandPalette
+            | Preferences
+            | KeyboardShortcuts
+            | EditKeybindings
+            | About
+            | ToggleSidebar
+            | ToggleAssistant
+            | ToggleTerminal
+            | ZoomIn
+            | ZoomOut
+            | ZoomReset
+            | OpenRecent
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn home_gives_way_to_commands_about_the_open_files_only() {
+        assert!(keeps_home(Cmd::Preferences));
+        assert!(keeps_home(Cmd::CommandPalette));
+        assert!(!keeps_home(Cmd::NewFile));
+        assert!(!keeps_home(Cmd::OpenFile));
+    }
 
     /// Codigo 0.16.0 hung for 38 s at launch on macOS: a small restored tab lived in iCloud
     /// Drive, and `read` on a dataless file blocks until it is downloaded, on the window thread.

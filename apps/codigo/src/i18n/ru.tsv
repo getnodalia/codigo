@@ -196,6 +196,7 @@
 	Cut	Вырезать
 	Código can debug Rust, C, C++, Python and Go so far.	Пока что Código умеет отлаживать Rust, C, C++, Python и Go.
 	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código не распознал этот проект. Введите команду один раз: она сохранится в папке .codigo проекта и будет использоваться дальше.
+	Código's banner while the window gets ready.	Баннер Código, пока готовится окно.
 	Dangerous things	Опасные действия
 	Dark	Тёмная
 	Data is loaded in a way that can run code	Данные загружаются способом, который может выполнить код
@@ -496,6 +497,7 @@
 	Open github.com	Открыть github.com
 	Open on GitHub	Открыть на GitHub
 	Open on GitLab	Открыть на GitLab
+	Open on Home	Открывать начальную страницу
 	Open recent folder…	Открыть недавнюю папку…
 	Opening {}…	Открытие {}…
 	Operators	Операторы
@@ -667,6 +669,7 @@
 	Show the assistant	Показать ассистента
 	Show the debugger	Показать отладчик
 	Show the files Git ignores	Показывать файлы, которые игнорирует Git
+	Show the loading banner	Показывать баннер загрузки
 	Show the minimap	Показать миникарту
 	Show the problems	Показать проблемы
 	Show whitespace	Показывать пробельные символы
@@ -715,6 +718,8 @@
 	Start a new thread	Начать новую тему
 	Start debugging	Начать отладку
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Начните файл со строки // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	Запуск…
+	Startup	Запуск
 	Stash the changes	Спрятать изменения
 	Stashes ({})	Спрятанные изменения ({})
 	Step into	Шаг с заходом
@@ -899,6 +904,7 @@
 	Writing {}	Запись {}
 	Writing…	Пишу…
 	You	Вы
+	Your last tabs stay open behind it. Off, Código goes straight back to them.	Последние вкладки остаются открытыми за ней. Если выключено, Código сразу возвращается к ним.
 	Your question goes to {}.	Ваш вопрос отправляется в {}.
 	Zoom in	Увеличить
 	Zoom out	Уменьшить

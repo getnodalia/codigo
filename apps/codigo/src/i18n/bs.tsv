@@ -196,6 +196,7 @@
 	Cut	Izreži
 	Código can debug Rust, C, C++, Python and Go so far.	Código za sada može debugirati Rust, C, C++, Python i Go.
 	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código nije prepoznao ovaj projekt. Upišite naredbu jednom; sprema se u mapu .codigo projekta i koristi se ubuduće.
+	Código's banner while the window gets ready.	Código baner dok se prozor priprema.
 	Dangerous things	Opasne radnje
 	Dark	Tamno
 	Data is loaded in a way that can run code	Podaci se učitavaju na način koji može izvršiti kod
@@ -496,6 +497,7 @@
 	Open github.com	Otvori github.com
 	Open on GitHub	Otvori na GitHubu
 	Open on GitLab	Otvori na GitLabu
+	Open on Home	Otvori na početnoj stranici
 	Open recent folder…	Otvori nedavni folder…
 	Opening {}…	Otvaranje: {}…
 	Operators	Operatori
@@ -667,6 +669,7 @@
 	Show the assistant	Prikaži asistenta
 	Show the debugger	Prikaži debugger
 	Show the files Git ignores	Prikaži datoteke koje Git ignoriše
+	Show the loading banner	Prikaži baner učitavanja
 	Show the minimap	Prikaži minimapu
 	Show the problems	Prikaži probleme
 	Show whitespace	Prikaži razmake
@@ -715,6 +718,8 @@
 	Start a new thread	Započni novu nit
 	Start debugging	Pokreni debugiranje
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Počnite datoteku s // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	Pokretanje…
+	Startup	Pokretanje
 	Stash the changes	Stashuj promjene
 	Stashes ({})	Stashevi ({})
 	Step into	Uđi u funkciju
@@ -899,6 +904,7 @@
 	Writing {}	Pisanje: {}
 	Writing…	Pišem…
 	You	Vi
+	Your last tabs stay open behind it. Off, Código goes straight back to them.	Vaše posljednje kartice ostaju otvorene iza nje. Kada je isključeno, Código se vraća pravo na njih.
 	Your question goes to {}.	Vaše pitanje ide na {}.
 	Zoom in	Uvećaj
 	Zoom out	Umanji

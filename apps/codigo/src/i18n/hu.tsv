@@ -196,6 +196,7 @@
 	Cut	Kivágás
 	Código can debug Rust, C, C++, Python and Go so far.	A Código jelenleg Rust, C, C++, Python és Go nyelvű programok hibakeresésére képes.
 	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	A Código nem ismerte fel ezt a projektet. Add meg egyszer a parancsot; a projekt .codigo mappájába kerül, és ezután azt használja.
+	Código's banner while the window gets ready.	A Código bannere, amíg az ablak elkészül.
 	Dangerous things	Veszélyes műveletek
 	Dark	Sötét
 	Data is loaded in a way that can run code	Az adatok olyan módon töltődnek be, hogy kódot futtathatnak
@@ -496,6 +497,7 @@
 	Open github.com	A github.com megnyitása
 	Open on GitHub	Megnyitás a GitHubon
 	Open on GitLab	Megnyitás a GitLabon
+	Open on Home	Megnyitás a kezdőlapon
 	Open recent folder…	Legutóbbi mappa megnyitása…
 	Opening {}…	{} megnyitása…
 	Operators	Operátorok
@@ -667,6 +669,7 @@
 	Show the assistant	Az asszisztens megjelenítése
 	Show the debugger	A hibakereső megjelenítése
 	Show the files Git ignores	A Git által figyelmen kívül hagyott fájlok megjelenítése
+	Show the loading banner	Betöltési banner megjelenítése
 	Show the minimap	A minitérkép megjelenítése
 	Show the problems	A problémák megjelenítése
 	Show whitespace	Szóközök megjelenítése
@@ -715,6 +718,8 @@
 	Start a new thread	Új szál indítása
 	Start debugging	Hibakeresés indítása
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Kezdd a fájlt így: // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	Indítás…
+	Startup	Indítás
 	Stash the changes	A módosítások félretétele
 	Stashes ({})	Félretett változtatások ({})
 	Step into	Belépés
@@ -899,6 +904,7 @@
 	Writing {}	{} írása
 	Writing…	Írás…
 	You	Te
+	Your last tabs stay open behind it. Off, Código goes straight back to them.	A legutóbbi lapjai mögötte nyitva maradnak. Kikapcsolva a Código egyből visszatér hozzájuk.
 	Your question goes to {}.	A kérdésed ide megy: {}.
 	Zoom in	Nagyítás
 	Zoom out	Kicsinyítés
