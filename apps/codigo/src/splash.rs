@@ -3,9 +3,10 @@
 
 use crate::i18n::{self, tr, Lang};
 use codigo_engine::Settings;
-use nodalia_splash::{Colors, Splash};
+use nodalia_splash::{preference::STAYS, Colors, Splash};
 use nodalia_theme::for_egui::color;
 use nodalia_theme::Accent;
+use std::time::Duration;
 
 const BACKDROP: &[u8] = include_bytes!("../../../assets/splash/codigo.jpg");
 /// What the photograph shows, as the banner prints it.
@@ -36,6 +37,11 @@ pub fn banner(ctx: &egui::Context, settings: &Settings) -> Option<Splash> {
         .with_credit(CREDIT);
     if let Some((w, h, rgba)) = crate::icon::rgba() {
         splash = splash.with_icon_rgba(rgba, w, h);
+    }
+    let folder = Settings::file().and_then(|p| Some(p.parent()?.to_path_buf()));
+    splash = splash.with_home(folder, &["settings.json"], i18n::current().code());
+    if STAYS.contains(&settings.banner_stay) && settings.banner_stay > 0 {
+        splash = splash.with_min_visible(Duration::from_secs(settings.banner_stay));
     }
     Some(splash)
 }

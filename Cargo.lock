@@ -2487,7 +2487,7 @@ dependencies = [
 [[package]]
 name = "nodalia-splash"
 version = "0.2.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=d8b2920ad19dc8a1684ed037fea18437dcc6ac99#d8b2920ad19dc8a1684ed037fea18437dcc6ac99"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=b015b4a21a26275705ae4d8d24bdbe20ecb3936d#b015b4a21a26275705ae4d8d24bdbe20ecb3936d"
 dependencies = [
  "eframe",
  "egui",
