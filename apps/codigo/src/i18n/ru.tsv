@@ -8,6 +8,7 @@
 	1 minute ago	1 минуту назад
 	1 month ago	1 месяц назад
 	1 year ago	1 год назад
+	A change takes effect when Código restarts.	Изменение вступит в силу после перезапуска Código.
 	A cloud or service token is in the source	В исходном коде есть токен облака или сервиса
 	A code editor for any language, with AI built in, native and fast.	Редактор кода для любого языка со встроенным ИИ — нативный и быстрый.
 	A colour is written in the code	Цвет записан прямо в коде
@@ -43,6 +44,7 @@
 	Analyze the code quality and security	Проанализировать качество и безопасность кода
 	Analyzing…	Анализ…
 	Analyzing… {} of {} files	Анализ… {} из {} файлов
+	Animated	С анимацией
 	Another program changed this file while you were editing it.	Другая программа изменила этот файл, пока вы его редактировали.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Любой шрифт, установленный на этом компьютере. Для кода лучше всего подходят моноширинные.
 	Appearance	Оформление
@@ -111,6 +113,7 @@
 	Click again to discard this file's changes	Нажмите ещё раз, чтобы отменить изменения в этом файле
 	Click again to drop this stash	Нажмите ещё раз, чтобы удалить эти спрятанные изменения
 	Click again to reset everything	Нажмите ещё раз, чтобы сбросить всё
+	Click one to turn it on or off	Щёлкните элемент, чтобы включить или выключить его
 	Click to comment on this line	Нажмите, чтобы прокомментировать эту строку
 	Click to type	Нажмите, чтобы ввести
 	Clone	Клонировать
@@ -153,6 +156,7 @@
 	Connecting to GitLab…	Подключение к GitLab…
 	Constants	Константы
 	Continue	Продолжить
+	Contrast	Контраст
 	Control flow	Управление потоком
 	Conversation	Беседа
 	Conversation ({})	Беседа ({})
@@ -316,12 +320,14 @@
 	Highlight the current line	Подсвечивать текущую строку
 	Highlighting	Подсветка синтаксиса
 	History	История
+	Home	Начальный экран
 	How do you build this project?	Как собирается этот проект?
 	How do you check this project?	Как проверяется этот проект?
 	How do you run this project?	Как запускается этот проект?
 	How do you test this project?	Как тестируется этот проект?
 	How long after the last edit.	Через сколько после последней правки.
 	How much room each line takes, as a multiple of the font size.	Сколько места занимает каждая строка, в долях размера шрифта.
+	How the window looks and moves.	Как выглядит окно и как оно движется.
 	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Значок: Алан Тьюринг по паспортной фотографии в 16 лет (общественное достояние).
 	Import	Импорт
 	Import a VS Code theme…	Импортировать тему VS Code…
@@ -330,6 +336,7 @@
 	Incoming	Входящее
 	Indent	Увеличить отступ
 	Indent guides	Направляющие отступов
+	Indentation	Отступы
 	Indentation of new files	Отступы в новых файлах
 	Info	Информация
 	Initialise repository	Инициализировать репозиторий
@@ -342,7 +349,6 @@
 	Install it with: {}	Установите командой: {}
 	Install the debugger from a terminal, then press F6 again.	Установите отладчик из терминала, затем снова нажмите F6.
 	Install the developer tools	Установить средства разработчика
-	Instead of the round Nodalia ones. Takes effect when Código restarts.	Вместо круглых кнопок Nodalia. Вступит в силу после перезапуска Código.
 	Interface	Интерфейс
 	Interface text does not go through tr()	Текст интерфейса не проходит через tr()
 	Interface zoom	Масштаб интерфейса
@@ -364,6 +370,7 @@
 	Language	Язык
 	Language servers	Языковые серверы
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Языковые серверы отключены. Включите их в настройках, чтобы видеть здесь ошибки.
+	Language servers, and how far the assistant may go.	Языковые серверы и то, как далеко может зайти ассистент.
 	Leave a comment	Оставить комментарий
 	Let the assistant see the open file and the project	Разрешить ассистенту видеть открытый файл и проект
 	Let the assistant work on its own	Разрешить ассистенту работать самостоятельно
@@ -465,6 +472,7 @@
 	No type definition found.	Определение типа не найдено.
 	No way to run this project was found. Use the terminal.	Способ запуска этого проекта не найден. Воспользуйтесь терминалом.
 	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia следует за окном. Остальные также делают его светлым или тёмным.
 	Nodalia rule	Правило Nodalia
 	None. Click a line number's margin, or press F9.	Нет. Щёлкните в поле номеров строк или нажмите F9.
 	Not committed yet	Ещё не закоммичено
@@ -479,6 +487,7 @@
 	Numbers	Числа
 	Off	Выкл.
 	Ollama runs on this computer: nothing leaves it.	Ollama работает на этом компьютере: ничего не покидает его.
+	On Home, your last tabs stay open behind it.	На начальном экране последние вкладки остаются открытыми под ним.
 	Only the worst findings are shown.	Показаны только самые серьёзные находки.
 	Only what you type is sent.	Отправляется только то, что вы вводите.
 	Only {}	Только {}
@@ -497,7 +506,6 @@
 	Open github.com	Открыть github.com
 	Open on GitHub	Открыть на GitHub
 	Open on GitLab	Открыть на GitLab
-	Open on Home	Открывать начальную страницу
 	Open recent folder…	Открыть недавнюю папку…
 	Opening {}…	Открытие {}…
 	Operators	Операторы
@@ -521,7 +529,6 @@
 	Possible hard-coded password or key	Возможный зашитый в код пароль или ключ
 	Preferences	Настройки
 	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Нажмите F6 или кнопку с жуком, чтобы запустить проект под отладчиком. Щёлкните в поле редактора, чтобы поставить точки останова.
-	Preview	Предпросмотр
 	Previous match	Предыдущее совпадение
 	Previous tab	Предыдущая вкладка
 	Problem	Проблема
@@ -715,6 +722,7 @@
 	Stage the changes to commit first.	Сначала добавьте в индекс изменения для коммита.
 	Staged changes ({})	Изменения в индексе ({})
 	Staged everything	Всё добавлено в индекс
+	Standard	Обычный
 	Start a new thread	Начать новую тему
 	Start debugging	Начать отладку
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Начните файл со строки // SPDX-License-Identifier: MIT OR Apache-2.0.
@@ -726,6 +734,7 @@
 	Step out	Шаг с выходом
 	Step over	Шаг с обходом
 	Sticky scroll	Закреплённая прокрутка
+	Still	Без движения
 	Still reading the project; try again in a moment.	Проект ещё читается; повторите через мгновение.
 	Stop	Остановить
 	Stop debugging	Остановить отладку
@@ -739,7 +748,6 @@
 	Suggest completions	Предлагать автодополнение
 	Suggest the next edit	Предлагать следующую правку
 	Suggest while typing	Подсказывать при вводе
-	Suggestions	Подсказки
 	Switch branch	Переключить ветку
 	Switch or create a branch	Переключить или создать ветку
 	Switch or create a branch…	Переключить или создать ветку…
@@ -771,6 +779,7 @@
 	The branch is pushed to GitLab first.	Сначала ветка отправляется на GitLab.
 	The change could not be applied.	Не удалось применить изменение.
 	The change has no text to replace.	В изменении нет заменяемого текста.
+	The colours of the editor. The sample follows every change.	Цвета редактора. Образец следует за каждым изменением.
 	The debugging session ended.	Сеанс отладки завершён.
 	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Установленные здесь средства разработчика слишком старые для отладчика. Обновите их до Xcode 16 или новее либо установите LLVM через Homebrew.
 	The file already uses {}.	Файл уже использует {}.
@@ -787,6 +796,7 @@
 	The folder and everything in it are removed from the disk for good. This cannot be undone.	Папка и всё в ней будут навсегда удалены с диска. Это нельзя отменить.
 	The folder of {} does not exist.	Папка {} не существует.
 	The font {} could not be loaded.	Не удалось загрузить шрифт {}.
+	The font, the cursor and what is drawn around the code.	Шрифт, курсор и то, что рисуется вокруг кода.
 	The key is kept in the system keyring and is sent only to the provider.	Ключ хранится в системной связке ключей и отправляется только поставщику.
 	The language of the interface.	Язык интерфейса.
 	The language server could not answer.	Языковой сервер не смог ответить.
@@ -795,7 +805,9 @@
 	The project folder cannot be read.	Папку проекта не удаётся прочитать.
 	The rest of this diff is on GitLab.	Остальная часть этого diff — на GitLab.
 	The server's changes could not be applied.	Изменения сервера не удалось применить.
+	The services Código works with in your name.	Сервисы, с которыми Código работает от вашего имени.
 	The settings folder could not be found.	Папка настроек не найдена.
+	The shell it starts and how it is shown.	Какая оболочка запускается и как она выглядит.
 	The shortcuts file could not be created.	Не удалось создать файл сочетаний клавиш.
 	The size of the code, in points.	Размер кода в пунктах.
 	The snippets file could not be created.	Не удалось создать файл сниппетов.
@@ -860,7 +872,6 @@
 	Unstage	Убрать из индекса
 	Unstage hunk	Убрать фрагмент из индекса
 	Untitled	Без названия
-	Updates	Обновления
 	Use	Использовать
 	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Используйте SHA-256 или лучше, а для паролей — хеш паролей (argon2, bcrypt).
 	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Используйте ограниченный вариант (snprintf, strncpy, fgets) и проверяйте размеры.
@@ -870,7 +881,6 @@
 	Use letters, digits and spaces, starting with a letter.	Используйте буквы, цифры и пробелы, начиная с буквы.
 	Use the GitHub CLI session	Использовать сеанс GitHub CLI
 	Use the built-in font	Использовать встроенный шрифт
-	Use the desktop's own window buttons	Использовать собственные кнопки окна рабочего стола
 	Use yaml.safe_load, JSON or another format that cannot run code.	Используйте yaml.safe_load, JSON или другой формат, не способный выполнять код.
 	Variables	Переменные
 	Version {}	Версия {}
@@ -878,16 +888,23 @@
 	Vulnerability	Уязвимость
 	Waiting for you to authorise…	Ожидание вашей авторизации…
 	Website	Сайт
+	What Código does for you while you write.	Что Código делает за вас, пока вы пишете.
+	What Código does while it opens.	Что делает Código при открытии.
 	What is listed above goes to {} with your question.	Всё перечисленное выше отправляется в {} вместе с вашим вопросом.
 	What should the debugger start?	Что должен запустить отладчик?
 	Wheel speed	Скорость колёсика
+	When Código opens	При открытии Código
+	When files are saved and which ones are listed.	Когда сохраняются файлы и какие из них показываются.
 	When the window loses focus	При потере окном фокуса
 	When: {}	Когда: {}
+	Where the settings are kept, and starting over.	Где хранятся настройки и как начать заново.
 	Which model answers, and where. Keys are kept in the system's keyring.	Какая модель отвечает и где. Ключи хранятся в системной связке ключей.
 	Who last changed the line the cursor is on, at the end of the line.	Кто последним изменил строку с курсором, — в конце строки.
 	Whole project	Весь проект
 	Whole word	Целое слово
 	Width of a tab	Ширина табуляции
+	Window	Окно
+	Window buttons	Кнопки окна
 	Window theme	Тема окна
 	Word wrap	Перенос строк
 	Working…	Выполняется…
@@ -904,7 +921,7 @@
 	Writing {}	Запись {}
 	Writing…	Пишу…
 	You	Вы
-	Your last tabs stay open behind it. Off, Código goes straight back to them.	Последние вкладки остаются открытыми за ней. Если выключено, Código сразу возвращается к ним.
+	Your last tabs	Последние вкладки
 	Your question goes to {}.	Ваш вопрос отправляется в {}.
 	Zoom in	Увеличить
 	Zoom out	Уменьшить

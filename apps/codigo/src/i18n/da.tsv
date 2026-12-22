@@ -8,6 +8,7 @@
 	1 minute ago	for 1 minut siden
 	1 month ago	for 1 måned siden
 	1 year ago	for 1 år siden
+	A change takes effect when Código restarts.	En ændring træder i kraft, når Código genstartes.
 	A cloud or service token is in the source	Et sky- eller tjenestetoken står i kildekoden
 	A code editor for any language, with AI built in, native and fast.	En kodeeditor til alle sprog med indbygget AI, nativ og hurtig.
 	A colour is written in the code	En farve er skrevet direkte i koden
@@ -43,6 +44,7 @@
 	Analyze the code quality and security	Analysér kodens kvalitet og sikkerhed
 	Analyzing…	Analyserer…
 	Analyzing… {} of {} files	Analyserer… {} af {} filer
+	Animated	Animeret
 	Another program changed this file while you were editing it.	Et andet program har ændret denne fil, mens du redigerede den.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Enhver skrifttype installeret på denne computer. Skrifttyper med fast bredde er bedst til kode.
 	Appearance	Udseende
@@ -111,6 +113,7 @@
 	Click again to discard this file's changes	Klik igen for at kassere ændringerne i denne fil
 	Click again to drop this stash	Klik igen for at droppe denne stash
 	Click again to reset everything	Klik igen for at nulstille alt
+	Click one to turn it on or off	Klik på et punkt for at slå det til eller fra
 	Click to comment on this line	Klik for at kommentere denne linje
 	Click to type	Klik for at skrive
 	Clone	Klon
@@ -153,6 +156,7 @@
 	Connecting to GitLab…	Forbinder til GitLab…
 	Constants	Konstanter
 	Continue	Fortsæt
+	Contrast	Kontrast
 	Control flow	Kontrolflow
 	Conversation	Samtale
 	Conversation ({})	Samtale ({})
@@ -316,12 +320,14 @@
 	Highlight the current line	Fremhæv den aktuelle linje
 	Highlighting	Fremhævning
 	History	Historik
+	Home	Hjem
 	How do you build this project?	Hvordan bygger du dette projekt?
 	How do you check this project?	Hvordan kontrollerer du dette projekt?
 	How do you run this project?	Hvordan kører du dette projekt?
 	How do you test this project?	Hvordan tester du dette projekt?
 	How long after the last edit.	Hvor længe efter den seneste redigering.
 	How much room each line takes, as a multiple of the font size.	Hvor meget plads hver linje fylder, som et multiplum af skriftstørrelsen.
+	How the window looks and moves.	Hvordan vinduet ser ud og bevæger sig.
 	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Ikon: Alan Turing, fra hans pasfoto som 16-årig (public domain).
 	Import	Importér
 	Import a VS Code theme…	Importér et VS Code-tema…
@@ -330,6 +336,7 @@
 	Incoming	Indgående
 	Indent	Ryk ind
 	Indent guides	Indrykningsguider
+	Indentation	Indrykning
 	Indentation of new files	Indrykning i nye filer
 	Info	Info
 	Initialise repository	Initialisér repository
@@ -342,7 +349,6 @@
 	Install it with: {}	Installér det med: {}
 	Install the debugger from a terminal, then press F6 again.	Installér fejlfinderen fra en terminal, og tryk derefter på F6 igen.
 	Install the developer tools	Installér udviklerværktøjerne
-	Instead of the round Nodalia ones. Takes effect when Código restarts.	I stedet for de runde Nodalia-knapper. Træder i kraft, når Código genstartes.
 	Interface	Grænseflade
 	Interface text does not go through tr()	Grænsefladetekst går ikke gennem tr()
 	Interface zoom	Zoom af brugerflade
@@ -364,6 +370,7 @@
 	Language	Sprog
 	Language servers	Sprogservere
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Sprogservere er slået fra. Slå dem til i Indstillinger for at se fejl her.
+	Language servers, and how far the assistant may go.	Sprogservere, og hvor langt assistenten må gå.
 	Leave a comment	Skriv en kommentar
 	Let the assistant see the open file and the project	Lad assistenten se den åbne fil og projektet
 	Let the assistant work on its own	Lad assistenten arbejde selvstændigt
@@ -465,6 +472,7 @@
 	No type definition found.	Ingen typedefinition fundet.
 	No way to run this project was found. Use the terminal.	Der blev ikke fundet nogen måde at køre dette projekt på. Brug terminalen.
 	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia følger vinduet. De andre gør det også lyst eller mørkt.
 	Nodalia rule	Nodalia-regel
 	None. Click a line number's margin, or press F9.	Ingen. Klik i margenen ved et linjenummer, eller tryk på F9.
 	Not committed yet	Endnu ikke committet
@@ -479,6 +487,7 @@
 	Numbers	Tal
 	Off	Fra
 	Ollama runs on this computer: nothing leaves it.	Ollama kører på denne computer: intet forlader den.
+	On Home, your last tabs stay open behind it.	På Hjem forbliver dine seneste faner åbne bagved.
 	Only the worst findings are shown.	Kun de værste fund vises.
 	Only what you type is sent.	Kun det, du skriver, sendes.
 	Only {}	Kun {}
@@ -497,7 +506,6 @@
 	Open github.com	Åbn github.com
 	Open on GitHub	Åbn på GitHub
 	Open on GitLab	Åbn på GitLab
-	Open on Home	Åbn på Hjem
 	Open recent folder…	Åbn seneste mappe…
 	Opening {}…	Åbner {}…
 	Operators	Operatorer
@@ -521,7 +529,6 @@
 	Possible hard-coded password or key	Muligvis hårdkodet adgangskode eller nøgle
 	Preferences	Præferencer
 	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Tryk på F6 eller fejlknappen for at køre projektet under fejlfinderen. Klik i editorens margen for at sætte brudpunkter.
-	Preview	Forhåndsvisning
 	Previous match	Forrige match
 	Previous tab	Forrige fane
 	Problem	Problem
@@ -715,6 +722,7 @@
 	Stage the changes to commit first.	Stage først de ændringer, der skal committes.
 	Staged changes ({})	Stagede ændringer ({})
 	Staged everything	Stagede alt
+	Standard	Standard
 	Start a new thread	Start en ny tråd
 	Start debugging	Start fejlfinding
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Start filen med // SPDX-License-Identifier: MIT OR Apache-2.0.
@@ -726,6 +734,7 @@
 	Step out	Træd ud
 	Step over	Træd over
 	Sticky scroll	Fastgjort rulning
+	Still	Stille
 	Still reading the project; try again in a moment.	Læser stadig projektet; prøv igen om et øjeblik.
 	Stop	Stop
 	Stop debugging	Stop fejlfinding
@@ -739,7 +748,6 @@
 	Suggest completions	Foreslå fuldførelser
 	Suggest the next edit	Foreslå den næste redigering
 	Suggest while typing	Foreslå under skrivning
-	Suggestions	Forslag
 	Switch branch	Skift branch
 	Switch or create a branch	Skift eller opret en branch
 	Switch or create a branch…	Skift eller opret en branch…
@@ -771,6 +779,7 @@
 	The branch is pushed to GitLab first.	Branchen pushes først til GitLab.
 	The change could not be applied.	Ændringen kunne ikke anvendes.
 	The change has no text to replace.	Ændringen har ingen tekst at erstatte.
+	The colours of the editor. The sample follows every change.	Editorens farver. Eksemplet følger hver ændring.
 	The debugging session ended.	Fejlfindingssessionen sluttede.
 	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Udviklerværktøjerne her er for gamle til at indeholde fejlfinderen. Opdatér dem til Xcode 16 eller nyere, eller installér LLVM med Homebrew.
 	The file already uses {}.	Filen bruger allerede {}.
@@ -787,6 +796,7 @@
 	The folder and everything in it are removed from the disk for good. This cannot be undone.	Mappen og alt i den fjernes fra disken for altid. Det kan ikke fortrydes.
 	The folder of {} does not exist.	Mappen til {} findes ikke.
 	The font {} could not be loaded.	Skrifttypen {} kunne ikke indlæses.
+	The font, the cursor and what is drawn around the code.	Skrifttypen, markøren og det, der tegnes omkring koden.
 	The key is kept in the system keyring and is sent only to the provider.	Nøglen opbevares i systemets nøglering og sendes kun til udbyderen.
 	The language of the interface.	Grænsefladens sprog.
 	The language server could not answer.	Sprogserveren kunne ikke svare.
@@ -795,7 +805,9 @@
 	The project folder cannot be read.	Projektmappen kan ikke læses.
 	The rest of this diff is on GitLab.	Resten af denne diff er på GitLab.
 	The server's changes could not be applied.	Serverens ændringer kunne ikke anvendes.
+	The services Código works with in your name.	De tjenester, Código arbejder med i dit navn.
 	The settings folder could not be found.	Indstillingsmappen blev ikke fundet.
+	The shell it starts and how it is shown.	Den skal, der startes, og hvordan den vises.
 	The shortcuts file could not be created.	Genvejsfilen kunne ikke oprettes.
 	The size of the code, in points.	Kodens størrelse i punkter.
 	The snippets file could not be created.	Snippetfilen kunne ikke oprettes.
@@ -860,7 +872,6 @@
 	Unstage	Fjern fra stage
 	Unstage hunk	Fjern ændringsblok fra stage
 	Untitled	Uden navn
-	Updates	Opdateringer
 	Use	Brug
 	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Brug SHA-256 eller bedre og en adgangskode-hash (argon2, bcrypt) til adgangskoder.
 	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Brug en afgrænset version (snprintf, strncpy, fgets), og kontrollér størrelserne.
@@ -870,7 +881,6 @@
 	Use letters, digits and spaces, starting with a letter.	Brug bogstaver, cifre og mellemrum, og start med et bogstav.
 	Use the GitHub CLI session	Brug GitHub CLI-sessionen
 	Use the built-in font	Brug den indbyggede skrifttype
-	Use the desktop's own window buttons	Brug skrivebordets egne vinduesknapper
 	Use yaml.safe_load, JSON or another format that cannot run code.	Brug yaml.safe_load, JSON eller et andet format, der ikke kan køre kode.
 	Variables	Variabler
 	Version {}	Version {}
@@ -878,16 +888,23 @@
 	Vulnerability	Sårbarhed
 	Waiting for you to authorise…	Venter på, at du godkender…
 	Website	Websted
+	What Código does for you while you write.	Hvad Código gør for dig, mens du skriver.
+	What Código does while it opens.	Hvad Código gør, mens det åbner.
 	What is listed above goes to {} with your question.	Det, der er anført ovenfor, sendes til {} sammen med dit spørgsmål.
 	What should the debugger start?	Hvad skal fejlfinderen starte?
 	Wheel speed	Hjulets hastighed
+	When Código opens	Når Código åbnes
+	When files are saved and which ones are listed.	Hvornår filer gemmes, og hvilke der vises.
 	When the window loses focus	Når vinduet mister fokus
 	When: {}	Når: {}
+	Where the settings are kept, and starting over.	Hvor indstillingerne gemmes, og hvordan du starter forfra.
 	Which model answers, and where. Keys are kept in the system's keyring.	Hvilken model svarer, og hvor. Nøgler opbevares i systemets nøglering.
 	Who last changed the line the cursor is on, at the end of the line.	Hvem der sidst ændrede den linje, markøren står på, for enden af linjen.
 	Whole project	Hele projektet
 	Whole word	Helt ord
 	Width of a tab	Bredde af en tabulator
+	Window	Vindue
+	Window buttons	Vinduesknapper
 	Window theme	Vinduestema
 	Word wrap	Linjeombrydning
 	Working…	Arbejder…
@@ -904,7 +921,7 @@
 	Writing {}	Skriver {}
 	Writing…	Skriver…
 	You	Dig
-	Your last tabs stay open behind it. Off, Código goes straight back to them.	Dine seneste faner forbliver åbne bagved. Slået fra går Código direkte tilbage til dem.
+	Your last tabs	Dine seneste faner
 	Your question goes to {}.	Dit spørgsmål sendes til {}.
 	Zoom in	Zoom ind
 	Zoom out	Zoom ud

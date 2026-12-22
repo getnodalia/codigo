@@ -8,6 +8,7 @@
 	1 minute ago	prije 1 minutu
 	1 month ago	prije 1 mjesec
 	1 year ago	prije 1 godinu
+	A change takes effect when Código restarts.	Promjena stupa na snagu kad se Código ponovo pokrene.
 	A cloud or service token is in the source	U izvornom kodu se nalazi token oblaka ili servisa
 	A code editor for any language, with AI built in, native and fast.	Uređivač koda za bilo koji jezik, s ugrađenom umjetnom inteligencijom, nativan i brz.
 	A colour is written in the code	Boja je zapisana u kodu
@@ -43,6 +44,7 @@
 	Analyze the code quality and security	Analiziraj kvalitet i sigurnost koda
 	Analyzing…	Analiza…
 	Analyzing… {} of {} files	Analiza… {} od {} datoteka
+	Animated	Animirano
 	Another program changed this file while you were editing it.	Drugi program je promijenio ovu datoteku dok ste je uređivali.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Bilo koji font instaliran na ovom računaru. Fontovi fiksne širine su najbolji za kod.
 	Appearance	Izgled
@@ -111,6 +113,7 @@
 	Click again to discard this file's changes	Kliknite ponovo da odbacite promjene u ovoj datoteci
 	Click again to drop this stash	Kliknite ponovo da odbacite ovaj stash
 	Click again to reset everything	Kliknite ponovo da poništite sve
+	Click one to turn it on or off	Kliknite na stavku da je uključite ili isključite
 	Click to comment on this line	Kliknite da komentarišete ovu liniju
 	Click to type	Kliknite za unos
 	Clone	Kloniraj
@@ -153,6 +156,7 @@
 	Connecting to GitLab…	Povezivanje s GitLabom…
 	Constants	Konstante
 	Continue	Nastavi
+	Contrast	Kontrast
 	Control flow	Kontrola toka
 	Conversation	Razgovor
 	Conversation ({})	Razgovor ({})
@@ -316,12 +320,14 @@
 	Highlight the current line	Istakni trenutnu liniju
 	Highlighting	Isticanje
 	History	Historija
+	Home	Početna
 	How do you build this project?	Kako se gradi ovaj projekt?
 	How do you check this project?	Kako se provjerava ovaj projekt?
 	How do you run this project?	Kako se pokreće ovaj projekt?
 	How do you test this project?	Kako se testira ovaj projekt?
 	How long after the last edit.	Koliko nakon posljednje izmjene.
 	How much room each line takes, as a multiple of the font size.	Koliko prostora zauzima svaka linija, kao višekratnik veličine fonta.
+	How the window looks and moves.	Kako prozor izgleda i kako se kreće.
 	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Ikona: Alan Turing, s njegove pasoške fotografije u dobi od 16 godina (javno dobro).
 	Import	Uvezi
 	Import a VS Code theme…	Uvezi VS Code temu…
@@ -330,6 +336,7 @@
 	Incoming	Dolazno
 	Indent	Uvuci
 	Indent guides	Vodilice uvlačenja
+	Indentation	Uvlačenje
 	Indentation of new files	Uvlačenje novih datoteka
 	Info	Informacije
 	Initialise repository	Inicijaliziraj repozitorij
@@ -342,7 +349,6 @@
 	Install it with: {}	Instalirajte ga naredbom: {}
 	Install the debugger from a terminal, then press F6 again.	Instalirajte debugger iz terminala, zatim ponovo pritisnite F6.
 	Install the developer tools	Instaliraj razvojne alate
-	Instead of the round Nodalia ones. Takes effect when Código restarts.	Umjesto okruglih Nodalia dugmadi. Stupa na snagu kad se Código ponovo pokrene.
 	Interface	Sučelje
 	Interface text does not go through tr()	Tekst sučelja ne prolazi kroz tr()
 	Interface zoom	Zumiranje sučelja
@@ -364,6 +370,7 @@
 	Language	Jezik
 	Language servers	Jezični serveri
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Jezični serveri su isključeni. Uključite ih u Postavkama da ovdje vidite greške.
+	Language servers, and how far the assistant may go.	Jezički serveri i dokle asistent smije ići.
 	Leave a comment	Ostavite komentar
 	Let the assistant see the open file and the project	Dozvolite asistentu da vidi otvorenu datoteku i projekt
 	Let the assistant work on its own	Dozvolite asistentu da radi samostalno
@@ -465,6 +472,7 @@
 	No type definition found.	Definicija tipa nije pronađena.
 	No way to run this project was found. Use the terminal.	Nije pronađen način za pokretanje ovog projekta. Koristite terminal.
 	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia prati prozor. Ostale ga također postavljaju na svijetlo ili tamno.
 	Nodalia rule	Nodalia pravilo
 	None. Click a line number's margin, or press F9.	Nema. Kliknite na marginu broja linije ili pritisnite F9.
 	Not committed yet	Još nije commitovano
@@ -479,6 +487,7 @@
 	Numbers	Brojevi
 	Off	Isključeno
 	Ollama runs on this computer: nothing leaves it.	Ollama radi na ovom računaru: ništa ga ne napušta.
+	On Home, your last tabs stay open behind it.	Na Početnoj, vaše zadnje kartice ostaju otvorene iza nje.
 	Only the worst findings are shown.	Prikazuju se samo najgori nalazi.
 	Only what you type is sent.	Šalje se samo ono što upišete.
 	Only {}	Samo {}
@@ -497,7 +506,6 @@
 	Open github.com	Otvori github.com
 	Open on GitHub	Otvori na GitHubu
 	Open on GitLab	Otvori na GitLabu
-	Open on Home	Otvori na početnoj stranici
 	Open recent folder…	Otvori nedavni folder…
 	Opening {}…	Otvaranje: {}…
 	Operators	Operatori
@@ -521,7 +529,6 @@
 	Possible hard-coded password or key	Moguća čvrsto kodirana lozinka ili ključ
 	Preferences	Postavke
 	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Pritisnite F6 ili dugme s bubom da pokrenete projekt pod debuggerom. Kliknite na marginu uređivača da postavite tačke prekida.
-	Preview	Pregled
 	Previous match	Prethodno podudaranje
 	Previous tab	Prethodna kartica
 	Problem	Problem
@@ -715,6 +722,7 @@
 	Stage the changes to commit first.	Prvo pripremite promjene za commit.
 	Staged changes ({})	Pripremljene promjene ({})
 	Staged everything	Sve je pripremljeno
+	Standard	Standardni
 	Start a new thread	Započni novu nit
 	Start debugging	Pokreni debugiranje
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Počnite datoteku s // SPDX-License-Identifier: MIT OR Apache-2.0.
@@ -726,6 +734,7 @@
 	Step out	Izađi iz funkcije
 	Step over	Preskoči funkciju
 	Sticky scroll	Lijepljivo pomjeranje
+	Still	Mirno
 	Still reading the project; try again in a moment.	Projekt se još čita; pokušajte ponovo za trenutak.
 	Stop	Zaustavi
 	Stop debugging	Zaustavi debugiranje
@@ -739,7 +748,6 @@
 	Suggest completions	Predloži dopune
 	Suggest the next edit	Predloži sljedeću izmjenu
 	Suggest while typing	Predlaži tokom pisanja
-	Suggestions	Prijedlozi
 	Switch branch	Promijeni granu
 	Switch or create a branch	Promijeni ili kreiraj granu
 	Switch or create a branch…	Promijeni ili kreiraj granu…
@@ -771,6 +779,7 @@
 	The branch is pushed to GitLab first.	Grana se prvo mora poslati na GitLab.
 	The change could not be applied.	Promjena nije mogla biti primijenjena.
 	The change has no text to replace.	Promjena nema teksta za zamjenu.
+	The colours of the editor. The sample follows every change.	Boje uređivača. Uzorak prati svaku promjenu.
 	The debugging session ended.	Sesija debugiranja je završena.
 	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Razvojni alati ovdje su prestari da bi nosili debugger. Ažurirajte ih na Xcode 16 ili noviji, ili instalirajte LLVM pomoću Homebrewa.
 	The file already uses {}.	Datoteka već koristi {}.
@@ -787,6 +796,7 @@
 	The folder and everything in it are removed from the disk for good. This cannot be undone.	Mapa i sve u njoj trajno se brišu s diska. To se ne može poništiti.
 	The folder of {} does not exist.	Folder za {} ne postoji.
 	The font {} could not be loaded.	Font {} nije mogao biti učitan.
+	The font, the cursor and what is drawn around the code.	Font, kursor i ono što se crta oko koda.
 	The key is kept in the system keyring and is sent only to the provider.	Ključ se čuva u sistemskom skladištu ključeva i šalje se samo provajderu.
 	The language of the interface.	Jezik sučelja.
 	The language server could not answer.	Jezični server nije mogao odgovoriti.
@@ -795,7 +805,9 @@
 	The project folder cannot be read.	Folder projekta se ne može pročitati.
 	The rest of this diff is on GitLab.	Ostatak ove razlike je na GitLabu.
 	The server's changes could not be applied.	Promjene servera nisu mogle biti primijenjene.
+	The services Código works with in your name.	Usluge s kojima Código radi u vaše ime.
 	The settings folder could not be found.	Folder postavki nije pronađen.
+	The shell it starts and how it is shown.	Ljuska koju pokreće i kako se prikazuje.
 	The shortcuts file could not be created.	Datoteka prečica nije mogla biti kreirana.
 	The size of the code, in points.	Veličina koda, u tačkama.
 	The snippets file could not be created.	Datoteka isječaka nije mogla biti kreirana.
@@ -860,7 +872,6 @@
 	Unstage	Ukloni iz pripreme
 	Unstage hunk	Ukloni blok iz pripreme
 	Untitled	Bez naslova
-	Updates	Ažuriranja
 	Use	Koristi
 	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Koristite SHA-256 ili bolje, i hash za lozinke (argon2, bcrypt) za lozinke.
 	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Koristite ograničenu verziju (snprintf, strncpy, fgets) i provjeravajte veličine.
@@ -870,7 +881,6 @@
 	Use letters, digits and spaces, starting with a letter.	Koristite slova, cifre i razmake, počevši slovom.
 	Use the GitHub CLI session	Koristi sesiju GitHub CLI-ja
 	Use the built-in font	Koristi ugrađeni font
-	Use the desktop's own window buttons	Koristi vlastita dugmad prozora radnog okruženja
 	Use yaml.safe_load, JSON or another format that cannot run code.	Koristite yaml.safe_load, JSON ili drugi format koji ne može izvršiti kod.
 	Variables	Varijable
 	Version {}	Verzija {}
@@ -878,16 +888,23 @@
 	Vulnerability	Ranjivost
 	Waiting for you to authorise…	Čekanje na vašu autorizaciju…
 	Website	Web stranica
+	What Código does for you while you write.	Šta Código radi za vas dok pišete.
+	What Código does while it opens.	Šta Código radi dok se otvara.
 	What is listed above goes to {} with your question.	Ono što je gore navedeno ide na {} uz vaše pitanje.
 	What should the debugger start?	Šta debugger treba pokrenuti?
 	Wheel speed	Brzina točkića
+	When Código opens	Kad se Código otvori
+	When files are saved and which ones are listed.	Kada se datoteke spremaju i koje se prikazuju.
 	When the window loses focus	Kada prozor izgubi fokus
 	When: {}	Kada: {}
+	Where the settings are kept, and starting over.	Gdje se čuvaju postavke i kako početi ispočetka.
 	Which model answers, and where. Keys are kept in the system's keyring.	Koji model odgovara i gdje. Ključevi se čuvaju u sistemskom skladištu ključeva.
 	Who last changed the line the cursor is on, at the end of the line.	Ko je posljednji promijenio liniju na kojoj je kursor, na kraju linije.
 	Whole project	Cijeli projekt
 	Whole word	Cijela riječ
 	Width of a tab	Širina tabulatora
+	Window	Prozor
+	Window buttons	Dugmad prozora
 	Window theme	Tema prozora
 	Word wrap	Prelamanje riječi
 	Working…	Rad u toku…
@@ -904,7 +921,7 @@
 	Writing {}	Pisanje: {}
 	Writing…	Pišem…
 	You	Vi
-	Your last tabs stay open behind it. Off, Código goes straight back to them.	Vaše posljednje kartice ostaju otvorene iza nje. Kada je isključeno, Código se vraća pravo na njih.
+	Your last tabs	Vaše zadnje kartice
 	Your question goes to {}.	Vaše pitanje ide na {}.
 	Zoom in	Uvećaj
 	Zoom out	Umanji

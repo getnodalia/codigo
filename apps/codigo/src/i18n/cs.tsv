@@ -8,6 +8,7 @@
 	1 minute ago	před 1 minutou
 	1 month ago	před 1 měsícem
 	1 year ago	před 1 rokem
+	A change takes effect when Código restarts.	Změna se projeví po restartu Código.
 	A cloud or service token is in the source	Ve zdrojovém kódu je token cloudu nebo služby
 	A code editor for any language, with AI built in, native and fast.	Editor kódu pro libovolný jazyk s vestavěnou umělou inteligencí, nativní a rychlý.
 	A colour is written in the code	Barva je zapsána přímo v kódu
@@ -43,6 +44,7 @@
 	Analyze the code quality and security	Analyzovat kvalitu a bezpečnost kódu
 	Analyzing…	Analyzuji…
 	Analyzing… {} of {} files	Analyzuji… {} z {} souborů
+	Animated	S animacemi
 	Another program changed this file while you were editing it.	Jiný program změnil tento soubor, zatímco jste jej upravovali.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Libovolné písmo nainstalované v tomto počítači. Pro kód jsou nejlepší neproporcionální.
 	Appearance	Vzhled
@@ -111,6 +113,7 @@
 	Click again to discard this file's changes	Kliknutím znovu zahodíte změny v tomto souboru
 	Click again to drop this stash	Kliknutím znovu zahodíte tento stash
 	Click again to reset everything	Kliknutím znovu vše obnovíte
+	Click one to turn it on or off	Kliknutím položku zapnete nebo vypnete
 	Click to comment on this line	Kliknutím okomentujete tento řádek
 	Click to type	Kliknutím začnete psát
 	Clone	Klonovat
@@ -153,6 +156,7 @@
 	Connecting to GitLab…	Připojuji se ke GitLabu…
 	Constants	Konstanty
 	Continue	Pokračovat
+	Contrast	Kontrast
 	Control flow	Řízení toku
 	Conversation	Konverzace
 	Conversation ({})	Konverzace ({})
@@ -316,12 +320,14 @@
 	Highlight the current line	Zvýraznit aktuální řádek
 	Highlighting	Zvýrazňování
 	History	Historie
+	Home	Domů
 	How do you build this project?	Jak tento projekt sestavujete?
 	How do you check this project?	Jak tento projekt kontrolujete?
 	How do you run this project?	Jak tento projekt spouštíte?
 	How do you test this project?	Jak tento projekt testujete?
 	How long after the last edit.	Jak dlouho po poslední úpravě.
 	How much room each line takes, as a multiple of the font size.	Kolik místa zabírá každý řádek, jako násobek velikosti písma.
+	How the window looks and moves.	Jak okno vypadá a jak se pohybuje.
 	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Ikona: Alan Turing, z jeho pasové fotografie v 16 letech (volné dílo).
 	Import	Importovat
 	Import a VS Code theme…	Importovat motiv VS Code…
@@ -330,6 +336,7 @@
 	Incoming	Příchozí
 	Indent	Odsadit
 	Indent guides	Vodítka odsazení
+	Indentation	Odsazení
 	Indentation of new files	Odsazení nových souborů
 	Info	Informace
 	Initialise repository	Inicializovat repozitář
@@ -342,7 +349,6 @@
 	Install it with: {}	Nainstalujte jej příkazem: {}
 	Install the debugger from a terminal, then press F6 again.	Nainstalujte ladicí program z terminálu a poté znovu stiskněte F6.
 	Install the developer tools	Nainstalovat vývojářské nástroje
-	Instead of the round Nodalia ones. Takes effect when Código restarts.	Místo kulatých tlačítek Nodalia. Projeví se po restartu Código.
 	Interface	Rozhraní
 	Interface text does not go through tr()	Text rozhraní neprochází funkcí tr()
 	Interface zoom	Přiblížení rozhraní
@@ -364,6 +370,7 @@
 	Language	Jazyk
 	Language servers	Jazykové servery
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Jazykové servery jsou vypnuty. Zapněte je v Předvolbách, aby se zde zobrazovaly chyby.
+	Language servers, and how far the assistant may go.	Jazykové servery a kam až smí asistent zajít.
 	Leave a comment	Přidat komentář
 	Let the assistant see the open file and the project	Nechat asistenta vidět otevřený soubor a projekt
 	Let the assistant work on its own	Nechat asistenta pracovat samostatně
@@ -465,6 +472,7 @@
 	No type definition found.	Definice typu nebyla nalezena.
 	No way to run this project was found. Use the terminal.	Nebyl nalezen žádný způsob spuštění tohoto projektu. Použijte terminál.
 	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia se řídí oknem. Ostatní ho také přepnou na světlé nebo tmavé.
 	Nodalia rule	Pravidlo Nodalia
 	None. Click a line number's margin, or press F9.	Žádné. Klikněte na okraj s čísly řádků nebo stiskněte F9.
 	Not committed yet	Zatím nepotvrzeno
@@ -479,6 +487,7 @@
 	Numbers	Čísla
 	Off	Vypnuto
 	Ollama runs on this computer: nothing leaves it.	Ollama běží na tomto počítači: nic jej neopouští.
+	On Home, your last tabs stay open behind it.	Na Domovské stránce zůstanou poslední karty otevřené za ní.
 	Only the worst findings are shown.	Zobrazují se jen nejzávažnější nálezy.
 	Only what you type is sent.	Odesílá se pouze to, co napíšete.
 	Only {}	Pouze {}
@@ -497,7 +506,6 @@
 	Open github.com	Otevřít github.com
 	Open on GitHub	Otevřít na GitHubu
 	Open on GitLab	Otevřít na GitLabu
-	Open on Home	Otevřít na úvodní stránce
 	Open recent folder…	Otevřít nedávnou složku…
 	Opening {}…	Otevírání {}…
 	Operators	Operátory
@@ -521,7 +529,6 @@
 	Possible hard-coded password or key	Možné pevně zapsané heslo nebo klíč
 	Preferences	Předvolby
 	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Stisknutím F6 nebo tlačítka s broučkem spustíte projekt v ladicím programu. Kliknutím na okraj editoru nastavíte zarážky.
-	Preview	Náhled
 	Previous match	Předchozí shoda
 	Previous tab	Předchozí karta
 	Problem	Problém
@@ -715,6 +722,7 @@
 	Stage the changes to commit first.	Nejprve připravte změny k potvrzení.
 	Staged changes ({})	Připravené změny ({})
 	Staged everything	Vše připraveno
+	Standard	Standardní
 	Start a new thread	Zahájit nové vlákno
 	Start debugging	Spustit ladění
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Začněte soubor řádkem // SPDX-License-Identifier: MIT OR Apache-2.0.
@@ -726,6 +734,7 @@
 	Step out	Vystoupit
 	Step over	Překročit
 	Sticky scroll	Ukotvené posouvání
+	Still	Bez pohybu
 	Still reading the project; try again in a moment.	Projekt se stále načítá; zkuste to za chvíli znovu.
 	Stop	Zastavit
 	Stop debugging	Zastavit ladění
@@ -739,7 +748,6 @@
 	Suggest completions	Navrhovat doplnění
 	Suggest the next edit	Navrhovat další úpravu
 	Suggest while typing	Navrhovat při psaní
-	Suggestions	Návrhy
 	Switch branch	Přepnout větev
 	Switch or create a branch	Přepnout nebo vytvořit větev
 	Switch or create a branch…	Přepnout nebo vytvořit větev…
@@ -771,6 +779,7 @@
 	The branch is pushed to GitLab first.	Větev je nejprve odeslána na GitLab.
 	The change could not be applied.	Změnu se nepodařilo použít.
 	The change has no text to replace.	Změna neobsahuje žádný text k nahrazení.
+	The colours of the editor. The sample follows every change.	Barvy editoru. Ukázka sleduje každou změnu.
 	The debugging session ended.	Ladicí relace skončila.
 	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Zdejší vývojářské nástroje jsou příliš staré na to, aby obsahovaly ladicí program. Aktualizujte je na Xcode 16 nebo novější, nebo nainstalujte LLVM přes Homebrew.
 	The file already uses {}.	Soubor již používá {}.
@@ -787,6 +796,7 @@
 	The folder and everything in it are removed from the disk for good. This cannot be undone.	Složka a vše v ní se z disku smaže navždy. Nelze to vrátit zpět.
 	The folder of {} does not exist.	Složka pro {} neexistuje.
 	The font {} could not be loaded.	Písmo {} se nepodařilo načíst.
+	The font, the cursor and what is drawn around the code.	Písmo, kurzor a co se kreslí kolem kódu.
 	The key is kept in the system keyring and is sent only to the provider.	Klíč je uložen v systémovém úložišti klíčů a odesílá se pouze poskytovateli.
 	The language of the interface.	Jazyk rozhraní.
 	The language server could not answer.	Jazykový server nemohl odpovědět.
@@ -795,7 +805,9 @@
 	The project folder cannot be read.	Složku projektu nelze přečíst.
 	The rest of this diff is on GitLab.	Zbytek tohoto rozdílu je na GitLabu.
 	The server's changes could not be applied.	Změny ze serveru se nepodařilo použít.
+	The services Código works with in your name.	Služby, se kterými Código pracuje vaším jménem.
 	The settings folder could not be found.	Složku nastavení se nepodařilo najít.
+	The shell it starts and how it is shown.	Jaký shell spouští a jak se zobrazuje.
 	The shortcuts file could not be created.	Soubor zkratek se nepodařilo vytvořit.
 	The size of the code, in points.	Velikost kódu v bodech.
 	The snippets file could not be created.	Soubor fragmentů kódu se nepodařilo vytvořit.
@@ -860,7 +872,6 @@
 	Unstage	Zrušit přípravu
 	Unstage hunk	Zrušit přípravu bloku změn
 	Untitled	Bez názvu
-	Updates	Aktualizace
 	Use	Použít
 	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Použijte SHA-256 nebo lepší a pro hesla hashovací funkci určenou pro hesla (argon2, bcrypt).
 	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Použijte omezenou verzi (snprintf, strncpy, fgets) a kontrolujte velikosti.
@@ -870,7 +881,6 @@
 	Use letters, digits and spaces, starting with a letter.	Použijte písmena, číslice a mezery, počínaje písmenem.
 	Use the GitHub CLI session	Použít relaci GitHub CLI
 	Use the built-in font	Použít vestavěné písmo
-	Use the desktop's own window buttons	Použít vlastní tlačítka oken systému
 	Use yaml.safe_load, JSON or another format that cannot run code.	Použijte yaml.safe_load, JSON nebo jiný formát, který nemůže spustit kód.
 	Variables	Proměnné
 	Version {}	Verze {}
@@ -878,16 +888,23 @@
 	Vulnerability	Zranitelnost
 	Waiting for you to authorise…	Čekám na vaše povolení…
 	Website	Web
+	What Código does for you while you write.	Co za vás Código dělá, když píšete.
+	What Código does while it opens.	Co Código dělá při otevírání.
 	What is listed above goes to {} with your question.	Vše uvedené výše se odešle poskytovateli {} spolu s vaším dotazem.
 	What should the debugger start?	Co má ladicí program spustit?
 	Wheel speed	Rychlost kolečka
+	When Código opens	Při otevření Código
+	When files are saved and which ones are listed.	Kdy se soubory ukládají a které se zobrazují.
 	When the window loses focus	Při ztrátě fokusu okna
 	When: {}	Kdy: {}
+	Where the settings are kept, and starting over.	Kde jsou uložena nastavení a jak začít znovu.
 	Which model answers, and where. Keys are kept in the system's keyring.	Který model odpovídá a kde. Klíče jsou uloženy v systémovém úložišti klíčů.
 	Who last changed the line the cursor is on, at the end of the line.	Kdo naposledy změnil řádek, na kterém je kurzor, zobrazeno na konci řádku.
 	Whole project	Celý projekt
 	Whole word	Celá slova
 	Width of a tab	Šířka tabulátoru
+	Window	Okno
+	Window buttons	Tlačítka okna
 	Window theme	Motiv okna
 	Word wrap	Zalamování řádků
 	Working…	Pracuji…
@@ -904,7 +921,7 @@
 	Writing {}	Zapisuji {}
 	Writing…	Píšu…
 	You	Vy
-	Your last tabs stay open behind it. Off, Código goes straight back to them.	Poslední karty zůstanou otevřené za ní. Když je vypnuto, Código se vrátí rovnou k nim.
+	Your last tabs	Vaše poslední karty
 	Your question goes to {}.	Váš dotaz se odešle poskytovateli {}.
 	Zoom in	Přiblížit
 	Zoom out	Oddálit

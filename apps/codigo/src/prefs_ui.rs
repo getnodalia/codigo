@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! The Preferences window: a list of categories, a search that looks through every setting, and a
-//! page of settings for each category. Every change is applied and saved as it is made.
+//! The Preferences window: the suite's shared shell (a list of pages, a search that looks through
+//! every setting, and a page of sections) with Código's own pages. What changes how something looks
+//! is picked from drawings. Every change is applied and saved as it is made.
 
+use codigo_ai::tools::Policy;
 use codigo_engine::settings::{
     Appearance, AutoSave, CursorStyle, IndentStyle, NewLines, Settings, MAX_FONT_SIZE,
     MAX_LINE_HEIGHT, MAX_RECENT, MAX_SCROLLBACK, MAX_UI_SCALE, MAX_WHEEL_SPEED, MIN_FONT_SIZE,
@@ -9,67 +11,64 @@ use codigo_engine::settings::{
 };
 use codigo_engine::theme::{self, Colors, Rgb, Slot};
 use codigo_syntax::Scope;
-use egui::{Align, Color32, CornerRadius, FontId, Layout, RichText, Sense, Stroke, Ui};
+use egui::{Align, CornerRadius, FontId, Layout, RichText, Ui};
 use nodalia_theme::creator::{self as cr, Look};
+use nodalia_theme::engineering::preferences::{self as prefs, pictures, Card, Cx};
 use nodalia_theme::font_size;
 use nodalia_theme::for_egui::color;
+use nodalia_theme::{Accent, Mode};
 
 use crate::app::App;
 use crate::fonts::Family;
 use crate::i18n::{self, tr, trf, Lang};
 use crate::overlays::{heading, modal, Overlay, Shown};
+use crate::prefs_art::{self as art, c32, Help, Part};
 use crate::syntax_theme;
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Page {
-    Appearance,
-    Colors,
-    Editor,
-    Files,
-    Terminal,
-    Accounts,
-    Tools,
-    Advanced,
-}
-
-impl Page {
-    const ALL: [Page; 8] = [
-        Page::Appearance,
-        Page::Colors,
-        Page::Accounts,
-        Page::Advanced,
-        Page::Editor,
-        Page::Files,
-        Page::Terminal,
-        Page::Tools,
-    ];
-
-    /// The heading the page is listed under, the same two in every app of the suite.
-    fn group(self) -> &'static str {
-        match self {
-            Page::Appearance | Page::Colors | Page::Accounts | Page::Advanced => tr("Interface"),
-            Page::Editor | Page::Files | Page::Terminal | Page::Tools => tr("Development"),
-        }
-    }
-
-    fn label(self) -> &'static str {
-        match self {
-            Page::Appearance => tr("Appearance"),
-            Page::Colors => tr("Colour theme"),
-            Page::Editor => tr("Editor"),
-            Page::Files => tr("Files and saving"),
-            Page::Terminal => tr("Terminal"),
-            Page::Accounts => tr("Accounts"),
-            Page::Tools => tr("Tools and assistant"),
-            Page::Advanced => tr("Advanced"),
-        }
-    }
+/// The pages, in order. The two groups are the same in every app of the suite.
+fn pages() -> [prefs::Page<'static>; 10] {
+    let (interface, development) = (tr("Interface"), tr("Development"));
+    [
+        prefs::Page::new("appearance", tr("Appearance"), interface)
+            .icon("appearance")
+            .about(tr("How the window looks and moves.")),
+        prefs::Page::new("colors", tr("Colour theme"), interface)
+            .icon("palette")
+            .about(tr(
+                "The colours of the editor. The sample follows every change.",
+            )),
+        prefs::Page::new("startup", tr("Startup"), interface)
+            .icon("home")
+            .about(tr("What Código does while it opens.")),
+        prefs::Page::new("accounts", tr("Accounts"), interface)
+            .icon("key")
+            .about(tr("The services Código works with in your name.")),
+        prefs::Page::new("advanced", tr("Advanced"), interface)
+            .icon("settings")
+            .about(tr("Where the settings are kept, and starting over.")),
+        prefs::Page::new("editor", tr("Editor"), development)
+            .icon("code")
+            .about(tr(
+                "The font, the cursor and what is drawn around the code.",
+            )),
+        prefs::Page::new("typing", tr("Typing"), development)
+            .icon("keyboard")
+            .about(tr("What Código does for you while you write.")),
+        prefs::Page::new("files", tr("Files and saving"), development)
+            .icon("folder")
+            .about(tr("When files are saved and which ones are listed.")),
+        prefs::Page::new("terminal", tr("Terminal"), development)
+            .icon("terminal")
+            .about(tr("The shell it starts and how it is shown.")),
+        prefs::Page::new("tools", tr("Tools and assistant"), development)
+            .icon("sparkle")
+            .about(tr("Language servers, and how far the assistant may go.")),
+    ]
 }
 
 /// What the window remembers while it is open.
 pub struct PrefsState {
-    page: Page,
-    query: String,
+    shell: prefs::State,
     /// The zoom being dragged; it is applied when the slider is let go.
     zoom: f32,
     font_open: bool,
@@ -87,8 +86,7 @@ impl PrefsState {
     pub fn new(app: &mut App) -> PrefsState {
         app.scan_fonts();
         PrefsState {
-            page: Page::Appearance,
-            query: String::new(),
+            shell: prefs::State::default(),
             zoom: app.settings.ui_scale,
             font_open: false,
             font_query: String::new(),
@@ -101,19 +99,10 @@ impl PrefsState {
     }
 }
 
-/// Width of the list of pages.
-const SIDEBAR_WIDTH: f32 = 220.0;
+/// The least height that has room for the whole list of pages.
+const LEAST_HEIGHT: f32 = 500.0;
 /// Height of the line of text in a field.
 const FIELD_LINE: f32 = 20.0;
-
-/// A small heading in capitals: a group of pages or of settings.
-fn caption(ui: &mut Ui, look: &Look, text: &str) {
-    ui.label(
-        RichText::new(text.to_uppercase())
-            .font(nodalia_theme::engineering::caption())
-            .color(color(look.palette.text_tertiary)),
-    );
-}
 
 fn rulers_text(rulers: &[u16]) -> String {
     rulers
@@ -159,68 +148,42 @@ pub fn overlay(ctx: &egui::Context, app: &mut App, look: &Look, mut st: Box<Pref
         };
         let fonts = app.fonts.as_deref();
         let settings = &mut app.settings;
-        ui.horizontal_top(|ui| {
-            ui.allocate_ui_with_layout(
-                egui::vec2(SIDEBAR_WIDTH, height),
-                Layout::top_down(Align::Min),
-                |ui| {
-                    ui.scope(|ui| {
-                        // One line high: the field centres nothing taller than its text.
-                        ui.spacing_mut().interact_size.y = FIELD_LINE;
-                        cr::search_field(
-                            ui,
-                            look,
-                            &mut st.query,
-                            tr("Search settings"),
-                            SIDEBAR_WIDTH,
-                        );
-                    });
-                    let searching = !st.query.trim().is_empty();
-                    let mut group = "";
-                    for page in Page::ALL {
-                        if page.group() != group {
-                            group = page.group();
-                            ui.add_space(8.0);
-                            caption(ui, look, group);
-                            ui.add_space(2.0);
-                        }
-                        let selected = !searching && st.page == page;
-                        if cr::nav_row(ui, look, page.label(), selected, false).clicked() {
-                            st.page = page;
-                            st.query.clear();
-                        }
-                    }
-                },
-            );
-            ui.add_space(12.0);
-            ui.allocate_ui_with_layout(
-                egui::vec2(ui.available_width(), height),
-                Layout::top_down(Align::Min),
-                |ui| {
-                    ui.set_min_height(height);
-                    egui::ScrollArea::vertical()
-                        .id_salt("prefs-scroll")
-                        .max_height(height)
-                        .auto_shrink([false, false])
-                        .show(ui, |ui| {
-                            let mut env = Env {
-                                look,
-                                s: settings,
-                                fonts,
-                                st: &mut st,
-                                accounts: &accounts,
-                                changed: false,
-                                action: None,
-                            };
-                            pages(ui, &mut env);
-                            changed |= env.changed;
-                            if let Some(a) = env.action {
-                                action = Some(a);
-                            }
-                        });
-                },
-            );
-        });
+        // Fixed, so the window never changes size from page to page. In a window too low for the
+        // list of pages, the whole of it scrolls.
+        egui::ScrollArea::vertical()
+            .id_salt("prefs-window")
+            .max_height(height)
+            .min_scrolled_height(height)
+            .auto_shrink([false, true])
+            .show(ui, |ui| {
+                let size = egui::vec2(ui.available_width(), height.max(LEAST_HEIGHT));
+                let rect = ui.allocate_space(size).1;
+                let ui = &mut ui.new_child(egui::UiBuilder::new().max_rect(rect));
+                let shell = crate::ui::eng_look(look);
+                let nothing = trf("No settings match “{}”.", &[st.shell.query.trim()]);
+                let labels = prefs::Labels {
+                    search: tr("Search settings"),
+                    no_match: &nothing,
+                };
+                let mut state = std::mem::take(&mut st.shell);
+                let mut env = Env {
+                    look,
+                    s: settings,
+                    fonts,
+                    st: &mut st,
+                    accounts: &accounts,
+                    changed: false,
+                    action: None,
+                };
+                prefs::show(ui, &shell, &pages(), &mut state, &labels, |ui, cx, id| {
+                    env.page(ui, cx, id)
+                });
+                changed |= env.changed;
+                if let Some(a) = env.action {
+                    action = Some(a);
+                }
+                st.shell = state;
+            });
     });
     if changed {
         st.dirty = true;
@@ -307,194 +270,12 @@ struct Env<'a> {
     action: Option<Action>,
 }
 
-/// What is being drawn: the search words, the headings still waiting for their first row, and how
-/// many rows were drawn, so a search that finds nothing can say so.
-struct Cx {
-    query: String,
-    title: Option<&'static str>,
-    section: Option<&'static str>,
-    drawn: usize,
-}
-
-impl Cx {
-    fn wants(&self, label: &str, hint: &str) -> bool {
-        self.query.is_empty()
-            || label.to_lowercase().contains(&self.query)
-            || hint.to_lowercase().contains(&self.query)
-    }
-
-    /// Draw the headings that were waiting, now that a row is going to follow them.
-    fn flush(&mut self, ui: &mut Ui, look: &Look) {
-        let p = &look.palette;
-        if let Some(title) = self.title.take() {
-            ui.label(
-                RichText::new(title)
-                    .font(nodalia_theme::engineering::panel_title())
-                    .color(color(p.text_primary)),
-            );
-        }
-        if let Some(section) = self.section.take() {
-            ui.add_space(14.0);
-            caption(ui, look, section);
-            ui.add_space(4.0);
-        }
-        self.drawn += 1;
-    }
-}
-
-fn pages(ui: &mut Ui, env: &mut Env) {
-    let query = env.st.query.trim().to_lowercase();
-    let searching = !query.is_empty();
-    let mut cx = Cx {
-        query,
-        title: None,
-        section: None,
-        drawn: 0,
-    };
-    let list: Vec<Page> = if searching {
-        Page::ALL.to_vec()
-    } else {
-        vec![env.st.page]
-    };
-    for page in list {
-        cx.title = Some(page.label());
-        if !searching {
-            // A page shows its own name at once, even before its first row.
-            cx.flush(ui, env.look);
-            cx.drawn = 0;
-        }
-        cx.section = None;
-        match page {
-            Page::Appearance => appearance(ui, env, &mut cx),
-            Page::Colors => colors(ui, env, &mut cx),
-            Page::Editor => editor(ui, env, &mut cx),
-            Page::Files => files(ui, env, &mut cx),
-            Page::Terminal => terminal(ui, env, &mut cx),
-            Page::Accounts => accounts(ui, env, &mut cx),
-            Page::Tools => tools(ui, env, &mut cx),
-            Page::Advanced => advanced(ui, env, &mut cx),
-        }
-        cx.title = None;
-    }
-    if searching && cx.drawn == 0 {
-        ui.add_space(20.0);
-        ui.label(
-            RichText::new(trf("No settings match “{}”.", &[env.st.query.trim()]))
-                .color(color(env.look.palette.text_secondary)),
-        );
-    }
-}
-
-fn section(cx: &mut Cx, title: &'static str) {
-    cx.section = Some(tr(title));
-}
-
-/// One setting: its name and a line saying what it does on the left, its control on the right.
-/// Returns whether the control changed something.
-fn row(
-    cx: &mut Cx,
-    ui: &mut Ui,
-    look: &Look,
-    label: &'static str,
-    hint: &'static str,
-    add: impl FnOnce(&mut Ui) -> bool,
-) -> bool {
-    let (label, hint) = (tr(label), tr(hint));
-    if !cx.wants(label, hint) {
-        return false;
-    }
-    cx.flush(ui, look);
-    let p = &look.palette;
-    ui.add_space(6.0);
-    // The text is measured first, so the label and the control share the row's middle. It wraps
-    // before the control, whose width is the one it had in the last frame.
-    let width = ui.available_width();
-    let id = ui.scope_id().with(("setting", label));
-    let taken: f32 = ui.data(|d| d.get_temp(id)).unwrap_or(0.0);
-    let wrap = (width * 0.55).min(width - taken - 16.0).max(80.0);
-    let text = |ui: &Ui, text: &str, size: f32, ink| {
-        let font = egui::FontId::proportional(size);
-        ui.painter().layout(text.to_owned(), font, color(ink), wrap)
-    };
-    let title = text(ui, label, font_size::BODY, p.text_primary);
-    let note = (!hint.is_empty()).then(|| text(ui, hint, font_size::BODY - 1.0, p.text_tertiary));
-    let words = title.size().y + note.as_ref().map_or(0.0, |n| n.size().y + 6.0);
-    let height = words.max(32.0);
-    let (rect, resp) = ui.allocate_exact_size(egui::vec2(width, height), egui::Sense::hover());
-    resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, label));
-    let mut at = egui::pos2(rect.left(), rect.center().y - words / 2.0);
-    let below = title.size().y + 6.0;
-    ui.painter().galley(at, title, color(p.text_primary));
-    if let Some(note) = note {
-        at.y += below;
-        ui.painter().galley(at, note, color(p.text_tertiary));
-    }
-    let control = ui.scope_builder(
-        egui::UiBuilder::new()
-            .max_rect(rect.with_min_x(rect.left() + 80.0))
-            .layout(Layout::right_to_left(Align::Center)),
-        |ui| {
-            let changed = add(ui);
-            (changed, rect.right() - ui.min_rect().left())
-        },
-    );
-    let (changed, used) = control.inner;
-    if (used - taken).abs() > 0.5 {
-        ui.data_mut(|d| d.insert_temp(id, used));
-        ui.ctx().request_repaint();
-    }
-    ui.add_space(8.0);
-    let y = ui.cursor().top();
-    ui.painter().hline(
-        ui.min_rect().x_range(),
-        y,
-        Stroke::new(1.0, color(p.border_subtle)),
-    );
-    changed
-}
-
-/// A block that spans the page, such as a grid of themes. `words` are extra things a search for
-/// it should find.
-fn block(
-    cx: &mut Cx,
-    ui: &mut Ui,
-    look: &Look,
-    label: &'static str,
-    words: &'static str,
-    add: impl FnOnce(&mut Ui) -> bool,
-) -> bool {
-    let (label, words) = (tr(label), tr(words));
-    if !cx.wants(label, words) {
-        return false;
-    }
-    cx.flush(ui, look);
-    ui.add_space(8.0);
-    add(ui)
-}
-
-/// Buttons that pick one of several values.
-fn choice<T: Copy + PartialEq>(ui: &mut Ui, value: &mut T, options: &[(T, &str)]) -> bool {
-    let mut changed = false;
-    // The row lays out right to left, so the options go in backwards to read in order.
-    for (v, label) in options.iter().rev() {
-        if ui.selectable_label(*value == *v, *label).clicked() && *value != *v {
-            *value = *v;
-            changed = true;
-        }
-    }
-    changed
-}
-
-fn switch(ui: &mut Ui, value: &mut bool) -> bool {
-    ui.checkbox(value, "").changed()
-}
-
 fn text_field(ui: &mut Ui, look: &Look, text: &mut String, hint: &str, width: f32) -> bool {
     // A box of its own height: in the middle of a row the frame would take the whole of it.
     let size = egui::vec2(width + 18.0, FIELD_LINE + 10.0);
     ui.allocate_ui_with_layout(size, Layout::top_down(Align::Min), |ui| {
         ui.spacing_mut().interact_size.y = FIELD_LINE;
-        cr::field_frame(look)
+        nodalia_theme::engineering::field(&crate::ui::eng_look(look))
             .inner_margin(egui::Margin::symmetric(8, 4))
             .show(ui, |ui| {
                 ui.add(
@@ -516,53 +297,883 @@ fn slider(
     value: &mut f32,
     range: std::ops::RangeInclusive<f32>,
     suffix: &str,
-) -> egui::Response {
+) -> bool {
     ui.add(
         nodalia_theme::slider::Slider::new(value, range)
             .suffix(suffix.to_owned())
             .max_decimals(2),
     )
+    .changed()
 }
 
-// --- Appearance -----------------------------------------------------------------------------
+/// Buttons in a row that pick one of several values.
+fn choice<T: Copy + PartialEq>(
+    ui: &mut Ui,
+    cx: &Cx,
+    label: &str,
+    hint: &str,
+    options: &[(T, &str)],
+    value: &mut T,
+) -> bool {
+    let names: Vec<&str> = options.iter().map(|o| o.1).collect();
+    // A value none of them stands for, such as one typed into the file, leaves all unselected.
+    let at = options.iter().position(|o| o.0 == *value);
+    let picked = cx.choice(ui, label, hint, &names, at.unwrap_or(usize::MAX));
+    pick(picked, options.iter().map(|o| o.0), value)
+}
 
-fn appearance(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
-    let look = env.look;
-    let s = &mut *env.s;
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Window theme",
-        "Follow the system, or always light or dark.",
-        |ui| {
-            choice(
+/// The same with a drawing for each value.
+fn cards<T: Copy + PartialEq>(
+    ui: &mut Ui,
+    cx: &Cx,
+    label: &str,
+    hint: &str,
+    options: &[(T, Card)],
+    value: &mut T,
+) -> bool {
+    let list: Vec<Card> = options.iter().map(|o| o.1).collect();
+    let at = options.iter().position(|o| o.0 == *value);
+    let picked = cx.cards(ui, label, hint, &list, at.unwrap_or(usize::MAX));
+    pick(picked, options.iter().map(|o| o.0), value)
+}
+
+fn pick<T>(picked: Option<usize>, mut values: impl Iterator<Item = T>, value: &mut T) -> bool {
+    match picked.and_then(|i| values.nth(i)) {
+        Some(v) => {
+            *value = v;
+            true
+        }
+        None => false,
+    }
+}
+
+/// Things that are each on or off, as drawings. The section above them names the group.
+fn tiles(ui: &mut Ui, cx: &Cx, flags: &mut [(Card, &mut bool)]) -> bool {
+    let shown: Vec<(Card, bool)> = flags.iter().map(|(card, on)| (*card, **on)).collect();
+    let hint = tr("Click one to turn it on or off");
+    let Some((_, flag)) = cx
+        .tiles(ui, "", hint, &shown)
+        .and_then(|i| flags.get_mut(i))
+    else {
+        return false;
+    };
+    **flag = !**flag;
+    true
+}
+
+fn button(ui: &mut Ui, cx: &Cx, look: &Look, label: &str, hint: &str, text: &str) -> bool {
+    cx.row(ui, label, hint, |ui| {
+        cr::secondary_button(ui, look, text, true).clicked()
+    })
+    .unwrap_or(false)
+}
+
+impl Env<'_> {
+    fn page(&mut self, ui: &mut Ui, cx: &Cx, id: &str) {
+        match id {
+            "appearance" => self.appearance(ui, cx),
+            "colors" => self.colors(ui, cx),
+            "startup" => self.startup(ui, cx),
+            "accounts" => self.accounts(ui, cx),
+            "advanced" => self.advanced(ui, cx),
+            "editor" => self.editor(ui, cx),
+            "typing" => self.typing(ui, cx),
+            "files" => self.files(ui, cx),
+            "terminal" => self.terminal(ui, cx),
+            _ => self.tools(ui, cx),
+        }
+    }
+
+    // --- Interface --------------------------------------------------------------------------
+
+    fn appearance(&mut self, ui: &mut Ui, cx: &Cx) {
+        let (s, st) = (&mut *self.s, &mut *self.st);
+        let mut changed = false;
+        cx.section(ui, tr("Theme"), |ui| {
+            let system = pictures::theme_system(Accent::Codigo);
+            let light = pictures::theme(Mode::Light, Accent::Codigo);
+            let dark = pictures::theme(Mode::Dark, Accent::Codigo);
+            changed |= cards(
                 ui,
-                &mut s.appearance,
+                cx,
+                tr("Window theme"),
+                tr("Follow the system, or always light or dark."),
                 &[
-                    (Appearance::System, tr("System")),
-                    (Appearance::Light, tr("Light")),
-                    (Appearance::Dark, tr("Dark")),
+                    (Appearance::System, Card::new(tr("System"), &system)),
+                    (Appearance::Light, Card::new(tr("Light"), &light)),
+                    (Appearance::Dark, Card::new(tr("Dark"), &dark)),
                 ],
+                &mut s.appearance,
+            );
+            let (normal, high) = (pictures::contrast(false), pictures::contrast(true));
+            changed |= cards(
+                ui,
+                cx,
+                tr("Contrast"),
+                tr("Stronger borders and text, for easier reading."),
+                &[
+                    (false, Card::new(tr("Standard"), &normal)),
+                    (true, Card::new(tr("High contrast"), &high)),
+                ],
+                &mut s.high_contrast,
+            );
+        });
+        cx.section(ui, tr("Window"), |ui| {
+            changed |= zoom(ui, cx, s, &mut st.zoom);
+            let (moves, still) = (pictures::motion(true), pictures::motion(false));
+            changed |= cards(
+                ui,
+                cx,
+                tr("Reduce motion"),
+                tr("Turns the animations off."),
+                &[
+                    (false, Card::new(tr("Animated"), &moves)),
+                    (true, Card::new(tr("Still"), &still)),
+                ],
+                &mut s.reduced_motion,
+            );
+            if crate::chrome::NDL_CONTROLS_POSSIBLE {
+                let (ndl, native) = (
+                    pictures::window_buttons(true),
+                    pictures::window_buttons(false),
+                );
+                changed |= cards(
+                    ui,
+                    cx,
+                    tr("Window buttons"),
+                    tr("A change takes effect when Código restarts."),
+                    &[
+                        (false, Card::new("Nodalia", &ndl)),
+                        (true, Card::new(tr("System"), &native)),
+                    ],
+                    &mut s.native_window_controls,
+                );
+            }
+        });
+        cx.section(ui, tr("Language"), |ui| changed |= language(ui, cx, s));
+        self.changed |= changed;
+    }
+
+    fn colors(&mut self, ui: &mut Ui, cx: &Cx) {
+        let look = self.look;
+        sample(ui, cx, self.s, look);
+        cx.section(ui, tr("Theme"), |ui| {
+            self.changed |= theme_cards(ui, cx, look, self.s);
+            let import = button(
+                ui,
+                cx,
+                look,
+                tr("Import a VS Code theme…"),
+                tr("Reads a theme file (.json) and uses its colours for the editor."),
+                tr("Choose a file…"),
+            );
+            if import {
+                self.action = Some(Action::ImportTheme);
+            }
+            let any = !self.s.color_overrides.is_empty();
+            let reset = cx.row(
+                ui,
+                tr("Reset colours"),
+                tr("Goes back to the colours of the theme."),
+                |ui| cr::secondary_button(ui, look, tr("Reset"), any).clicked(),
+            );
+            if reset == Some(true) {
+                self.s.color_overrides.clear();
+                self.changed = true;
+            }
+        });
+        for (title, code) in [(tr("Editor colours"), false), (tr("Code colours"), true)] {
+            cx.section(ui, title, |ui| {
+                for slot in Slot::all().filter(|s| matches!(s, Slot::Syntax(_)) == code) {
+                    self.changed |= slot_row(ui, cx, look, self.s, slot);
+                }
+            });
+        }
+    }
+
+    fn startup(&mut self, ui: &mut Ui, cx: &Cx) {
+        let s = &mut *self.s;
+        let mut changed = false;
+        let (home, tabs) = (art::start(true), art::start(false));
+        changed |= cards(
+            ui,
+            cx,
+            tr("When Código opens"),
+            tr("On Home, your last tabs stay open behind it."),
+            &[
+                (true, Card::new(tr("Home"), &home)),
+                (false, Card::new(tr("Your last tabs"), &tabs)),
+            ],
+            &mut s.start_on_home,
+        );
+        changed |= cx.switch(
+            ui,
+            tr("Show the loading banner"),
+            tr("Código's banner while the window gets ready."),
+            &mut s.loading_banner,
+        );
+        changed |= cx.switch(
+            ui,
+            tr("Check for updates when Código starts"),
+            "",
+            &mut s.check_updates,
+        );
+        self.changed |= changed;
+    }
+
+    fn accounts(&mut self, ui: &mut Ui, cx: &Cx) {
+        let look = self.look;
+        let accounts = self.accounts;
+        cx.section(ui, "GitHub", |ui| {
+            let label = match &accounts.github {
+                Some(user) => trf("Signed in as {}", &[user]),
+                None => tr("Sign in…").to_owned(),
+            };
+            let open = button(
+                ui,
+                cx,
+                look,
+                tr("GitHub account"),
+                tr("Pull requests, issues and cloning. The token is kept in the system's keyring."),
+                &label,
+            );
+            if open {
+                self.action = Some(Action::ShowGitHub);
+            }
+        });
+        cx.section(ui, "GitLab", |ui| {
+            let label = match &accounts.gitlab {
+                Some(user) => trf("Signed in as {} on {}", &[user, &accounts.gitlab_host]),
+                None => tr("Sign in…").to_owned(),
+            };
+            let open = button(
+                ui,
+                cx,
+                look,
+                tr("GitLab account"),
+                tr("Merge requests, issues and cloning. The token is kept in the system's keyring."),
+                &label,
+            );
+            if open {
+                self.action = Some(Action::ShowGitLab);
+            }
+            let typed = &mut self.st.gitlab_host;
+            let used = cx.row(
+                ui,
+                tr("GitLab server"),
+                tr("gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for."),
+                |ui| {
+                    let used = cr::secondary_button(ui, look, tr("Use"), true).clicked();
+                    text_field(ui, look, typed, "gitlab.com", 170.0);
+                    used
+                },
+            );
+            if used == Some(true) {
+                self.action = Some(Action::UseGitlabHost);
+            }
+        });
+    }
+
+    fn advanced(&mut self, ui: &mut Ui, cx: &Cx) {
+        let look = self.look;
+        cx.section(ui, tr("Settings file"), |ui| {
+            let path = Settings::file().map_or_else(String::new, |p| p.display().to_string());
+            let _ = cx.row(
+                ui,
+                tr("Settings file"),
+                tr("Everything here is saved in this file. You can also edit it by hand."),
+                |ui| {
+                    let text = RichText::new(path)
+                        .monospace()
+                        .size(font_size::BODY - 1.0)
+                        .color(color(look.palette.text_secondary));
+                    ui.set_max_width(360.0);
+                    ui.add(egui::Label::new(text).truncate().selectable(true));
+                },
+            );
+        });
+        cx.section(ui, tr("Reset"), |ui| {
+            let armed = self.st.reset_armed;
+            let label = if armed {
+                tr("Click again to reset everything")
+            } else {
+                tr("Reset")
+            };
+            let clicked = button(
+                ui,
+                cx,
+                look,
+                tr("Reset all preferences"),
+                tr("Goes back to how Código was when it was installed. Your recent projects are kept."),
+                label,
+            );
+            if clicked && armed {
+                self.action = Some(Action::ResetAll);
+            }
+            self.st.reset_armed |= clicked;
+        });
+    }
+
+    // --- Development ------------------------------------------------------------------------
+
+    fn editor(&mut self, ui: &mut Ui, cx: &Cx) {
+        let look = self.look;
+        sample(ui, cx, self.s, look);
+        cx.section(ui, tr("Font"), |ui| {
+            self.font(ui, cx);
+            let s = &mut *self.s;
+            let size = cx.row(
+                ui,
+                tr("Font size"),
+                tr("The size of the code, in points."),
+                |ui| slider(ui, &mut s.font_size, MIN_FONT_SIZE..=MAX_FONT_SIZE, " pt"),
+            );
+            let height = cx.row(
+                ui,
+                tr("Line height"),
+                tr("How much room each line takes, as a multiple of the font size."),
+                |ui| {
+                    let range = MIN_LINE_HEIGHT..=MAX_LINE_HEIGHT;
+                    slider(ui, &mut s.line_height, range, "×")
+                },
+            );
+            self.changed |= size == Some(true) || height == Some(true);
+        });
+        let s = &mut *self.s;
+        let st = &mut *self.st;
+        let mut changed = false;
+        cx.section(ui, tr("Cursor"), |ui| {
+            let (line, block, under) = (
+                art::cursor(CursorStyle::Line),
+                art::cursor(CursorStyle::Block),
+                art::cursor(CursorStyle::Underline),
+            );
+            changed |= cards(
+                ui,
+                cx,
+                tr("Cursor style"),
+                "",
+                &[
+                    (CursorStyle::Line, Card::new(tr("Line"), &line)),
+                    (CursorStyle::Block, Card::new(tr("Block"), &block)),
+                    (CursorStyle::Underline, Card::new(tr("Underline"), &under)),
+                ],
+                &mut s.cursor_style,
+            );
+            changed |= cx.switch(ui, tr("Blinking cursor"), "", &mut s.cursor_blink);
+        });
+        cx.section(ui, tr("Display"), |ui| {
+            let numbers = art::part(Part::LineNumbers);
+            let folding = art::part(Part::Folding);
+            let minimap = art::part(Part::Minimap);
+            let sticky = art::part(Part::Sticky);
+            let blame = art::part(Part::Blame);
+            let active = art::part(Part::ActiveLine);
+            let brackets = art::part(Part::Brackets);
+            let same = art::part(Part::Occurrences);
+            let guides = art::part(Part::IndentGuides);
+            let spaces = art::part(Part::Whitespace);
+            let wrap = art::part(Part::Wrap);
+            let mut parts = [
+                (Card::new(tr("Line numbers"), &numbers), &mut s.line_numbers),
+                (
+                    Card::new(tr("Highlight the current line"), &active),
+                    &mut s.highlight_active_line,
+                ),
+                (
+                    Card::new(tr("Show the minimap"), &minimap)
+                        .note(tr("An overview of the whole file beside the editor.")),
+                    &mut s.minimap,
+                ),
+                (
+                    Card::new(tr("Show who changed the line"), &blame).note(tr(
+                        "Who last changed the line the cursor is on, at the end of the line.",
+                    )),
+                    &mut s.blame,
+                ),
+                (
+                    Card::new(tr("Code folding"), &folding)
+                        .note(tr("Chevrons in the gutter to collapse blocks of code.")),
+                    &mut s.code_folding,
+                ),
+                (
+                    Card::new(tr("Sticky scroll"), &sticky).note(tr(
+                        "Keep the lines that open the blocks you are inside pinned to the top.",
+                    )),
+                    &mut s.sticky_scroll,
+                ),
+                (
+                    Card::new(tr("Match brackets"), &brackets).note(tr(
+                        "Mark the bracket beside the cursor and the one it pairs with.",
+                    )),
+                    &mut s.bracket_matching,
+                ),
+                (
+                    Card::new(tr("Highlight occurrences"), &same).note(tr(
+                        "Shade the other places the word under the cursor appears.",
+                    )),
+                    &mut s.highlight_occurrences,
+                ),
+                (
+                    Card::new(tr("Indent guides"), &guides)
+                        .note(tr("Thin vertical lines at each level of indentation.")),
+                    &mut s.indent_guides,
+                ),
+                (
+                    Card::new(tr("Show whitespace"), &spaces)
+                        .note(tr("Spaces and tabs as dots and arrows.")),
+                    &mut s.show_whitespace,
+                ),
+                (
+                    Card::new(tr("Word wrap"), &wrap).note(tr(
+                        "Long lines continue on the next row instead of scrolling sideways.",
+                    )),
+                    &mut s.word_wrap,
+                ),
+            ];
+            changed |= tiles(ui, cx, &mut parts);
+            let ruled = cx.row(
+                ui,
+                tr("Rulers"),
+                tr("Columns where a thin line is drawn, such as 80, 100."),
+                |ui| text_field(ui, look, &mut st.rulers, "80, 100", 140.0),
+            );
+            if ruled == Some(true) {
+                s.rulers = parse_rulers(&st.rulers);
+                changed = true;
+            }
+        });
+        cx.section(ui, tr("Scrolling"), |ui| {
+            changed |= cx.switch(
+                ui,
+                tr("Scroll past the end of the file"),
+                "",
+                &mut s.scroll_past_end,
+            );
+            let wheel = cx.row(ui, tr("Wheel speed"), "", |ui| {
+                slider(
+                    ui,
+                    &mut s.wheel_speed,
+                    MIN_WHEEL_SPEED..=MAX_WHEEL_SPEED,
+                    "×",
+                )
+            });
+            changed |= wheel == Some(true);
+        });
+        self.changed |= changed;
+    }
+
+    /// The code font: the one in use, and a list of the installed ones to pick from.
+    fn font(&mut self, ui: &mut Ui, cx: &Cx) {
+        let look = self.look;
+        let current = if self.s.font_family.is_empty() {
+            tr("Built-in")
+        } else {
+            self.s.font_family.as_str()
+        };
+        let label = format!("{current}  ▾");
+        let clicked = cx.row(
+            ui,
+            tr("Code font"),
+            tr("Any font installed on this computer. Fixed-width ones are the best for code."),
+            |ui| cr::secondary_button(ui, look, &label, true).clicked(),
+        );
+        let st = &mut *self.st;
+        st.font_open ^= clicked == Some(true);
+        if !st.font_open || clicked.is_none() {
+            return;
+        }
+        ui.add_space(6.0);
+        ui.horizontal(|ui| {
+            cr::search_field(ui, look, &mut st.font_query, tr("Search fonts"), 240.0);
+            ui.checkbox(&mut st.mono_only, tr("Fixed-width only"));
+            if !self.s.font_family.is_empty()
+                && cr::secondary_button(ui, look, tr("Use the built-in font"), true).clicked()
+            {
+                self.s.font_family.clear();
+                self.changed = true;
+            }
+        });
+        ui.add_space(4.0);
+        let Some(fonts) = self.fonts else {
+            ui.label(
+                RichText::new(tr("Looking for the installed fonts…"))
+                    .color(color(look.palette.text_secondary)),
+            );
+            return;
+        };
+        let q = st.font_query.trim().to_lowercase();
+        let shown: Vec<&Family> = fonts
+            .iter()
+            .filter(|f| {
+                (!st.mono_only || f.mono) && (q.is_empty() || f.name.to_lowercase().contains(&q))
+            })
+            .collect();
+        if shown.is_empty() {
+            ui.label(
+                RichText::new(tr("No font matches.")).color(color(look.palette.text_secondary)),
+            );
+            return;
+        }
+        cr::field_frame(look).show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            egui::ScrollArea::vertical()
+                .id_salt("prefs-fonts")
+                .max_height(220.0)
+                .show_rows(ui, 26.0, shown.len(), |ui, range| {
+                    for family in shown.get(range).into_iter().flatten() {
+                        let selected = self.s.font_family == family.name;
+                        let resp = ui.selectable_label(selected, family.name.as_str());
+                        if resp.clicked() {
+                            self.s.font_family = family.name.clone();
+                            self.changed = true;
+                        }
+                    }
+                });
+        });
+    }
+
+    fn typing(&mut self, ui: &mut Ui, cx: &Cx) {
+        let s = &mut *self.s;
+        let mut changed = false;
+        let pairs = art::typing(Help::Pairs);
+        let suggest = art::typing(Help::Suggest);
+        let enter = art::typing(Help::Enter);
+        changed |= tiles(
+            ui,
+            cx,
+            &mut [
+                (
+                    Card::new(tr("Close brackets and quotes automatically"), &pairs),
+                    &mut s.auto_close_pairs,
+                ),
+                (
+                    Card::new(tr("Suggest while typing"), &suggest),
+                    &mut s.suggest_while_typing,
+                ),
+                (
+                    Card::new(tr("Accept suggestions with Enter"), &enter),
+                    &mut s.suggest_enter,
+                ),
+            ],
+        );
+        if s.suggest_while_typing {
+            changed |= choice(
+                ui,
+                cx,
+                tr("Letters before suggesting"),
+                "",
+                &[(1, "1"), (2, "2"), (3, "3"), (4, "4"), (5, "5")],
+                &mut s.suggest_after,
+            );
+        }
+        cx.section(ui, tr("Indentation"), |ui| {
+            let (language, spaces, tabs) = (
+                art::indent(IndentStyle::Language),
+                art::indent(IndentStyle::Spaces),
+                art::indent(IndentStyle::Tabs),
+            );
+            changed |= cards(
+                ui,
+                cx,
+                tr("Indentation of new files"),
+                "",
+                &[
+                    (
+                        IndentStyle::Language,
+                        Card::new(tr("By language"), &language),
+                    ),
+                    (IndentStyle::Spaces, Card::new(tr("Spaces"), &spaces)),
+                    (IndentStyle::Tabs, Card::new(tr("Tabs"), &tabs)),
+                ],
+                &mut s.indent_style,
+            );
+            if s.indent_style == IndentStyle::Spaces {
+                changed |= choice(
+                    ui,
+                    cx,
+                    tr("Spaces per level"),
+                    "",
+                    &[(2, "2"), (3, "3"), (4, "4"), (8, "8")],
+                    &mut s.indent_size,
+                );
+            }
+            changed |= choice(
+                ui,
+                cx,
+                tr("Width of a tab"),
+                "",
+                &[
+                    (0, tr("By language")),
+                    (2, "2"),
+                    (3, "3"),
+                    (4, "4"),
+                    (8, "8"),
+                ],
+                &mut s.tab_width,
+            );
+        });
+        self.changed |= changed;
+    }
+
+    fn files(&mut self, ui: &mut Ui, cx: &Cx) {
+        let look = self.look;
+        let s = &mut *self.s;
+        let mut changed = false;
+        cx.section(ui, tr("Saving"), |ui| {
+            let (off, focus, delay) = (
+                art::auto_save(AutoSave::Off),
+                art::auto_save(AutoSave::OnFocusLoss),
+                art::auto_save(AutoSave::AfterDelay),
+            );
+            changed |= cards(
+                ui,
+                cx,
+                tr("Auto save"),
+                tr("Saves changed files by itself."),
+                &[
+                    (AutoSave::Off, Card::new(tr("Off"), &off)),
+                    (
+                        AutoSave::OnFocusLoss,
+                        Card::new(tr("When the window loses focus"), &focus),
+                    ),
+                    (AutoSave::AfterDelay, Card::new(tr("After a delay"), &delay)),
+                ],
+                &mut s.auto_save,
+            );
+            if s.auto_save == AutoSave::AfterDelay {
+                let mut seconds = s.auto_save_delay_ms as f32 / 1000.0;
+                let moved = cx.row(
+                    ui,
+                    tr("Auto save delay"),
+                    tr("How long after the last edit."),
+                    |ui| slider(ui, &mut seconds, 0.2..=60.0, " s"),
+                );
+                if moved == Some(true) {
+                    s.auto_save_delay_ms = (seconds * 1000.0).round() as u64;
+                    changed = true;
+                }
+            }
+            let (trim, newline) = (art::part(Part::Trim), art::part(Part::FinalNewline));
+            changed |= tiles(
+                ui,
+                cx,
+                &mut [
+                    (
+                        Card::new(tr("Trim trailing whitespace on save"), &trim),
+                        &mut s.trim_trailing_whitespace_on_save,
+                    ),
+                    (
+                        Card::new(tr("Insert a final newline on save"), &newline),
+                        &mut s.insert_final_newline_on_save,
+                    ),
+                ],
+            );
+            let (lf, crlf) = (art::new_lines(NewLines::Lf), art::new_lines(NewLines::Crlf));
+            changed |= cards(
+                ui,
+                cx,
+                tr("Line endings of new files"),
+                "",
+                &[
+                    (NewLines::Lf, Card::new("LF", &lf).note("Linux, macOS")),
+                    (NewLines::Crlf, Card::new("CRLF", &crlf).note("Windows")),
+                ],
+                &mut s.new_lines,
+            );
+        });
+        cx.section(ui, tr("Explorer"), |ui| {
+            let (hidden, ignored) = (art::tree(false), art::tree(true));
+            changed |= tiles(
+                ui,
+                cx,
+                &mut [
+                    (
+                        Card::new(tr("Show hidden files"), &hidden),
+                        &mut s.show_hidden_files,
+                    ),
+                    (
+                        Card::new(tr("Show the files Git ignores"), &ignored),
+                        &mut s.show_ignored_files,
+                    ),
+                ],
+            );
+        });
+        cx.section(ui, tr("Recent folders"), |ui| {
+            let kept = cx.row(ui, tr("Recent folders to remember"), "", |ui| {
+                let range = MIN_RECENT..=MAX_RECENT;
+                ui.add(nodalia_theme::slider::Slider::new(
+                    &mut s.recent_limit,
+                    range,
+                ))
+            });
+            if let Some(slider) = kept {
+                // Only once it is let go: dragging past a small number must not forget folders.
+                if slider.drag_stopped() || (slider.changed() && !slider.dragged()) {
+                    s.recent_projects.truncate(s.recent_limit);
+                }
+                changed |= slider.changed() || slider.drag_stopped();
+            }
+            let any = !s.recent_projects.is_empty();
+            let forget = cx.row(ui, tr("Forget the recent folders"), "", |ui| {
+                cr::secondary_button(ui, look, tr("Forget"), any).clicked()
+            });
+            if forget == Some(true) {
+                s.recent_projects.clear();
+                changed = true;
+            }
+        });
+        self.changed |= changed;
+    }
+
+    fn terminal(&mut self, ui: &mut Ui, cx: &Cx) {
+        let look = self.look;
+        let s = &mut *self.s;
+        let mut changed = false;
+        cx.section(ui, tr("Shell"), |ui| {
+            let typed = cx.row(
+                ui,
+                tr("Shell program"),
+                tr("A path or a name such as fish or zsh. Empty uses your login shell."),
+                |ui| text_field(ui, look, &mut s.terminal_shell, tr("Login shell"), 220.0),
+            );
+            changed |= typed == Some(true);
+        });
+        cx.section(ui, tr("Display"), |ui| {
+            let mut own_size = s.terminal_font_size > 0.0;
+            if cx.switch(ui, tr("Own text size for the terminal"), "", &mut own_size) {
+                s.terminal_font_size = if own_size { s.font_size } else { 0.0 };
+                changed = true;
+            }
+            if own_size {
+                let size = cx.row(ui, tr("Font size"), "", |ui| {
+                    let range = MIN_FONT_SIZE..=MAX_FONT_SIZE;
+                    slider(ui, &mut s.terminal_font_size, range, " pt")
+                });
+                changed |= size == Some(true);
+            }
+            let lines = cx.row(
+                ui,
+                tr("Lines the terminal remembers"),
+                tr("For the terminals opened from now on."),
+                |ui| {
+                    let range = MIN_SCROLLBACK..=MAX_SCROLLBACK;
+                    let slider =
+                        nodalia_theme::slider::Slider::new(&mut s.terminal_scrollback, range);
+                    ui.add(slider.logarithmic(true)).changed()
+                },
+            );
+            changed |= lines == Some(true);
+        });
+        self.changed |= changed;
+    }
+
+    fn tools(&mut self, ui: &mut Ui, cx: &Cx) {
+        let look = self.look;
+        let s = &mut *self.s;
+        let mut changed = false;
+        let mut open = false;
+        cx.section(ui, tr("Language servers"), |ui| {
+            changed |= cx.switch(
+                ui,
+                tr("Use language servers for diagnostics when one is installed"),
+                tr("Errors, completions and go to definition."),
+                &mut s.language_servers,
+            );
+        });
+        cx.section(ui, tr("Assistant"), |ui| {
+            let label = format!("{}  ·  {}", s.ai_provider, tr("Configure…"));
+            open = button(
+                ui,
+                cx,
+                look,
+                tr("Assistant provider and key"),
+                tr("Which model answers, and where. Keys are kept in the system's keyring."),
+                &label,
+            );
+            changed |= cx.switch(
+                ui,
+                tr("Let the assistant see the open file and the project"),
+                tr("Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent."),
+                &mut s.ai_context,
+            );
+            changed |= cx.switch(
+                ui,
+                tr("Suggest code as you type"),
+                tr("Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says."),
+                &mut s.ai_inline,
+            );
+            changed |= cx.switch(
+                ui,
+                tr("Suggest the next edit"),
+                tr("After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on."),
+                &mut s.ai_next_edit,
+            );
+            changed |= cx.switch(
+                ui,
+                tr("Let the assistant work on its own"),
+                tr("It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply."),
+                &mut s.ai_agent,
+            );
+            let mut policy = Policy::from_id(&s.ai_policy);
+            let picked = choice(
+                ui,
+                cx,
+                tr("Ask before"),
+                tr("Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused."),
+                &[
+                    (Policy::Careful, tr("Everything")),
+                    (Policy::Balanced, tr("Dangerous things")),
+                    (Policy::Free, tr("Nothing")),
+                ],
+                &mut policy,
+            );
+            if picked {
+                s.ai_policy = policy.id().to_owned();
+                changed = true;
+            }
+        });
+        self.changed |= changed;
+        if open {
+            self.action = Some(Action::OpenAssistant);
+        }
+    }
+}
+
+/// The interface zoom: applied when the slider is let go, or it would move under the pointer.
+fn zoom(ui: &mut Ui, cx: &Cx, s: &mut Settings, value: &mut f32) -> bool {
+    let slider = cx.row(
+        ui,
+        tr("Interface zoom"),
+        tr("Makes the whole window bigger or smaller."),
+        |ui| {
+            ui.add(
+                nodalia_theme::slider::Slider::new(value, MIN_UI_SCALE..=MAX_UI_SCALE)
+                    .custom_formatter(|v, _| format!("{:.0}%", v * 100.0))
+                    .custom_parser(|t| {
+                        let number = t.trim().trim_end_matches('%').parse::<f64>().ok();
+                        number.map(|v| v / 100.0)
+                    }),
             )
         },
     );
-    env.changed |= row(
-        cx,
+    let applied = slider.is_some_and(|r| r.drag_stopped() || (r.changed() && !r.dragged()));
+    if applied {
+        s.ui_scale = *value;
+    }
+    applied
+}
+
+fn language(ui: &mut Ui, cx: &Cx, s: &mut Settings) -> bool {
+    // `auto` follows the system; a code a later version no longer has does too.
+    let before = Lang::from_code(&s.language).map_or("auto", Lang::code);
+    let mut code = before;
+    let _ = cx.row(
         ui,
-        look,
-        "Language",
-        "The language of the interface.",
+        tr("Language"),
+        tr("The language of the interface."),
         |ui| {
-            // `auto` follows the system; a code a later version no longer has does too.
-            let mut code: &'static str =
-                i18n::Lang::from_code(&s.language).map_or("auto", i18n::Lang::code);
-            let before = code;
-            let selected = if code == "auto" {
-                tr("System")
-            } else {
-                i18n::Lang::from_code(code).map_or("", |l| l.info().name)
-            };
+            let selected = Lang::from_code(code).map_or(tr("System"), |l| l.info().name);
             egui::ComboBox::from_id_salt("interface-language")
                 .selected_text(selected)
                 .width(180.0)
@@ -573,75 +1184,78 @@ fn appearance(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
                         ui.selectable_value(&mut code, l.code, l.name);
                     }
                 });
-            let changed = code != before;
-            if changed {
-                i18n::set(Lang::from_setting(code));
-                s.language = code.to_owned();
-            }
-            changed
         },
     );
-    let st = &mut *env.st;
-    let mut zoom_applied = false;
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Interface zoom",
-        "Makes the whole window bigger or smaller.",
-        |ui| {
-            let r = ui.add(
-                nodalia_theme::slider::Slider::new(&mut st.zoom, MIN_UI_SCALE..=MAX_UI_SCALE)
-                    .custom_formatter(|v, _| format!("{:.0}%", v * 100.0))
-                    .custom_parser(|t| {
-                        t.trim()
-                            .trim_end_matches('%')
-                            .parse::<f64>()
-                            .ok()
-                            .map(|v| v / 100.0)
-                    }),
-            );
-            if r.drag_stopped() || (r.changed() && !r.dragged()) {
-                zoom_applied = true;
-            }
-            zoom_applied
-        },
-    );
-    if zoom_applied {
-        s.ui_scale = st.zoom;
+    if code == before {
+        return false;
     }
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "High contrast",
-        "Stronger borders and text, for easier reading.",
-        |ui| switch(ui, &mut s.high_contrast),
-    );
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Reduce motion",
-        "Turns the animations off.",
-        |ui| switch(ui, &mut s.reduced_motion),
-    );
-    if crate::chrome::NDL_CONTROLS_POSSIBLE {
-        env.changed |= row(
-            cx,
-            ui,
-            look,
-            "Use the desktop's own window buttons",
-            "Instead of the round Nodalia ones. Takes effect when Código restarts.",
-            |ui| switch(ui, &mut s.native_window_controls),
-        );
-    }
+    i18n::set(Lang::from_setting(code));
+    s.language = code.to_owned();
+    true
 }
 
-// --- Colours --------------------------------------------------------------------------------
+/// The themes, each in its own colours. Picking a dark or light one also moves the window to match.
+fn theme_cards(ui: &mut Ui, cx: &Cx, look: &Look, s: &mut Settings) -> bool {
+    let nodalia = syntax_theme::nodalia_colors(&look.palette);
+    let mut entries: Vec<(&str, &str, Colors, Option<bool>)> =
+        vec![(theme::NODALIA, "Nodalia", nodalia, None)];
+    for preset in theme::PRESETS {
+        entries.push((preset.id, preset.name, preset.colors(), Some(preset.dark)));
+    }
+    let drawn: Vec<_> = entries.iter().map(|e| art::theme(e.2.clone())).collect();
+    let list: Vec<Card> = entries
+        .iter()
+        .zip(&drawn)
+        .map(|(entry, picture)| Card::new(entry.1, picture))
+        .collect();
+    let selected = entries.iter().position(|e| e.0 == s.color_theme);
+    let picked = cx.cards(
+        ui,
+        tr("Colour theme"),
+        tr("Nodalia follows the window. The others also set it light or dark."),
+        &list,
+        selected.unwrap_or(usize::MAX),
+    );
+    let Some((id, _, _, dark)) = picked.and_then(|i| entries.get(i)) else {
+        return false;
+    };
+    s.color_theme = (*id).to_owned();
+    // The overrides were made for the old theme; they would only recolour the new one.
+    s.color_overrides.clear();
+    match dark {
+        Some(true) => s.appearance = Appearance::Dark,
+        Some(false) => s.appearance = Appearance::Light,
+        None => {}
+    }
+    true
+}
 
-fn c32(c: Rgb) -> Color32 {
-    Color32::from_rgb(c.0, c.1, c.2)
+/// One colour of the editor, with a swatch to change it and a button to take the change back.
+fn slot_row(ui: &mut Ui, cx: &Cx, look: &Look, s: &mut Settings, slot: Slot) -> bool {
+    let current = syntax_theme::editor_colors(s, &look.palette).get(slot);
+    let key = slot.key();
+    let overridden = s.color_overrides.contains_key(&key);
+    cx.row(ui, slot_label(slot), "", |ui| {
+        let mut changed = false;
+        let mut rgb = [current.0, current.1, current.2];
+        if ui.color_edit_button_srgb(&mut rgb).changed() {
+            let picked = Rgb(rgb[0], rgb[1], rgb[2]).hex();
+            s.color_overrides.insert(key.clone(), picked);
+            changed = true;
+        }
+        ui.label(
+            RichText::new(current.hex())
+                .monospace()
+                .size(font_size::BODY - 1.0)
+                .color(color(look.palette.text_tertiary)),
+        );
+        if overridden && cr::secondary_button(ui, look, tr("Reset"), true).clicked() {
+            s.color_overrides.remove(&key);
+            changed = true;
+        }
+        changed
+    })
+    .unwrap_or(false)
 }
 
 fn slot_label(slot: Slot) -> &'static str {
@@ -685,194 +1299,10 @@ fn slot_label(slot: Slot) -> &'static str {
     }
 }
 
-fn colors(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
-    let look = env.look;
-    section(cx, "Preview");
-    {
-        let current = syntax_theme::editor_colors(env.s, &look.palette);
-        let (size, line_height) = (env.s.font_size, env.s.line_height);
-        let style = env.s.cursor_style;
-        block(cx, ui, look, "Preview", "", |ui| {
-            preview(ui, look, &current, size, line_height, style);
-            false
-        });
-    }
-    section(cx, "Theme");
-    {
-        let s = &mut *env.s;
-        env.changed |= block(
-            cx,
-            ui,
-            look,
-            "Colour theme",
-            "dracula nord solarized monokai one dark gruvbox",
-            |ui| theme_cards(ui, look, s),
-        );
-    }
-    section(cx, "Editor colours");
-    for slot in Slot::all().take_while(|s| !matches!(s, Slot::Syntax(_))) {
-        env.changed |= slot_row(ui, env, cx, slot);
-    }
-    section(cx, "Code colours");
-    for slot in Slot::all().filter(|s| matches!(s, Slot::Syntax(_))) {
-        env.changed |= slot_row(ui, env, cx, slot);
-    }
-    section(cx, "Import");
-    let look = env.look;
-    {
-        let action = &mut env.action;
-        row(
-            cx,
-            ui,
-            look,
-            "Import a VS Code theme…",
-            "Reads a theme file (.json) and uses its colours for the editor.",
-            |ui| {
-                if cr::secondary_button(ui, look, tr("Choose a file…"), true).clicked() {
-                    *action = Some(Action::ImportTheme);
-                }
-                false
-            },
-        );
-    }
-    section(cx, "Reset");
-    let any = !env.s.color_overrides.is_empty();
-    let s = &mut *env.s;
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Reset colours",
-        "Goes back to the colours of the theme.",
-        |ui| {
-            if cr::secondary_button(ui, look, tr("Reset colours"), any).clicked() {
-                s.color_overrides.clear();
-                true
-            } else {
-                false
-            }
-        },
-    );
-}
-
-/// One colour of the editor, with a swatch to change it and a button to take the change back.
-fn slot_row(ui: &mut Ui, env: &mut Env, cx: &mut Cx, slot: Slot) -> bool {
-    let look = env.look;
-    let current = syntax_theme::editor_colors(env.s, &look.palette).get(slot);
-    let key = slot.key();
-    let overridden = env.s.color_overrides.contains_key(&key);
-    let label = slot_label(slot);
-    let s = &mut *env.s;
-    // The rows are written out with their own label, so one function serves them all.
-    let (label_text, hint) = (label, "");
-    if !cx.wants(label_text, hint) {
-        return false;
-    }
-    cx.flush(ui, look);
-    let mut changed = false;
-    ui.add_space(4.0);
-    ui.horizontal(|ui| {
-        let mut rgb = [current.0, current.1, current.2];
-        if ui.color_edit_button_srgb(&mut rgb).changed() {
-            s.color_overrides
-                .insert(key.clone(), Rgb(rgb[0], rgb[1], rgb[2]).hex());
-            changed = true;
-        }
-        ui.label(RichText::new(label).color(color(look.palette.text_primary)));
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            if overridden && cr::secondary_button(ui, look, tr("Reset"), true).clicked() {
-                s.color_overrides.remove(&key);
-                changed = true;
-            }
-            ui.label(
-                RichText::new(current.hex())
-                    .monospace()
-                    .size(font_size::BODY - 1.0)
-                    .color(color(look.palette.text_tertiary)),
-            );
-        });
-    });
-    changed
-}
-
-/// The grid of themes. Picking a dark or light theme also moves the window to match.
-fn theme_cards(ui: &mut Ui, look: &Look, s: &mut Settings) -> bool {
-    let p = &look.palette;
-    let mut changed = false;
-    let mut entries: Vec<(&str, &str, Colors, Option<bool>)> = vec![(
-        theme::NODALIA,
-        "Nodalia",
-        syntax_theme::nodalia_colors(p),
-        None,
-    )];
-    for preset in theme::PRESETS {
-        entries.push((preset.id, preset.name, preset.colors(), Some(preset.dark)));
-    }
-    ui.horizontal_wrapped(|ui| {
-        ui.spacing_mut().item_spacing = egui::vec2(10.0, 10.0);
-        for (id, name, colors, dark) in entries {
-            let selected = s.color_theme == id;
-            let (rect, resp) = ui.allocate_exact_size(egui::vec2(150.0, 98.0), Sense::click());
-            let painter = ui.painter();
-            let radius = CornerRadius::same(8);
-            painter.rect_filled(rect, radius, c32(colors.get(Slot::Background)));
-            let stroke = if selected {
-                Stroke::new(2.0, color(p.accent_default))
-            } else if resp.hovered() {
-                Stroke::new(1.5, color(p.text_secondary))
-            } else {
-                Stroke::new(1.0, color(p.border_default))
-            };
-            painter.rect_stroke(rect, radius, stroke, egui::StrokeKind::Inside);
-            // A few strokes in the theme's own colours stand for code.
-            let lines: [(f32, f32, Scope); 4] = [
-                (0.0, 46.0, Scope::Keyword),
-                (14.0, 70.0, Scope::Function),
-                (14.0, 54.0, Scope::String),
-                (0.0, 30.0, Scope::Comment),
-            ];
-            for (i, (indent, width, scope)) in lines.into_iter().enumerate() {
-                let y = rect.top() + 14.0 + i as f32 * 12.0;
-                let line = egui::Rect::from_min_size(
-                    egui::pos2(rect.left() + 12.0 + indent, y),
-                    egui::vec2(width, 5.0),
-                );
-                painter.rect_filled(line, CornerRadius::same(2), c32(colors.scope(scope)));
-            }
-            painter.text(
-                egui::pos2(rect.left() + 12.0, rect.bottom() - 10.0),
-                egui::Align2::LEFT_BOTTOM,
-                name,
-                FontId::proportional(font_size::BODY - 1.0),
-                c32(colors.get(Slot::Text)),
-            );
-            if resp.clicked() && !selected {
-                s.color_theme = id.to_owned();
-                // The overrides were made for the old theme; they would only recolour the new one.
-                s.color_overrides.clear();
-                if let Some(dark) = dark {
-                    s.appearance = if dark {
-                        Appearance::Dark
-                    } else {
-                        Appearance::Light
-                    };
-                }
-                changed = true;
-            }
-        }
-    });
-    changed
-}
-
 /// A few lines of code drawn the way the editor draws them.
-fn preview(
-    ui: &mut Ui,
-    look: &Look,
-    colors: &Colors,
-    size: f32,
-    line_height: f32,
-    style: CursorStyle,
-) {
+fn sample(ui: &mut Ui, cx: &Cx, s: &Settings, look: &Look) {
+    let colors = &syntax_theme::editor_colors(s, &look.palette);
+    let (size, line_height, style) = (s.font_size, s.line_height, s.cursor_style);
     type Tokens = Vec<(&'static str, Option<Scope>)>;
     let lines: Vec<Tokens> = vec![
         vec![("// Greets the world", Some(Scope::Comment))],
@@ -908,768 +1338,76 @@ fn preview(
     let pad = 10.0;
     let gutter = 34.0;
     let height = pad * 2.0 + row_h * lines.len() as f32;
-    let (rect, _) =
-        ui.allocate_exact_size(egui::vec2(ui.available_width(), height), Sense::hover());
-    let painter = ui.painter_at(rect);
-    painter.rect_filled(
-        rect,
-        CornerRadius::same(8),
-        c32(colors.get(Slot::Background)),
-    );
-    painter.rect_stroke(
-        rect,
-        CornerRadius::same(8),
-        Stroke::new(1.0, color(look.palette.border_default)),
-        egui::StrokeKind::Inside,
-    );
-    let font = FontId::monospace(size);
-    for (i, tokens) in lines.iter().enumerate() {
-        let y = rect.top() + pad + i as f32 * row_h;
-        let band = egui::Rect::from_min_size(
-            egui::pos2(rect.left() + 1.0, y),
-            egui::vec2(rect.width() - 2.0, row_h),
+    cx.preview(ui, height + 12.0, |painter, rect| {
+        painter.rect_filled(
+            rect,
+            CornerRadius::same(6),
+            c32(colors.get(Slot::Background)),
         );
-        if i == 2 {
-            painter.rect_filled(band, CornerRadius::ZERO, c32(colors.get(Slot::ActiveLine)));
-        }
-        painter.text(
-            egui::pos2(rect.left() + gutter - 8.0, y + row_h / 2.0),
-            egui::Align2::RIGHT_CENTER,
-            (i + 1).to_string(),
-            FontId::monospace((size - 1.0).max(8.0)),
-            c32(colors.get(Slot::LineNumbers)),
-        );
-        let mut job = egui::text::LayoutJob::default();
-        for (text, scope) in tokens {
-            let ink = scope.map_or_else(|| colors.get(Slot::Text), |s| colors.scope(s));
-            job.append(
-                text,
-                0.0,
-                egui::TextFormat {
-                    font_id: font.clone(),
-                    color: c32(ink),
-                    italics: scope.is_some_and(theme::italic),
-                    ..Default::default()
-                },
+        let font = FontId::monospace(size);
+        for (i, tokens) in lines.iter().enumerate() {
+            let y = rect.top() + pad + i as f32 * row_h;
+            let band = egui::Rect::from_min_size(
+                egui::pos2(rect.left() + 1.0, y),
+                egui::vec2(rect.width() - 2.0, row_h),
             );
-        }
-        let galley = painter.layout_job(job);
-        let origin = egui::pos2(rect.left() + gutter, y + (row_h - galley.size().y) / 2.0);
-        let end = origin.x + galley.size().x;
-        if i == 2 {
-            // The selection covers the number, and the cursor sits after it.
-            let sel = egui::Rect::from_min_size(
-                egui::pos2(origin.x + galley.size().x * 0.62, y + 1.0),
-                egui::vec2(galley.size().x * 0.1, row_h - 2.0),
-            );
-            painter.rect_filled(sel, CornerRadius::ZERO, c32(colors.get(Slot::Selection)));
-        }
-        painter.galley(origin, galley, c32(colors.get(Slot::Text)));
-        if i == 2 {
-            let cursor = c32(colors.get(Slot::Cursor));
-            let cw = size * 0.6;
-            let r = match style {
-                CursorStyle::Line => egui::Rect::from_min_size(
-                    egui::pos2(end, y + 2.0),
-                    egui::vec2(2.0, row_h - 4.0),
-                ),
-                CursorStyle::Block => {
-                    egui::Rect::from_min_size(egui::pos2(end, y + 2.0), egui::vec2(cw, row_h - 4.0))
-                }
-                CursorStyle::Underline => {
-                    egui::Rect::from_min_size(egui::pos2(end, y + row_h - 4.0), egui::vec2(cw, 2.0))
-                }
-            };
-            painter.rect_filled(r, CornerRadius::ZERO, cursor);
-        }
-    }
-}
-
-// --- Editor ---------------------------------------------------------------------------------
-
-fn editor(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
-    let look = env.look;
-    section(cx, "Font");
-    font_row(ui, env, cx);
-    let s = &mut *env.s;
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Font size",
-        "The size of the code, in points.",
-        |ui| slider(ui, &mut s.font_size, MIN_FONT_SIZE..=MAX_FONT_SIZE, " pt").changed(),
-    );
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Line height",
-        "How much room each line takes, as a multiple of the font size.",
-        |ui| {
-            slider(
-                ui,
-                &mut s.line_height,
-                MIN_LINE_HEIGHT..=MAX_LINE_HEIGHT,
-                "×",
-            )
-            .changed()
-        },
-    );
-    {
-        let current = syntax_theme::editor_colors(s, &look.palette);
-        let (size, lh, style) = (s.font_size, s.line_height, s.cursor_style);
-        block(cx, ui, look, "Preview", "font sample", |ui| {
-            preview(ui, look, &current, size, lh, style);
-            false
-        });
-    }
-
-    section(cx, "Cursor");
-    env.changed |= row(cx, ui, look, "Cursor style", "", |ui| {
-        choice(
-            ui,
-            &mut s.cursor_style,
-            &[
-                (CursorStyle::Line, tr("Line")),
-                (CursorStyle::Block, tr("Block")),
-                (CursorStyle::Underline, tr("Underline")),
-            ],
-        )
-    });
-    env.changed |= row(cx, ui, look, "Blinking cursor", "", |ui| {
-        switch(ui, &mut s.cursor_blink)
-    });
-
-    section(cx, "Display");
-    env.changed |= row(cx, ui, look, "Line numbers", "", |ui| {
-        switch(ui, &mut s.line_numbers)
-    });
-    env.changed |= row(cx, ui, look, "Highlight the current line", "", |ui| {
-        switch(ui, &mut s.highlight_active_line)
-    });
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Word wrap",
-        "Long lines continue on the next row instead of scrolling sideways.",
-        |ui| switch(ui, &mut s.word_wrap),
-    );
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Show whitespace",
-        "Spaces and tabs as dots and arrows.",
-        |ui| switch(ui, &mut s.show_whitespace),
-    );
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Show the minimap",
-        "An overview of the whole file beside the editor.",
-        |ui| switch(ui, &mut s.minimap),
-    );
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Code folding",
-        "Chevrons in the gutter to collapse blocks of code.",
-        |ui| switch(ui, &mut s.code_folding),
-    );
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Sticky scroll",
-        "Keep the lines that open the blocks you are inside pinned to the top.",
-        |ui| switch(ui, &mut s.sticky_scroll),
-    );
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Match brackets",
-        "Mark the bracket beside the cursor and the one it pairs with.",
-        |ui| switch(ui, &mut s.bracket_matching),
-    );
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Highlight occurrences",
-        "Shade the other places the word under the cursor appears.",
-        |ui| switch(ui, &mut s.highlight_occurrences),
-    );
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Indent guides",
-        "Thin vertical lines at each level of indentation.",
-        |ui| switch(ui, &mut s.indent_guides),
-    );
-    {
-        let st = &mut *env.st;
-        let mut edited = false;
-        env.changed |= row(
-            cx,
-            ui,
-            look,
-            "Rulers",
-            "Columns where a thin line is drawn, such as 80, 100.",
-            |ui| {
-                if text_field(ui, look, &mut st.rulers, "80, 100", 140.0) {
-                    s.rulers = parse_rulers(&st.rulers);
-                    edited = true;
-                }
-                edited
-            },
-        );
-    }
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Show who changed the line",
-        "Who last changed the line the cursor is on, at the end of the line.",
-        |ui| switch(ui, &mut s.blame),
-    );
-
-    section(cx, "Typing");
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Close brackets and quotes automatically",
-        "",
-        |ui| switch(ui, &mut s.auto_close_pairs),
-    );
-    env.changed |= row(cx, ui, look, "Indentation of new files", "", |ui| {
-        choice(
-            ui,
-            &mut s.indent_style,
-            &[
-                (IndentStyle::Language, tr("By language")),
-                (IndentStyle::Spaces, tr("Spaces")),
-                (IndentStyle::Tabs, tr("Tabs")),
-            ],
-        )
-    });
-    if s.indent_style == IndentStyle::Spaces {
-        env.changed |= row(cx, ui, look, "Spaces per level", "", |ui| {
-            choice(
-                ui,
-                &mut s.indent_size,
-                &[(2, "2"), (3, "3"), (4, "4"), (8, "8")],
-            )
-        });
-    }
-    env.changed |= row(cx, ui, look, "Width of a tab", "", |ui| {
-        choice(
-            ui,
-            &mut s.tab_width,
-            &[
-                (0, tr("By language")),
-                (2, "2"),
-                (3, "3"),
-                (4, "4"),
-                (8, "8"),
-            ],
-        )
-    });
-
-    section(cx, "Suggestions");
-    env.changed |= row(cx, ui, look, "Suggest while typing", "", |ui| {
-        switch(ui, &mut s.suggest_while_typing)
-    });
-    if s.suggest_while_typing {
-        env.changed |= row(cx, ui, look, "Letters before suggesting", "", |ui| {
-            choice(
-                ui,
-                &mut s.suggest_after,
-                &[(1, "1"), (2, "2"), (3, "3"), (4, "4"), (5, "5")],
-            )
-        });
-    }
-    env.changed |= row(cx, ui, look, "Accept suggestions with Enter", "", |ui| {
-        switch(ui, &mut s.suggest_enter)
-    });
-
-    section(cx, "Scrolling");
-    env.changed |= row(cx, ui, look, "Scroll past the end of the file", "", |ui| {
-        switch(ui, &mut s.scroll_past_end)
-    });
-    env.changed |= row(cx, ui, look, "Wheel speed", "", |ui| {
-        slider(
-            ui,
-            &mut s.wheel_speed,
-            MIN_WHEEL_SPEED..=MAX_WHEEL_SPEED,
-            "×",
-        )
-        .changed()
-    });
-}
-
-/// The code font: the one in use, and a list of the installed ones to pick from.
-fn font_row(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
-    let look = env.look;
-    let current = if env.s.font_family.is_empty() {
-        tr("Built-in").to_owned()
-    } else {
-        env.s.font_family.clone()
-    };
-    let st = &mut *env.st;
-    let open = st.font_open;
-    let mut toggle = false;
-    row(
-        cx,
-        ui,
-        look,
-        "Code font",
-        "Any font installed on this computer. Fixed-width ones are the best for code.",
-        |ui| {
-            let label = format!("{current}  ▾");
-            toggle = cr::secondary_button(ui, look, &label, true).clicked();
-            false
-        },
-    );
-    if toggle {
-        st.font_open = !open;
-    }
-    if !st.font_open
-        || !cx.wants(
-            tr("Code font"),
-            tr("Any font installed on this computer. Fixed-width ones are the best for code."),
-        )
-    {
-        return;
-    }
-    ui.add_space(6.0);
-    ui.horizontal(|ui| {
-        cr::search_field(ui, look, &mut st.font_query, tr("Search fonts"), 240.0);
-        ui.checkbox(&mut st.mono_only, tr("Fixed-width only"));
-        if !env.s.font_family.is_empty()
-            && cr::secondary_button(ui, look, tr("Use the built-in font"), true).clicked()
-        {
-            env.s.font_family.clear();
-            env.changed = true;
-        }
-    });
-    ui.add_space(4.0);
-    let Some(fonts) = env.fonts else {
-        ui.label(
-            RichText::new(tr("Looking for the installed fonts…"))
-                .color(color(look.palette.text_secondary)),
-        );
-        return;
-    };
-    let q = st.font_query.trim().to_lowercase();
-    let shown: Vec<&Family> = fonts
-        .iter()
-        .filter(|f| {
-            (!st.mono_only || f.mono) && (q.is_empty() || f.name.to_lowercase().contains(&q))
-        })
-        .collect();
-    if shown.is_empty() {
-        ui.label(RichText::new(tr("No font matches.")).color(color(look.palette.text_secondary)));
-        return;
-    }
-    cr::field_frame(look).show(ui, |ui| {
-        ui.set_width(ui.available_width());
-        egui::ScrollArea::vertical()
-            .id_salt("prefs-fonts")
-            .max_height(220.0)
-            .show_rows(ui, 26.0, shown.len(), |ui, range| {
-                for family in shown.get(range).into_iter().flatten() {
-                    let selected = env.s.font_family == family.name;
-                    let resp = ui.selectable_label(selected, family.name.as_str());
-                    if resp.clicked() {
-                        env.s.font_family = family.name.clone();
-                        env.changed = true;
-                    }
-                }
-            });
-    });
-}
-
-// --- Files ----------------------------------------------------------------------------------
-
-fn files(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
-    let look = env.look;
-    let s = &mut *env.s;
-    section(cx, "Saving");
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Auto save",
-        "Saves changed files by itself.",
-        |ui| {
-            choice(
-                ui,
-                &mut s.auto_save,
-                &[
-                    (AutoSave::Off, tr("Off")),
-                    (AutoSave::OnFocusLoss, tr("When the window loses focus")),
-                    (AutoSave::AfterDelay, tr("After a delay")),
-                ],
-            )
-        },
-    );
-    if s.auto_save == AutoSave::AfterDelay {
-        let mut seconds = s.auto_save_delay_ms as f32 / 1000.0;
-        env.changed |= row(
-            cx,
-            ui,
-            look,
-            "Auto save delay",
-            "How long after the last edit.",
-            |ui| {
-                let r = slider(ui, &mut seconds, 0.2..=60.0, " s");
-                if r.changed() {
-                    s.auto_save_delay_ms = (seconds * 1000.0).round() as u64;
-                }
-                r.changed()
-            },
-        );
-    }
-    env.changed |= row(cx, ui, look, "Trim trailing whitespace on save", "", |ui| {
-        switch(ui, &mut s.trim_trailing_whitespace_on_save)
-    });
-    env.changed |= row(cx, ui, look, "Insert a final newline on save", "", |ui| {
-        switch(ui, &mut s.insert_final_newline_on_save)
-    });
-    env.changed |= row(cx, ui, look, "Line endings of new files", "", |ui| {
-        choice(
-            ui,
-            &mut s.new_lines,
-            &[
-                (NewLines::Lf, "LF · Linux, macOS"),
-                (NewLines::Crlf, "CRLF · Windows"),
-            ],
-        )
-    });
-
-    section(cx, "Explorer");
-    env.changed |= row(cx, ui, look, "Show hidden files", "", |ui| {
-        switch(ui, &mut s.show_hidden_files)
-    });
-    env.changed |= row(cx, ui, look, "Show the files Git ignores", "", |ui| {
-        switch(ui, &mut s.show_ignored_files)
-    });
-
-    section(cx, "Recent folders");
-    env.changed |= row(cx, ui, look, "Recent folders to remember", "", |ui| {
-        let slider = ui.add(egui::Slider::new(
-            &mut s.recent_limit,
-            MIN_RECENT..=MAX_RECENT,
-        ));
-        // Only once it is let go: dragging past a small number must not forget folders.
-        if slider.drag_stopped() || (slider.changed() && !slider.dragged()) {
-            s.recent_projects.truncate(s.recent_limit);
-        }
-        slider.changed() || slider.drag_stopped()
-    });
-    let any = !s.recent_projects.is_empty();
-    env.changed |= row(cx, ui, look, "Forget the recent folders", "", |ui| {
-        let clicked = cr::secondary_button(ui, look, tr("Forget"), any).clicked();
-        if clicked {
-            s.recent_projects.clear();
-        }
-        clicked
-    });
-}
-
-// --- Terminal -------------------------------------------------------------------------------
-
-fn terminal(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
-    let look = env.look;
-    let s = &mut *env.s;
-    section(cx, "Shell");
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Shell program",
-        "A path or a name such as fish or zsh. Empty uses your login shell.",
-        |ui| text_field(ui, look, &mut s.terminal_shell, tr("Login shell"), 220.0),
-    );
-    section(cx, "Display");
-    let mut own_size = s.terminal_font_size > 0.0;
-    env.changed |= row(cx, ui, look, "Own text size for the terminal", "", |ui| {
-        let changed = switch(ui, &mut own_size);
-        if changed {
-            s.terminal_font_size = if own_size { s.font_size } else { 0.0 };
-        }
-        changed
-    });
-    if own_size {
-        env.changed |= row(cx, ui, look, "Font size", "", |ui| {
-            slider(
-                ui,
-                &mut s.terminal_font_size,
-                MIN_FONT_SIZE..=MAX_FONT_SIZE,
-                " pt",
-            )
-            .changed()
-        });
-    }
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Lines the terminal remembers",
-        "For the terminals opened from now on.",
-        |ui| {
-            ui.add(
-                egui::Slider::new(&mut s.terminal_scrollback, MIN_SCROLLBACK..=MAX_SCROLLBACK)
-                    .logarithmic(true),
-            )
-            .changed()
-        },
-    );
-}
-
-// --- Tools ----------------------------------------------------------------------------------
-
-fn accounts(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
-    let look = env.look;
-    let github = env.accounts.github.clone();
-    let gitlab = env.accounts.gitlab.clone();
-    let host = env.accounts.gitlab_host.clone();
-    section(cx, "GitHub");
-    let mut open = false;
-    row(
-        cx,
-        ui,
-        look,
-        "GitHub account",
-        "Pull requests, issues and cloning. The token is kept in the system's keyring.",
-        |ui| {
-            let label = match &github {
-                Some(user) => trf("Signed in as {}", &[user]),
-                None => tr("Sign in…").to_owned(),
-            };
-            open = cr::secondary_button(ui, look, &label, true).clicked();
-            false
-        },
-    );
-    if open {
-        env.action = Some(Action::ShowGitHub);
-    }
-    section(cx, "GitLab");
-    let mut open = false;
-    row(
-        cx,
-        ui,
-        look,
-        "GitLab account",
-        "Merge requests, issues and cloning. The token is kept in the system's keyring.",
-        |ui| {
-            let label = match &gitlab {
-                Some(user) => trf("Signed in as {} on {}", &[user, &host]),
-                None => tr("Sign in…").to_owned(),
-            };
-            open = cr::secondary_button(ui, look, &label, true).clicked();
-            false
-        },
-    );
-    if open {
-        env.action = Some(Action::ShowGitLab);
-    }
-    let mut use_host = false;
-    let typed = &mut env.st.gitlab_host;
-    row(
-        cx,
-        ui,
-        look,
-        "GitLab server",
-        "gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.",
-        |ui| {
-            ui.horizontal(|ui| {
-                use_host = cr::secondary_button(ui, look, tr("Use"), true).clicked();
-                text_field(ui, look, typed, "gitlab.com", 170.0);
-            });
-            false
-        },
-    );
-    if use_host {
-        env.action = Some(Action::UseGitlabHost);
-    }
-}
-
-fn tools(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
-    let look = env.look;
-    let s = &mut *env.s;
-    section(cx, "Language servers");
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Use language servers for diagnostics when one is installed",
-        "Errors, completions and go to definition.",
-        |ui| switch(ui, &mut s.language_servers),
-    );
-    section(cx, "Assistant");
-    let provider = s.ai_provider.clone();
-    let mut open = false;
-    row(
-        cx,
-        ui,
-        look,
-        "Assistant provider and key",
-        "Which model answers, and where. Keys are kept in the system's keyring.",
-        |ui| {
-            let label = format!("{provider}  ·  {}", tr("Configure…"));
-            open = cr::secondary_button(ui, look, &label, true).clicked();
-            false
-        },
-    );
-    if open {
-        env.action = Some(Action::OpenAssistant);
-    }
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Let the assistant see the open file and the project",
-        "Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.",
-        |ui| switch(ui, &mut s.ai_context),
-    );
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Suggest code as you type",
-        "Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.",
-        |ui| switch(ui, &mut s.ai_inline),
-    );
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Suggest the next edit",
-        "After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.",
-        |ui| switch(ui, &mut s.ai_next_edit),
-    );
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Let the assistant work on its own",
-        "It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.",
-        |ui| switch(ui, &mut s.ai_agent),
-    );
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Ask before",
-        "Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.",
-        |ui| {
-            let mut policy = codigo_ai::tools::Policy::from_id(&s.ai_policy);
-            let changed = choice(
-                ui,
-                &mut policy,
-                &[
-                    (codigo_ai::tools::Policy::Careful, tr("Everything")),
-                    (codigo_ai::tools::Policy::Balanced, tr("Dangerous things")),
-                    (codigo_ai::tools::Policy::Free, tr("Nothing")),
-                ],
-            );
-            if changed {
-                s.ai_policy = policy.id().to_owned();
+            if i == 2 {
+                painter.rect_filled(band, CornerRadius::ZERO, c32(colors.get(Slot::ActiveLine)));
             }
-            changed
-        },
-    );
-    section(cx, "Startup");
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Open on Home",
-        "Your last tabs stay open behind it. Off, Código goes straight back to them.",
-        |ui| switch(ui, &mut s.start_on_home),
-    );
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Show the loading banner",
-        "Código's banner while the window gets ready.",
-        |ui| switch(ui, &mut s.loading_banner),
-    );
-    section(cx, "Updates");
-    env.changed |= row(
-        cx,
-        ui,
-        look,
-        "Check for updates when Código starts",
-        "",
-        |ui| switch(ui, &mut s.check_updates),
-    );
-}
-
-// --- Advanced -------------------------------------------------------------------------------
-
-fn advanced(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
-    let look = env.look;
-    section(cx, "Settings file");
-    let path = Settings::file().map_or_else(String::new, |p| p.display().to_string());
-    block(
-        cx,
-        ui,
-        look,
-        "Settings file",
-        "settings.json location",
-        |ui| {
-            ui.label(
-                RichText::new(tr(
-                    "Everything here is saved in this file. You can also edit it by hand.",
-                ))
-                .color(color(look.palette.text_secondary)),
+            painter.text(
+                egui::pos2(rect.left() + gutter - 8.0, y + row_h / 2.0),
+                egui::Align2::RIGHT_CENTER,
+                (i + 1).to_string(),
+                FontId::monospace((size - 1.0).max(8.0)),
+                c32(colors.get(Slot::LineNumbers)),
             );
-            ui.add_space(4.0);
-            ui.label(
-                RichText::new(path)
-                    .monospace()
-                    .size(font_size::BODY - 1.0)
-                    .color(color(look.palette.text_tertiary)),
-            );
-            false
-        },
-    );
-    section(cx, "Reset");
-    let armed = env.st.reset_armed;
-    let mut clicked = false;
-    row(
-        cx,
-        ui,
-        look,
-        "Reset all preferences",
-        "Goes back to how Código was when it was installed. Your recent projects are kept.",
-        |ui| {
-            let label = if armed {
-                tr("Click again to reset everything")
-            } else {
-                tr("Reset all preferences")
-            };
-            clicked = cr::secondary_button(ui, look, label, true).clicked();
-            false
-        },
-    );
-    if clicked {
-        if armed {
-            env.action = Some(Action::ResetAll);
-        } else {
-            env.st.reset_armed = true;
+            let mut job = egui::text::LayoutJob::default();
+            for (text, scope) in tokens {
+                let ink = scope.map_or_else(|| colors.get(Slot::Text), |s| colors.scope(s));
+                job.append(
+                    text,
+                    0.0,
+                    egui::TextFormat {
+                        font_id: font.clone(),
+                        color: c32(ink),
+                        italics: scope.is_some_and(theme::italic),
+                        ..Default::default()
+                    },
+                );
+            }
+            let galley = painter.layout_job(job);
+            let origin = egui::pos2(rect.left() + gutter, y + (row_h - galley.size().y) / 2.0);
+            let end = origin.x + galley.size().x;
+            if i == 2 {
+                // The selection covers the number, and the cursor sits after it.
+                let sel = egui::Rect::from_min_size(
+                    egui::pos2(origin.x + galley.size().x * 0.62, y + 1.0),
+                    egui::vec2(galley.size().x * 0.1, row_h - 2.0),
+                );
+                painter.rect_filled(sel, CornerRadius::ZERO, c32(colors.get(Slot::Selection)));
+            }
+            painter.galley(origin, galley, c32(colors.get(Slot::Text)));
+            if i == 2 {
+                let cursor = c32(colors.get(Slot::Cursor));
+                let cw = size * 0.6;
+                let r = match style {
+                    CursorStyle::Line => egui::Rect::from_min_size(
+                        egui::pos2(end, y + 2.0),
+                        egui::vec2(2.0, row_h - 4.0),
+                    ),
+                    CursorStyle::Block => egui::Rect::from_min_size(
+                        egui::pos2(end, y + 2.0),
+                        egui::vec2(cw, row_h - 4.0),
+                    ),
+                    CursorStyle::Underline => egui::Rect::from_min_size(
+                        egui::pos2(end, y + row_h - 4.0),
+                        egui::vec2(cw, 2.0),
+                    ),
+                };
+                painter.rect_filled(r, CornerRadius::ZERO, cursor);
+            }
         }
-    }
+    });
 }
 
 #[cfg(test)]
@@ -1686,10 +1424,96 @@ mod tests {
     }
 
     #[test]
-    fn every_page_has_a_name() {
-        for page in Page::ALL {
-            assert!(!page.label().is_empty());
+    fn every_page_is_found_with_an_icon_and_a_sentence() {
+        let mut seen = std::collections::HashSet::new();
+        for page in pages() {
+            assert!(seen.insert(page.id), "{} is twice", page.id);
+            assert!(
+                !page.label.is_empty() && !page.about.is_empty(),
+                "{}",
+                page.id
+            );
+            assert!(
+                nodalia_theme::icons::get(page.icon).is_some(),
+                "{}",
+                page.icon
+            );
         }
+    }
+
+    /// Draw the window with `query` in the search, and say how many settings are on each page.
+    fn drawn(page: &str, query: &str, s: &mut Settings) -> usize {
+        let ctx = egui::Context::default();
+        nodalia_theme::engineering::install_fonts(&ctx);
+        let look = Look::new(Mode::Dark.palette_with(Accent::Codigo));
+        let mut st = PrefsState {
+            shell: prefs::State::default(),
+            zoom: 1.0,
+            font_open: true,
+            font_query: String::new(),
+            mono_only: true,
+            rulers: String::new(),
+            gitlab_host: String::new(),
+            reset_armed: false,
+            dirty: false,
+        };
+        let accounts = Accounts {
+            github: None,
+            gitlab: Some("ada".to_owned()),
+            gitlab_host: "gitlab.com".to_owned(),
+        };
+        let mut state = prefs::State {
+            page: page.to_owned(),
+            query: query.to_owned(),
+        };
+        let mut count = 0;
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+            let mut env = Env {
+                look: &look,
+                s,
+                fonts: Some(&[]),
+                st: &mut st,
+                accounts: &accounts,
+                changed: false,
+                action: None,
+            };
+            let shell = crate::ui::eng_look(&look);
+            let labels = prefs::Labels::default();
+            prefs::show(ui, &shell, &pages(), &mut state, &labels, |ui, cx, id| {
+                env.page(ui, cx, id);
+                count = cx.drawn();
+            });
+            assert!(!env.changed, "{page}: only looking changed a setting");
+            assert!(env.action.is_none());
+        });
+        out.textures_delta.clear();
+        count
+    }
+
+    #[test]
+    fn every_page_draws_without_changing_a_setting() {
+        let mut s = Settings {
+            auto_save: AutoSave::AfterDelay,
+            indent_style: IndentStyle::Spaces,
+            // Values no card or segment stands for, as a hand-edited file may have.
+            color_theme: "gone".to_owned(),
+            indent_size: 7,
+            terminal_font_size: 12.0,
+            ..Settings::default()
+        };
+        let before = s.clone();
+        for page in pages() {
+            assert!(drawn(page.id, "", &mut s) > 0, "{} is empty", page.id);
+        }
+        assert_eq!(s, before);
+    }
+
+    #[test]
+    fn the_search_looks_through_every_page() {
+        let mut s = Settings::default();
+        assert_eq!(drawn("", "Dracula", &mut s), 1);
+        assert_eq!(drawn("", "GITLAB.COM", &mut s), 1);
+        assert_eq!(drawn("", "zzzz", &mut s), 0);
     }
 
     #[test]

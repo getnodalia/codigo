@@ -8,6 +8,7 @@
 	1 minute ago	1 phút trước
 	1 month ago	1 tháng trước
 	1 year ago	1 năm trước
+	A change takes effect when Código restarts.	Thay đổi có hiệu lực khi khởi động lại Código.
 	A cloud or service token is in the source	Mã nguồn chứa token đám mây hoặc dịch vụ
 	A code editor for any language, with AI built in, native and fast.	Trình soạn thảo mã cho mọi ngôn ngữ, tích hợp AI, bản địa và nhanh.
 	A colour is written in the code	Một màu được viết trực tiếp trong mã
@@ -43,6 +44,7 @@
 	Analyze the code quality and security	Phân tích chất lượng và bảo mật của mã
 	Analyzing…	Đang phân tích…
 	Analyzing… {} of {} files	Đang phân tích… {} trên {} tệp
+	Animated	Có chuyển động
 	Another program changed this file while you were editing it.	Một chương trình khác đã thay đổi tệp này khi bạn đang chỉnh sửa.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Mọi phông chữ được cài trên máy tính này. Phông đơn cách phù hợp nhất cho mã.
 	Appearance	Giao diện
@@ -111,6 +113,7 @@
 	Click again to discard this file's changes	Nhấp lần nữa để loại bỏ các thay đổi của tệp này
 	Click again to drop this stash	Nhấp lần nữa để bỏ stash này
 	Click again to reset everything	Nhấp lần nữa để đặt lại mọi thứ
+	Click one to turn it on or off	Nhấp vào một mục để bật hoặc tắt
 	Click to comment on this line	Nhấp để bình luận về dòng này
 	Click to type	Nhấp để nhập
 	Clone	Sao chép (clone)
@@ -153,6 +156,7 @@
 	Connecting to GitLab…	Đang kết nối với GitLab…
 	Constants	Hằng số
 	Continue	Tiếp tục
+	Contrast	Độ tương phản
 	Control flow	Luồng điều khiển
 	Conversation	Cuộc hội thoại
 	Conversation ({})	Cuộc hội thoại ({})
@@ -316,12 +320,14 @@
 	Highlight the current line	Tô sáng dòng hiện tại
 	Highlighting	Tô sáng cú pháp
 	History	Lịch sử
+	Home	Trang chủ
 	How do you build this project?	Bạn biên dịch dự án này như thế nào?
 	How do you check this project?	Bạn kiểm tra dự án này như thế nào?
 	How do you run this project?	Bạn chạy dự án này như thế nào?
 	How do you test this project?	Bạn kiểm thử dự án này như thế nào?
 	How long after the last edit.	Sau lần chỉnh sửa cuối cùng bao lâu.
 	How much room each line takes, as a multiple of the font size.	Mỗi dòng chiếm bao nhiêu không gian, tính theo bội số của cỡ chữ.
+	How the window looks and moves.	Cửa sổ trông thế nào và chuyển động ra sao.
 	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Biểu tượng: Alan Turing, từ ảnh hộ chiếu của ông năm 16 tuổi (phạm vi công cộng).
 	Import	Nhập
 	Import a VS Code theme…	Nhập giao diện màu VS Code…
@@ -330,6 +336,7 @@
 	Incoming	Đến
 	Indent	Thụt lề
 	Indent guides	Đường hướng dẫn thụt lề
+	Indentation	Thụt lề
 	Indentation of new files	Thụt lề của tệp mới
 	Info	Thông tin
 	Initialise repository	Khởi tạo kho lưu trữ
@@ -342,7 +349,6 @@
 	Install it with: {}	Cài đặt bằng: {}
 	Install the debugger from a terminal, then press F6 again.	Hãy cài đặt trình gỡ lỗi từ terminal, rồi nhấn F6 lần nữa.
 	Install the developer tools	Cài đặt công cụ nhà phát triển
-	Instead of the round Nodalia ones. Takes effect when Código restarts.	Thay cho các nút tròn của Nodalia. Có hiệu lực khi Código khởi động lại.
 	Interface	Giao diện
 	Interface text does not go through tr()	Văn bản giao diện không đi qua tr()
 	Interface zoom	Thu phóng giao diện
@@ -364,6 +370,7 @@
 	Language	Ngôn ngữ
 	Language servers	Máy chủ ngôn ngữ
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Máy chủ ngôn ngữ đã bị tắt. Hãy bật chúng trong Tùy chọn để thấy lỗi tại đây.
+	Language servers, and how far the assistant may go.	Máy chủ ngôn ngữ và trợ lý được phép làm đến đâu.
 	Leave a comment	Để lại bình luận
 	Let the assistant see the open file and the project	Cho phép trợ lý xem tệp đang mở và dự án
 	Let the assistant work on its own	Cho phép trợ lý tự làm việc
@@ -465,6 +472,7 @@
 	No type definition found.	Không tìm thấy định nghĩa kiểu.
 	No way to run this project was found. Use the terminal.	Không tìm thấy cách chạy dự án này. Hãy dùng terminal.
 	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia theo cửa sổ. Các chủ đề khác cũng đặt cửa sổ sáng hoặc tối.
 	Nodalia rule	Quy tắc Nodalia
 	None. Click a line number's margin, or press F9.	Không có. Nhấp vào lề cạnh số dòng, hoặc nhấn F9.
 	Not committed yet	Chưa commit
@@ -479,6 +487,7 @@
 	Numbers	Số
 	Off	Tắt
 	Ollama runs on this computer: nothing leaves it.	Ollama chạy trên máy tính này: không có gì rời khỏi máy.
+	On Home, your last tabs stay open behind it.	Ở Trang chủ, các thẻ gần nhất vẫn mở phía sau.
 	Only the worst findings are shown.	Chỉ hiển thị những phát hiện nghiêm trọng nhất.
 	Only what you type is sent.	Chỉ những gì bạn nhập mới được gửi đi.
 	Only {}	Chỉ {}
@@ -497,7 +506,6 @@
 	Open github.com	Mở github.com
 	Open on GitHub	Mở trên GitHub
 	Open on GitLab	Mở trên GitLab
-	Open on Home	Mở ở Trang chủ
 	Open recent folder…	Mở thư mục gần đây…
 	Opening {}…	Đang mở {}…
 	Operators	Toán tử
@@ -521,7 +529,6 @@
 	Possible hard-coded password or key	Có thể là mật khẩu hoặc khóa bị nhúng cứng
 	Preferences	Tùy chọn
 	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Nhấn F6 hoặc nút con bọ để chạy dự án trong trình gỡ lỗi. Nhấp vào lề của trình soạn thảo để đặt điểm dừng.
-	Preview	Xem trước
 	Previous match	Kết quả trước đó
 	Previous tab	Thẻ trước đó
 	Problem	Vấn đề
@@ -715,6 +722,7 @@
 	Stage the changes to commit first.	Hãy stage các thay đổi cần commit trước.
 	Staged changes ({})	Thay đổi đã stage ({})
 	Staged everything	Đã stage tất cả
+	Standard	Tiêu chuẩn
 	Start a new thread	Bắt đầu một chuỗi mới
 	Start debugging	Bắt đầu gỡ lỗi
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Hãy bắt đầu tệp bằng // SPDX-License-Identifier: MIT OR Apache-2.0.
@@ -726,6 +734,7 @@
 	Step out	Bước ra
 	Step over	Bước qua
 	Sticky scroll	Cuộn dính
+	Still	Tĩnh
 	Still reading the project; try again in a moment.	Vẫn đang đọc dự án; hãy thử lại sau giây lát.
 	Stop	Dừng
 	Stop debugging	Dừng gỡ lỗi
@@ -739,7 +748,6 @@
 	Suggest completions	Gợi ý hoàn thành
 	Suggest the next edit	Gợi ý chỉnh sửa tiếp theo
 	Suggest while typing	Gợi ý khi đang gõ
-	Suggestions	Gợi ý
 	Switch branch	Chuyển nhánh
 	Switch or create a branch	Chuyển hoặc tạo nhánh
 	Switch or create a branch…	Chuyển hoặc tạo nhánh…
@@ -771,6 +779,7 @@
 	The branch is pushed to GitLab first.	Nhánh được push lên GitLab trước.
 	The change could not be applied.	Không thể áp dụng thay đổi.
 	The change has no text to replace.	Thay đổi không có văn bản để thay thế.
+	The colours of the editor. The sample follows every change.	Màu của trình soạn thảo. Mẫu thay đổi theo từng lựa chọn.
 	The debugging session ended.	Phiên gỡ lỗi đã kết thúc.
 	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Công cụ nhà phát triển ở đây quá cũ nên không có trình gỡ lỗi. Hãy cập nhật lên Xcode 16 trở lên, hoặc cài LLVM bằng Homebrew.
 	The file already uses {}.	Tệp đã dùng {}.
@@ -787,6 +796,7 @@
 	The folder and everything in it are removed from the disk for good. This cannot be undone.	Thư mục và mọi thứ trong đó bị xóa vĩnh viễn khỏi ổ đĩa. Không thể hoàn tác.
 	The folder of {} does not exist.	Thư mục của {} không tồn tại.
 	The font {} could not be loaded.	Không thể tải phông chữ {}.
+	The font, the cursor and what is drawn around the code.	Phông chữ, con trỏ và những gì được vẽ quanh mã.
 	The key is kept in the system keyring and is sent only to the provider.	Khóa được giữ trong kho khóa của hệ thống và chỉ được gửi đến nhà cung cấp.
 	The language of the interface.	Ngôn ngữ của giao diện.
 	The language server could not answer.	Máy chủ ngôn ngữ không thể trả lời.
@@ -795,7 +805,9 @@
 	The project folder cannot be read.	Không thể đọc thư mục dự án.
 	The rest of this diff is on GitLab.	Phần còn lại của diff này nằm trên GitLab.
 	The server's changes could not be applied.	Không thể áp dụng các thay đổi của máy chủ.
+	The services Código works with in your name.	Các dịch vụ mà Código dùng thay mặt bạn.
 	The settings folder could not be found.	Không tìm thấy thư mục cài đặt.
+	The shell it starts and how it is shown.	Shell được khởi động và cách hiển thị.
 	The shortcuts file could not be created.	Không thể tạo tệp phím tắt.
 	The size of the code, in points.	Kích thước của mã, tính bằng điểm.
 	The snippets file could not be created.	Không thể tạo tệp snippet.
@@ -860,7 +872,6 @@
 	Unstage	Unstage
 	Unstage hunk	Unstage hunk
 	Untitled	Chưa đặt tên
-	Updates	Cập nhật
 	Use	Dùng
 	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Hãy dùng SHA-256 trở lên, và hàm băm mật khẩu (argon2, bcrypt) cho mật khẩu.
 	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Hãy dùng phiên bản có giới hạn (snprintf, strncpy, fgets) và kiểm tra kích thước.
@@ -870,7 +881,6 @@
 	Use letters, digits and spaces, starting with a letter.	Hãy dùng chữ cái, chữ số và dấu cách, bắt đầu bằng một chữ cái.
 	Use the GitHub CLI session	Dùng phiên GitHub CLI
 	Use the built-in font	Dùng phông chữ tích hợp sẵn
-	Use the desktop's own window buttons	Dùng các nút cửa sổ của môi trường desktop
 	Use yaml.safe_load, JSON or another format that cannot run code.	Hãy dùng yaml.safe_load, JSON hoặc định dạng khác không thể chạy mã.
 	Variables	Biến
 	Version {}	Phiên bản {}
@@ -878,16 +888,23 @@
 	Vulnerability	Lỗ hổng bảo mật
 	Waiting for you to authorise…	Đang chờ bạn cấp quyền…
 	Website	Trang web
+	What Código does for you while you write.	Código làm gì cho bạn khi bạn viết.
+	What Código does while it opens.	Código làm gì khi mở.
 	What is listed above goes to {} with your question.	Những gì liệt kê ở trên được gửi đến {} cùng câu hỏi của bạn.
 	What should the debugger start?	Trình gỡ lỗi nên khởi động gì?
 	Wheel speed	Tốc độ con lăn
+	When Código opens	Khi mở Código
+	When files are saved and which ones are listed.	Khi nào lưu tệp và những tệp nào được hiển thị.
 	When the window loses focus	Khi cửa sổ mất tiêu điểm
 	When: {}	Khi: {}
+	Where the settings are kept, and starting over.	Nơi lưu cài đặt và cách bắt đầu lại từ đầu.
 	Which model answers, and where. Keys are kept in the system's keyring.	Mô hình nào trả lời và ở đâu. Các khóa được giữ trong kho khóa của hệ thống.
 	Who last changed the line the cursor is on, at the end of the line.	Ai đã thay đổi dòng chứa con trỏ gần nhất, hiện ở cuối dòng.
 	Whole project	Toàn bộ dự án
 	Whole word	Khớp toàn từ
 	Width of a tab	Độ rộng của tab
+	Window	Cửa sổ
+	Window buttons	Nút cửa sổ
 	Window theme	Giao diện cửa sổ
 	Word wrap	Ngắt dòng
 	Working…	Đang xử lý…
@@ -904,7 +921,7 @@
 	Writing {}	Đang ghi {}
 	Writing…	Đang viết…
 	You	Bạn
-	Your last tabs stay open behind it. Off, Código goes straight back to them.	Các thẻ gần nhất vẫn mở phía sau. Khi tắt, Código quay thẳng về các thẻ đó.
+	Your last tabs	Các thẻ gần nhất
 	Your question goes to {}.	Câu hỏi của bạn được gửi đến {}.
 	Zoom in	Phóng to
 	Zoom out	Thu nhỏ

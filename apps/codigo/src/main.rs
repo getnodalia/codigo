@@ -44,6 +44,7 @@ mod menu;
 mod nextedit_ui;
 mod nodalia_ui;
 mod overlays;
+mod prefs_art;
 mod prefs_ui;
 mod problems_ui;
 mod quality_ui;

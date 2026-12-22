@@ -8,6 +8,7 @@
 	1 minute ago	1 minuutti sitten
 	1 month ago	1 kuukausi sitten
 	1 year ago	1 vuosi sitten
+	A change takes effect when Código restarts.	Muutos tulee voimaan, kun Código käynnistetään uudelleen.
 	A cloud or service token is in the source	Lähdekoodissa on pilvi- tai palvelutunnus
 	A code editor for any language, with AI built in, native and fast.	Koodieditori mille tahansa kielelle, tekoäly mukana, natiivi ja nopea.
 	A colour is written in the code	Koodiin on kirjoitettu väri
@@ -43,6 +44,7 @@
 	Analyze the code quality and security	Analysoi koodin laatu ja tietoturva
 	Analyzing…	Analysoidaan…
 	Analyzing… {} of {} files	Analysoidaan… {} / {} tiedostoa
+	Animated	Animoitu
 	Another program changed this file while you were editing it.	Toinen ohjelma muutti tätä tiedostoa, kun muokkasit sitä.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Mikä tahansa tähän tietokoneeseen asennettu fontti. Tasalevyiset sopivat koodiin parhaiten.
 	Appearance	Ulkoasu
@@ -111,6 +113,7 @@
 	Click again to discard this file's changes	Napsauta uudelleen hylätäksesi tämän tiedoston muutokset
 	Click again to drop this stash	Napsauta uudelleen hylätäksesi tämän stashin
 	Click again to reset everything	Napsauta uudelleen nollataksesi kaiken
+	Click one to turn it on or off	Ota kohde käyttöön tai pois käytöstä napsauttamalla
 	Click to comment on this line	Napsauta kommentoidaksesi tätä riviä
 	Click to type	Napsauta kirjoittaaksesi
 	Clone	Kloonaa
@@ -153,6 +156,7 @@
 	Connecting to GitLab…	Yhdistetään GitLabiin…
 	Constants	Vakiot
 	Continue	Jatka
+	Contrast	Kontrasti
 	Control flow	Ohjausvirta
 	Conversation	Keskustelu
 	Conversation ({})	Keskustelu ({})
@@ -316,12 +320,14 @@
 	Highlight the current line	Korosta nykyinen rivi
 	Highlighting	Korostus
 	History	Historia
+	Home	Aloitus
 	How do you build this project?	Miten tämä projekti koontaan?
 	How do you check this project?	Miten tämä projekti tarkistetaan?
 	How do you run this project?	Miten tämä projekti ajetaan?
 	How do you test this project?	Miten tämä projekti testataan?
 	How long after the last edit.	Kuinka kauan viimeisen muokkauksen jälkeen.
 	How much room each line takes, as a multiple of the font size.	Kuinka paljon tilaa kukin rivi vie fonttikoon monikertana.
+	How the window looks and moves.	Miltä ikkuna näyttää ja miten se liikkuu.
 	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Kuvake: Alan Turing, hänen 16-vuotiaana otetusta passikuvastaan (vapaasti käytettävä).
 	Import	Tuo
 	Import a VS Code theme…	Tuo VS Code -teema…
@@ -330,6 +336,7 @@
 	Incoming	Saapuva
 	Indent	Sisennä
 	Indent guides	Sisennyshaarukat
+	Indentation	Sisennys
 	Indentation of new files	Uusien tiedostojen sisennys
 	Info	Tiedot
 	Initialise repository	Alusta repositorio
@@ -342,7 +349,6 @@
 	Install it with: {}	Asenna se komennolla: {}
 	Install the debugger from a terminal, then press F6 again.	Asenna virheenjäljitin päätteestä ja paina sitten F6 uudelleen.
 	Install the developer tools	Asenna kehittäjätyökalut
-	Instead of the round Nodalia ones. Takes effect when Código restarts.	Pyöreiden Nodalia-painikkeiden sijaan. Tulee voimaan, kun Código käynnistetään uudelleen.
 	Interface	Käyttöliittymä
 	Interface text does not go through tr()	Käyttöliittymän teksti ei kulje tr()-funktion kautta
 	Interface zoom	Käyttöliittymän zoomaus
@@ -364,6 +370,7 @@
 	Language	Kieli
 	Language servers	Kielipalvelimet
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Kielipalvelimet on poistettu käytöstä. Ota ne käyttöön asetuksissa nähdäksesi virheet täällä.
+	Language servers, and how far the assistant may go.	Kielipalvelimet ja se, kuinka pitkälle avustaja saa mennä.
 	Leave a comment	Jätä kommentti
 	Let the assistant see the open file and the project	Anna avustajan nähdä avoin tiedosto ja projekti
 	Let the assistant work on its own	Anna avustajan työskennellä itsenäisesti
@@ -465,6 +472,7 @@
 	No type definition found.	Tyypin määrittelyä ei löytynyt.
 	No way to run this project was found. Use the terminal.	Tapaa ajaa tätä projektia ei löytynyt. Käytä päätettä.
 	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia seuraa ikkunaa. Muut myös asettavat sen vaaleaksi tai tummaksi.
 	Nodalia rule	Nodalia-sääntö
 	None. Click a line number's margin, or press F9.	Ei yhtään. Napsauta rivinumeromarginaalia tai paina F9.
 	Not committed yet	Ei vielä commitoitu
@@ -479,6 +487,7 @@
 	Numbers	Numerot
 	Off	Pois
 	Ollama runs on this computer: nothing leaves it.	Ollama toimii tällä tietokoneella: mikään ei poistu sieltä.
+	On Home, your last tabs stay open behind it.	Aloitusnäkymässä viimeisimmät välilehdet pysyvät avoinna taustalla.
 	Only the worst findings are shown.	Vain pahimmat havainnot näytetään.
 	Only what you type is sent.	Vain kirjoittamasi lähetetään.
 	Only {}	Vain {}
@@ -497,7 +506,6 @@
 	Open github.com	Avaa github.com
 	Open on GitHub	Avaa GitHubissa
 	Open on GitLab	Avaa GitLabissa
-	Open on Home	Avaa aloitussivulle
 	Open recent folder…	Avaa viimeaikainen kansio…
 	Opening {}…	Avataan: {}…
 	Operators	Operaattorit
@@ -521,7 +529,6 @@
 	Possible hard-coded password or key	Mahdollinen kovakoodattu salasana tai avain
 	Preferences	Asetukset
 	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Paina F6 tai vikapainiketta ajaaksesi projektin virheenjäljittimessä. Napsauta editorin marginaalia asettaaksesi keskeytyskohtia.
-	Preview	Esikatselu
 	Previous match	Edellinen osuma
 	Previous tab	Edellinen välilehti
 	Problem	Ongelma
@@ -715,6 +722,7 @@
 	Stage the changes to commit first.	Valmistele ensin commitoitavat muutokset.
 	Staged changes ({})	Valmistellut muutokset ({})
 	Staged everything	Kaikki valmisteltu
+	Standard	Tavallinen
 	Start a new thread	Aloita uusi säie
 	Start debugging	Aloita virheenjäljitys
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Aloita tiedosto rivillä // SPDX-License-Identifier: MIT OR Apache-2.0.
@@ -726,6 +734,7 @@
 	Step out	Astu ulos
 	Step over	Astu yli
 	Sticky scroll	Kiinnittyvä vieritys
+	Still	Liikkumaton
 	Still reading the project; try again in a moment.	Projektia luetaan vielä; yritä hetken kuluttua uudelleen.
 	Stop	Pysäytä
 	Stop debugging	Lopeta virheenjäljitys
@@ -739,7 +748,6 @@
 	Suggest completions	Ehdota täydennyksiä
 	Suggest the next edit	Ehdota seuraavaa muokkausta
 	Suggest while typing	Ehdota kirjoitettaessa
-	Suggestions	Ehdotukset
 	Switch branch	Vaihda haaraa
 	Switch or create a branch	Vaihda haaraa tai luo haara
 	Switch or create a branch…	Vaihda haaraa tai luo haara…
@@ -771,6 +779,7 @@
 	The branch is pushed to GitLab first.	Haara työnnetään ensin GitLabiin.
 	The change could not be applied.	Muutosta ei voitu ottaa käyttöön.
 	The change has no text to replace.	Muutoksessa ei ole korvattavaa tekstiä.
+	The colours of the editor. The sample follows every change.	Muokkaimen värit. Näyte seuraa jokaista muutosta.
 	The debugging session ended.	Virheenjäljitysistunto päättyi.
 	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Täällä olevat kehittäjätyökalut ovat liian vanhoja sisältääkseen virheenjäljittimen. Päivitä ne Xcode 16:een tai uudempaan tai asenna LLVM Homebrewilla.
 	The file already uses {}.	Tiedosto käyttää jo koodausta {}.
@@ -787,6 +796,7 @@
 	The folder and everything in it are removed from the disk for good. This cannot be undone.	Kansio ja kaikki sen sisältö poistetaan levyltä pysyvästi. Tätä ei voi perua.
 	The folder of {} does not exist.	Kohteen {} kansiota ei ole olemassa.
 	The font {} could not be loaded.	Fonttia {} ei voitu ladata.
+	The font, the cursor and what is drawn around the code.	Fontti, kohdistin ja se, mitä koodin ympärille piirretään.
 	The key is kept in the system keyring and is sent only to the provider.	Avain säilytetään järjestelmän avainnipussa, ja se lähetetään vain palveluntarjoajalle.
 	The language of the interface.	Käyttöliittymän kieli.
 	The language server could not answer.	Kielipalvelin ei pystynyt vastaamaan.
@@ -795,7 +805,9 @@
 	The project folder cannot be read.	Projektikansiota ei voi lukea.
 	The rest of this diff is on GitLab.	Loput tästä diffistä on GitLabissa.
 	The server's changes could not be applied.	Palvelimen muutoksia ei voitu ottaa käyttöön.
+	The services Código works with in your name.	Palvelut, joita Código käyttää nimissäsi.
 	The settings folder could not be found.	Asetuskansiota ei löytynyt.
+	The shell it starts and how it is shown.	Mikä komentotulkki käynnistyy ja miltä se näyttää.
 	The shortcuts file could not be created.	Pikanäppäintiedostoa ei voitu luoda.
 	The size of the code, in points.	Koodin koko pisteinä.
 	The snippets file could not be created.	Koodinpätkätiedostoa ei voitu luoda.
@@ -860,7 +872,6 @@
 	Unstage	Poista valmistelusta
 	Unstage hunk	Poista lohko valmistelusta
 	Untitled	Nimetön
-	Updates	Päivitykset
 	Use	Käytä
 	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Käytä SHA-256:ta tai parempaa ja salasanoille salasanatiivistettä (argon2, bcrypt).
 	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Käytä rajattua versiota (snprintf, strncpy, fgets) ja tarkista koot.
@@ -870,7 +881,6 @@
 	Use letters, digits and spaces, starting with a letter.	Käytä kirjaimia, numeroita ja välilyöntejä, ja aloita kirjaimella.
 	Use the GitHub CLI session	Käytä GitHub CLI:n istuntoa
 	Use the built-in font	Käytä sisäänrakennettua fonttia
-	Use the desktop's own window buttons	Käytä työpöydän omia ikkunapainikkeita
 	Use yaml.safe_load, JSON or another format that cannot run code.	Käytä yaml.safe_load-funktiota, JSONia tai muuta muotoa, joka ei voi ajaa koodia.
 	Variables	Muuttujat
 	Version {}	Versio {}
@@ -878,16 +888,23 @@
 	Vulnerability	Haavoittuvuus
 	Waiting for you to authorise…	Odotetaan valtuutustasi…
 	Website	Verkkosivusto
+	What Código does for you while you write.	Mitä Código tekee puolestasi, kun kirjoitat.
+	What Código does while it opens.	Mitä Código tekee avautuessaan.
 	What is listed above goes to {} with your question.	Yllä luetellut tiedot lähetetään palveluun {} kysymyksesi mukana.
 	What should the debugger start?	Mitä virheenjäljittimen pitäisi käynnistää?
 	Wheel speed	Rullan nopeus
+	When Código opens	Kun Código avataan
+	When files are saved and which ones are listed.	Milloin tiedostot tallennetaan ja mitkä näytetään.
 	When the window loses focus	Kun ikkuna menettää kohdistuksen
 	When: {}	Milloin: {}
+	Where the settings are kept, and starting over.	Missä asetukset säilytetään ja miten aloitetaan alusta.
 	Which model answers, and where. Keys are kept in the system's keyring.	Mikä malli vastaa ja missä. Avaimet säilytetään järjestelmän avainnipussa.
 	Who last changed the line the cursor is on, at the end of the line.	Kuka muutti viimeksi kohdistimen alla olevan rivin, rivin lopussa.
 	Whole project	Koko projekti
 	Whole word	Koko sana
 	Width of a tab	Sarkaimen leveys
+	Window	Ikkuna
+	Window buttons	Ikkunan painikkeet
 	Window theme	Ikkunan teema
 	Word wrap	Rivitys
 	Working…	Työskennellään…
@@ -904,7 +921,7 @@
 	Writing {}	Kirjoitetaan: {}
 	Writing…	Kirjoitetaan…
 	You	Sinä
-	Your last tabs stay open behind it. Off, Código goes straight back to them.	Viimeisimmät välilehdet pysyvät auki sen takana. Kun tämä on pois päältä, Código palaa suoraan niihin.
+	Your last tabs	Viimeisimmät välilehdet
 	Your question goes to {}.	Kysymyksesi lähetetään palveluun {}.
 	Zoom in	Lähennä
 	Zoom out	Loitonna
