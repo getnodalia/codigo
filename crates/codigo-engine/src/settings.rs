@@ -136,6 +136,8 @@ pub struct Settings {
     pub start_on_home: bool,
     /// Show the loading banner while the app starts.
     pub loading_banner: bool,
+    /// Seconds the banner stays at least; 0 closes it as soon as the app is ready.
+    pub banner_stay: u64,
     pub check_updates: bool,
     /// Start language servers for the languages that have one on this computer.
     pub language_servers: bool,
@@ -232,6 +234,7 @@ impl Default for Settings {
             reduced_motion: false,
             start_on_home: true,
             loading_banner: true,
+            banner_stay: 0,
             check_updates: true,
             language_servers: true,
             blame: false,

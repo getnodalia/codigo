@@ -170,7 +170,9 @@ service or tool, it says so.
   in-app update check.
 - **Quick to start.** A loading banner appears at once while the window gets ready in the
   background, and Código opens on Home with the last project's tabs behind it. Both can be changed in
-  Preferences ▸ Startup.
+  Preferences ▸ Startup, where the banner can also be kept for at least 1, 2, 3 or 5 seconds. After
+  two starts that never finished, the banner offers to open with the default settings and keeps a
+  copy of yours.
 - **Make it look the way you want.** Preferences is a large window with categories and a search
   that looks through every setting. Pick a colour theme (Nodalia, which follows the window, or
   Dracula, One Dark, Monokai, Solarized, GitHub, Nord, Gruvbox, Tokyo Night and Catppuccin), then
