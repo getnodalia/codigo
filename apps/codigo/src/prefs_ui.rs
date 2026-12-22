@@ -455,7 +455,7 @@ fn slider(
     suffix: &str,
 ) -> egui::Response {
     ui.add(
-        egui::Slider::new(value, range)
+        nodalia_theme::slider::Slider::new(value, range)
             .suffix(suffix.to_owned())
             .max_decimals(2),
     )
@@ -528,7 +528,7 @@ fn appearance(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
         "Makes the whole window bigger or smaller.",
         |ui| {
             let r = ui.add(
-                egui::Slider::new(&mut st.zoom, MIN_UI_SCALE..=MAX_UI_SCALE)
+                nodalia_theme::slider::Slider::new(&mut st.zoom, MIN_UI_SCALE..=MAX_UI_SCALE)
                     .custom_formatter(|v, _| format!("{:.0}%", v * 100.0))
                     .custom_parser(|t| {
                         t.trim()
