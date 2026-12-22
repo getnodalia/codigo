@@ -487,7 +487,7 @@ impl App {
     }
 
     pub fn ndl_controls(&self) -> bool {
-        chrome::NDL_CONTROLS_POSSIBLE && !self.settings.native_window_controls
+        chrome::draws_frame(self.settings.native_window_controls)
     }
 
     /// The colours to draw with, following the system theme when asked to.

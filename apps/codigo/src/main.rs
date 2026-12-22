@@ -97,7 +97,7 @@ fn main() -> ExitCode {
         .init();
 
     let settings = codigo_engine::Settings::load();
-    let ndl_controls = chrome::NDL_CONTROLS_POSSIBLE && !settings.native_window_controls;
+    let ndl_controls = chrome::draws_frame(settings.native_window_controls);
     let mut viewport = chrome::frame(
         egui::ViewportBuilder::default()
             .with_title(app::NAME)

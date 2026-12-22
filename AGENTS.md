@@ -74,7 +74,8 @@ sending keys.
 features. It supplies the palette, islands, buttons, fields, window controls, icons and the About
 page. Never copy NDL into this repository; a missing component goes to nodalia-design first. NDL
 window controls are drawn on Linux only (unless the person picks the system's own in Preferences);
-macOS and Windows keep native controls. A hamburger menu in the header holds Preferences, Keyboard
+macOS keeps native controls
+and Windows gets Windows-style buttons in the app's own bar (`nodalia-caption`). A hamburger menu in the header holds Preferences, Keyboard
 shortcuts and About. On Linux the app menu is exported over D-Bus to the shell's global menu. About
 has no Contributors or Models tabs. What is still missing is in `NODALIA_MIGRATION.md`.
 

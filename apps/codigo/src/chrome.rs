@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! The window frame when Código draws its own (Linux, unless the person picked the system's):
 //! the empty part of the top bar moves the window, a double click maximizes it, the edges
-//! resize it, and the NDL controls sit on the right. Windows keeps its native frame. macOS keeps
+//! resize it, and the NDL controls sit on the right. On
+//! Windows the same frame has caption buttons in Windows' own style ([`nodalia_caption`]). macOS keeps
 //! its native traffic lights, but inside the window: the content runs under a transparent title
 //! bar, the top bar leaves room for the lights on its left, and its empty part moves the window.
 
@@ -13,6 +14,15 @@ use crate::i18n::tr;
 
 /// Whether this platform may draw NDL window controls at all.
 pub const NDL_CONTROLS_POSSIBLE: bool = cfg!(target_os = "linux");
+
+/// Whether the app draws the frame on every run, with caption buttons in Windows' style.
+pub const WINDOWS_CAPTION: bool = nodalia_caption::WANTED;
+
+/// Whether the app draws the window's frame: always on Windows, and on Linux unless the person
+/// picked the system's (`native`).
+pub fn draws_frame(native: bool) -> bool {
+    WINDOWS_CAPTION || (NDL_CONTROLS_POSSIBLE && !native)
+}
 
 /// Whether the window's content runs under a transparent title bar (macOS).
 pub const INSET_TITLE_BAR: bool = cfg!(target_os = "macos");
@@ -51,7 +61,11 @@ pub fn drags_window(ndl_controls: bool) -> bool {
 }
 
 /// Width the controls take at the right of the bar, margin included.
-pub const CONTROLS_WIDTH: f32 = window_controls::WIDTH + space::SM;
+pub const CONTROLS_WIDTH: f32 = if WINDOWS_CAPTION {
+    nodalia_caption::WIDTH
+} else {
+    window_controls::WIDTH + space::SM
+};
 
 const EDGE: f32 = 5.0;
 
@@ -76,11 +90,26 @@ pub fn drag_area(ui: &Ui, rect: Rect) {
 /// The end of the bar the NDL window controls sit at: the side the desktop keeps its own on (the
 /// right unless the desktop's button layout puts them at the left).
 pub fn side() -> Side {
+    if WINDOWS_CAPTION {
+        return Side::Right;
+    }
     nodalia_theme::titlebar::system_side()
 }
 
-/// Draw the NDL window controls at the desktop's side of `row` and act on them.
+/// Draw the window controls at the desktop's side of `row` and act on them.
 pub fn controls(ui: &Ui, row: Rect, palette: &Palette, mode: Mode) {
+    if WINDOWS_CAPTION {
+        let labels = nodalia_caption::Labels {
+            minimize: tr("Minimize"),
+            maximize: tr("Maximize"),
+            restore: tr("Restore"),
+            close: tr("Close"),
+        };
+        if let Some(command) = nodalia_caption::show(ui, row, labels) {
+            ui.ctx().send_viewport_cmd(command);
+        }
+        return;
+    }
     let (focused, maximized) = ui.input(|i| (i.focused, i.viewport().maximized.unwrap_or(false)));
     let side = side();
     let rect = Placement::nodalia(side).controls_rect(row);
@@ -193,5 +222,13 @@ mod tests {
             assert!(full.contains_rect(band));
             assert!(!band.intersect(inner).is_positive());
         }
+    }
+
+    #[test]
+    fn the_system_frame_is_a_choice_on_linux_only() {
+        assert_eq!(draws_frame(false), !cfg!(target_os = "macos"));
+        assert_eq!(draws_frame(true), cfg!(windows));
+        assert_eq!(WINDOWS_CAPTION, cfg!(windows));
+        const { assert!(CONTROLS_WIDTH >= window_controls::WIDTH) };
     }
 }
