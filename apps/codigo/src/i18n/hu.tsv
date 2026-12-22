@@ -19,6 +19,7 @@
 	A weak hash function is used	Gyenge hash-függvény van használatban
 	Abort the merge	Egyesítés megszakítása
 	About Código	A Código névjegye
+	Accept suggestions with Enter	Javaslatok elfogadása Enterrel
 	Accounts	Fiókok
 	Add cursor above	Kurzor hozzáadása felülre
 	Add cursor below	Kurzor hozzáadása alulra
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Fordítás és a hibakereső indítása…
 	Built-in	Beépített
 	Built-in types	Beépített típusok
+	By language	A nyelv szerint
 	Call stack	Hívásverem
 	Cancel	Mégse
 	Certificate checks are turned off	A tanúsítványellenőrzés ki van kapcsolva
@@ -205,6 +207,7 @@
 	Delete {}?	Törli: {}?
 	Describe the change	Írd le a módosítást
 	Describe the change…	Írja le a módosítást…
+	Development	Fejlesztés
 	Discard changes	Módosítások elvetése
 	Discard hunk	Szakasz elvetése
 	Display	Megjelenítés
@@ -240,6 +243,7 @@
 	Explain	Magyarázat
 	Explain the output of {}	{} kimenetének magyarázata
 	Explain this code	A kód magyarázata
+	Explorer	Fájlkezelő
 	Expression, then Enter	Kifejezés, majd Enter
 	Failed	Sikertelen
 	Fetch	Fetch
@@ -268,6 +272,9 @@
 	Follow the system, or always light or dark.	Kövesse a rendszert, vagy mindig világos vagy sötét legyen.
 	Font	Betűtípus
 	Font size	Betűméret
+	For the terminals opened from now on.	A mostantól megnyitott terminálokra érvényes.
+	Forget	Elfelejtés
+	Forget the recent folders	Legutóbbi mappák elfelejtése
 	Format document	Dokumentum formázása
 	Formatted.	Formázva.
 	Function {} is too complex	A(z) {} függvény túl összetett
@@ -323,6 +330,7 @@
 	Incoming	Bejövő
 	Indent	Behúzás
 	Indent guides	Behúzási segédvonalak
+	Indentation of new files	Új fájlok behúzása
 	Info	Információ
 	Initialise repository	Tárház inicializálása
 	Initialised	Inicializálva
@@ -335,6 +343,7 @@
 	Install the debugger from a terminal, then press F6 again.	Telepítsd a hibakeresőt egy terminálból, majd nyomd meg újra az F6-ot.
 	Install the developer tools	A fejlesztői eszközök telepítése
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	A kerek Nodalia-gombok helyett. A Código újraindításakor lép érvénybe.
+	Interface	Felület
 	Interface text does not go through tr()	A felületi szöveg nem megy át a tr() függvényen
 	Interface zoom	Felület nagyítása
 	Into this folder	Ebbe a mappába
@@ -358,14 +367,17 @@
 	Leave a comment	Hozzászólás írása
 	Let the assistant see the open file and the project	Az asszisztens láthassa a megnyitott fájlt és a projektet
 	Let the assistant work on its own	Az asszisztens dolgozhasson önállóan
+	Letters before suggesting	Betűk a javaslat előtt
 	Light	Világos
 	Line	Vonal
+	Line endings of new files	Új fájlok sorvégei
 	Line height	Sormagasság
 	Line number (1–{})	Sorszám (1–{})
 	Line numbers	Sorszámok
 	Line {}	{}. sor
 	Line {} (before the change)	{}. sor (a módosítás előtt)
 	Line {}, column {}	{}. sor, {}. oszlop
+	Lines the terminal remembers	A terminál által megőrzött sorok
 	Links	Csatolások
 	Listing the project	A projekt listázása
 	Listing {}	{} listázása
@@ -495,6 +507,7 @@
 	Outdent	Behúzás csökkentése
 	Output	Kimenet
 	Overwrite	Felülírás
+	Own text size for the terminal	Saját szövegméret a terminálnak
 	Parameters	Paraméterek
 	Part of Nodalia · Engineering	A Nodalia része · Mérnöki
 	Pass the program and its arguments as a list and skip the shell.	Add át a programot és az argumentumait listaként, és hagyd ki a shellt.
@@ -541,6 +554,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Egy témafájlt (.json) olvas be, és a színeit használja a szerkesztőben.
 	Reason: {}	Ok: {}
 	Recent folders	Legutóbbi mappák
+	Recent folders to remember	Megjegyzett legutóbbi mappák
 	Redo	Újra
 	Reduce motion	Mozgás csökkentése
 	Refactor	Átszervezés
@@ -614,6 +628,8 @@
 	Saves changed files by itself.	Önállóan menti a módosított fájlokat.
 	Saving	Mentés
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Add meg, melyik programot kell hibakeresni. A Código megjegyzi a projekt .codigo mappájában. Natív futtatható fájl, Python-szkript vagy Go-fájl is megfelel.
+	Scroll past the end of the file	Görgetés a fájl vége után
+	Scrolling	Görgetés
 	Search	Keresés
 	Search files and commands	Fájlok és parancsok keresése
 	Search fonts	Betűtípusok keresése
@@ -640,6 +656,7 @@
 	Shell program	Shell-program
 	Show GitHub pull requests and issues	GitHub pull requestek és hibajegyek megjelenítése
 	Show GitLab merge requests and issues	GitLab merge requestek és hibajegyek megjelenítése
+	Show hidden files	Rejtett fájlok megjelenítése
 	Show in file manager	Megjelenítés a fájlkezelőben
 	Show information about the symbol	Információ megjelenítése a szimbólumról
 	Show minimap	Minitérkép megjelenítése
@@ -651,6 +668,7 @@
 	Show source control	Verziókezelés megjelenítése
 	Show the assistant	Az asszisztens megjelenítése
 	Show the debugger	A hibakereső megjelenítése
+	Show the files Git ignores	A Git által figyelmen kívül hagyott fájlok megjelenítése
 	Show the loading banner	Betöltési banner megjelenítése
 	Show the minimap	A minitérkép megjelenítése
 	Show the problems	A problémák megjelenítése
@@ -684,7 +702,9 @@
 	Sort lines descending	Sorok rendezése csökkenően
 	Source code	Forráskód
 	Source control	Verziókezelés
+	Spaces	Szóközök
 	Spaces and tabs as dots and arrows.	A szóközök és tabulátorok pontokként és nyilakként.
+	Spaces per level	Szóközök szintenként
 	Spaces: {}	Szóközök: {}
 	Split it into smaller functions that each do one thing.	Bontsd kisebb függvényekre, amelyek egyenként egy dolgot végeznek.
 	Split the editor	A szerkesztő felosztása
@@ -718,6 +738,8 @@
 	Suggest code at the caret	Kódjavaslat a kurzornál
 	Suggest completions	Kiegészítések javaslata
 	Suggest the next edit	A következő szerkesztés javaslata
+	Suggest while typing	Javaslat gépelés közben
+	Suggestions	Javaslatok
 	Switch branch	Ág váltása
 	Switch or create a branch	Ág váltása vagy létrehozása
 	Switch or create a branch…	Ág váltása vagy létrehozása…
@@ -858,12 +880,14 @@
 	Website	Weboldal
 	What is listed above goes to {} with your question.	Ami fent szerepel, a kérdéseddel együtt ide kerül: {}.
 	What should the debugger start?	Mit indítson el a hibakereső?
+	Wheel speed	Görgő sebessége
 	When the window loses focus	Amikor az ablak elveszíti a fókuszt
 	When: {}	Mikor: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Melyik modell válaszol, és hol. A kulcsok a rendszer kulcstartójában vannak tárolva.
 	Who last changed the line the cursor is on, at the end of the line.	Ki módosította utoljára a kurzor alatti sort, a sor végén megjelenítve.
 	Whole project	A teljes projekt
 	Whole word	Teljes szó
+	Width of a tab	Tabulátor szélessége
 	Window theme	Ablaktéma
 	Word wrap	Sortörés
 	Working…	Dolgozik…

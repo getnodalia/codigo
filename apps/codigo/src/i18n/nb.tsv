@@ -19,6 +19,7 @@
 	A weak hash function is used	En svak hashfunksjon brukes
 	Abort the merge	Avbryt sammenslåingen
 	About Código	Om Código
+	Accept suggestions with Enter	Godta forslag med Enter
 	Accounts	Kontoer
 	Add cursor above	Legg til markør ovenfor
 	Add cursor below	Legg til markør nedenfor
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Bygger og starter feilsøkeren…
 	Built-in	Innebygd
 	Built-in types	Innebygde typer
+	By language	Etter språket
 	Call stack	Kallstakk
 	Cancel	Avbryt
 	Certificate checks are turned off	Sertifikatkontroll er slått av
@@ -205,6 +207,7 @@
 	Delete {}?	Slette {}?
 	Describe the change	Beskriv endringen
 	Describe the change…	Beskriv endringen …
+	Development	Utvikling
 	Discard changes	Forkast endringer
 	Discard hunk	Forkast hunk
 	Display	Visning
@@ -240,6 +243,7 @@
 	Explain	Forklar
 	Explain the output of {}	Forklar utdataene fra {}
 	Explain this code	Forklar denne koden
+	Explorer	Utforsker
 	Expression, then Enter	Uttrykk, deretter Enter
 	Failed	Mislyktes
 	Fetch	Hent
@@ -268,6 +272,9 @@
 	Follow the system, or always light or dark.	Følg systemet, eller alltid lys eller mørk.
 	Font	Skrift
 	Font size	Skriftstørrelse
+	For the terminals opened from now on.	For terminaler som åpnes fra nå av.
+	Forget	Glem
+	Forget the recent folders	Glem de nylige mappene
 	Format document	Formater dokumentet
 	Formatted.	Formatert.
 	Function {} is too complex	Funksjonen {} er for kompleks
@@ -323,6 +330,7 @@
 	Incoming	Innkommende
 	Indent	Rykk inn
 	Indent guides	Innrykkslinjer
+	Indentation of new files	Innrykk i nye filer
 	Info	Info
 	Initialise repository	Initialiser repositorium
 	Initialised	Initialisert
@@ -335,6 +343,7 @@
 	Install the debugger from a terminal, then press F6 again.	Installer feilsøkeren fra en terminal, og trykk deretter F6 igjen.
 	Install the developer tools	Installer utviklerverktøyene
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	I stedet for de runde fra Nodalia. Trer i kraft når Código startes på nytt.
+	Interface	Grensesnitt
 	Interface text does not go through tr()	Grensesnitttekst går ikke gjennom tr()
 	Interface zoom	Grensesnittzoom
 	Into this folder	Inn i denne mappen
@@ -358,14 +367,17 @@
 	Leave a comment	Legg igjen en kommentar
 	Let the assistant see the open file and the project	La assistenten se den åpne filen og prosjektet
 	Let the assistant work on its own	La assistenten jobbe på egen hånd
+	Letters before suggesting	Bokstaver før forslag
 	Light	Lys
 	Line	Linje
+	Line endings of new files	Linjeslutt i nye filer
 	Line height	Linjehøyde
 	Line number (1–{})	Linjenummer (1–{})
 	Line numbers	Linjenumre
 	Line {}	Linje {}
 	Line {} (before the change)	Linje {} (før endringen)
 	Line {}, column {}	Linje {}, kolonne {}
+	Lines the terminal remembers	Linjer terminalen husker
 	Links	Lenker
 	Listing the project	Viser prosjektet
 	Listing {}	Viser {}
@@ -495,6 +507,7 @@
 	Outdent	Rykk ut
 	Output	Utdata
 	Overwrite	Overskriv
+	Own text size for the terminal	Egen tekststørrelse for terminalen
 	Parameters	Parametere
 	Part of Nodalia · Engineering	En del av Nodalia · Engineering
 	Pass the program and its arguments as a list and skip the shell.	Send programmet og argumentene som en liste og hopp over skallet.
@@ -541,6 +554,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Leser en temafil (.json) og bruker fargene til editoren.
 	Reason: {}	Årsak: {}
 	Recent folders	Nylige mapper
+	Recent folders to remember	Nylige mapper som huskes
 	Redo	Gjør om
 	Reduce motion	Reduser bevegelse
 	Refactor	Refaktorer
@@ -614,6 +628,8 @@
 	Saves changed files by itself.	Lagrer endrede filer automatisk.
 	Saving	Lagring
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Si hvilket program som skal feilsøkes. Código husker det i prosjektets .codigo-mappe. En nativ kjørbar fil, et Python-skript eller en Go-fil fungerer.
+	Scroll past the end of the file	Rull forbi slutten av filen
+	Scrolling	Rulling
 	Search	Søk
 	Search files and commands	Søk i filer og kommandoer
 	Search fonts	Søk etter skrifttyper
@@ -640,6 +656,7 @@
 	Shell program	Skallprogram
 	Show GitHub pull requests and issues	Vis GitHub-pull requests og -saker
 	Show GitLab merge requests and issues	Vis GitLab-merge requests og -saker
+	Show hidden files	Vis skjulte filer
 	Show in file manager	Vis i filbehandler
 	Show information about the symbol	Vis informasjon om symbolet
 	Show minimap	Vis minikart
@@ -651,6 +668,7 @@
 	Show source control	Vis kildekontroll
 	Show the assistant	Vis assistenten
 	Show the debugger	Vis feilsøkeren
+	Show the files Git ignores	Vis filene Git ignorerer
 	Show the loading banner	Vis lastebanneret
 	Show the minimap	Vis minikartet
 	Show the problems	Vis problemene
@@ -684,7 +702,9 @@
 	Sort lines descending	Sorter linjer synkende
 	Source code	Kildekode
 	Source control	Kildekontroll
+	Spaces	Mellomrom
 	Spaces and tabs as dots and arrows.	Mellomrom og tabulatorer som prikker og piler.
+	Spaces per level	Mellomrom per nivå
 	Spaces: {}	Mellomrom: {}
 	Split it into smaller functions that each do one thing.	Del det opp i mindre funksjoner som hver gjør én ting.
 	Split the editor	Del editoren
@@ -718,6 +738,8 @@
 	Suggest code at the caret	Foreslå kode ved markøren
 	Suggest completions	Foreslå fullføringer
 	Suggest the next edit	Foreslå neste redigering
+	Suggest while typing	Foreslå mens du skriver
+	Suggestions	Forslag
 	Switch branch	Bytt gren
 	Switch or create a branch	Bytt eller opprett en gren
 	Switch or create a branch…	Bytt eller opprett en gren…
@@ -858,12 +880,14 @@
 	Website	Nettsted
 	What is listed above goes to {} with your question.	Det som er oppført ovenfor, sendes til {} sammen med spørsmålet ditt.
 	What should the debugger start?	Hva skal feilsøkeren starte?
+	Wheel speed	Hjulets hastighet
 	When the window loses focus	Når vinduet mister fokus
 	When: {}	Når: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Hvilken modell som svarer, og hvor. Nøklene lagres i systemets nøkkelring.
 	Who last changed the line the cursor is on, at the end of the line.	Hvem som sist endret linjen markøren står på, vist på slutten av linjen.
 	Whole project	Hele prosjektet
 	Whole word	Helt ord
+	Width of a tab	Bredde på en tabulator
 	Window theme	Vindustema
 	Word wrap	Linjebryting
 	Working…	Jobber…

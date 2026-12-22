@@ -59,6 +59,10 @@ pub struct Options {
     pub highlight_occurrences: bool,
     /// Keep the lines that open the blocks around the top line pinned to the top.
     pub sticky_scroll: bool,
+    /// Let the last line scroll up to the top.
+    pub scroll_past_end: bool,
+    /// How fast the mouse wheel scrolls, 1 being the system's own speed.
+    pub wheel_speed: f32,
 }
 
 /// How many enclosing block headers stay pinned to the top of the editor.
@@ -780,7 +784,12 @@ fn show_text(
     };
     let outer = ui.available_rect_before_wrap();
     let viewport_h = ui.available_height();
-    let content_h = rows_total as f32 * m.row_h + (viewport_h - m.row_h * 3.0).max(0.0);
+    let past_end = if opts.scroll_past_end {
+        (viewport_h - m.row_h * 3.0).max(0.0)
+    } else {
+        m.row_h
+    };
+    let content_h = rows_total as f32 * m.row_h + past_end;
     let reveal = std::mem::take(&mut view.reveal);
     view.row_h = m.row_h;
     view.viewport_h = viewport_h;
@@ -792,6 +801,7 @@ fn show_text(
     let scrolled = area
         .id_salt(("codigo-scroll", doc.id().0, view.pane))
         .auto_shrink([false, false])
+        .wheel_scroll_multiplier(egui::Vec2::splat(opts.wheel_speed))
         .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::VisibleWhenNeeded)
         .show_viewport(ui, |ui, viewport| {
             let size = vec2(

@@ -19,6 +19,7 @@
 	A weak hash function is used	Đang dùng hàm băm yếu
 	Abort the merge	Hủy hợp nhất
 	About Código	Giới thiệu Código
+	Accept suggestions with Enter	Chấp nhận gợi ý bằng Enter
 	Accounts	Tài khoản
 	Add cursor above	Thêm con trỏ phía trên
 	Add cursor below	Thêm con trỏ phía dưới
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Đang biên dịch và khởi động trình gỡ lỗi…
 	Built-in	Tích hợp sẵn
 	Built-in types	Kiểu dữ liệu tích hợp sẵn
+	By language	Theo ngôn ngữ
 	Call stack	Ngăn xếp lời gọi
 	Cancel	Hủy
 	Certificate checks are turned off	Việc kiểm tra chứng chỉ đã bị tắt
@@ -205,6 +207,7 @@
 	Delete {}?	Xóa {}?
 	Describe the change	Mô tả thay đổi
 	Describe the change…	Mô tả thay đổi…
+	Development	Phát triển
 	Discard changes	Loại bỏ thay đổi
 	Discard hunk	Loại bỏ hunk
 	Display	Hiển thị
@@ -240,6 +243,7 @@
 	Explain	Giải thích
 	Explain the output of {}	Giải thích đầu ra của {}
 	Explain this code	Giải thích mã này
+	Explorer	Trình duyệt tệp
 	Expression, then Enter	Biểu thức, rồi nhấn Enter
 	Failed	Thất bại
 	Fetch	Fetch
@@ -268,6 +272,9 @@
 	Follow the system, or always light or dark.	Theo hệ thống, hoặc luôn sáng hoặc tối.
 	Font	Phông chữ
 	Font size	Cỡ chữ
+	For the terminals opened from now on.	Cho các terminal mở từ bây giờ.
+	Forget	Quên
+	Forget the recent folders	Quên các thư mục gần đây
 	Format document	Định dạng tài liệu
 	Formatted.	Đã định dạng.
 	Function {} is too complex	Hàm {} quá phức tạp
@@ -323,6 +330,7 @@
 	Incoming	Đến
 	Indent	Thụt lề
 	Indent guides	Đường hướng dẫn thụt lề
+	Indentation of new files	Thụt lề của tệp mới
 	Info	Thông tin
 	Initialise repository	Khởi tạo kho lưu trữ
 	Initialised	Đã khởi tạo
@@ -335,6 +343,7 @@
 	Install the debugger from a terminal, then press F6 again.	Hãy cài đặt trình gỡ lỗi từ terminal, rồi nhấn F6 lần nữa.
 	Install the developer tools	Cài đặt công cụ nhà phát triển
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	Thay cho các nút tròn của Nodalia. Có hiệu lực khi Código khởi động lại.
+	Interface	Giao diện
 	Interface text does not go through tr()	Văn bản giao diện không đi qua tr()
 	Interface zoom	Thu phóng giao diện
 	Into this folder	Vào thư mục này
@@ -358,14 +367,17 @@
 	Leave a comment	Để lại bình luận
 	Let the assistant see the open file and the project	Cho phép trợ lý xem tệp đang mở và dự án
 	Let the assistant work on its own	Cho phép trợ lý tự làm việc
+	Letters before suggesting	Số chữ trước khi gợi ý
 	Light	Sáng
 	Line	Dòng
+	Line endings of new files	Kết thúc dòng của tệp mới
 	Line height	Chiều cao dòng
 	Line number (1–{})	Số dòng (1–{})
 	Line numbers	Số dòng
 	Line {}	Dòng {}
 	Line {} (before the change)	Dòng {} (trước khi thay đổi)
 	Line {}, column {}	Dòng {}, cột {}
+	Lines the terminal remembers	Số dòng terminal ghi nhớ
 	Links	Liên kết
 	Listing the project	Đang liệt kê dự án
 	Listing {}	Đang liệt kê {}
@@ -495,6 +507,7 @@
 	Outdent	Giảm thụt lề
 	Output	Đầu ra
 	Overwrite	Ghi đè
+	Own text size for the terminal	Cỡ chữ riêng cho terminal
 	Parameters	Tham số
 	Part of Nodalia · Engineering	Một phần của Nodalia · Kỹ thuật
 	Pass the program and its arguments as a list and skip the shell.	Hãy truyền chương trình và các đối số của nó dưới dạng danh sách và bỏ qua shell.
@@ -541,6 +554,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Đọc một tệp giao diện màu (.json) và dùng màu của nó cho trình soạn thảo.
 	Reason: {}	Lý do: {}
 	Recent folders	Thư mục gần đây
+	Recent folders to remember	Số thư mục gần đây được nhớ
 	Redo	Làm lại
 	Reduce motion	Giảm chuyển động
 	Refactor	Tái cấu trúc
@@ -614,6 +628,8 @@
 	Saves changed files by itself.	Tự động lưu các tệp đã thay đổi.
 	Saving	Lưu
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Hãy cho biết chương trình cần gỡ lỗi. Código ghi nhớ nó trong thư mục .codigo của dự án. Có thể là tệp thực thi bản địa, tập lệnh Python hoặc tệp Go.
+	Scroll past the end of the file	Cuộn quá cuối tệp
+	Scrolling	Cuộn
 	Search	Tìm kiếm
 	Search files and commands	Tìm tệp và lệnh
 	Search fonts	Tìm phông chữ
@@ -640,6 +656,7 @@
 	Shell program	Chương trình shell
 	Show GitHub pull requests and issues	Hiển thị pull request và issue của GitHub
 	Show GitLab merge requests and issues	Hiển thị merge request và issue của GitLab
+	Show hidden files	Hiện tệp ẩn
 	Show in file manager	Hiện trong trình quản lý tệp
 	Show information about the symbol	Hiện thông tin về ký hiệu
 	Show minimap	Hiện minimap
@@ -651,6 +668,7 @@
 	Show source control	Hiện quản lý mã nguồn
 	Show the assistant	Hiện trợ lý
 	Show the debugger	Hiện trình gỡ lỗi
+	Show the files Git ignores	Hiện các tệp Git bỏ qua
 	Show the loading banner	Hiện biểu ngữ khi tải
 	Show the minimap	Hiện minimap
 	Show the problems	Hiện các vấn đề
@@ -684,7 +702,9 @@
 	Sort lines descending	Sắp xếp dòng giảm dần
 	Source code	Mã nguồn
 	Source control	Quản lý mã nguồn
+	Spaces	Dấu cách
 	Spaces and tabs as dots and arrows.	Dấu cách và tab hiển thị dưới dạng dấu chấm và mũi tên.
+	Spaces per level	Số dấu cách mỗi cấp
 	Spaces: {}	Dấu cách: {}
 	Split it into smaller functions that each do one thing.	Hãy tách thành các hàm nhỏ hơn, mỗi hàm làm một việc.
 	Split the editor	Chia đôi trình soạn thảo
@@ -718,6 +738,8 @@
 	Suggest code at the caret	Gợi ý mã tại con trỏ
 	Suggest completions	Gợi ý hoàn thành
 	Suggest the next edit	Gợi ý chỉnh sửa tiếp theo
+	Suggest while typing	Gợi ý khi đang gõ
+	Suggestions	Gợi ý
 	Switch branch	Chuyển nhánh
 	Switch or create a branch	Chuyển hoặc tạo nhánh
 	Switch or create a branch…	Chuyển hoặc tạo nhánh…
@@ -858,12 +880,14 @@
 	Website	Trang web
 	What is listed above goes to {} with your question.	Những gì liệt kê ở trên được gửi đến {} cùng câu hỏi của bạn.
 	What should the debugger start?	Trình gỡ lỗi nên khởi động gì?
+	Wheel speed	Tốc độ con lăn
 	When the window loses focus	Khi cửa sổ mất tiêu điểm
 	When: {}	Khi: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Mô hình nào trả lời và ở đâu. Các khóa được giữ trong kho khóa của hệ thống.
 	Who last changed the line the cursor is on, at the end of the line.	Ai đã thay đổi dòng chứa con trỏ gần nhất, hiện ở cuối dòng.
 	Whole project	Toàn bộ dự án
 	Whole word	Khớp toàn từ
+	Width of a tab	Độ rộng của tab
 	Window theme	Giao diện cửa sổ
 	Word wrap	Ngắt dòng
 	Working…	Đang xử lý…

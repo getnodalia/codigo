@@ -12,7 +12,7 @@ use portable_pty::{native_pty_system, Child, CommandBuilder, MasterPty, PtySize}
 pub type Waker = Arc<dyn Fn() + Send + Sync>;
 
 /// Lines of history kept above the screen.
-const SCROLLBACK: usize = 5_000;
+pub const SCROLLBACK: usize = 5_000;
 
 #[derive(Debug, thiserror::Error)]
 pub enum TermError {
@@ -176,6 +176,17 @@ impl Terminal {
         cols: u16,
         waker: Option<Waker>,
     ) -> Result<Terminal, TermError> {
+        Terminal::spawn_with(spec, rows, cols, SCROLLBACK, waker)
+    }
+
+    /// Like [`Terminal::spawn`], remembering `scrollback` lines that left the screen.
+    pub fn spawn_with(
+        spec: &Spec,
+        rows: u16,
+        cols: u16,
+        scrollback: usize,
+        waker: Option<Waker>,
+    ) -> Result<Terminal, TermError> {
         let (rows, cols) = (rows.max(1), cols.max(1));
         let pair = native_pty_system()
             .openpty(PtySize {
@@ -220,7 +231,7 @@ impl Terminal {
             .take_writer()
             .map_err(|e| TermError::Pty(e.to_string()))?;
         let shared = Arc::new(Mutex::new(Shared {
-            parser: vt100::Parser::new(nz(rows), nz(cols), SCROLLBACK),
+            parser: vt100::Parser::new(nz(rows), nz(cols), scrollback),
             generation: 0,
             closed: false,
         }));

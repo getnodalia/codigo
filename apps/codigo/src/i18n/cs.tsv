@@ -19,6 +19,7 @@
 	A weak hash function is used	Používá se slabá hashovací funkce
 	Abort the merge	Přerušit slučování
 	About Código	O aplikaci Código
+	Accept suggestions with Enter	Přijímat návrhy klávesou Enter
 	Accounts	Účty
 	Add cursor above	Přidat kurzor výše
 	Add cursor below	Přidat kurzor níže
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Sestavuji a spouštím ladicí program…
 	Built-in	Vestavěné
 	Built-in types	Vestavěné typy
+	By language	Podle jazyka
 	Call stack	Zásobník volání
 	Cancel	Zrušit
 	Certificate checks are turned off	Kontrola certifikátů je vypnutá
@@ -205,6 +207,7 @@
 	Delete {}?	Smazat {}?
 	Describe the change	Popište změnu
 	Describe the change…	Popište změnu…
+	Development	Vývoj
 	Discard changes	Zahodit změny
 	Discard hunk	Zahodit blok změn
 	Display	Zobrazení
@@ -240,6 +243,7 @@
 	Explain	Vysvětlit
 	Explain the output of {}	Vysvětlit výstup {}
 	Explain this code	Vysvětlit tento kód
+	Explorer	Průzkumník
 	Expression, then Enter	Výraz a poté Enter
 	Failed	Nezdařilo se
 	Fetch	Načíst
@@ -268,6 +272,9 @@
 	Follow the system, or always light or dark.	Řídit se systémem, nebo vždy světlý či tmavý.
 	Font	Písmo
 	Font size	Velikost písma
+	For the terminals opened from now on.	Pro terminály otevřené od této chvíle.
+	Forget	Zapomenout
+	Forget the recent folders	Zapomenout nedávné složky
 	Format document	Formátovat dokument
 	Formatted.	Naformátováno.
 	Function {} is too complex	Funkce {} je příliš složitá
@@ -323,6 +330,7 @@
 	Incoming	Příchozí
 	Indent	Odsadit
 	Indent guides	Vodítka odsazení
+	Indentation of new files	Odsazení nových souborů
 	Info	Informace
 	Initialise repository	Inicializovat repozitář
 	Initialised	Inicializováno
@@ -335,6 +343,7 @@
 	Install the debugger from a terminal, then press F6 again.	Nainstalujte ladicí program z terminálu a poté znovu stiskněte F6.
 	Install the developer tools	Nainstalovat vývojářské nástroje
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	Místo kulatých tlačítek Nodalia. Projeví se po restartu Código.
+	Interface	Rozhraní
 	Interface text does not go through tr()	Text rozhraní neprochází funkcí tr()
 	Interface zoom	Přiblížení rozhraní
 	Into this folder	Do této složky
@@ -358,14 +367,17 @@
 	Leave a comment	Přidat komentář
 	Let the assistant see the open file and the project	Nechat asistenta vidět otevřený soubor a projekt
 	Let the assistant work on its own	Nechat asistenta pracovat samostatně
+	Letters before suggesting	Písmen před návrhem
 	Light	Světlý
 	Line	Čára
+	Line endings of new files	Konce řádků nových souborů
 	Line height	Výška řádku
 	Line number (1–{})	Číslo řádku (1–{})
 	Line numbers	Čísla řádků
 	Line {}	Řádek {}
 	Line {} (before the change)	Řádek {} (před změnou)
 	Line {}, column {}	Řádek {}, sloupec {}
+	Lines the terminal remembers	Řádků, které si terminál pamatuje
 	Links	Propojení
 	Listing the project	Vypisuji projekt
 	Listing {}	Vypisuji {}
@@ -495,6 +507,7 @@
 	Outdent	Zrušit odsazení
 	Output	Výstup
 	Overwrite	Přepsat
+	Own text size for the terminal	Vlastní velikost textu terminálu
 	Parameters	Parametry
 	Part of Nodalia · Engineering	Součást Nodalia · Inženýrství
 	Pass the program and its arguments as a list and skip the shell.	Předejte program a jeho argumenty jako seznam a vynechte shell.
@@ -541,6 +554,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Načte soubor motivu (.json) a použije jeho barvy pro editor.
 	Reason: {}	Důvod: {}
 	Recent folders	Nedávné složky
+	Recent folders to remember	Počet zapamatovaných složek
 	Redo	Znovu
 	Reduce motion	Omezit pohyb
 	Refactor	Refaktorovat
@@ -614,6 +628,8 @@
 	Saves changed files by itself.	Ukládá změněné soubory automaticky.
 	Saving	Ukládání
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Řekněte, který program ladit. Código si jej zapamatuje ve složce .codigo v projektu. Funguje nativní spustitelný soubor, skript Pythonu nebo soubor Go.
+	Scroll past the end of the file	Posouvat za konec souboru
+	Scrolling	Posouvání
 	Search	Hledat
 	Search files and commands	Hledat soubory a příkazy
 	Search fonts	Hledat písma
@@ -640,6 +656,7 @@
 	Shell program	Program shellu
 	Show GitHub pull requests and issues	Zobrazit pull requesty a problémy z GitHubu
 	Show GitLab merge requests and issues	Zobrazit merge requesty a problémy z GitLabu
+	Show hidden files	Zobrazit skryté soubory
 	Show in file manager	Zobrazit ve správci souborů
 	Show information about the symbol	Zobrazit informace o symbolu
 	Show minimap	Zobrazit minimapu
@@ -651,6 +668,7 @@
 	Show source control	Zobrazit správu zdrojového kódu
 	Show the assistant	Zobrazit asistenta
 	Show the debugger	Zobrazit ladění
+	Show the files Git ignores	Zobrazit soubory, které Git ignoruje
 	Show the loading banner	Zobrazit načítací banner
 	Show the minimap	Zobrazit minimapu
 	Show the problems	Zobrazit problémy
@@ -684,7 +702,9 @@
 	Sort lines descending	Seřadit řádky sestupně
 	Source code	Zdrojový kód
 	Source control	Správa zdrojového kódu
+	Spaces	Mezery
 	Spaces and tabs as dots and arrows.	Mezery a tabulátory jako tečky a šipky.
+	Spaces per level	Mezer na úroveň
 	Spaces: {}	Mezery: {}
 	Split it into smaller functions that each do one thing.	Rozdělte ji na menší funkce, z nichž každá dělá jednu věc.
 	Split the editor	Rozdělit editor
@@ -718,6 +738,8 @@
 	Suggest code at the caret	Navrhnout kód u kurzoru
 	Suggest completions	Navrhovat doplnění
 	Suggest the next edit	Navrhovat další úpravu
+	Suggest while typing	Navrhovat při psaní
+	Suggestions	Návrhy
 	Switch branch	Přepnout větev
 	Switch or create a branch	Přepnout nebo vytvořit větev
 	Switch or create a branch…	Přepnout nebo vytvořit větev…
@@ -858,12 +880,14 @@
 	Website	Web
 	What is listed above goes to {} with your question.	Vše uvedené výše se odešle poskytovateli {} spolu s vaším dotazem.
 	What should the debugger start?	Co má ladicí program spustit?
+	Wheel speed	Rychlost kolečka
 	When the window loses focus	Při ztrátě fokusu okna
 	When: {}	Kdy: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Který model odpovídá a kde. Klíče jsou uloženy v systémovém úložišti klíčů.
 	Who last changed the line the cursor is on, at the end of the line.	Kdo naposledy změnil řádek, na kterém je kurzor, zobrazeno na konci řádku.
 	Whole project	Celý projekt
 	Whole word	Celá slova
+	Width of a tab	Šířka tabulátoru
 	Window theme	Motiv okna
 	Word wrap	Zalamování řádků
 	Working…	Pracuji…

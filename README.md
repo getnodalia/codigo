@@ -96,7 +96,8 @@ line icons in Código's green, and the suite's own window controls on Linux.
   next launch. Drop files on the window to open them, or a folder to make it the project.
 - **Yours to customise.** A large Preferences window with a search: colour themes (Dracula, One
   Dark, Monokai, Solarized, GitHub, Nord, Gruvbox, Tokyo Night, Catppuccin), every colour editable,
-  any installed code font, line height, cursor style, rulers, interface zoom and the terminal shell,
+  any installed code font, line height, cursor style, rulers, indentation, suggestions, scrolling, interface zoom, what the
+  explorer shows and the terminal,
   your own keyboard shortcuts in `keybindings.json`, and VS Code colour themes you can import.
 - **Nodalia Design.** Light, dark and high-contrast themes, round window controls on Linux (native
   ones on macOS and Windows), a global menu over D-Bus on Linux, a reduced-motion option and an

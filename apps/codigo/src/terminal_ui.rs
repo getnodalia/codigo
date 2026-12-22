@@ -70,7 +70,13 @@ fn work_dir(app: &App) -> PathBuf {
 }
 
 fn start(app: &mut App, ctx: &egui::Context, spec: Spec, title: String, task: bool) {
-    match Terminal::spawn(&spec, 24, 80, Some(waker(ctx))) {
+    match Terminal::spawn_with(
+        &spec,
+        24,
+        80,
+        app.settings.terminal_scrollback,
+        Some(waker(ctx)),
+    ) {
         Ok(term) => {
             app.term.tabs.push(TermTab {
                 title,
@@ -428,7 +434,7 @@ fn selection_text(screen: &codigo_term::Screen, a: Cell, b: Cell) -> String {
 /// Draw the panel into `ui`, which is the terminal island.
 pub fn show(ui: &mut Ui, app: &mut App, look: &Look) {
     let p = &look.palette;
-    let font_size = app.settings.font_size;
+    let font_size = app.settings.terminal_text_size();
     let ctx = ui.ctx().clone();
     let mut close_tab = None;
     let mut new_shell_clicked = false;

@@ -28,6 +28,10 @@ pub struct Explorer {
     /// Folders being read right now.
     loading: HashSet<PathBuf>,
     pub selected: Option<PathBuf>,
+    /// List names that start with a dot.
+    show_hidden: bool,
+    /// List what the ignore rules leave out.
+    show_ignored: bool,
     rows: Vec<Row>,
     /// Bumped by `refresh`, so an answer that was already on its way is not taken as fresh.
     generation: u64,
@@ -54,6 +58,8 @@ impl Explorer {
             children: HashMap::new(),
             loading: HashSet::new(),
             selected: None,
+            show_hidden: true,
+            show_ignored: true,
             rows: Vec::new(),
             generation: 0,
             tx,
@@ -63,6 +69,14 @@ impl Explorer {
         e.expanded.insert(root.clone());
         e.load(&root);
         e
+    }
+
+    /// Choose which entries are listed.
+    pub fn set_filter(&mut self, hidden: bool, ignored: bool) {
+        if (self.show_hidden, self.show_ignored) != (hidden, ignored) {
+            (self.show_hidden, self.show_ignored) = (hidden, ignored);
+            self.rebuild();
+        }
     }
 
     /// Start reading `dir` unless it is already being read.
@@ -194,6 +208,9 @@ impl Explorer {
             return;
         };
         for e in entries {
+            if (!self.show_hidden && e.name.starts_with('.')) || (!self.show_ignored && e.ignored) {
+                continue;
+            }
             let open = e.is_dir && self.expanded.contains(&e.path);
             out.push(Row {
                 entry: e.clone(),
@@ -249,6 +266,25 @@ mod tests {
         assert_eq!(rows[1].depth, 1);
         e.toggle(&src);
         assert_eq!(e.rows().len(), 2);
+    }
+
+    #[test]
+    fn hidden_and_ignored_files_can_be_left_out() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(dir.path().join(".gitignore"), "*.log\n").unwrap();
+        std::fs::write(dir.path().join("a.rs"), "x").unwrap();
+        std::fs::write(dir.path().join("out.log"), "y").unwrap();
+        let mut e = new_explorer(dir.path());
+        let names = |e: &Explorer| -> Vec<String> {
+            e.rows().iter().map(|r| r.entry.name.clone()).collect()
+        };
+        assert_eq!(names(&e), [".gitignore", "a.rs", "out.log"]);
+        e.set_filter(false, true);
+        assert_eq!(names(&e), ["a.rs", "out.log"]);
+        e.set_filter(false, false);
+        assert_eq!(names(&e), ["a.rs"]);
+        e.set_filter(true, true);
+        assert_eq!(names(&e).len(), 3);
     }
 
     #[test]

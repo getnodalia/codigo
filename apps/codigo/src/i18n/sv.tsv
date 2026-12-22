@@ -19,6 +19,7 @@
 	A weak hash function is used	En svag hashfunktion används
 	Abort the merge	Avbryt sammanslagningen
 	About Código	Om Código
+	Accept suggestions with Enter	Godkänn förslag med Enter
 	Accounts	Konton
 	Add cursor above	Lägg till markör ovanför
 	Add cursor below	Lägg till markör nedanför
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Bygger och startar felsökaren…
 	Built-in	Inbyggd
 	Built-in types	Inbyggda typer
+	By language	Efter språket
 	Call stack	Anropsstack
 	Cancel	Avbryt
 	Certificate checks are turned off	Certifikatkontroller är avstängda
@@ -205,6 +207,7 @@
 	Delete {}?	Ta bort {}?
 	Describe the change	Beskriv ändringen
 	Describe the change…	Beskriv ändringen …
+	Development	Utveckling
 	Discard changes	Förkasta ändringar
 	Discard hunk	Förkasta hunk
 	Display	Visning
@@ -240,6 +243,7 @@
 	Explain	Förklara
 	Explain the output of {}	Förklara utdata från {}
 	Explain this code	Förklara den här koden
+	Explorer	Utforskaren
 	Expression, then Enter	Uttryck, sedan Enter
 	Failed	Misslyckades
 	Fetch	Hämta
@@ -268,6 +272,9 @@
 	Follow the system, or always light or dark.	Följ systemet, eller alltid ljust eller mörkt.
 	Font	Typsnitt
 	Font size	Teckenstorlek
+	For the terminals opened from now on.	För terminaler som öppnas från och med nu.
+	Forget	Glöm
+	Forget the recent folders	Glöm de senaste mapparna
 	Format document	Formatera dokument
 	Formatted.	Formaterat.
 	Function {} is too complex	Funktionen {} är för komplex
@@ -323,6 +330,7 @@
 	Incoming	Inkommande
 	Indent	Indrag
 	Indent guides	Indragsguider
+	Indentation of new files	Indrag i nya filer
 	Info	Info
 	Initialise repository	Initiera repository
 	Initialised	Initierat
@@ -335,6 +343,7 @@
 	Install the debugger from a terminal, then press F6 again.	Installera felsökaren från en terminal och tryck sedan på F6 igen.
 	Install the developer tools	Installera utvecklarverktygen
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	I stället för de runda Nodalia-knapparna. Träder i kraft när Código startas om.
+	Interface	Gränssnitt
 	Interface text does not go through tr()	Gränssnittstexten går inte genom tr()
 	Interface zoom	Gränssnittszoom
 	Into this folder	In i den här mappen
@@ -358,14 +367,17 @@
 	Leave a comment	Lämna en kommentar
 	Let the assistant see the open file and the project	Låt assistenten se den öppna filen och projektet
 	Let the assistant work on its own	Låt assistenten arbeta på egen hand
+	Letters before suggesting	Bokstäver före förslag
 	Light	Ljust
 	Line	Linje
+	Line endings of new files	Radslut i nya filer
 	Line height	Radhöjd
 	Line number (1–{})	Radnummer (1–{})
 	Line numbers	Radnummer
 	Line {}	Rad {}
 	Line {} (before the change)	Rad {} (före ändringen)
 	Line {}, column {}	Rad {}, kolumn {}
+	Lines the terminal remembers	Rader som terminalen minns
 	Links	Länkar
 	Listing the project	Listar projektet
 	Listing {}	Listar {}
@@ -495,6 +507,7 @@
 	Outdent	Minska indrag
 	Output	Utgång
 	Overwrite	Skriv över
+	Own text size for the terminal	Egen textstorlek för terminalen
 	Parameters	Parametrar
 	Part of Nodalia · Engineering	En del av Nodalia · Engineering
 	Pass the program and its arguments as a list and skip the shell.	Ange programmet och dess argument som en lista och hoppa över skalet.
@@ -541,6 +554,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Läser en temafil (.json) och använder dess färger för redigeraren.
 	Reason: {}	Orsak: {}
 	Recent folders	Senaste mappar
+	Recent folders to remember	Senaste mappar att komma ihåg
 	Redo	Gör om
 	Reduce motion	Minska rörelse
 	Refactor	Refaktorisera
@@ -614,6 +628,8 @@
 	Saves changed files by itself.	Sparar ändrade filer automatiskt.
 	Saving	Sparar
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Ange vilket program som ska felsökas. Código kommer ihåg det i projektets .codigo-mapp. En nativ körbar fil, ett Python-skript eller en Go-fil fungerar.
+	Scroll past the end of the file	Rulla förbi filens slut
+	Scrolling	Rullning
 	Search	Sök
 	Search files and commands	Sök bland filer och kommandon
 	Search fonts	Sök typsnitt
@@ -640,6 +656,7 @@
 	Shell program	Skalprogram
 	Show GitHub pull requests and issues	Visa GitHub-pull requests och ärenden
 	Show GitLab merge requests and issues	Visa GitLab-merge requests och ärenden
+	Show hidden files	Visa dolda filer
 	Show in file manager	Visa i filhanteraren
 	Show information about the symbol	Visa information om symbolen
 	Show minimap	Visa minikarta
@@ -651,6 +668,7 @@
 	Show source control	Visa versionshantering
 	Show the assistant	Visa assistenten
 	Show the debugger	Visa felsökaren
+	Show the files Git ignores	Visa filer som Git ignorerar
 	Show the loading banner	Visa laddningsbannern
 	Show the minimap	Visa minikartan
 	Show the problems	Visa problemen
@@ -684,7 +702,9 @@
 	Sort lines descending	Sortera rader fallande
 	Source code	Källkod
 	Source control	Versionshantering
+	Spaces	Blanksteg
 	Spaces and tabs as dots and arrows.	Blanksteg och tabbar som punkter och pilar.
+	Spaces per level	Blanksteg per nivå
 	Spaces: {}	Blanksteg: {}
 	Split it into smaller functions that each do one thing.	Dela upp den i mindre funktioner som var och en gör en sak.
 	Split the editor	Dela redigeraren
@@ -718,6 +738,8 @@
 	Suggest code at the caret	Föreslå kod vid markören
 	Suggest completions	Föreslå komplettering
 	Suggest the next edit	Föreslå nästa redigering
+	Suggest while typing	Föreslå medan du skriver
+	Suggestions	Förslag
 	Switch branch	Byt gren
 	Switch or create a branch	Byt eller skapa en gren
 	Switch or create a branch…	Byt eller skapa en gren…
@@ -858,12 +880,14 @@
 	Website	Webbplats
 	What is listed above goes to {} with your question.	Det som listas ovan skickas till {} tillsammans med din fråga.
 	What should the debugger start?	Vad ska felsökaren starta?
+	Wheel speed	Hjulets hastighet
 	When the window loses focus	När fönstret förlorar fokus
 	When: {}	När: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Vilken modell som svarar, och var. Nycklar sparas i systemets nyckelring.
 	Who last changed the line the cursor is on, at the end of the line.	Vem som senast ändrade raden där markören står, i slutet av raden.
 	Whole project	Hela projektet
 	Whole word	Helt ord
+	Width of a tab	Tabbens bredd
 	Window theme	Fönstertema
 	Word wrap	Radbrytning
 	Working…	Arbetar…
