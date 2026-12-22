@@ -29,6 +29,7 @@ codigo-quality.workspace = true
 codigo-nodalia.workspace = true
 eframe.workspace = true
 egui.workspace = true
+nodalia-caption.workspace = true
 nodalia-open.workspace = true
 nodalia-splash.workspace = true
 nodalia-theme.workspace = true
