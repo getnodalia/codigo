@@ -32,6 +32,7 @@ mod fonts;
 mod github_ui;
 mod gitlab_ui;
 mod glyphs;
+mod home;
 mod i18n;
 mod icon;
 mod inline_ui;

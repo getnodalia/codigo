@@ -17,6 +17,7 @@
 	A private key is in the source	O cheie privată se află în codul sursă
 	A shell command is run from a string	O comandă shell este executată dintr-un șir
 	A weak hash function is used	Se folosește o funcție hash slabă
+	A whole project	Un proiect întreg
 	Abort the merge	Renunță la îmbinare
 	About Código	Despre Código
 	Accept suggestions with Enter	Acceptă sugestiile cu Enter
@@ -36,6 +37,7 @@
 	Allow this step?	Permiteți acest pas?
 	Already formatted.	Deja formatat.
 	An API key is saved.	O cheie API este salvată.
+	An empty page	O pagină goală
 	An http:// address sends data in the clear	O adresă http:// trimite datele necriptat
 	An overview of the whole file beside the editor.	O privire de ansamblu asupra întregului fișier, lângă editor.
 	Analyze	Analizează
@@ -68,6 +70,7 @@
 	Auto save	Salvare automată
 	Auto save delay	Întârzierea salvării automate
 	Avoid eval and exec: parse the data, or call the function directly.	Evitați eval și exec: analizați datele sau apelați direct funcția.
+	Back to the editor	Înapoi la editor
 	Background	Fundal
 	Blinking cursor	Cursor intermitent
 	Block	Bloc
@@ -269,6 +272,7 @@
 	Fold	Restrânge
 	Fold all	Restrânge tot
 	Folder	Folder
+	Folders you open appear here.	Dosarele pe care le deschideți apar aici.
 	Follow the system, or always light or dark.	Urmați sistemul sau alegeți mereu luminos ori întunecat.
 	Font	Font
 	Font size	Dimensiunea fontului
@@ -277,6 +281,8 @@
 	Forget the recent folders	Uită dosarele recente
 	Format document	Formatează documentul
 	Formatted.	Formatat.
+	From GitHub or a link	De pe GitHub sau un link
+	From your computer	De pe computer
 	Function {} is too complex	Funcția {} este prea complexă
 	Function {} is too long	Funcția {} este prea lungă
 	Function {} takes too many parameters	Funcția {} are prea mulți parametri
@@ -316,6 +322,7 @@
 	Highlight the current line	Evidențiază linia curentă
 	Highlighting	Evidențiere
 	History	Istoric
+	Home	Acasă
 	How do you build this project?	Cum se compilează acest proiect?
 	How do you check this project?	Cum se verifică acest proiect?
 	How do you run this project?	Cum se rulează acest proiect?
@@ -715,6 +722,7 @@
 	Stage the changes to commit first.	Pregătiți mai întâi modificările pentru commit.
 	Staged changes ({})	Modificări pregătite ({})
 	Staged everything	Totul a fost pregătit
+	Start	Începeți
 	Start a new thread	Începe un fir nou
 	Start debugging	Începe depanarea
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Începeți fișierul cu // SPDX-License-Identifier: MIT OR Apache-2.0.

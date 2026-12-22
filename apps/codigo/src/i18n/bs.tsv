@@ -17,6 +17,7 @@
 	A private key is in the source	Privatni ključ se nalazi u izvornom kodu
 	A shell command is run from a string	Naredba ljuske se pokreće iz niza znakova
 	A weak hash function is used	Koristi se slaba hash funkcija
+	A whole project	Cijeli projekat
 	Abort the merge	Prekini spajanje
 	About Código	O programu Código
 	Accept suggestions with Enter	Prihvati prijedloge tipkom Enter
@@ -36,6 +37,7 @@
 	Allow this step?	Dozvoliti ovaj korak?
 	Already formatted.	Već je formatirano.
 	An API key is saved.	API ključ je sačuvan.
+	An empty page	Prazna stranica
 	An http:// address sends data in the clear	Adresa http:// šalje podatke nešifrirano
 	An overview of the whole file beside the editor.	Pregled cijele datoteke pored uređivača.
 	Analyze	Analiziraj
@@ -68,6 +70,7 @@
 	Auto save	Automatsko čuvanje
 	Auto save delay	Odgoda automatskog čuvanja
 	Avoid eval and exec: parse the data, or call the function directly.	Izbjegavajte eval i exec: parsirajte podatke ili direktno pozovite funkciju.
+	Back to the editor	Nazad na uređivač
 	Background	Pozadina
 	Blinking cursor	Trepćući kursor
 	Block	Blok
@@ -269,6 +272,7 @@
 	Fold	Sažmi
 	Fold all	Sažmi sve
 	Folder	Folder
+	Folders you open appear here.	Fascikle koje otvorite pojavljuju se ovdje.
 	Follow the system, or always light or dark.	Prati sistem, ili uvijek svijetlo ili tamno.
 	Font	Font
 	Font size	Veličina fonta
@@ -277,6 +281,8 @@
 	Forget the recent folders	Zaboravi nedavne foldere
 	Format document	Formatiraj dokument
 	Formatted.	Formatirano.
+	From GitHub or a link	S GitHuba ili linka
+	From your computer	S vašeg računara
 	Function {} is too complex	Funkcija {} je previše složena
 	Function {} is too long	Funkcija {} je predugačka
 	Function {} takes too many parameters	Funkcija {} ima previše parametara
@@ -316,6 +322,7 @@
 	Highlight the current line	Istakni trenutnu liniju
 	Highlighting	Isticanje
 	History	Historija
+	Home	Početna
 	How do you build this project?	Kako se gradi ovaj projekt?
 	How do you check this project?	Kako se provjerava ovaj projekt?
 	How do you run this project?	Kako se pokreće ovaj projekt?
@@ -715,6 +722,7 @@
 	Stage the changes to commit first.	Prvo pripremite promjene za commit.
 	Staged changes ({})	Pripremljene promjene ({})
 	Staged everything	Sve je pripremljeno
+	Start	Započni
 	Start a new thread	Započni novu nit
 	Start debugging	Pokreni debugiranje
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Počnite datoteku s // SPDX-License-Identifier: MIT OR Apache-2.0.

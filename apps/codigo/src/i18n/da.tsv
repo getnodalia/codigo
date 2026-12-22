@@ -17,6 +17,7 @@
 	A private key is in the source	En privat nøgle står i kildekoden
 	A shell command is run from a string	En shell-kommando køres fra en streng
 	A weak hash function is used	Der bruges en svag hashfunktion
+	A whole project	Et helt projekt
 	Abort the merge	Afbryd sammenfletningen
 	About Código	Om Código
 	Accept suggestions with Enter	Accepter forslag med Enter
@@ -36,6 +37,7 @@
 	Allow this step?	Tillad dette trin?
 	Already formatted.	Allerede formateret.
 	An API key is saved.	En API-nøgle er gemt.
+	An empty page	En tom side
 	An http:// address sends data in the clear	En http://-adresse sender data i klartekst
 	An overview of the whole file beside the editor.	En oversigt over hele filen ved siden af editoren.
 	Analyze	Analysér
@@ -68,6 +70,7 @@
 	Auto save	Autogem
 	Auto save delay	Forsinkelse ved autogem
 	Avoid eval and exec: parse the data, or call the function directly.	Undgå eval og exec: fortolk dataene, eller kald funktionen direkte.
+	Back to the editor	Tilbage til editoren
 	Background	Baggrund
 	Blinking cursor	Blinkende markør
 	Block	Blok
@@ -269,6 +272,7 @@
 	Fold	Fold sammen
 	Fold all	Fold alle sammen
 	Folder	Mappe
+	Folders you open appear here.	Mapper, du åbner, vises her.
 	Follow the system, or always light or dark.	Følg systemet, eller altid lyst eller mørkt.
 	Font	Skrifttype
 	Font size	Skriftstørrelse
@@ -277,6 +281,8 @@
 	Forget the recent folders	Glem de seneste mapper
 	Format document	Formatér dokument
 	Formatted.	Formateret.
+	From GitHub or a link	Fra GitHub eller et link
+	From your computer	Fra din computer
 	Function {} is too complex	Funktionen {} er for kompleks
 	Function {} is too long	Funktionen {} er for lang
 	Function {} takes too many parameters	Funktionen {} har for mange parametre
@@ -316,6 +322,7 @@
 	Highlight the current line	Fremhæv den aktuelle linje
 	Highlighting	Fremhævning
 	History	Historik
+	Home	Hjem
 	How do you build this project?	Hvordan bygger du dette projekt?
 	How do you check this project?	Hvordan kontrollerer du dette projekt?
 	How do you run this project?	Hvordan kører du dette projekt?
@@ -715,6 +722,7 @@
 	Stage the changes to commit first.	Stage først de ændringer, der skal committes.
 	Staged changes ({})	Stagede ændringer ({})
 	Staged everything	Stagede alt
+	Start	Kom i gang
 	Start a new thread	Start en ny tråd
 	Start debugging	Start fejlfinding
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Start filen med // SPDX-License-Identifier: MIT OR Apache-2.0.

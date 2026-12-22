@@ -17,6 +17,7 @@
 	A private key is in the source	Личен ключ е в изходния код
 	A shell command is run from a string	Команда на обвивката се изпълнява от низ
 	A weak hash function is used	Използва се слаба хеш функция
+	A whole project	Цял проект
 	Abort the merge	Прекратяване на сливането
 	About Código	Относно Código
 	Accept suggestions with Enter	Приемане на предложенията с Enter
@@ -36,6 +37,7 @@
 	Allow this step?	Да се разреши ли тази стъпка?
 	Already formatted.	Вече е форматирано.
 	An API key is saved.	API ключът е запазен.
+	An empty page	Празна страница
 	An http:// address sends data in the clear	Адрес с http:// изпраща данните некриптирани
 	An overview of the whole file beside the editor.	Преглед на целия файл до редактора.
 	Analyze	Анализиране
@@ -68,6 +70,7 @@
 	Auto save	Автоматично запазване
 	Auto save delay	Забавяне на автоматичното запазване
 	Avoid eval and exec: parse the data, or call the function directly.	Избягвайте eval и exec: анализирайте данните или извикайте функцията директно.
+	Back to the editor	Назад към редактора
 	Background	Фон
 	Blinking cursor	Мигащ курсор
 	Block	Блокиране
@@ -269,6 +272,7 @@
 	Fold	Свиване
 	Fold all	Свиване на всичко
 	Folder	Папка
+	Folders you open appear here.	Папките, които отваряте, се показват тук.
 	Follow the system, or always light or dark.	Следва системата или винаги светла или тъмна.
 	Font	Шрифт
 	Font size	Размер на шрифта
@@ -277,6 +281,8 @@
 	Forget the recent folders	Забравяне на скорошните папки
 	Format document	Форматиране на документа
 	Formatted.	Форматирано.
+	From GitHub or a link	От GitHub или връзка
+	From your computer	От компютъра ви
 	Function {} is too complex	Функцията {} е твърде сложна
 	Function {} is too long	Функцията {} е твърде дълга
 	Function {} takes too many parameters	Функцията {} приема твърде много параметри
@@ -316,6 +322,7 @@
 	Highlight the current line	Открояване на текущия ред
 	Highlighting	Открояване
 	History	История
+	Home	Начало
 	How do you build this project?	Как се компилира този проект?
 	How do you check this project?	Как се проверява този проект?
 	How do you run this project?	Как се стартира този проект?
@@ -715,6 +722,7 @@
 	Stage the changes to commit first.	Първо подгответе промените за комит.
 	Staged changes ({})	Подготвени промени ({})
 	Staged everything	Всичко е подготвено
+	Start	Започнете
 	Start a new thread	Започване на нова нишка
 	Start debugging	Започване на дебъгване
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Започнете файла с // SPDX-License-Identifier: MIT OR Apache-2.0.

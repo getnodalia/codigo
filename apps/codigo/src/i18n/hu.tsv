@@ -17,6 +17,7 @@
 	A private key is in the source	Privát kulcs van a forráskódban
 	A shell command is run from a string	Shell-parancs fut le egy karakterláncból
 	A weak hash function is used	Gyenge hash-függvény van használatban
+	A whole project	Egy teljes projekt
 	Abort the merge	Egyesítés megszakítása
 	About Código	A Código névjegye
 	Accept suggestions with Enter	Javaslatok elfogadása Enterrel
@@ -36,6 +37,7 @@
 	Allow this step?	Engedélyezed ezt a lépést?
 	Already formatted.	Már formázva van.
 	An API key is saved.	Az API-kulcs el van mentve.
+	An empty page	Egy üres oldal
 	An http:// address sends data in the clear	Az http:// cím titkosítatlanul küldi az adatokat
 	An overview of the whole file beside the editor.	A teljes fájl áttekintése a szerkesztő mellett.
 	Analyze	Elemzés
@@ -68,6 +70,7 @@
 	Auto save	Automatikus mentés
 	Auto save delay	Automatikus mentés késleltetése
 	Avoid eval and exec: parse the data, or call the function directly.	Kerüld az eval és exec használatát: dolgozd fel az adatokat, vagy hívd meg közvetlenül a függvényt.
+	Back to the editor	Vissza a szerkesztőhöz
 	Background	Háttér
 	Blinking cursor	Villogó kurzor
 	Block	Blokk
@@ -269,6 +272,7 @@
 	Fold	Összecsukás
 	Fold all	Mindent összecsuk
 	Folder	Mappa
+	Folders you open appear here.	Itt jelennek meg a megnyitott mappák.
 	Follow the system, or always light or dark.	Kövesse a rendszert, vagy mindig világos vagy sötét legyen.
 	Font	Betűtípus
 	Font size	Betűméret
@@ -277,6 +281,8 @@
 	Forget the recent folders	Legutóbbi mappák elfelejtése
 	Format document	Dokumentum formázása
 	Formatted.	Formázva.
+	From GitHub or a link	GitHubról vagy linkről
+	From your computer	A számítógépéről
 	Function {} is too complex	A(z) {} függvény túl összetett
 	Function {} is too long	A(z) {} függvény túl hosszú
 	Function {} takes too many parameters	A(z) {} függvénynek túl sok paramétere van
@@ -316,6 +322,7 @@
 	Highlight the current line	Az aktuális sor kiemelése
 	Highlighting	Kiemelés
 	History	Előzmények
+	Home	Kezdőlap
 	How do you build this project?	Hogyan fordítod ezt a projektet?
 	How do you check this project?	Hogyan ellenőrzöd ezt a projektet?
 	How do you run this project?	Hogyan futtatod ezt a projektet?
@@ -715,6 +722,7 @@
 	Stage the changes to commit first.	Először készítsd elő a commitolandó módosításokat.
 	Staged changes ({})	Előkészített módosítások ({})
 	Staged everything	Minden előkészítve
+	Start	Kezdés
 	Start a new thread	Új szál indítása
 	Start debugging	Hibakeresés indítása
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Kezdd a fájlt így: // SPDX-License-Identifier: MIT OR Apache-2.0.

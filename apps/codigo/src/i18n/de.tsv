@@ -17,6 +17,7 @@
 	A private key is in the source	Ein privater Schlüssel steht im Quellcode
 	A shell command is run from a string	Ein Shell-Befehl wird aus einer Zeichenkette ausgeführt
 	A weak hash function is used	Eine schwache Hashfunktion wird verwendet
+	A whole project	Ein ganzes Projekt
 	Abort the merge	Merge abbrechen
 	About Código	Über Código
 	Accept suggestions with Enter	Vorschläge mit Enter annehmen
@@ -36,6 +37,7 @@
 	Allow this step?	Diesen Schritt zulassen?
 	Already formatted.	Bereits formatiert.
 	An API key is saved.	Ein API-Schlüssel ist gespeichert.
+	An empty page	Eine leere Seite
 	An http:// address sends data in the clear	Eine http://-Adresse sendet Daten unverschlüsselt
 	An overview of the whole file beside the editor.	Eine Übersicht der gesamten Datei neben dem Editor.
 	Analyze	Analysieren
@@ -68,6 +70,7 @@
 	Auto save	Automatisch speichern
 	Auto save delay	Verzögerung beim automatischen Speichern
 	Avoid eval and exec: parse the data, or call the function directly.	Vermeiden Sie eval und exec: Parsen Sie die Daten oder rufen Sie die Funktion direkt auf.
+	Back to the editor	Zurück zum Editor
 	Background	Hintergrund
 	Blinking cursor	Blinkender Cursor
 	Block	Block
@@ -269,6 +272,7 @@
 	Fold	Falten
 	Fold all	Alle falten
 	Folder	Ordner
+	Folders you open appear here.	Ordner, die Sie öffnen, erscheinen hier.
 	Follow the system, or always light or dark.	Dem System folgen oder immer hell oder dunkel.
 	Font	Schriftart
 	Font size	Schriftgröße
@@ -277,6 +281,8 @@
 	Forget the recent folders	Zuletzt geöffnete Ordner vergessen
 	Format document	Dokument formatieren
 	Formatted.	Formatiert.
+	From GitHub or a link	Von GitHub oder per Link
+	From your computer	Von Ihrem Computer
 	Function {} is too complex	Funktion {} ist zu komplex
 	Function {} is too long	Funktion {} ist zu lang
 	Function {} takes too many parameters	Funktion {} hat zu viele Parameter
@@ -316,6 +322,7 @@
 	Highlight the current line	Aktuelle Zeile hervorheben
 	Highlighting	Hervorhebung
 	History	Verlauf
+	Home	Start
 	How do you build this project?	Wie bauen Sie dieses Projekt?
 	How do you check this project?	Wie prüfen Sie dieses Projekt?
 	How do you run this project?	Wie führen Sie dieses Projekt aus?
@@ -715,6 +722,7 @@
 	Stage the changes to commit first.	Stellen Sie zuerst die Änderungen für den Commit bereit.
 	Staged changes ({})	Bereitgestellte Änderungen ({})
 	Staged everything	Alles bereitgestellt
+	Start	Loslegen
 	Start a new thread	Neuen Thread beginnen
 	Start debugging	Debugging starten
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Beginnen Sie die Datei mit // SPDX-License-Identifier: MIT OR Apache-2.0.

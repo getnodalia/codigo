@@ -18,11 +18,11 @@ pub fn banner(ctx: &egui::Context, settings: &Settings) -> Option<Splash> {
         return None;
     }
     i18n::set(Lang::from_setting(&settings.language));
-    let p = crate::app::mode_for(
+    let mode = crate::app::mode_for(
         crate::app::is_dark(settings.appearance, ctx),
         settings.high_contrast,
-    )
-    .palette_with(Accent::Codigo);
+    );
+    let p = nodalia_theme::engineering::palette(mode, Accent::Codigo);
     let colors = Colors::new(
         color(p.surface_window),
         color(p.surface_panel),

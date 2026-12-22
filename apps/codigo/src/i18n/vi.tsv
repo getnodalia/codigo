@@ -17,6 +17,7 @@
 	A private key is in the source	Mã nguồn chứa khóa riêng tư
 	A shell command is run from a string	Một lệnh shell được chạy từ một chuỗi
 	A weak hash function is used	Đang dùng hàm băm yếu
+	A whole project	Cả một dự án
 	Abort the merge	Hủy hợp nhất
 	About Código	Giới thiệu Código
 	Accept suggestions with Enter	Chấp nhận gợi ý bằng Enter
@@ -36,6 +37,7 @@
 	Allow this step?	Cho phép bước này?
 	Already formatted.	Đã được định dạng.
 	An API key is saved.	Đã lưu khóa API.
+	An empty page	Một trang trống
 	An http:// address sends data in the clear	Địa chỉ http:// gửi dữ liệu dưới dạng không mã hóa
 	An overview of the whole file beside the editor.	Tổng quan toàn bộ tệp bên cạnh trình soạn thảo.
 	Analyze	Phân tích
@@ -68,6 +70,7 @@
 	Auto save	Tự động lưu
 	Auto save delay	Độ trễ tự động lưu
 	Avoid eval and exec: parse the data, or call the function directly.	Tránh eval và exec: hãy phân tích dữ liệu, hoặc gọi trực tiếp hàm.
+	Back to the editor	Quay lại trình soạn thảo
 	Background	Nền
 	Blinking cursor	Con trỏ nhấp nháy
 	Block	Khối
@@ -269,6 +272,7 @@
 	Fold	Thu gọn
 	Fold all	Thu gọn tất cả
 	Folder	Thư mục
+	Folders you open appear here.	Các thư mục bạn mở sẽ hiện ở đây.
 	Follow the system, or always light or dark.	Theo hệ thống, hoặc luôn sáng hoặc tối.
 	Font	Phông chữ
 	Font size	Cỡ chữ
@@ -277,6 +281,8 @@
 	Forget the recent folders	Quên các thư mục gần đây
 	Format document	Định dạng tài liệu
 	Formatted.	Đã định dạng.
+	From GitHub or a link	Từ GitHub hoặc liên kết
+	From your computer	Từ máy tính của bạn
 	Function {} is too complex	Hàm {} quá phức tạp
 	Function {} is too long	Hàm {} quá dài
 	Function {} takes too many parameters	Hàm {} có quá nhiều tham số
@@ -316,6 +322,7 @@
 	Highlight the current line	Tô sáng dòng hiện tại
 	Highlighting	Tô sáng cú pháp
 	History	Lịch sử
+	Home	Trang chủ
 	How do you build this project?	Bạn biên dịch dự án này như thế nào?
 	How do you check this project?	Bạn kiểm tra dự án này như thế nào?
 	How do you run this project?	Bạn chạy dự án này như thế nào?
@@ -715,6 +722,7 @@
 	Stage the changes to commit first.	Hãy stage các thay đổi cần commit trước.
 	Staged changes ({})	Thay đổi đã stage ({})
 	Staged everything	Đã stage tất cả
+	Start	Bắt đầu
 	Start a new thread	Bắt đầu một chuỗi mới
 	Start debugging	Bắt đầu gỡ lỗi
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Hãy bắt đầu tệp bằng // SPDX-License-Identifier: MIT OR Apache-2.0.
