@@ -512,6 +512,24 @@ impl Env<'_> {
             tr("Código's banner while the window gets ready."),
             &mut s.loading_banner,
         );
+        if s.loading_banner {
+            // The banner's crate carries its own texts in every Nodalia language.
+            let texts = nodalia_splash::texts(i18n::current().code());
+            let stay = cx.row(ui, texts.stay, "", |ui| {
+                let before = s.banner_stay;
+                egui::ComboBox::from_id_salt("banner-stay")
+                    .selected_text(texts.stay_option(before))
+                    .width(180.0)
+                    .show_ui(ui, |ui| {
+                        for seconds in nodalia_splash::preference::STAYS {
+                            let name = texts.stay_option(seconds);
+                            ui.selectable_value(&mut s.banner_stay, seconds, name);
+                        }
+                    });
+                s.banner_stay != before
+            });
+            changed |= stay.unwrap_or(false);
+        }
         changed |= cx.switch(
             ui,
             tr("Check for updates when Código starts"),
