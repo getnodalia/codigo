@@ -765,14 +765,18 @@ pub fn update(app: &mut App, typed: bool) {
         app.popup = Popup::None;
         return;
     }
+    if !app.settings.suggest_while_typing {
+        return;
+    }
+    let after = usize::from(app.settings.suggest_after);
     let word_len = {
         let mut n = 0;
-        while n < head && b.slice(head - 1 - n..head - n).chars().all(is_word) && n < 3 {
+        while n < head && b.slice(head - 1 - n..head - n).chars().all(is_word) && n <= after {
             n += 1;
         }
         n
     };
-    if before == "." || word_len >= 2 {
+    if before == "." || word_len >= after {
         ask(app, QueryKind::Completion, true);
     }
 }
@@ -788,11 +792,13 @@ pub fn keys(app: &mut App, ctx: &egui::Context) {
         return;
     };
     let count = prefix_of(app, c).map_or(0, |p| visible(c, &p).len());
+    let enter = app.settings.suggest_enter;
     let (down, up, accept, escape) = ctx.input_mut(|i| {
         (
             i.consume_key(Modifiers::NONE, Key::ArrowDown),
             i.consume_key(Modifiers::NONE, Key::ArrowUp),
-            i.consume_key(Modifiers::NONE, Key::Enter) || i.consume_key(Modifiers::NONE, Key::Tab),
+            (enter && i.consume_key(Modifiers::NONE, Key::Enter))
+                || i.consume_key(Modifiers::NONE, Key::Tab),
             i.consume_key(Modifiers::NONE, Key::Escape),
         )
     });

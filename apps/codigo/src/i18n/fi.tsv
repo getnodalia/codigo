@@ -19,6 +19,7 @@
 	A weak hash function is used	Käytössä on heikko tiivistefunktio
 	Abort the merge	Keskeytä yhdistäminen
 	About Código	Tietoja: Código
+	Accept suggestions with Enter	Hyväksy ehdotukset Enterillä
 	Accounts	Tilit
 	Add cursor above	Lisää kohdistin ylle
 	Add cursor below	Lisää kohdistin alle
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Koontaan ja käynnistetään virheenjäljitintä…
 	Built-in	Sisäänrakennettu
 	Built-in types	Sisäänrakennetut tyypit
+	By language	Kielen mukaan
 	Call stack	Kutsupino
 	Cancel	Peruuta
 	Certificate checks are turned off	Varmenteiden tarkistukset on poistettu käytöstä
@@ -205,6 +207,7 @@
 	Delete {}?	Poistetaanko {}?
 	Describe the change	Kuvaile muutos
 	Describe the change…	Kuvaile muutos…
+	Development	Kehitys
 	Discard changes	Hylkää muutokset
 	Discard hunk	Hylkää lohko
 	Display	Näyttö
@@ -240,6 +243,7 @@
 	Explain	Selitä
 	Explain the output of {}	Selitä tuloste: {}
 	Explain this code	Selitä tämä koodi
+	Explorer	Resurssienhallinta
 	Expression, then Enter	Lauseke, sitten Enter
 	Failed	Epäonnistui
 	Fetch	Nouda
@@ -268,6 +272,9 @@
 	Follow the system, or always light or dark.	Seuraa järjestelmää tai käytä aina vaaleaa tai tummaa.
 	Font	Fontti
 	Font size	Fonttikoko
+	For the terminals opened from now on.	Tästä lähtien avattaville päätteille.
+	Forget	Unohda
+	Forget the recent folders	Unohda viimeisimmät kansiot
 	Format document	Muotoile asiakirja
 	Formatted.	Muotoiltu.
 	Function {} is too complex	Funktio {} on liian monimutkainen
@@ -323,6 +330,7 @@
 	Incoming	Saapuva
 	Indent	Sisennä
 	Indent guides	Sisennyshaarukat
+	Indentation of new files	Uusien tiedostojen sisennys
 	Info	Tiedot
 	Initialise repository	Alusta repositorio
 	Initialised	Alustettu
@@ -335,6 +343,7 @@
 	Install the debugger from a terminal, then press F6 again.	Asenna virheenjäljitin päätteestä ja paina sitten F6 uudelleen.
 	Install the developer tools	Asenna kehittäjätyökalut
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	Pyöreiden Nodalia-painikkeiden sijaan. Tulee voimaan, kun Código käynnistetään uudelleen.
+	Interface	Käyttöliittymä
 	Interface text does not go through tr()	Käyttöliittymän teksti ei kulje tr()-funktion kautta
 	Interface zoom	Käyttöliittymän zoomaus
 	Into this folder	Tähän kansioon
@@ -358,14 +367,17 @@
 	Leave a comment	Jätä kommentti
 	Let the assistant see the open file and the project	Anna avustajan nähdä avoin tiedosto ja projekti
 	Let the assistant work on its own	Anna avustajan työskennellä itsenäisesti
+	Letters before suggesting	Kirjaimia ennen ehdotusta
 	Light	Vaalea
 	Line	Viiva
+	Line endings of new files	Uusien tiedostojen rivinvaihdot
 	Line height	Riviväli
 	Line number (1–{})	Rivinumero (1–{})
 	Line numbers	Rivinumerot
 	Line {}	Rivi {}
 	Line {} (before the change)	Rivi {} (ennen muutosta)
 	Line {}, column {}	Rivi {}, sarake {}
+	Lines the terminal remembers	Päätteen muistamat rivit
 	Links	Linkit
 	Listing the project	Luetellaan projektia
 	Listing {}	Luetellaan: {}
@@ -495,6 +507,7 @@
 	Outdent	Pienennä sisennystä
 	Output	Tuloste
 	Overwrite	Korvaa
+	Own text size for the terminal	Oma tekstikoko päätteelle
 	Parameters	Parametrit
 	Part of Nodalia · Engineering	Osa Nodalia · Engineering -sarjaa
 	Pass the program and its arguments as a list and skip the shell.	Anna ohjelma ja sen argumentit luettelona ja ohita komentotulkki.
@@ -541,6 +554,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Lukee teematiedoston (.json) ja käyttää sen värejä editorissa.
 	Reason: {}	Syy: {}
 	Recent folders	Viimeaikaiset kansiot
+	Recent folders to remember	Muistettavat viimeisimmät kansiot
 	Redo	Tee uudelleen
 	Reduce motion	Vähennä liikettä
 	Refactor	Refaktoroi
@@ -614,6 +628,8 @@
 	Saves changed files by itself.	Tallentaa muuttuneet tiedostot itse.
 	Saving	Tallennus
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Kerro, mitä ohjelmaa jäljitetään. Código muistaa sen projektin .codigo-kansiossa. Natiivi suoritettava tiedosto, Python-skripti tai Go-tiedosto kelpaa.
+	Scroll past the end of the file	Vieritä tiedoston lopun yli
+	Scrolling	Vieritys
 	Search	Haku
 	Search files and commands	Hae tiedostoja ja komentoja
 	Search fonts	Etsi fontteja
@@ -640,6 +656,7 @@
 	Shell program	Komentotulkkiohjelma
 	Show GitHub pull requests and issues	Näytä GitHubin pull requestit ja ongelmat
 	Show GitLab merge requests and issues	Näytä GitLabin merge requestit ja ongelmat
+	Show hidden files	Näytä piilotiedostot
 	Show in file manager	Näytä tiedostonhallinnassa
 	Show information about the symbol	Näytä tietoja symbolista
 	Show minimap	Näytä minikartta
@@ -651,6 +668,7 @@
 	Show source control	Näytä versionhallinta
 	Show the assistant	Näytä avustaja
 	Show the debugger	Näytä virheenjäljitin
+	Show the files Git ignores	Näytä Gitin ohittamat tiedostot
 	Show the loading banner	Näytä latausbanneri
 	Show the minimap	Näytä minikartta
 	Show the problems	Näytä ongelmat
@@ -684,7 +702,9 @@
 	Sort lines descending	Lajittele rivit laskevasti
 	Source code	Lähdekoodi
 	Source control	Versionhallinta
+	Spaces	Välilyönnit
 	Spaces and tabs as dots and arrows.	Välilyönnit ja tabulaattorit pisteinä ja nuolina.
+	Spaces per level	Välilyöntejä tasoa kohti
 	Spaces: {}	Välilyöntejä: {}
 	Split it into smaller functions that each do one thing.	Jaa se pienempiin funktioihin, jotka tekevät kukin yhden asian.
 	Split the editor	Jaa editori
@@ -718,6 +738,8 @@
 	Suggest code at the caret	Ehdota koodia kohdistimen kohdalle
 	Suggest completions	Ehdota täydennyksiä
 	Suggest the next edit	Ehdota seuraavaa muokkausta
+	Suggest while typing	Ehdota kirjoitettaessa
+	Suggestions	Ehdotukset
 	Switch branch	Vaihda haaraa
 	Switch or create a branch	Vaihda haaraa tai luo haara
 	Switch or create a branch…	Vaihda haaraa tai luo haara…
@@ -858,12 +880,14 @@
 	Website	Verkkosivusto
 	What is listed above goes to {} with your question.	Yllä luetellut tiedot lähetetään palveluun {} kysymyksesi mukana.
 	What should the debugger start?	Mitä virheenjäljittimen pitäisi käynnistää?
+	Wheel speed	Rullan nopeus
 	When the window loses focus	Kun ikkuna menettää kohdistuksen
 	When: {}	Milloin: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Mikä malli vastaa ja missä. Avaimet säilytetään järjestelmän avainnipussa.
 	Who last changed the line the cursor is on, at the end of the line.	Kuka muutti viimeksi kohdistimen alla olevan rivin, rivin lopussa.
 	Whole project	Koko projekti
 	Whole word	Koko sana
+	Width of a tab	Sarkaimen leveys
 	Window theme	Ikkunan teema
 	Word wrap	Rivitys
 	Working…	Työskennellään…

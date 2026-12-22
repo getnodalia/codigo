@@ -19,6 +19,7 @@
 	A weak hash function is used	Используется слабая хеш-функция
 	Abort the merge	Прервать слияние
 	About Código	О программе Código
+	Accept suggestions with Enter	Принимать подсказки клавишей Enter
 	Accounts	Учётные записи
 	Add cursor above	Добавить курсор выше
 	Add cursor below	Добавить курсор ниже
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Сборка и запуск отладчика…
 	Built-in	Встроенное
 	Built-in types	Встроенные типы
+	By language	По языку
 	Call stack	Стек вызовов
 	Cancel	Отмена
 	Certificate checks are turned off	Проверка сертификатов отключена
@@ -205,6 +207,7 @@
 	Delete {}?	Удалить {}?
 	Describe the change	Опишите изменение
 	Describe the change…	Опишите изменение…
+	Development	Разработка
 	Discard changes	Отменить изменения
 	Discard hunk	Отменить фрагмент
 	Display	Отображение
@@ -240,6 +243,7 @@
 	Explain	Объяснить
 	Explain the output of {}	Объяснить вывод {}
 	Explain this code	Объяснить этот код
+	Explorer	Проводник
 	Expression, then Enter	Выражение, затем Enter
 	Failed	Не удалось
 	Fetch	Получить
@@ -268,6 +272,9 @@
 	Follow the system, or always light or dark.	Следовать системной теме или всегда использовать светлую или тёмную.
 	Font	Шрифт
 	Font size	Размер шрифта
+	For the terminals opened from now on.	Для терминалов, открытых с этого момента.
+	Forget	Забыть
+	Forget the recent folders	Забыть недавние папки
 	Format document	Форматировать документ
 	Formatted.	Отформатировано.
 	Function {} is too complex	Функция {} слишком сложная
@@ -323,6 +330,7 @@
 	Incoming	Входящее
 	Indent	Увеличить отступ
 	Indent guides	Направляющие отступов
+	Indentation of new files	Отступы в новых файлах
 	Info	Информация
 	Initialise repository	Инициализировать репозиторий
 	Initialised	Инициализировано
@@ -335,6 +343,7 @@
 	Install the debugger from a terminal, then press F6 again.	Установите отладчик из терминала, затем снова нажмите F6.
 	Install the developer tools	Установить средства разработчика
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	Вместо круглых кнопок Nodalia. Вступит в силу после перезапуска Código.
+	Interface	Интерфейс
 	Interface text does not go through tr()	Текст интерфейса не проходит через tr()
 	Interface zoom	Масштаб интерфейса
 	Into this folder	В эту папку
@@ -358,14 +367,17 @@
 	Leave a comment	Оставить комментарий
 	Let the assistant see the open file and the project	Разрешить ассистенту видеть открытый файл и проект
 	Let the assistant work on its own	Разрешить ассистенту работать самостоятельно
+	Letters before suggesting	Букв до подсказки
 	Light	Светлая
 	Line	Линия
+	Line endings of new files	Окончания строк в новых файлах
 	Line height	Высота строки
 	Line number (1–{})	Номер строки (1–{})
 	Line numbers	Номера строк
 	Line {}	Строка {}
 	Line {} (before the change)	Строка {} (до изменения)
 	Line {}, column {}	Строка {}, столбец {}
+	Lines the terminal remembers	Строк в памяти терминала
 	Links	Связи
 	Listing the project	Просмотр списка файлов проекта
 	Listing {}	Просмотр {}
@@ -495,6 +507,7 @@
 	Outdent	Уменьшить отступ
 	Output	Вывод
 	Overwrite	Перезаписать
+	Own text size for the terminal	Свой размер текста в терминале
 	Parameters	Параметры
 	Part of Nodalia · Engineering	Часть Nodalia · Инженерия
 	Pass the program and its arguments as a list and skip the shell.	Передайте программу и её аргументы списком и обойдитесь без оболочки.
@@ -541,6 +554,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Читает файл темы (.json) и использует его цвета для редактора.
 	Reason: {}	Причина: {}
 	Recent folders	Недавние папки
+	Recent folders to remember	Сколько недавних папок помнить
 	Redo	Повторить
 	Reduce motion	Уменьшить анимацию
 	Refactor	Рефакторинг
@@ -614,6 +628,8 @@
 	Saves changed files by itself.	Сам сохраняет изменённые файлы.
 	Saving	Сохранение
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Укажите, какую программу отлаживать. Código запомнит её в папке .codigo проекта. Подойдёт нативный исполняемый файл, скрипт Python или файл Go.
+	Scroll past the end of the file	Прокручивать за конец файла
+	Scrolling	Прокрутка
 	Search	Поиск
 	Search files and commands	Поиск файлов и команд
 	Search fonts	Поиск шрифтов
@@ -640,6 +656,7 @@
 	Shell program	Программа оболочки
 	Show GitHub pull requests and issues	Показывать запросы на вытягивание и задачи GitHub
 	Show GitLab merge requests and issues	Показывать запросы на слияние и задачи GitLab
+	Show hidden files	Показывать скрытые файлы
 	Show in file manager	Показать в файловом менеджере
 	Show information about the symbol	Показать сведения о символе
 	Show minimap	Показывать миникарту
@@ -651,6 +668,7 @@
 	Show source control	Показать систему управления версиями
 	Show the assistant	Показать ассистента
 	Show the debugger	Показать отладчик
+	Show the files Git ignores	Показывать файлы, которые игнорирует Git
 	Show the loading banner	Показывать баннер загрузки
 	Show the minimap	Показать миникарту
 	Show the problems	Показать проблемы
@@ -684,7 +702,9 @@
 	Sort lines descending	Сортировать строки по убыванию
 	Source code	Исходный код
 	Source control	Система управления версиями
+	Spaces	Пробелы
 	Spaces and tabs as dots and arrows.	Пробелы и табуляции в виде точек и стрелок.
+	Spaces per level	Пробелов на уровень
 	Spaces: {}	Пробелов: {}
 	Split it into smaller functions that each do one thing.	Разделите её на более мелкие функции, каждая из которых делает одно дело.
 	Split the editor	Разделить редактор
@@ -718,6 +738,8 @@
 	Suggest code at the caret	Предложить код у курсора
 	Suggest completions	Предлагать автодополнение
 	Suggest the next edit	Предлагать следующую правку
+	Suggest while typing	Подсказывать при вводе
+	Suggestions	Подсказки
 	Switch branch	Переключить ветку
 	Switch or create a branch	Переключить или создать ветку
 	Switch or create a branch…	Переключить или создать ветку…
@@ -858,12 +880,14 @@
 	Website	Сайт
 	What is listed above goes to {} with your question.	Всё перечисленное выше отправляется в {} вместе с вашим вопросом.
 	What should the debugger start?	Что должен запустить отладчик?
+	Wheel speed	Скорость колёсика
 	When the window loses focus	При потере окном фокуса
 	When: {}	Когда: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Какая модель отвечает и где. Ключи хранятся в системной связке ключей.
 	Who last changed the line the cursor is on, at the end of the line.	Кто последним изменил строку с курсором, — в конце строки.
 	Whole project	Весь проект
 	Whole word	Целое слово
+	Width of a tab	Ширина табуляции
 	Window theme	Тема окна
 	Word wrap	Перенос строк
 	Working…	Выполняется…

@@ -19,6 +19,7 @@
 	A weak hash function is used	Користи се слаба хеш функција
 	Abort the merge	Прекини спајање
 	About Código	О програму Código
+	Accept suggestions with Enter	Прихвати предлоге тастером Enter
 	Accounts	Налози
 	Add cursor above	Додај курсор изнад
 	Add cursor below	Додај курсор испод
@@ -84,6 +85,7 @@
 	Building and starting the debugger…	Изградња и покретање дебагера…
 	Built-in	Уграђено
 	Built-in types	Уграђени типови
+	By language	Према језику
 	Call stack	Стек позива
 	Cancel	Откажи
 	Certificate checks are turned off	Провере сертификата су искључене
@@ -205,6 +207,7 @@
 	Delete {}?	Обрисати {}?
 	Describe the change	Опишите измену
 	Describe the change…	Опишите измену…
+	Development	Развој
 	Discard changes	Одбаци измене
 	Discard hunk	Одбаци блок
 	Display	Приказ
@@ -240,6 +243,7 @@
 	Explain	Објасни
 	Explain the output of {}	Објасни излаз програма {}
 	Explain this code	Објасни овај код
+	Explorer	Прегледач датотека
 	Expression, then Enter	Израз, затим Enter
 	Failed	Неуспешно
 	Fetch	Преузми
@@ -268,6 +272,9 @@
 	Follow the system, or always light or dark.	Прати систем или увек светла или тамна.
 	Font	Фонт
 	Font size	Величина фонта
+	For the terminals opened from now on.	За терминале отворене од сада.
+	Forget	Заборави
+	Forget the recent folders	Заборави недавне фасцикле
 	Format document	Форматирај документ
 	Formatted.	Форматирано.
 	Function {} is too complex	Функција {} је превише сложена
@@ -323,6 +330,7 @@
 	Incoming	Долазеће
 	Indent	Увуци
 	Indent guides	Увлачне линије
+	Indentation of new files	Увлачење нових датотека
 	Info	Инфо
 	Initialise repository	Иницијализуј репозиторијум
 	Initialised	Иницијализовано
@@ -335,6 +343,7 @@
 	Install the debugger from a terminal, then press F6 again.	Инсталирајте дебагер из терминала, па поново притисните F6.
 	Install the developer tools	Инсталирај развојне алате
 	Instead of the round Nodalia ones. Takes effect when Código restarts.	Уместо округлих Nodalia дугмади. Ступа на снагу када се Código поново покрене.
+	Interface	Интерфејс
 	Interface text does not go through tr()	Текст интерфејса не пролази кроз tr()
 	Interface zoom	Зум интерфејса
 	Into this folder	У ову фасциклу
@@ -358,14 +367,17 @@
 	Leave a comment	Оставите коментар
 	Let the assistant see the open file and the project	Дозволи асистенту да види отворену датотеку и пројекат
 	Let the assistant work on its own	Дозволи асистенту да ради самостално
+	Letters before suggesting	Слова пре предлога
 	Light	Светла
 	Line	Линија
+	Line endings of new files	Завршеци редова нових датотека
 	Line height	Висина линије
 	Line number (1–{})	Број линије (1–{})
 	Line numbers	Бројеви линија
 	Line {}	Линија {}
 	Line {} (before the change)	Линија {} (пре измене)
 	Line {}, column {}	Линија {}, колона {}
+	Lines the terminal remembers	Редови које терминал памти
 	Links	Линкови
 	Listing the project	Попис пројекта
 	Listing {}	Попис: {}
@@ -495,6 +507,7 @@
 	Outdent	Смањи увлачење
 	Output	Излаз
 	Overwrite	Препиши
+	Own text size for the terminal	Посебна величина текста за терминал
 	Parameters	Параметри
 	Part of Nodalia · Engineering	Део Nodalia · Engineering
 	Pass the program and its arguments as a list and skip the shell.	Проследите програм и његове аргументе као листу и заобиђите љуску.
@@ -541,6 +554,7 @@
 	Reads a theme file (.json) and uses its colours for the editor.	Чита датотеку теме (.json) и користи њене боје за уређивач.
 	Reason: {}	Разлог: {}
 	Recent folders	Недавне фасцикле
+	Recent folders to remember	Број запамћених недавних фасцикли
 	Redo	Понови
 	Reduce motion	Смањи кретање
 	Refactor	Рефакторисање
@@ -614,6 +628,8 @@
 	Saves changed files by itself.	Само чува измењене датотеке.
 	Saving	Чување
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Реците који програм да се дебагује. Código га памти у фасцикли .codigo пројекта. Ради са изворним извршним фајлом, Python скриптом или Go датотеком.
+	Scroll past the end of the file	Померање иза краја датотеке
+	Scrolling	Померање
 	Search	Претрага
 	Search files and commands	Претражи датотеке и команде
 	Search fonts	Претражи фонтове
@@ -640,6 +656,7 @@
 	Shell program	Програм љуске
 	Show GitHub pull requests and issues	Прикажи GitHub захтеве за повлачење и проблеме
 	Show GitLab merge requests and issues	Прикажи GitLab захтеве за спајање и проблеме
+	Show hidden files	Прикажи скривене датотеке
 	Show in file manager	Прикажи у менаџеру датотека
 	Show information about the symbol	Прикажи информације о симболу
 	Show minimap	Прикажи мини-мапу
@@ -651,6 +668,7 @@
 	Show source control	Прикажи контролу извора
 	Show the assistant	Прикажи асистента
 	Show the debugger	Прикажи дебагер
+	Show the files Git ignores	Прикажи датотеке које Git занемарује
 	Show the loading banner	Прикажи банер учитавања
 	Show the minimap	Прикажи мини-мапу
 	Show the problems	Прикажи проблеме
@@ -684,7 +702,9 @@
 	Sort lines descending	Сортирај линије опадајуће
 	Source code	Изворни код
 	Source control	Контрола извора
+	Spaces	Размаци
 	Spaces and tabs as dots and arrows.	Размаци и табулатори као тачке и стрелице.
+	Spaces per level	Размака по нивоу
 	Spaces: {}	Размаци: {}
 	Split it into smaller functions that each do one thing.	Поделите је на мање функције које раде по једну ствар.
 	Split the editor	Подели уређивач
@@ -718,6 +738,8 @@
 	Suggest code at the caret	Предложи код на курсору
 	Suggest completions	Предлажи допуњавање
 	Suggest the next edit	Предложи следећу измену
+	Suggest while typing	Предлажи током куцања
+	Suggestions	Предлози
 	Switch branch	Промени грану
 	Switch or create a branch	Промени или направи грану
 	Switch or create a branch…	Промени или направи грану…
@@ -858,12 +880,14 @@
 	Website	Веб-сајт
 	What is listed above goes to {} with your question.	Оно што је наведено изнад иде на {} са вашим питањем.
 	What should the debugger start?	Шта дебагер треба да покрене?
+	Wheel speed	Брзина точкића
 	When the window loses focus	Када прозор изгуби фокус
 	When: {}	Када: {}
 	Which model answers, and where. Keys are kept in the system's keyring.	Који модел одговара и где. Кључеви се чувају у системском привеску кључева.
 	Who last changed the line the cursor is on, at the end of the line.	Ко је последњи променио линију на којој је курсор, на крају линије.
 	Whole project	Цео пројекат
 	Whole word	Цела реч
+	Width of a tab	Ширина табулатора
 	Window theme	Тема прозора
 	Word wrap	Прелом редова
 	Working…	Рад…
