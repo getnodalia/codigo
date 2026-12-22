@@ -326,6 +326,7 @@ impl Document {
         }
         let decoded = decode_as(&fs::read(&path)?, charset);
         self.buffer.set_line_ending(decoded.line_ending);
+        self.buffer.set_mixed_endings(decoded.mixed_endings);
         self.buffer.set_charset(decoded.charset);
         self.buffer.set_bom(decoded.bom);
         let changes = self.buffer.replace_all_text(&decoded.text);
@@ -385,6 +386,7 @@ impl Document {
         // The code page the file was read as stays when the new bytes are not UTF-8 either.
         let decoded = decode_with(&fs::read(&path)?, Some(self.buffer.charset()))?;
         self.buffer.set_line_ending(decoded.line_ending);
+        self.buffer.set_mixed_endings(decoded.mixed_endings);
         self.buffer.set_charset(decoded.charset);
         self.buffer.set_bom(decoded.bom);
         let changes = self.buffer.replace_all_text(&decoded.text);
@@ -419,11 +421,16 @@ impl Document {
             if i > 0 {
                 out.push('\n');
             }
+            let (line, cr) = match line.strip_suffix('\r') {
+                Some(body) => (body, "\r"),
+                None => (line, ""),
+            };
             out.push_str(if trim_trailing {
                 line.trim_end_matches([' ', '\t'])
             } else {
                 line
             });
+            out.push_str(cr);
         }
         if final_newline && !out.is_empty() && !out.ends_with('\n') {
             out.push('\n');
@@ -683,6 +690,39 @@ mod tests {
             .map(|s| s.spans(&rope, 0..n))
             .unwrap_or_default();
         assert!(spans.iter().any(|l| !l.is_empty()));
+    }
+
+    /// A file with both kinds of line ending: only the lines the person touches change.
+    #[test]
+    fn mixed_line_endings_survive_editing_and_saving() {
+        let d = tempfile::tempdir().expect("tempdir");
+        let p = write(d.path(), "a.txt", b"one\r\ntwo \r\nthree\nfour\r\n");
+        let mut doc = Document::open(DocId(1), &p).expect("open");
+        assert!(doc.buffer().mixed_endings());
+        doc.save().expect("save");
+        let saved = fs::read(&p).expect("read");
+        assert_eq!(saved, b"one\r\ntwo \r\nthree\nfour\r\n");
+
+        // Typing at the end of a line goes before its break, not inside it.
+        let end = doc.buffer().line_end(0);
+        doc.navigate(|b| b.set_cursor(end));
+        doc.apply(|b| b.insert_text("!"));
+        doc.tidy(true, true);
+        doc.save().expect("save");
+        let saved = fs::read(&p).expect("read");
+        assert_eq!(saved, b"one!\r\ntwo\r\nthree\nfour\r\n");
+
+        for (ending, expected) in [
+            (LineEnding::Lf, &b"one!\ntwo\nthree\nfour\n"[..]),
+            (LineEnding::CrLf, b"one!\r\ntwo\r\nthree\r\nfour\r\n"),
+        ] {
+            let mut doc = Document::open(DocId(1), &p).expect("open");
+            assert!(doc.navigate(|b| b.convert_line_ending(ending)));
+            assert!(doc.is_dirty() && !doc.buffer().mixed_endings());
+            let copy = d.path().join("b.txt");
+            doc.save_as(&copy).expect("save");
+            assert_eq!(fs::read(&copy).expect("read"), expected);
+        }
     }
 
     #[test]

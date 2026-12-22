@@ -11,9 +11,11 @@ use codigo_text::search::{Matcher, Query};
 use crate::walk::walker;
 
 /// Files bigger than this are skipped; they are data, not source.
-const DEFAULT_MAX_FILE_BYTES: u64 = 2 * 1024 * 1024;
+const DEFAULT_MAX_FILE_BYTES: u64 = 16 * 1024 * 1024;
 /// A line longer than this is shown cut, and a match beyond the cut is not reported.
 const MAX_PREVIEW_BYTES: usize = 400;
+/// How much of a long line is shown before a match far along it.
+const PREVIEW_LEAD_BYTES: usize = 40;
 
 #[derive(Clone, Debug)]
 pub struct SearchOptions {
@@ -39,10 +41,11 @@ pub struct Hit {
     pub path: PathBuf,
     /// 0-based.
     pub line: usize,
-    /// Byte columns inside `preview`.
+    /// Byte columns inside the line.
     pub start: usize,
     pub end: usize,
-    /// The line, without its break, cut at 400 bytes.
+    /// The line, without its break, cut at 400 bytes. When the match is further along, the part
+    /// of the line around it, after an ellipsis.
     pub preview: String,
 }
 
@@ -92,15 +95,12 @@ pub fn search(
                     result.truncated = true;
                     return Ok(result);
                 }
-                if end > MAX_PREVIEW_BYTES {
-                    continue;
-                }
                 result.hits.push(Hit {
                     path: rel.clone(),
                     line: line_no,
                     start,
                     end,
-                    preview: preview(line),
+                    preview: preview(line, start, end),
                 });
             }
         }
@@ -220,15 +220,31 @@ fn write_atomic(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
     })
 }
 
-fn preview(line: &str) -> String {
-    if line.len() <= MAX_PREVIEW_BYTES {
-        return line.to_string();
+/// What to show of a line with a match at `start..end`: its beginning when the match is there,
+/// otherwise a piece that starts a little before the match.
+fn preview(line: &str, start: usize, end: usize) -> String {
+    let (from, room) = if end <= MAX_PREVIEW_BYTES {
+        (0, MAX_PREVIEW_BYTES)
+    } else {
+        let from = floor_boundary(line, start.saturating_sub(PREVIEW_LEAD_BYTES));
+        (from, MAX_PREVIEW_BYTES - "…".len())
+    };
+    let to = floor_boundary(line, from + room);
+    let piece = line.get(from..to).unwrap_or_default();
+    if from == 0 {
+        piece.to_owned()
+    } else {
+        format!("…{piece}")
     }
-    let mut cut = MAX_PREVIEW_BYTES;
-    while !line.is_char_boundary(cut) {
-        cut -= 1;
+}
+
+/// The last character boundary of `text` at or before `at`.
+fn floor_boundary(text: &str, at: usize) -> usize {
+    let mut at = at.min(text.len());
+    while !text.is_char_boundary(at) {
+        at -= 1;
     }
-    line[..cut].to_string()
+    at
 }
 
 /// The text of a file, or `None` when it is too big, unreadable, or binary (a NUL byte in its
@@ -364,15 +380,20 @@ mod tests {
         );
         fs::write(p.join("long.txt"), format!("{long}\nneedle\n")).expect("long");
         let r = search(p, &q("needle"), &AtomicBool::new(false)).expect("search");
-        // The match past the preview cut is dropped; the one on the next line is kept.
+        // A replace changes both, so both are listed; the far one shows the text around it.
         let long_hits: Vec<_> = r
             .hits
             .iter()
             .filter(|h| h.path.ends_with("long.txt"))
             .collect();
-        assert_eq!(long_hits.len(), 1);
-        assert_eq!(long_hits[0].line, 1);
-        assert!(preview(&long).len() <= MAX_PREVIEW_BYTES);
+        assert_eq!(long_hits.len(), 2);
+        assert_eq!((long_hits[0].line, long_hits[1].line), (0, 1));
+        assert_eq!(&long[long_hits[0].start..long_hits[0].end], "needle");
+        assert!(long_hits[0].preview.starts_with('…'));
+        assert!(long_hits[0].preview.ends_with("ñyyyyyyyyyyneedle"));
+        assert!(long_hits
+            .iter()
+            .all(|h| h.preview.len() <= MAX_PREVIEW_BYTES));
     }
 
     #[test]

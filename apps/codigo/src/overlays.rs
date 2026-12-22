@@ -201,6 +201,11 @@ fn picker_ui(
             i.consume_key(egui::Modifiers::NONE, Key::Enter),
         )
     });
+    // Enter takes the keyboard away from a text field. With nothing to choose the picker stays
+    // open, so the field takes it back.
+    if enter && items.is_empty() {
+        response.request_focus();
+    }
     if down && !items.is_empty() {
         picker.sel = (picker.sel + 1) % items.len();
     }
@@ -1020,5 +1025,45 @@ fn confirm(ctx: &egui::Context, app: &mut App, look: &Look, c: Confirm) -> Shown
             app.quit_now(ctx);
             (Overlay::None, true)
         }
+    }
+}
+
+#[cfg(test)]
+mod picker_tests {
+    use super::*;
+    use nodalia_theme::{Accent, Mode};
+
+    /// Enter with nothing to choose once left the field without the keyboard, so correcting the
+    /// name needed a click first.
+    #[test]
+    fn enter_with_no_matches_keeps_the_field_ready_to_type() {
+        let look = Look::new(Mode::Dark.palette_with(Accent::Codigo));
+        let ctx = egui::Context::default();
+        let mut picker = Picker {
+            first: true,
+            ..Picker::default()
+        };
+        let mut frame = |events: Vec<egui::Event>| {
+            let input = egui::RawInput {
+                events,
+                ..egui::RawInput::default()
+            };
+            let mut out = ctx.run_ui(input, |ui| {
+                let choice = picker_ui(ui, &look, &mut picker, "", &[], "nothing");
+                assert_eq!(choice, None);
+            });
+            out.textures_delta.clear();
+            picker.query.clone()
+        };
+        frame(Vec::new());
+        assert_eq!(frame(vec![egui::Event::Text("a".into())]), "a");
+        frame(vec![egui::Event::Key {
+            key: Key::Enter,
+            physical_key: None,
+            pressed: true,
+            repeat: false,
+            modifiers: egui::Modifiers::NONE,
+        }]);
+        assert_eq!(frame(vec![egui::Event::Text("b".into())]), "ab");
     }
 }
