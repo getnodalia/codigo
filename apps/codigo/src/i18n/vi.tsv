@@ -194,6 +194,7 @@
 	Cut	Cắt
 	Código can debug Rust, C, C++, Python and Go so far.	Hiện tại Código có thể gỡ lỗi Rust, C, C++, Python và Go.
 	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código không nhận ra dự án này. Hãy nhập lệnh một lần; lệnh được lưu trong thư mục .codigo của dự án và sẽ được dùng từ đó trở đi.
+	Código's banner while the window gets ready.	Biểu ngữ của Código trong lúc chuẩn bị cửa sổ.
 	Dangerous things	Thao tác nguy hiểm
 	Dark	Tối
 	Data is loaded in a way that can run code	Dữ liệu được tải theo cách có thể chạy mã
@@ -484,6 +485,7 @@
 	Open github.com	Mở github.com
 	Open on GitHub	Mở trên GitHub
 	Open on GitLab	Mở trên GitLab
+	Open on Home	Mở ở Trang chủ
 	Open recent folder…	Mở thư mục gần đây…
 	Opening {}…	Đang mở {}…
 	Operators	Toán tử
@@ -649,6 +651,7 @@
 	Show source control	Hiện quản lý mã nguồn
 	Show the assistant	Hiện trợ lý
 	Show the debugger	Hiện trình gỡ lỗi
+	Show the loading banner	Hiện biểu ngữ khi tải
 	Show the minimap	Hiện minimap
 	Show the problems	Hiện các vấn đề
 	Show whitespace	Hiện khoảng trắng
@@ -695,6 +698,8 @@
 	Start a new thread	Bắt đầu một chuỗi mới
 	Start debugging	Bắt đầu gỡ lỗi
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Hãy bắt đầu tệp bằng // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	Đang khởi động…
+	Startup	Khởi động
 	Stash the changes	Stash các thay đổi
 	Stashes ({})	Stash ({})
 	Step into	Bước vào
@@ -875,6 +880,7 @@
 	Writing {}	Đang ghi {}
 	Writing…	Đang viết…
 	You	Bạn
+	Your last tabs stay open behind it. Off, Código goes straight back to them.	Các thẻ gần nhất vẫn mở phía sau. Khi tắt, Código quay thẳng về các thẻ đó.
 	Your question goes to {}.	Câu hỏi của bạn được gửi đến {}.
 	Zoom in	Phóng to
 	Zoom out	Thu nhỏ

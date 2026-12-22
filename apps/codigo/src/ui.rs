@@ -189,6 +189,7 @@ fn apply(ctx: &egui::Context, app: &mut App, act: Act) {
         Act::Updates => app.updates.start(true),
         Act::Tab(i) => {
             if i < app.tabs.len() {
+                app.home = false;
                 app.active = i;
                 app.focus_editor = true;
                 app.session_dirty = true;
@@ -1330,6 +1331,10 @@ fn workspace(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
         return;
     }
     tab_strip(ui, app, look, acts);
+    if app.home {
+        welcome(ui, app, look, acts);
+        return;
+    }
     if app.tabs.is_empty() {
         opening_page(ui, app, look);
         return;

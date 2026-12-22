@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+//! The loading banner: Código's portrait over a portrait of Jacquard woven from punched cards while the window gets ready.
+
+use crate::i18n::{self, tr, Lang};
+use codigo_engine::Settings;
+use nodalia_splash::{Colors, Splash};
+use nodalia_theme::for_egui::color;
+use nodalia_theme::Accent;
+
+const BACKDROP: &[u8] = include_bytes!("../../../assets/splash/codigo.jpg");
+/// What the photograph shows, as the banner prints it.
+const CREDIT: &str = "Joseph Marie Jacquard, woven in silk, 1839";
+
+/// The banner in the person's theme and language, or `None` when they switched it off.
+pub fn banner(ctx: &egui::Context, settings: &Settings) -> Option<Splash> {
+    if !settings.loading_banner {
+        return None;
+    }
+    i18n::set(Lang::from_setting(&settings.language));
+    let p = crate::app::mode_for(
+        crate::app::is_dark(settings.appearance, ctx),
+        settings.high_contrast,
+    )
+    .palette_with(Accent::Codigo);
+    let colors = Colors::new(
+        color(p.surface_window),
+        color(p.surface_panel),
+        color(p.text_primary),
+        color(p.text_secondary),
+        color(p.accent_default),
+        color(p.control_track),
+    );
+    let mut splash = Splash::new(crate::app::NAME, env!("CARGO_PKG_VERSION"), colors)
+        .with_status(tr("Starting…"))
+        .with_backdrop_jpeg(BACKDROP)
+        .with_credit(CREDIT);
+    if let Some((w, h, rgba)) = crate::icon::rgba() {
+        splash = splash.with_icon_rgba(rgba, w, h);
+    }
+    Some(splash)
+}

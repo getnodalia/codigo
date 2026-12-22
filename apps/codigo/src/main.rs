@@ -49,6 +49,7 @@ mod problems_ui;
 mod quality_ui;
 mod setup_ui;
 mod snippets_ui;
+mod splash;
 mod syntax_theme;
 mod terminal_ui;
 mod ui;
@@ -115,7 +116,17 @@ fn main() -> ExitCode {
     let result = eframe::run_native(
         app::NAME,
         options,
-        Box::new(move |cc| Ok(Box::new(app::App::new(cc, &open, opener)) as Box<dyn eframe::App>)),
+        Box::new(move |cc| {
+            // The window appears with this first frame, so the app itself is built behind the banner.
+            let banner = splash::banner(&cc.egui_ctx, &settings);
+            let boot = nodalia_splash::Boot::start(
+                &cc.egui_ctx,
+                banner,
+                |_| (),
+                move |ctx, ()| app::App::new(ctx, settings, &open, opener),
+            );
+            Ok(Box::new(boot) as Box<dyn eframe::App>)
+        }),
     );
     match result {
         Ok(()) => ExitCode::SUCCESS,

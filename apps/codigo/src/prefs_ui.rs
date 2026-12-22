@@ -1387,6 +1387,23 @@ fn tools(ui: &mut Ui, env: &mut Env, cx: &mut Cx) {
             changed
         },
     );
+    section(cx, "Startup");
+    env.changed |= row(
+        cx,
+        ui,
+        look,
+        "Open on Home",
+        "Your last tabs stay open behind it. Off, Código goes straight back to them.",
+        |ui| switch(ui, &mut s.start_on_home),
+    );
+    env.changed |= row(
+        cx,
+        ui,
+        look,
+        "Show the loading banner",
+        "Código's banner while the window gets ready.",
+        |ui| switch(ui, &mut s.loading_banner),
+    );
     section(cx, "Updates");
     env.changed |= row(
         cx,

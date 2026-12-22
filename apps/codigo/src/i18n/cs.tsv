@@ -194,6 +194,7 @@
 	Cut	Vyjmout
 	Código can debug Rust, C, C++, Python and Go so far.	Código zatím umí ladit Rust, C, C++, Python a Go.
 	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código tento projekt nerozpoznal. Zadejte příkaz jednou; uloží se do složky .codigo v projektu a bude se používat napříště.
+	Código's banner while the window gets ready.	Banner Código, než se okno připraví.
 	Dangerous things	Nebezpečné akce
 	Dark	Tmavý
 	Data is loaded in a way that can run code	Data se načítají způsobem, který může spustit kód
@@ -484,6 +485,7 @@
 	Open github.com	Otevřít github.com
 	Open on GitHub	Otevřít na GitHubu
 	Open on GitLab	Otevřít na GitLabu
+	Open on Home	Otevřít na úvodní stránce
 	Open recent folder…	Otevřít nedávnou složku…
 	Opening {}…	Otevírání {}…
 	Operators	Operátory
@@ -649,6 +651,7 @@
 	Show source control	Zobrazit správu zdrojového kódu
 	Show the assistant	Zobrazit asistenta
 	Show the debugger	Zobrazit ladění
+	Show the loading banner	Zobrazit načítací banner
 	Show the minimap	Zobrazit minimapu
 	Show the problems	Zobrazit problémy
 	Show whitespace	Zobrazit bílé znaky
@@ -695,6 +698,8 @@
 	Start a new thread	Zahájit nové vlákno
 	Start debugging	Spustit ladění
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Začněte soubor řádkem // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	Spouštění…
+	Startup	Spuštění
 	Stash the changes	Odložit změny do stashe
 	Stashes ({})	Stashe ({})
 	Step into	Vstoupit do
@@ -875,6 +880,7 @@
 	Writing {}	Zapisuji {}
 	Writing…	Píšu…
 	You	Vy
+	Your last tabs stay open behind it. Off, Código goes straight back to them.	Poslední karty zůstanou otevřené za ní. Když je vypnuto, Código se vrátí rovnou k nim.
 	Your question goes to {}.	Váš dotaz se odešle poskytovateli {}.
 	Zoom in	Přiblížit
 	Zoom out	Oddálit

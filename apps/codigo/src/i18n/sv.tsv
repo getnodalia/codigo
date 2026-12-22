@@ -194,6 +194,7 @@
 	Cut	Klipp ut
 	Código can debug Rust, C, C++, Python and Go so far.	Código kan än så länge felsöka Rust, C, C++, Python och Go.
 	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código kände inte igen det här projektet. Skriv kommandot en gång; det sparas i projektets .codigo-mapp och används från och med nu.
+	Código's banner while the window gets ready.	Códigos banner medan fönstret görs i ordning.
 	Dangerous things	Farliga saker
 	Dark	Mörkt
 	Data is loaded in a way that can run code	Data läses in på ett sätt som kan köra kod
@@ -484,6 +485,7 @@
 	Open github.com	Öppna github.com
 	Open on GitHub	Öppna på GitHub
 	Open on GitLab	Öppna på GitLab
+	Open on Home	Öppna på startsidan
 	Open recent folder…	Öppna senaste mapp…
 	Opening {}…	Öppnar {}…
 	Operators	Operatorer
@@ -649,6 +651,7 @@
 	Show source control	Visa versionshantering
 	Show the assistant	Visa assistenten
 	Show the debugger	Visa felsökaren
+	Show the loading banner	Visa laddningsbannern
 	Show the minimap	Visa minikartan
 	Show the problems	Visa problemen
 	Show whitespace	Visa blanktecken
@@ -695,6 +698,8 @@
 	Start a new thread	Starta en ny tråd
 	Start debugging	Starta felsökning
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Börja filen med // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	Startar…
+	Startup	Start
 	Stash the changes	Stasha ändringarna
 	Stashes ({})	Stashar ({})
 	Step into	Kliv in
@@ -875,6 +880,7 @@
 	Writing {}	Skriver {}
 	Writing…	Skriver …
 	You	Du
+	Your last tabs stay open behind it. Off, Código goes straight back to them.	Dina senaste flikar är kvar bakom den. Avstängt går Código direkt tillbaka till dem.
 	Your question goes to {}.	Din fråga skickas till {}.
 	Zoom in	Zooma in
 	Zoom out	Zooma ut

@@ -194,6 +194,7 @@
 	Cut	Kes
 	Código can debug Rust, C, C++, Python and Go so far.	Código şimdilik Rust, C, C++, Python ve Go dillerinde hata ayıklayabilir.
 	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código bu projeyi tanımadı. Komutu bir kez yazın; projenin .codigo klasörüne kaydedilir ve bundan sonra kullanılır.
+	Código's banner while the window gets ready.	Pencere hazırlanırken Código afişi.
 	Dangerous things	Tehlikeli işlemler
 	Dark	Koyu
 	Data is loaded in a way that can run code	Veri, kod çalıştırabilecek bir biçimde yükleniyor
@@ -484,6 +485,7 @@
 	Open github.com	github.com'u aç
 	Open on GitHub	GitHub'da aç
 	Open on GitLab	GitLab'da aç
+	Open on Home	Ana sayfada aç
 	Open recent folder…	Son klasörü aç…
 	Opening {}…	{} açılıyor…
 	Operators	İşleçler
@@ -649,6 +651,7 @@
 	Show source control	Kaynak denetimini göster
 	Show the assistant	Asistanı göster
 	Show the debugger	Hata ayıklayıcıyı göster
+	Show the loading banner	Yükleme afişini göster
 	Show the minimap	Mini haritayı göster
 	Show the problems	Sorunları göster
 	Show whitespace	Boşlukları göster
@@ -695,6 +698,8 @@
 	Start a new thread	Yeni bir konu başlat
 	Start debugging	Hata ayıklamayı başlat
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Dosyaya // SPDX-License-Identifier: MIT OR Apache-2.0 ile başlayın.
+	Starting…	Başlatılıyor…
+	Startup	Başlangıç
 	Stash the changes	Değişiklikleri stash'e al
 	Stashes ({})	Stash'ler ({})
 	Step into	İçine gir
@@ -875,6 +880,7 @@
 	Writing {}	{} yazılıyor
 	Writing…	Yazılıyor…
 	You	Siz
+	Your last tabs stay open behind it. Off, Código goes straight back to them.	Son sekmeleriniz arkada açık kalır. Kapalıyken Código doğrudan onlara döner.
 	Your question goes to {}.	Sorunuz {} hizmetine gider.
 	Zoom in	Yakınlaştır
 	Zoom out	Uzaklaştır
