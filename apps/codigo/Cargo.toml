@@ -14,6 +14,7 @@ name = "codigo"
 path = "src/main.rs"
 
 [dependencies]
+nodalia-region.workspace = true
 codigo-text.workspace = true
 unicode-width.workspace = true
 codigo-syntax.workspace = true

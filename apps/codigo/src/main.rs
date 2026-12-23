@@ -119,6 +119,9 @@ fn main() -> ExitCode {
         app::NAME,
         options,
         Box::new(move |cc| {
+            // Number fields and sliders follow the system's decimal mark.
+            cc.egui_ctx
+                .options_mut(|o| o.decimal_separator = nodalia_region::system().decimal);
             // The window appears with this first frame, so the app itself is built behind the banner.
             let banner = splash::banner(&cc.egui_ctx, &settings);
             let boot = nodalia_splash::Boot::start(
