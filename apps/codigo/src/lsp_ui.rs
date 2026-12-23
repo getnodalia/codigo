@@ -129,9 +129,9 @@ pub fn poll(app: &mut App) {
     };
     let fresh = active_document_revision(app) == Some((flight.doc, flight.revision));
     match result {
-        Err(message) => {
+        Err(no) => {
             if !flight.quiet {
-                tracing::debug!("language server: {message}");
+                tracing::debug!("language server: {}", no.message);
                 app.toast(tr("The language server could not answer."));
             }
         }
@@ -268,7 +268,7 @@ pub(crate) fn jump(app: &mut App, path: &Path, line: usize, character: u32) {
     }
 }
 
-fn tab_for(app: &App, path: &Path) -> Option<usize> {
+pub(crate) fn tab_for(app: &App, path: &Path) -> Option<usize> {
     let want = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
     app.tabs.iter().position(|t| {
         t.doc
@@ -277,11 +277,19 @@ fn tab_for(app: &App, path: &Path) -> Option<usize> {
     })
 }
 
-/// Make a server's edits. Files that are not open are opened first, so the changes show as
-/// unsaved edits that can be reviewed, undone or saved.
-fn apply_changes(app: &mut App, changes: Vec<FileChange>, format: bool) {
+/// What became of a server's edits.
+#[derive(Default)]
+pub(crate) struct Applied {
+    pub places: usize,
+    pub files: Vec<PathBuf>,
+    pub skipped: usize,
+}
+
+/// Make a server's edits in the editor. Files that are not open are opened first, so the changes
+/// show as unsaved edits that can be reviewed, undone or saved.
+pub(crate) fn make_changes(app: &mut App, changes: Vec<FileChange>) -> Applied {
     let back = app.tabs.get(app.active).map(|t| t.doc.id());
-    let (mut places, mut files, mut skipped) = (0usize, 0usize, 0usize);
+    let mut done = Applied::default();
     for change in changes {
         if change.edits.is_empty() {
             continue;
@@ -290,7 +298,7 @@ fn apply_changes(app: &mut App, changes: Vec<FileChange>, format: bool) {
             app.open_path(&change.path, None, false);
         }
         let Some(i) = tab_for(app, &change.path) else {
-            skipped += 1;
+            done.skipped += 1;
             continue;
         };
         let Some(tab) = app.tabs.get_mut(i) else {
@@ -308,10 +316,10 @@ fn apply_changes(app: &mut App, changes: Vec<FileChange>, format: bool) {
         });
         if applied {
             tab.view.reveal = false;
-            places += count;
-            files += 1;
+            done.places += count;
+            done.files.push(change.path);
         } else {
-            skipped += 1;
+            done.skipped += 1;
         }
     }
     if let Some(id) = back {
@@ -319,6 +327,13 @@ fn apply_changes(app: &mut App, changes: Vec<FileChange>, format: bool) {
             app.active = i;
         }
     }
+    done
+}
+
+/// [`make_changes`], and tell the person what changed.
+fn apply_changes(app: &mut App, changes: Vec<FileChange>, format: bool) {
+    let done = make_changes(app, changes);
+    let (places, files, skipped) = (done.places, done.files.len(), done.skipped);
     let message = if skipped > 0 && files == 0 {
         tr("The server's changes could not be applied.").to_owned()
     } else if format && files == 0 {

@@ -106,11 +106,13 @@
 	Check out the branch	Checkout branch
 	Check the code	Periksa kode
 	Checked out the pull request	Pull request di-checkout
+	Checking the code's quality	Memeriksa kualitas kode
 	Checks	Pemeriksaan
 	Chevrons in the gutter to collapse blocks of code.	Tanda panah di gutter untuk melipat blok kode.
 	Choose	Pilih
 	Choose a file…	Pilih file…
 	Choose…	Pilih…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude atau agen lain bekerja di jendela ini dengan alat asisten: hanya di proyek ini, menanyakan hal yang sama seperti asisten, dan Anda melihat setiap langkah.
 	Clear the conversation	Hapus percakapan
 	Click again to discard	Klik lagi untuk membuang
 	Click again to discard this file's changes	Klik lagi untuk membuang perubahan file ini
@@ -155,6 +157,7 @@
 	Committed	Sudah di-commit
 	Configure…	Konfigurasi…
 	Conflict {} of {}	Konflik {} dari {}
+	Connect an agent	Hubungkan agen
 	Connecting to GitHub…	Menghubungkan ke GitHub…
 	Connecting to GitLab…	Menghubungkan ke GitLab…
 	Constants	Konstanta
@@ -169,6 +172,7 @@
 	Convert line endings to LF	Ubah akhir baris menjadi LF
 	Copied.	Disalin.
 	Copy	Salin
+	Copy MCP setup	Salin konfigurasi MCP
 	Copy code	Salin kode
 	Copy path	Salin jalur
 	Copy relative path	Salin jalur relatif
@@ -285,6 +289,7 @@
 	Forget the recent folders	Lupakan folder terbaru
 	Format document	Format dokumen
 	Formatted.	Sudah diformat.
+	Formatting {}	Memformat {}
 	From GitHub or a link	Dari GitHub atau tautan
 	From your computer	Dari komputer Anda
 	Function {} is too complex	Fungsi {} terlalu kompleks
@@ -378,6 +383,7 @@
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Server bahasa dimatikan. Aktifkan di Preferensi untuk melihat error di sini.
 	Language servers, and how far the assistant may go.	Server bahasa dan sejauh mana asisten boleh bertindak.
 	Leave a comment	Tinggalkan komentar
+	Let agents on this computer work in Nodalia apps	Izinkan agen di komputer ini bekerja di aplikasi Nodalia
 	Let the assistant see the open file and the project	Biarkan asisten melihat file yang terbuka dan proyek
 	Let the assistant work on its own	Biarkan asisten bekerja sendiri
 	Letters before suggesting	Huruf sebelum saran
@@ -399,8 +405,11 @@
 	Logs: {}	Log: {}
 	Long lines continue on the next row instead of scrolling sideways.	Baris panjang dilanjutkan di baris berikutnya, bukan digulir ke samping.
 	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Cari rahasia yang ditulis langsung, kode tidak aman, fungsi kompleks, dan kode salinan.
+	Looking at the editor	Melihat editor
 	Looking for a saved key…	Mencari kunci yang tersimpan…
+	Looking for problems	Mencari masalah
 	Looking for the installed fonts…	Mencari font yang terpasang…
+	Looking up {}	Mencari {}
 	Macros	Makro
 	Main menu	Menu utama
 	Major	Mayor
@@ -492,6 +501,7 @@
 	Nothing to stash. The working tree is clean.	Tidak ada yang perlu di-stash. Working tree bersih.
 	Numbers	Angka
 	Off	Nonaktif
+	Ollama (this computer)	Ollama (komputer ini)
 	Ollama runs on this computer: nothing leaves it.	Ollama berjalan di komputer ini: tidak ada yang keluar darinya.
 	On Home, your last tabs stay open behind it.	Di Beranda, tab terakhir Anda tetap terbuka di belakangnya.
 	Only the worst findings are shown.	Hanya temuan terburuk yang ditampilkan.
@@ -513,6 +523,8 @@
 	Open on GitHub	Buka di GitHub
 	Open on GitLab	Buka di GitLab
 	Open recent folder…	Buka folder terbaru…
+	OpenAI-compatible	Kompatibel dengan OpenAI
+	Opening {}	Membuka {}
 	Opening {}…	Membuka {}…
 	Operators	Operator
 	Or log this message and keep running; {expression} prints a value:	Atau catat pesan ini dan tetap berjalan; {expression} mencetak sebuah nilai:
@@ -527,6 +539,7 @@
 	Pass the program and its arguments as a list and skip the shell.	Berikan program beserta argumennya sebagai daftar dan lewati shell.
 	Paste	Tempel
 	Paste an API key	Tempel kunci API
+	Paste it into the MCP settings of Claude or another agent.	Tempelkan ke pengaturan MCP Claude atau agen lain.
 	Path copied.	Path disalin.
 	Paused: {}	Dijeda: {}
 	Personal access token	Personal access token
@@ -588,6 +601,7 @@
 	Rename symbol	Ganti nama simbol
 	Rename symbol…	Ganti nama simbol…
 	Rename…	Ganti nama…
+	Renaming {}	Mengganti nama {}
 	Reopen closed tab	Buka kembali tab yang ditutup
 	Reopen with encoding…	Buka kembali dengan encoding…
 	Reopened as {}.	Dibuka kembali sebagai {}.
@@ -640,6 +654,7 @@
 	Saved as {}.	Disimpan sebagai {}.
 	Saves changed files by itself.	Menyimpan file yang berubah secara otomatis.
 	Saving	Penyimpanan
+	Saving {}	Menyimpan {}
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Sebutkan program yang akan di-debug. Código mengingatnya di folder .codigo proyek. Executable native, skrip Python, atau file Go dapat digunakan.
 	Scroll past the end of the file	Gulir melewati akhir berkas
 	Scrolling	Pengguliran
@@ -778,6 +793,7 @@
 	That is not a server address such as gitlab.com.	Itu bukan alamat server seperti gitlab.com.
 	That name is not valid.	Nama itu tidak valid.
 	That path is outside the project.	Path itu berada di luar proyek.
+	The API key saved in another Nodalia app is used.	Kunci API yang disimpan di aplikasi Nodalia lain digunakan.
 	The answer had no code to put in.	Jawabannya tidak berisi kode untuk dimasukkan.
 	The assistant is asking before it goes on.	Asisten bertanya sebelum melanjutkan.
 	The assistant is still answering.	Asisten masih menjawab.

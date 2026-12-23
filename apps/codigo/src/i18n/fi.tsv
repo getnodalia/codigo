@@ -106,11 +106,13 @@
 	Check out the branch	Siirry haaraan
 	Check the code	Tarkista koodi
 	Checked out the pull request	Pull request otettu käyttöön työhakemistossa
+	Checking the code's quality	Tarkistetaan koodin laatua
 	Checks	Tarkistukset
 	Chevrons in the gutter to collapse blocks of code.	Nuolet marginaalissa koodilohkojen laskemiseksi kokoon.
 	Choose	Valitse
 	Choose a file…	Valitse tiedosto…
 	Choose…	Valitse…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude tai muu agentti työskentelee tässä ikkunassa avustajan työkaluilla: vain tässä projektissa, kysyen samat asiat kuin avustaja, ja näet jokaisen vaiheen.
 	Clear the conversation	Tyhjennä keskustelu
 	Click again to discard	Napsauta uudelleen hylätäksesi
 	Click again to discard this file's changes	Napsauta uudelleen hylätäksesi tämän tiedoston muutokset
@@ -155,6 +157,7 @@
 	Committed	Commit tehty
 	Configure…	Määritä…
 	Conflict {} of {}	Ristiriita {}/{}
+	Connect an agent	Yhdistä agentti
 	Connecting to GitHub…	Yhdistetään GitHubiin…
 	Connecting to GitLab…	Yhdistetään GitLabiin…
 	Constants	Vakiot
@@ -169,6 +172,7 @@
 	Convert line endings to LF	Muunna rivinvaihdot LF-muotoon
 	Copied.	Kopioitu.
 	Copy	Kopioi
+	Copy MCP setup	Kopioi MCP-määritys
 	Copy code	Kopioi koodi
 	Copy path	Kopioi polku
 	Copy relative path	Kopioi suhteellinen polku
@@ -285,6 +289,7 @@
 	Forget the recent folders	Unohda viimeisimmät kansiot
 	Format document	Muotoile asiakirja
 	Formatted.	Muotoiltu.
+	Formatting {}	Muotoillaan {}
 	From GitHub or a link	GitHubista tai linkistä
 	From your computer	Tietokoneeltasi
 	Function {} is too complex	Funktio {} on liian monimutkainen
@@ -378,6 +383,7 @@
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Kielipalvelimet on poistettu käytöstä. Ota ne käyttöön asetuksissa nähdäksesi virheet täällä.
 	Language servers, and how far the assistant may go.	Kielipalvelimet ja se, kuinka pitkälle avustaja saa mennä.
 	Leave a comment	Jätä kommentti
+	Let agents on this computer work in Nodalia apps	Anna tämän tietokoneen agenttien työskennellä Nodalia-sovelluksissa
 	Let the assistant see the open file and the project	Anna avustajan nähdä avoin tiedosto ja projekti
 	Let the assistant work on its own	Anna avustajan työskennellä itsenäisesti
 	Letters before suggesting	Kirjaimia ennen ehdotusta
@@ -399,8 +405,11 @@
 	Logs: {}	Lokit: {}
 	Long lines continue on the next row instead of scrolling sideways.	Pitkät rivit jatkuvat seuraavalla rivillä sen sijaan, että vieritettäisiin sivuttain.
 	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Etsi kovakoodattuja salaisuuksia, vaarallista koodia, monimutkaisia funktioita ja kopioitua koodia.
+	Looking at the editor	Katsotaan editoria
 	Looking for a saved key…	Etsitään tallennettua avainta…
+	Looking for problems	Etsitään ongelmia
 	Looking for the installed fonts…	Etsitään asennettuja fontteja…
+	Looking up {}	Haetaan tietoja: {}
 	Macros	Makrot
 	Main menu	Päävalikko
 	Major	Merkittävä
@@ -492,6 +501,7 @@
 	Nothing to stash. The working tree is clean.	Ei stashattavaa. Työhakemisto on puhdas.
 	Numbers	Numerot
 	Off	Pois
+	Ollama (this computer)	Ollama (tämä tietokone)
 	Ollama runs on this computer: nothing leaves it.	Ollama toimii tällä tietokoneella: mikään ei poistu sieltä.
 	On Home, your last tabs stay open behind it.	Aloitusnäkymässä viimeisimmät välilehdet pysyvät avoinna taustalla.
 	Only the worst findings are shown.	Vain pahimmat havainnot näytetään.
@@ -513,6 +523,8 @@
 	Open on GitHub	Avaa GitHubissa
 	Open on GitLab	Avaa GitLabissa
 	Open recent folder…	Avaa viimeaikainen kansio…
+	OpenAI-compatible	OpenAI-yhteensopiva
+	Opening {}	Avataan {}
 	Opening {}…	Avataan: {}…
 	Operators	Operaattorit
 	Or log this message and keep running; {expression} prints a value:	Tai kirjaa tämä viesti lokiin ja jatka ajoa; {expression} tulostaa arvon:
@@ -527,6 +539,7 @@
 	Pass the program and its arguments as a list and skip the shell.	Anna ohjelma ja sen argumentit luettelona ja ohita komentotulkki.
 	Paste	Liitä
 	Paste an API key	Liitä API-avain
+	Paste it into the MCP settings of Claude or another agent.	Liitä se Clauden tai muun agentin MCP-asetuksiin.
 	Path copied.	Polku kopioitu.
 	Paused: {}	Keskeytetty: {}
 	Personal access token	Henkilökohtainen käyttöoikeustunnus
@@ -588,6 +601,7 @@
 	Rename symbol	Nimeä symboli uudelleen
 	Rename symbol…	Nimeä symboli uudelleen…
 	Rename…	Nimeä uudelleen…
+	Renaming {}	Nimetään uudelleen {}
 	Reopen closed tab	Avaa suljettu välilehti uudelleen
 	Reopen with encoding…	Avaa uudelleen merkistökoodauksella…
 	Reopened as {}.	Avattu uudelleen koodauksella {}.
@@ -640,6 +654,7 @@
 	Saved as {}.	Tallennettu nimellä {}.
 	Saves changed files by itself.	Tallentaa muuttuneet tiedostot itse.
 	Saving	Tallennus
+	Saving {}	Tallennetaan {}
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Kerro, mitä ohjelmaa jäljitetään. Código muistaa sen projektin .codigo-kansiossa. Natiivi suoritettava tiedosto, Python-skripti tai Go-tiedosto kelpaa.
 	Scroll past the end of the file	Vieritä tiedoston lopun yli
 	Scrolling	Vieritys
@@ -778,6 +793,7 @@
 	That is not a server address such as gitlab.com.	Tämä ei ole palvelinosoite, kuten gitlab.com.
 	That name is not valid.	Tämä nimi ei kelpaa.
 	That path is outside the project.	Polku on projektin ulkopuolella.
+	The API key saved in another Nodalia app is used.	Käytetään toiseen Nodalia-sovellukseen tallennettua API-avainta.
 	The answer had no code to put in.	Vastauksessa ei ollut koodia lisättäväksi.
 	The assistant is asking before it goes on.	Avustaja kysyy lupaa ennen kuin jatkaa.
 	The assistant is still answering.	Avustaja vastaa vielä.

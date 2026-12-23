@@ -106,11 +106,13 @@
 	Check out the branch	De branch uitchecken
 	Check the code	De code controleren
 	Checked out the pull request	De pull request is uitgecheckt
+	Checking the code's quality	De codekwaliteit controleren
 	Checks	Controles
 	Chevrons in the gutter to collapse blocks of code.	Pijltjes in de marge om codeblokken samen te vouwen.
 	Choose	Kiezen
 	Choose a file…	Kies een bestand…
 	Choose…	Kiezen…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude of een andere agent werkt in dit venster met de hulpmiddelen van de assistent: alleen in dit project, met dezelfde vragen als de assistent, en je ziet elke stap.
 	Clear the conversation	Het gesprek wissen
 	Click again to discard	Klik nogmaals om te verwerpen
 	Click again to discard this file's changes	Klik nogmaals om de wijzigingen van dit bestand te verwerpen
@@ -155,6 +157,7 @@
 	Committed	Gecommit
 	Configure…	Configureren…
 	Conflict {} of {}	Conflict {} van {}
+	Connect an agent	Een agent verbinden
 	Connecting to GitHub…	Verbinding maken met GitHub…
 	Connecting to GitLab…	Verbinding maken met GitLab…
 	Constants	Constanten
@@ -169,6 +172,7 @@
 	Convert line endings to LF	Regeleinden omzetten naar LF
 	Copied.	Gekopieerd.
 	Copy	Kopiëren
+	Copy MCP setup	MCP-configuratie kopiëren
 	Copy code	Code kopiëren
 	Copy path	Pad kopiëren
 	Copy relative path	Relatief pad kopiëren
@@ -285,6 +289,7 @@
 	Forget the recent folders	Recente mappen vergeten
 	Format document	Document opmaken
 	Formatted.	Opgemaakt.
+	Formatting {}	{} opmaken
 	From GitHub or a link	Van GitHub of een link
 	From your computer	Van je computer
 	Function {} is too complex	Functie {} is te complex
@@ -378,6 +383,7 @@
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Taalservers staan uit. Zet ze aan in de voorkeuren om hier fouten te zien.
 	Language servers, and how far the assistant may go.	Taalservers en hoe ver de assistent mag gaan.
 	Leave a comment	Een opmerking achterlaten
+	Let agents on this computer work in Nodalia apps	Agents op deze computer in Nodalia-apps laten werken
 	Let the assistant see the open file and the project	De assistent het geopende bestand en het project laten zien
 	Let the assistant work on its own	De assistent zelfstandig laten werken
 	Letters before suggesting	Letters voor een suggestie
@@ -399,8 +405,11 @@
 	Logs: {}	Logs: {}
 	Long lines continue on the next row instead of scrolling sideways.	Lange regels lopen door op de volgende rij in plaats van zijwaarts te scrollen.
 	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Zoek naar hardgecodeerde geheimen, onveilige code, complexe functies en gekopieerde code.
+	Looking at the editor	De editor bekijken
 	Looking for a saved key…	Zoeken naar een opgeslagen sleutel…
+	Looking for problems	Problemen zoeken
 	Looking for the installed fonts…	Zoeken naar de geïnstalleerde lettertypen…
+	Looking up {}	{} opzoeken
 	Macros	Macro's
 	Main menu	Hoofdmenu
 	Major	Belangrijk
@@ -492,6 +501,7 @@
 	Nothing to stash. The working tree is clean.	Niets om te stashen. De werkmap is schoon.
 	Numbers	Getallen
 	Off	Uit
+	Ollama (this computer)	Ollama (deze computer)
 	Ollama runs on this computer: nothing leaves it.	Ollama draait op deze computer: er verlaat niets de computer.
 	On Home, your last tabs stay open behind it.	Bij Start blijven je laatste tabbladen erachter open.
 	Only the worst findings are shown.	Alleen de ergste bevindingen worden getoond.
@@ -513,6 +523,8 @@
 	Open on GitHub	Openen op GitHub
 	Open on GitLab	Openen op GitLab
 	Open recent folder…	Recente map openen…
+	OpenAI-compatible	OpenAI-compatibel
+	Opening {}	{} openen
 	Opening {}…	{} openen…
 	Operators	Operatoren
 	Or log this message and keep running; {expression} prints a value:	Of log dit bericht en blijf doorgaan; {expression} drukt een waarde af:
@@ -527,6 +539,7 @@
 	Pass the program and its arguments as a list and skip the shell.	Geef het programma en de argumenten door als lijst en sla de shell over.
 	Paste	Plakken
 	Paste an API key	Een API-sleutel plakken
+	Paste it into the MCP settings of Claude or another agent.	Plak het in de MCP-instellingen van Claude of een andere agent.
 	Path copied.	Pad gekopieerd.
 	Paused: {}	Gepauzeerd: {}
 	Personal access token	Persoonlijk toegangstoken
@@ -588,6 +601,7 @@
 	Rename symbol	Symbool hernoemen
 	Rename symbol…	Symbool hernoemen…
 	Rename…	Hernoemen…
+	Renaming {}	{} hernoemen
 	Reopen closed tab	Gesloten tabblad heropenen
 	Reopen with encoding…	Heropenen met codering…
 	Reopened as {}.	Heropend als {}.
@@ -640,6 +654,7 @@
 	Saved as {}.	Opgeslagen als {}.
 	Saves changed files by itself.	Slaat gewijzigde bestanden automatisch op.
 	Saving	Opslaan
+	Saving {}	{} opslaan
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Zeg welk programma moet worden gedebugd. Código onthoudt het in de map .codigo van het project. Een native uitvoerbaar bestand, een Python-script of een Go-bestand werkt.
 	Scroll past the end of the file	Voorbij het einde van het bestand scrollen
 	Scrolling	Scrollen
@@ -778,6 +793,7 @@
 	That is not a server address such as gitlab.com.	Dat is geen serveradres zoals gitlab.com.
 	That name is not valid.	Die naam is niet geldig.
 	That path is outside the project.	Dat pad ligt buiten het project.
+	The API key saved in another Nodalia app is used.	De API-sleutel uit een andere Nodalia-app wordt gebruikt.
 	The answer had no code to put in.	Het antwoord bevatte geen code om in te voegen.
 	The assistant is asking before it goes on.	De assistent vraagt toestemming voordat hij verdergaat.
 	The assistant is still answering.	De assistent is nog aan het antwoorden.

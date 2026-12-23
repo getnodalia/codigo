@@ -7,13 +7,15 @@
 
 /// The Keychain / keyring service every Código secret lives under.
 const SERVICE: &str = "dev.danielmiguelt.Codigo";
+/// Where the assistant the other Nodalia apps share (`nodalia-assistant`) keeps its keys. Only read.
+const SUITE: &str = "Nodalia Assistant";
 
 #[cfg(target_os = "macos")]
 mod backend {
     use super::SERVICE;
 
-    pub fn read(account: &str) -> Result<Option<String>, String> {
-        nodalia_secrets::get(SERVICE, account).map_err(|e| e.to_string())
+    pub fn read(service: &str, account: &str) -> Result<Option<String>, String> {
+        nodalia_secrets::get(service, account).map_err(|e| e.to_string())
     }
 
     pub fn write(account: &str, secret: &str) -> Result<(), String> {
@@ -29,12 +31,12 @@ mod backend {
 mod backend {
     use super::SERVICE;
 
-    fn entry(account: &str) -> Result<keyring::Entry, String> {
-        keyring::Entry::new(SERVICE, account).map_err(|e| e.to_string())
+    fn entry(service: &str, account: &str) -> Result<keyring::Entry, String> {
+        keyring::Entry::new(service, account).map_err(|e| e.to_string())
     }
 
-    pub fn read(account: &str) -> Result<Option<String>, String> {
-        match entry(account)?.get_password() {
+    pub fn read(service: &str, account: &str) -> Result<Option<String>, String> {
+        match entry(service, account)?.get_password() {
             Ok(secret) => Ok(Some(secret)),
             Err(keyring::Error::NoEntry) => Ok(None),
             Err(e) => Err(e.to_string()),
@@ -42,13 +44,13 @@ mod backend {
     }
 
     pub fn write(account: &str, secret: &str) -> Result<(), String> {
-        entry(account)?
+        entry(SERVICE, account)?
             .set_password(secret)
             .map_err(|e| e.to_string())
     }
 
     pub fn remove(account: &str) -> Result<(), String> {
-        match entry(account)?.delete_credential() {
+        match entry(SERVICE, account)?.delete_credential() {
             Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
             Err(e) => Err(e.to_string()),
         }
@@ -57,7 +59,12 @@ mod backend {
 
 /// The secret saved for `account`, or `None` when there is none.
 pub fn read(account: &str) -> Result<Option<String>, String> {
-    backend::read(account)
+    backend::read(SERVICE, account)
+}
+
+/// The key the other Nodalia apps saved for `account`, or `None` when there is none.
+pub fn read_suite(account: &str) -> Result<Option<String>, String> {
+    backend::read(SUITE, account)
 }
 
 /// Saves `secret` for `account`, replacing what was there.

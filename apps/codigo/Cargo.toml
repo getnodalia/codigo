@@ -29,6 +29,7 @@ codigo-quality.workspace = true
 codigo-nodalia.workspace = true
 eframe.workspace = true
 egui.workspace = true
+nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "f5ff6289da46391cc619d48ffd24eaf137d820d3" }
 nodalia-caption.workspace = true
 nodalia-open.workspace = true
 nodalia-splash.workspace = true
@@ -38,6 +39,7 @@ png = "0.17"
 read-fonts = "0.41"
 sys-locale = "0.3"
 serde.workspace = true
+serde_json.workspace = true
 pulldown-cmark.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true

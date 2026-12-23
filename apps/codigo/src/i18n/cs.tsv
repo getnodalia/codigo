@@ -106,11 +106,13 @@
 	Check out the branch	Přepnout na větev
 	Check the code	Zkontrolovat kód
 	Checked out the pull request	Pull request byl přepnut
+	Checking the code's quality	Kontrola kvality kódu
 	Checks	Kontroly
 	Chevrons in the gutter to collapse blocks of code.	Šipky na okraji pro sbalení bloků kódu.
 	Choose	Vybrat
 	Choose a file…	Vybrat soubor…
 	Choose…	Vybrat…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude nebo jiný agent pracuje v tomto okně s nástroji asistenta: jen v tomto projektu, ptá se na totéž co asistent a vidíte každý krok.
 	Clear the conversation	Vymazat konverzaci
 	Click again to discard	Kliknutím znovu zahodíte
 	Click again to discard this file's changes	Kliknutím znovu zahodíte změny v tomto souboru
@@ -155,6 +157,7 @@
 	Committed	Potvrzeno
 	Configure…	Nastavit…
 	Conflict {} of {}	Konflikt {} z {}
+	Connect an agent	Připojit agenta
 	Connecting to GitHub…	Připojuji se ke GitHubu…
 	Connecting to GitLab…	Připojuji se ke GitLabu…
 	Constants	Konstanty
@@ -169,6 +172,7 @@
 	Convert line endings to LF	Převést konce řádků na LF
 	Copied.	Zkopírováno.
 	Copy	Kopírovat
+	Copy MCP setup	Kopírovat konfiguraci MCP
 	Copy code	Kopírovat kód
 	Copy path	Kopírovat cestu
 	Copy relative path	Kopírovat relativní cestu
@@ -285,6 +289,7 @@
 	Forget the recent folders	Zapomenout nedávné složky
 	Format document	Formátovat dokument
 	Formatted.	Naformátováno.
+	Formatting {}	Formátování {}
 	From GitHub or a link	Z GitHubu nebo odkazu
 	From your computer	Z vašeho počítače
 	Function {} is too complex	Funkce {} je příliš složitá
@@ -378,6 +383,7 @@
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Jazykové servery jsou vypnuty. Zapněte je v Předvolbách, aby se zde zobrazovaly chyby.
 	Language servers, and how far the assistant may go.	Jazykové servery a kam až smí asistent zajít.
 	Leave a comment	Přidat komentář
+	Let agents on this computer work in Nodalia apps	Povolit agentům v tomto počítači pracovat v aplikacích Nodalia
 	Let the assistant see the open file and the project	Nechat asistenta vidět otevřený soubor a projekt
 	Let the assistant work on its own	Nechat asistenta pracovat samostatně
 	Letters before suggesting	Písmen před návrhem
@@ -399,8 +405,11 @@
 	Logs: {}	Protokoly: {}
 	Long lines continue on the next row instead of scrolling sideways.	Dlouhé řádky pokračují na dalším řádku místo posouvání do stran.
 	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Hledat pevně zapsaná tajemství, nebezpečný kód, složité funkce a zkopírovaný kód.
+	Looking at the editor	Prohlížení editoru
 	Looking for a saved key…	Hledám uložený klíč…
+	Looking for problems	Hledání problémů
 	Looking for the installed fonts…	Hledám nainstalovaná písma…
+	Looking up {}	Vyhledávání {}
 	Macros	Makra
 	Main menu	Hlavní nabídka
 	Major	Závažná
@@ -492,6 +501,7 @@
 	Nothing to stash. The working tree is clean.	Není co odložit do stashe. Pracovní strom je čistý.
 	Numbers	Čísla
 	Off	Vypnuto
+	Ollama (this computer)	Ollama (tento počítač)
 	Ollama runs on this computer: nothing leaves it.	Ollama běží na tomto počítači: nic jej neopouští.
 	On Home, your last tabs stay open behind it.	Na Domovské stránce zůstanou poslední karty otevřené za ní.
 	Only the worst findings are shown.	Zobrazují se jen nejzávažnější nálezy.
@@ -513,6 +523,8 @@
 	Open on GitHub	Otevřít na GitHubu
 	Open on GitLab	Otevřít na GitLabu
 	Open recent folder…	Otevřít nedávnou složku…
+	OpenAI-compatible	Kompatibilní s OpenAI
+	Opening {}	Otevírání {}
 	Opening {}…	Otevírání {}…
 	Operators	Operátory
 	Or log this message and keep running; {expression} prints a value:	Nebo zapsat tuto zprávu do protokolu a pokračovat; {expression} vypíše hodnotu:
@@ -527,6 +539,7 @@
 	Pass the program and its arguments as a list and skip the shell.	Předejte program a jeho argumenty jako seznam a vynechte shell.
 	Paste	Vložit
 	Paste an API key	Vložit klíč API
+	Paste it into the MCP settings of Claude or another agent.	Vložte ji do nastavení MCP v Claude nebo jiném agentovi.
 	Path copied.	Cesta byla zkopírována.
 	Paused: {}	Pozastaveno: {}
 	Personal access token	Osobní přístupový token
@@ -588,6 +601,7 @@
 	Rename symbol	Přejmenovat symbol
 	Rename symbol…	Přejmenovat symbol…
 	Rename…	Přejmenovat…
+	Renaming {}	Přejmenování {}
 	Reopen closed tab	Znovu otevřít zavřenou kartu
 	Reopen with encoding…	Znovu otevřít s kódováním…
 	Reopened as {}.	Znovu otevřeno jako {}.
@@ -640,6 +654,7 @@
 	Saved as {}.	Uloženo jako {}.
 	Saves changed files by itself.	Ukládá změněné soubory automaticky.
 	Saving	Ukládání
+	Saving {}	Ukládání {}
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Řekněte, který program ladit. Código si jej zapamatuje ve složce .codigo v projektu. Funguje nativní spustitelný soubor, skript Pythonu nebo soubor Go.
 	Scroll past the end of the file	Posouvat za konec souboru
 	Scrolling	Posouvání
@@ -778,6 +793,7 @@
 	That is not a server address such as gitlab.com.	To není adresa serveru, například gitlab.com.
 	That name is not valid.	Tento název není platný.
 	That path is outside the project.	Tato cesta je mimo projekt.
+	The API key saved in another Nodalia app is used.	Používá se klíč API uložený v jiné aplikaci Nodalia.
 	The answer had no code to put in.	Odpověď neobsahovala žádný kód k vložení.
 	The assistant is asking before it goes on.	Asistent se ptá, než bude pokračovat.
 	The assistant is still answering.	Asistent stále odpovídá.

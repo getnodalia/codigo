@@ -14,8 +14,8 @@ use codigo_lsp::{
     char_to_utf16, parse_code_actions, parse_completion, parse_document_symbols, parse_hover,
     parse_locations, parse_signature_help, parse_text_edits, parse_workspace_edit, path_to_uri,
     server_for, spawn_with, uri_to_path, utf16_to_char, CompletionItem, Diagnostic, Event, Pending,
-    Position, Range, ServerSpec, Severity, SignatureHelp, SpawnError, Spawned, Symbol, TextEdit,
-    Waker,
+    Position, Range, ResponseError, ServerSpec, Severity, SignatureHelp, SpawnError, Spawned,
+    Symbol, TextEdit, Waker,
 };
 
 use crate::document::Document;
@@ -102,6 +102,27 @@ pub enum QueryError {
     NotReady,
 }
 
+/// A server's no to a question.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Refusal {
+    pub message: String,
+    /// The server dropped the question because the project moved on under it, which happens while
+    /// it is still reading it: the same question may be asked again.
+    pub again: bool,
+}
+
+/// The protocol's codes for "the content changed" and "the server gave this up".
+const ASK_AGAIN: [i64; 2] = [-32801, -32802];
+
+impl From<ResponseError> for Refusal {
+    fn from(e: ResponseError) -> Refusal {
+        Refusal {
+            again: ASK_AGAIN.contains(&e.code),
+            message: e.message,
+        }
+    }
+}
+
 /// Somewhere in a file, as the protocol counts it: a line and a UTF-16 column. Turn the column
 /// into chars with [`char_in_line`] once the file's text is at hand.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -161,9 +182,9 @@ pub struct Query {
 
 impl Query {
     /// `None` while the server is still working.
-    pub fn poll(&self) -> Option<Result<Answer, String>> {
+    pub fn poll(&self) -> Option<Result<Answer, Refusal>> {
         let reply = self.pending.poll()?;
-        Some(reply.map_err(|e| e.message).map(|value| {
+        Some(reply.map_err(Refusal::from).map(|value| {
             match self.kind {
                 QueryKind::Definition | QueryKind::TypeDefinition | QueryKind::Implementation => {
                     Answer::Places(places(&value))
@@ -799,6 +820,11 @@ impl Hub {
         out
     }
 
+    /// Whether some language server handles `doc`, installed or not, and servers are in use.
+    pub fn handles(&self, doc: &Document) -> bool {
+        self.enabled && doc.path().is_some() && server_for(doc.language().id).is_some()
+    }
+
     /// The status of the server that handles `language`, if one was asked for.
     pub fn status_for(&self, language: &str) -> Option<ServerStatus> {
         let spec = server_for(language)?;
@@ -853,6 +879,18 @@ mod tests {
         let mut text = doc.buffer().text();
         text = text.replacen('é', "e", 1);
         assert!(text.starts_with("let e"));
+    }
+
+    #[test]
+    fn only_a_question_the_server_dropped_is_worth_asking_again() {
+        let no = |code| {
+            Refusal::from(ResponseError {
+                code,
+                message: "no".into(),
+            })
+        };
+        assert!(no(-32801).again && no(-32802).again);
+        assert!(!no(-32600).again && !no(-32803).again);
     }
 
     #[test]
