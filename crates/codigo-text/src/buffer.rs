@@ -95,6 +95,7 @@ pub struct Buffer {
     history: History,
     revision: u64,
     line_ending: LineEnding,
+    mixed_endings: bool,
     bom: bool,
     charset: Charset,
     pub indent: Indent,
@@ -115,6 +116,7 @@ impl Buffer {
             history: History::new(),
             revision: 0,
             line_ending: LineEnding::Lf,
+            mixed_endings: false,
             bom: false,
             charset: Charset::UTF8,
             indent: Indent::Spaces(4),
@@ -133,6 +135,7 @@ impl Buffer {
         Buffer {
             rope: Rope::from_str(&decoded.text),
             line_ending: decoded.line_ending,
+            mixed_endings: decoded.mixed_endings,
             bom: decoded.bom,
             charset: decoded.charset,
             ..Buffer::new()
@@ -206,11 +209,25 @@ impl Buffer {
         self.line_ending = ending;
     }
 
-    /// Write the file with `ending` from now on. The text is not touched, but it counts as
-    /// changed, so it can be saved. Returns false when the file already used it.
+    /// The file was read with both kinds of line ending, and nobody has asked for one yet.
+    pub fn mixed_endings(&self) -> bool {
+        self.mixed_endings
+    }
+
+    pub fn set_mixed_endings(&mut self, mixed: bool) {
+        self.mixed_endings = mixed;
+    }
+
+    /// Write the file with `ending` from now on. The text only changes when the file mixed both
+    /// kinds, but it always counts as changed, so it can be saved. Returns false when the file
+    /// already used it.
     pub fn convert_line_ending(&mut self, ending: LineEnding) -> bool {
-        if self.line_ending == ending {
+        if self.line_ending == ending && !self.mixed_endings {
             return false;
+        }
+        if self.mixed_endings {
+            self.replace_all_text(&self.text().replace("\r\n", "\n"));
+            self.mixed_endings = false;
         }
         self.line_ending = ending;
         self.history.forget_saved();

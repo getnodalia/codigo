@@ -1368,14 +1368,12 @@ fn search_panel(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
                             color(p.text_secondary),
                         );
                         if response.clicked() {
-                            let trimmed = hit.preview.len() - preview.len();
                             acts.push(Act::OpenResult {
                                 path: root.join(&hit.path),
                                 line: hit.line,
                                 start: hit.start,
                                 end: hit.end,
                             });
-                            let _ = trimmed;
                         }
                         response.on_hover_text(file.into_owned());
                     }
@@ -1413,7 +1411,7 @@ fn workspace(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
     if app.find.open {
         find_bar(ui, app, look, acts);
     }
-    let focus = std::mem::take(&mut app.focus_editor)
+    let focus = take_focus(ui, &mut app.focus_editor)
         && matches!(app.overlay, Overlay::None)
         && !app.find.focus;
     let opts = app.editor_options(&look.palette);
@@ -1516,6 +1514,19 @@ fn workspace(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
     } else if let Some(mine) = mine {
         app.editor_output(&ctx, mine);
     }
+}
+
+/// Whether the editor should take the keyboard now. The frame after a dialog closes, egui still
+/// refuses focus to what was behind it, so the wish waits for the next one instead of being lost.
+fn take_focus(ui: &Ui, wanted: &mut bool) -> bool {
+    if !*wanted {
+        return false;
+    }
+    if !ui.memory(|m| m.allows_interaction(ui.layer_id())) {
+        ui.ctx().request_repaint();
+        return false;
+    }
+    std::mem::take(wanted)
 }
 
 /// One editor pane showing the tab at `index`. `twin` draws the split's own second view of a
@@ -2188,6 +2199,7 @@ fn status_document(
         acts.push(Act::Run(Cmd::ReopenWithEncoding));
     }
     let (eol, to_eol) = match doc.line_ending() {
+        _ if doc.buffer().mixed_endings() => ("LF, CRLF", Cmd::ConvertToLf),
         LineEnding::Lf => ("LF", Cmd::ConvertToCrlf),
         LineEnding::CrLf => ("CRLF", Cmd::ConvertToLf),
     };
@@ -2408,5 +2420,40 @@ mod island_tests {
             }
         }
         assert!(saw_marker && saw_surface);
+    }
+}
+
+#[cfg(test)]
+mod focus_tests {
+    use super::*;
+
+    /// Opening a file from "Go to file" (or going to a line) closes a dialog and asks for the
+    /// editor in the same frame. The keyboard once ended up nowhere, and typing did nothing.
+    #[test]
+    fn the_editor_gets_the_keyboard_after_a_dialog_closes() {
+        let ctx = egui::Context::default();
+        let id = egui::Id::unique("editor");
+        let mut wanted = false;
+        let mut frame = |dialog: bool, ask: bool| {
+            let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+                if take_focus(ui, &mut wanted) {
+                    ui.memory_mut(|m| m.request_focus(id));
+                }
+                let rect = ui.available_rect_before_wrap();
+                ui.interact(rect, id, Sense::click());
+                if dialog {
+                    egui::Modal::new(egui::Id::unique("dialog")).show(ui.ctx(), |ui| ui.label("x"));
+                }
+                wanted |= ask;
+            });
+            out.textures_delta.clear();
+            ctx.memory(|m| m.has_focus(id))
+        };
+        frame(true, false);
+        assert!(!frame(true, true));
+        for _ in 0..3 {
+            frame(false, false);
+        }
+        assert!(frame(false, false));
     }
 }

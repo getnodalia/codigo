@@ -14,7 +14,7 @@ service or tool, it says so.
   ending and the indentation of the file; click any of them to change it. *Reopen with encoding…*
   decodes the file again (Windows-1250/1251/1252, ISO-8859-2/15, UTF-16 LE/BE, UTF-8), *Save with
   encoding…* converts it, and a save that cannot represent a character is refused instead of
-  corrupting the file. *Convert line endings to LF/CRLF* and *Convert indentation to spaces/tabs*
+  corrupting the file. A file that mixes LF and CRLF keeps each line as it was. *Convert line endings to LF/CRLF* and *Convert indentation to spaces/tabs*
   are commands too.
 - **More ways to move.** *Go to type definition*, *Go to implementations* (`Ctrl+F12`), *Next
   problem* (`Alt+F8`) and *Previous problem* (`Alt+Shift+F8`), *Open recent folder…*
