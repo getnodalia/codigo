@@ -18,6 +18,7 @@
 	A private key is in the source	Kaynak kodda bir özel anahtar var
 	A shell command is run from a string	Bir kabuk komutu bir dizgeden çalıştırılıyor
 	A weak hash function is used	Zayıf bir karma işlevi kullanılıyor
+	A whole project	Bütün bir proje
 	Abort the merge	Birleştirmeyi iptal et
 	About Código	Código hakkında
 	Accept suggestions with Enter	Önerileri Enter ile kabul et
@@ -37,6 +38,7 @@
 	Allow this step?	Bu adıma izin verilsin mi?
 	Already formatted.	Zaten biçimlendirilmiş.
 	An API key is saved.	Bir API anahtarı kaydedildi.
+	An empty page	Boş bir sayfa
 	An http:// address sends data in the clear	http:// adresi veriyi açık metin olarak gönderir
 	An overview of the whole file beside the editor.	Düzenleyicinin yanında tüm dosyaya genel bakış.
 	Analyze	Çözümle
@@ -70,6 +72,7 @@
 	Auto save	Otomatik kaydet
 	Auto save delay	Otomatik kaydetme gecikmesi
 	Avoid eval and exec: parse the data, or call the function directly.	eval ve exec kullanmaktan kaçının: veriyi ayrıştırın veya işlevi doğrudan çağırın.
+	Back to the editor	Düzenleyiciye dön
 	Background	Arka plan
 	Blinking cursor	Yanıp sönen imleç
 	Block	Blok
@@ -273,6 +276,7 @@
 	Fold	Katla
 	Fold all	Tümünü katla
 	Folder	Klasör
+	Folders you open appear here.	Açtığınız klasörler burada görünür.
 	Follow the system, or always light or dark.	Sistemi izleyin ya da hep açık veya koyu seçin.
 	Font	Yazı tipi
 	Font size	Yazı tipi boyutu
@@ -281,6 +285,8 @@
 	Forget the recent folders	Son klasörleri unut
 	Format document	Belgeyi biçimlendir
 	Formatted.	Biçimlendirildi.
+	From GitHub or a link	GitHub’dan veya bağlantıdan
+	From your computer	Bilgisayarınızdan
 	Function {} is too complex	{} işlevi çok karmaşık
 	Function {} is too long	{} işlevi çok uzun
 	Function {} takes too many parameters	{} işlevi çok fazla parametre alıyor
@@ -723,6 +729,7 @@
 	Staged changes ({})	Hazırlanan değişiklikler ({})
 	Staged everything	Her şey hazırlandı
 	Standard	Standart
+	Start	Başla
 	Start a new thread	Yeni bir konu başlat
 	Start debugging	Hata ayıklamayı başlat
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Dosyaya // SPDX-License-Identifier: MIT OR Apache-2.0 ile başlayın.

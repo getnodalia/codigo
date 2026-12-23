@@ -18,6 +18,7 @@
 	A private key is in the source	Une clé privée figure dans le code source
 	A shell command is run from a string	Une commande shell est exécutée à partir d'une chaîne
 	A weak hash function is used	Une fonction de hachage faible est utilisée
+	A whole project	Un projet entier
 	Abort the merge	Abandonner la fusion
 	About Código	À propos de Código
 	Accept suggestions with Enter	Accepter les suggestions avec Entrée
@@ -37,6 +38,7 @@
 	Allow this step?	Autoriser cette étape ?
 	Already formatted.	Déjà formaté.
 	An API key is saved.	Une clé d'API est enregistrée.
+	An empty page	Une page vide
 	An http:// address sends data in the clear	Une adresse http:// envoie les données en clair
 	An overview of the whole file beside the editor.	Un aperçu de tout le fichier à côté de l'éditeur.
 	Analyze	Analyser
@@ -70,6 +72,7 @@
 	Auto save	Enregistrement automatique
 	Auto save delay	Délai d'enregistrement automatique
 	Avoid eval and exec: parse the data, or call the function directly.	Évitez eval et exec : analysez les données, ou appelez directement la fonction.
+	Back to the editor	Retour à l’éditeur
 	Background	Arrière-plan
 	Blinking cursor	Curseur clignotant
 	Block	Bloc
@@ -273,6 +276,7 @@
 	Fold	Replier
 	Fold all	Tout replier
 	Folder	Dossier
+	Folders you open appear here.	Les dossiers que vous ouvrez apparaissent ici.
 	Follow the system, or always light or dark.	Suivre le système, ou toujours clair ou sombre.
 	Font	Police
 	Font size	Taille de police
@@ -281,6 +285,8 @@
 	Forget the recent folders	Oublier les dossiers récents
 	Format document	Formater le document
 	Formatted.	Formaté.
+	From GitHub or a link	De GitHub ou d’un lien
+	From your computer	De votre ordinateur
 	Function {} is too complex	La fonction {} est trop complexe
 	Function {} is too long	La fonction {} est trop longue
 	Function {} takes too many parameters	La fonction {} prend trop de paramètres
@@ -723,6 +729,7 @@
 	Staged changes ({})	Modifications indexées ({})
 	Staged everything	Tout a été indexé
 	Standard	Standard
+	Start	Commencer
 	Start a new thread	Démarrer un nouveau fil
 	Start debugging	Démarrer le débogage
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Commencez le fichier par // SPDX-License-Identifier: MIT OR Apache-2.0.

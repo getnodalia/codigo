@@ -18,6 +18,7 @@
 	A private key is in the source	En privat nyckel finns i källkoden
 	A shell command is run from a string	Ett skalkommando körs från en sträng
 	A weak hash function is used	En svag hashfunktion används
+	A whole project	Ett helt projekt
 	Abort the merge	Avbryt sammanslagningen
 	About Código	Om Código
 	Accept suggestions with Enter	Godkänn förslag med Enter
@@ -37,6 +38,7 @@
 	Allow this step?	Tillåta det här steget?
 	Already formatted.	Redan formaterad.
 	An API key is saved.	En API-nyckel är sparad.
+	An empty page	En tom sida
 	An http:// address sends data in the clear	En http://-adress skickar data i klartext
 	An overview of the whole file beside the editor.	En överblick över hela filen bredvid redigeraren.
 	Analyze	Analysera
@@ -70,6 +72,7 @@
 	Auto save	Spara automatiskt
 	Auto save delay	Fördröjning för automatisk sparning
 	Avoid eval and exec: parse the data, or call the function directly.	Undvik eval och exec: tolka datan eller anropa funktionen direkt.
+	Back to the editor	Tillbaka till redigeraren
 	Background	Bakgrund
 	Blinking cursor	Blinkande markör
 	Block	Block
@@ -273,6 +276,7 @@
 	Fold	Fäll ihop
 	Fold all	Fäll ihop alla
 	Folder	Mapp
+	Folders you open appear here.	Mappar du öppnar visas här.
 	Follow the system, or always light or dark.	Följ systemet, eller alltid ljust eller mörkt.
 	Font	Typsnitt
 	Font size	Teckenstorlek
@@ -281,6 +285,8 @@
 	Forget the recent folders	Glöm de senaste mapparna
 	Format document	Formatera dokument
 	Formatted.	Formaterat.
+	From GitHub or a link	Från GitHub eller en länk
+	From your computer	Från din dator
 	Function {} is too complex	Funktionen {} är för komplex
 	Function {} is too long	Funktionen {} är för lång
 	Function {} takes too many parameters	Funktionen {} har för många parametrar
@@ -723,6 +729,7 @@
 	Staged changes ({})	Köade ändringar ({})
 	Staged everything	Köade allt
 	Standard	Standard
+	Start	Kom igång
 	Start a new thread	Starta en ny tråd
 	Start debugging	Starta felsökning
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Börja filen med // SPDX-License-Identifier: MIT OR Apache-2.0.

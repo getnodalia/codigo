@@ -18,6 +18,7 @@
 	A private key is in the source	У коді є приватний ключ
 	A shell command is run from a string	Команду оболонки запускають із рядка
 	A weak hash function is used	Використано слабку хеш-функцію
+	A whole project	Увесь проєкт
 	Abort the merge	Скасувати злиття
 	About Código	Про Código
 	Accept suggestions with Enter	Приймати підказки клавішею Enter
@@ -37,6 +38,7 @@
 	Allow this step?	Дозволити цей крок?
 	Already formatted.	Уже відформатовано.
 	An API key is saved.	Ключ API збережено.
+	An empty page	Порожня сторінка
 	An http:// address sends data in the clear	Адреса http:// передає дані відкритим текстом
 	An overview of the whole file beside the editor.	Огляд усього файлу поруч із редактором.
 	Analyze	Аналізувати
@@ -70,6 +72,7 @@
 	Auto save	Автозбереження
 	Auto save delay	Затримка автозбереження
 	Avoid eval and exec: parse the data, or call the function directly.	Уникайте eval і exec: розберіть дані або викличте функцію напряму.
+	Back to the editor	Назад до редактора
 	Background	Фон
 	Blinking cursor	Миготливий курсор
 	Block	Блок
@@ -273,6 +276,7 @@
 	Fold	Згорнути
 	Fold all	Згорнути все
 	Folder	Тека
+	Folders you open appear here.	Тут з’являться відкриті вами теки.
 	Follow the system, or always light or dark.	Слідувати системі або завжди світла чи темна.
 	Font	Шрифт
 	Font size	Розмір шрифту
@@ -281,6 +285,8 @@
 	Forget the recent folders	Забути недавні теки
 	Format document	Форматувати документ
 	Formatted.	Відформатовано.
+	From GitHub or a link	З GitHub або за посиланням
+	From your computer	З комп’ютера
 	Function {} is too complex	Функція {} надто складна
 	Function {} is too long	Функція {} надто довга
 	Function {} takes too many parameters	Функція {} має забагато параметрів
@@ -320,7 +326,7 @@
 	Highlight the current line	Підсвічувати поточний рядок
 	Highlighting	Підсвічування
 	History	Історія
-	Home	Головний екран
+	Home	Головна
 	How do you build this project?	Як ви збираєте цей проєкт?
 	How do you check this project?	Як ви перевіряєте цей проєкт?
 	How do you run this project?	Як ви запускаєте цей проєкт?
@@ -723,6 +729,7 @@
 	Staged changes ({})	Індексовані зміни ({})
 	Staged everything	Усе індексовано
 	Standard	Звичайний
+	Start	Почати
 	Start a new thread	Почати нову гілку обговорення
 	Start debugging	Почати налагодження
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Починайте файл із // SPDX-License-Identifier: MIT OR Apache-2.0.

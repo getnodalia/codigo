@@ -18,6 +18,7 @@
 	A private key is in the source	En privat nøkkel ligger i kildekoden
 	A shell command is run from a string	En skallkommando kjøres fra en streng
 	A weak hash function is used	En svak hashfunksjon brukes
+	A whole project	Et helt prosjekt
 	Abort the merge	Avbryt sammenslåingen
 	About Código	Om Código
 	Accept suggestions with Enter	Godta forslag med Enter
@@ -37,6 +38,7 @@
 	Allow this step?	Tillate dette trinnet?
 	Already formatted.	Allerede formatert.
 	An API key is saved.	En API-nøkkel er lagret.
+	An empty page	En tom side
 	An http:// address sends data in the clear	En http://-adresse sender data i klartekst
 	An overview of the whole file beside the editor.	En oversikt over hele filen ved siden av editoren.
 	Analyze	Analyser
@@ -70,6 +72,7 @@
 	Auto save	Lagre automatisk
 	Auto save delay	Forsinkelse for automatisk lagring
 	Avoid eval and exec: parse the data, or call the function directly.	Unngå eval og exec: tolk dataene, eller kall funksjonen direkte.
+	Back to the editor	Tilbake til editoren
 	Background	Bakgrunn
 	Blinking cursor	Blinkende markør
 	Block	Blokk
@@ -273,6 +276,7 @@
 	Fold	Fold sammen
 	Fold all	Fold sammen alt
 	Folder	Mappe
+	Folders you open appear here.	Mapper du åpner, vises her.
 	Follow the system, or always light or dark.	Følg systemet, eller alltid lys eller mørk.
 	Font	Skrift
 	Font size	Skriftstørrelse
@@ -281,6 +285,8 @@
 	Forget the recent folders	Glem de nylige mappene
 	Format document	Formater dokumentet
 	Formatted.	Formatert.
+	From GitHub or a link	Fra GitHub eller en lenke
+	From your computer	Fra datamaskinen din
 	Function {} is too complex	Funksjonen {} er for kompleks
 	Function {} is too long	Funksjonen {} er for lang
 	Function {} takes too many parameters	Funksjonen {} har for mange parametere
@@ -723,6 +729,7 @@
 	Staged changes ({})	Stagede endringer ({})
 	Staged everything	Staget alt
 	Standard	Standard
+	Start	Kom i gang
 	Start a new thread	Start en ny tråd
 	Start debugging	Start feilsøking
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Start filen med // SPDX-License-Identifier: MIT OR Apache-2.0.

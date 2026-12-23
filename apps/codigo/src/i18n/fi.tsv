@@ -18,6 +18,7 @@
 	A private key is in the source	Lähdekoodissa on yksityinen avain
 	A shell command is run from a string	Komentotulkin komento ajetaan merkkijonosta
 	A weak hash function is used	Käytössä on heikko tiivistefunktio
+	A whole project	Koko projekti
 	Abort the merge	Keskeytä yhdistäminen
 	About Código	Tietoja: Código
 	Accept suggestions with Enter	Hyväksy ehdotukset Enterillä
@@ -37,6 +38,7 @@
 	Allow this step?	Sallitaanko tämä vaihe?
 	Already formatted.	Jo muotoiltu.
 	An API key is saved.	API-avain on tallennettu.
+	An empty page	Tyhjä sivu
 	An http:// address sends data in the clear	http://-osoite lähettää tiedot salaamattomina
 	An overview of the whole file beside the editor.	Yleiskuva koko tiedostosta editorin vieressä.
 	Analyze	Analysoi
@@ -70,6 +72,7 @@
 	Auto save	Automaattitallennus
 	Auto save delay	Automaattitallennuksen viive
 	Avoid eval and exec: parse the data, or call the function directly.	Vältä eval- ja exec-kutsuja: jäsennä data tai kutsu funktiota suoraan.
+	Back to the editor	Takaisin editoriin
 	Background	Tausta
 	Blinking cursor	Vilkkuva kohdistin
 	Block	Lohko
@@ -273,6 +276,7 @@
 	Fold	Laske kokoon
 	Fold all	Laske kaikki kokoon
 	Folder	Kansio
+	Folders you open appear here.	Avaamasi kansiot näkyvät täällä.
 	Follow the system, or always light or dark.	Seuraa järjestelmää tai käytä aina vaaleaa tai tummaa.
 	Font	Fontti
 	Font size	Fonttikoko
@@ -281,6 +285,8 @@
 	Forget the recent folders	Unohda viimeisimmät kansiot
 	Format document	Muotoile asiakirja
 	Formatted.	Muotoiltu.
+	From GitHub or a link	GitHubista tai linkistä
+	From your computer	Tietokoneeltasi
 	Function {} is too complex	Funktio {} on liian monimutkainen
 	Function {} is too long	Funktio {} on liian pitkä
 	Function {} takes too many parameters	Funktiolla {} on liian monta parametria
@@ -320,7 +326,7 @@
 	Highlight the current line	Korosta nykyinen rivi
 	Highlighting	Korostus
 	History	Historia
-	Home	Aloitus
+	Home	Koti
 	How do you build this project?	Miten tämä projekti koontaan?
 	How do you check this project?	Miten tämä projekti tarkistetaan?
 	How do you run this project?	Miten tämä projekti ajetaan?
@@ -723,6 +729,7 @@
 	Staged changes ({})	Valmistellut muutokset ({})
 	Staged everything	Kaikki valmisteltu
 	Standard	Tavallinen
+	Start	Aloita
 	Start a new thread	Aloita uusi säie
 	Start debugging	Aloita virheenjäljitys
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Aloita tiedosto rivillä // SPDX-License-Identifier: MIT OR Apache-2.0.

@@ -85,7 +85,7 @@ service or tool, it says so.
   issues of the repository you are in, the pull requests you opened or that wait for your review,
   and your repositories. A pull request opens in its own window with its description (drawn as Markdown: headings, lists, task boxes, code, quotes, tables and links, with HTML comments hidden and images shown as links), checks,
   files and diffs and conversation, and you can comment, approve or request changes, or check its
-  branch out. *Clone repository…* (on the welcome page and in the GitHub menu) takes an address or
+  branch out. *Clone repository…* (on Home, in the File menu and in the GitHub menu) takes an address or
   `owner/name` and opens the clone. Sign in with the GitHub CLI session or a personal access
   token; the token is kept in the system's keyring and nowhere else. Signing in from the browser
   (device flow) is built in but needs a GitHub OAuth app, so it only shows when

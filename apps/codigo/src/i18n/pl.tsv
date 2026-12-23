@@ -18,6 +18,7 @@
 	A private key is in the source	W kodzie źródłowym jest klucz prywatny
 	A shell command is run from a string	Polecenie powłoki jest uruchamiane z ciągu znaków
 	A weak hash function is used	Użyto słabej funkcji skrótu
+	A whole project	Cały projekt
 	Abort the merge	Przerwij scalanie
 	About Código	O programie Código
 	Accept suggestions with Enter	Przyjmuj podpowiedzi klawiszem Enter
@@ -37,6 +38,7 @@
 	Allow this step?	Zezwolić na ten krok?
 	Already formatted.	Już sformatowano.
 	An API key is saved.	Klucz API jest zapisany.
+	An empty page	Pusta strona
 	An http:// address sends data in the clear	Adres http:// wysyła dane jawnym tekstem
 	An overview of the whole file beside the editor.	Podgląd całego pliku obok edytora.
 	Analyze	Analizuj
@@ -70,6 +72,7 @@
 	Auto save	Zapis automatyczny
 	Auto save delay	Opóźnienie zapisu automatycznego
 	Avoid eval and exec: parse the data, or call the function directly.	Unikaj eval i exec: przetwórz dane lub wywołaj funkcję bezpośrednio.
+	Back to the editor	Wróć do edytora
 	Background	Tło
 	Blinking cursor	Migający kursor
 	Block	Blok
@@ -273,6 +276,7 @@
 	Fold	Zwiń
 	Fold all	Zwiń wszystko
 	Folder	Folder
+	Folders you open appear here.	Tutaj pojawią się otwierane foldery.
 	Follow the system, or always light or dark.	Zgodnie z systemem lub zawsze jasny albo ciemny.
 	Font	Czcionka
 	Font size	Rozmiar czcionki
@@ -281,6 +285,8 @@
 	Forget the recent folders	Zapomnij ostatnie foldery
 	Format document	Formatuj dokument
 	Formatted.	Sformatowano.
+	From GitHub or a link	Z GitHuba lub linku
+	From your computer	Z twojego komputera
 	Function {} is too complex	Funkcja {} jest zbyt złożona
 	Function {} is too long	Funkcja {} jest zbyt długa
 	Function {} takes too many parameters	Funkcja {} przyjmuje zbyt wiele parametrów
@@ -320,7 +326,7 @@
 	Highlight the current line	Wyróżniaj bieżący wiersz
 	Highlighting	Podświetlanie
 	History	Historia
-	Home	Strona startowa
+	Home	Strona główna
 	How do you build this project?	Jak zbudować ten projekt?
 	How do you check this project?	Jak sprawdzić ten projekt?
 	How do you run this project?	Jak uruchomić ten projekt?
@@ -723,6 +729,7 @@
 	Staged changes ({})	Zmiany w poczekalni ({})
 	Staged everything	Dodano wszystko do poczekalni
 	Standard	Standardowy
+	Start	Rozpocznij
 	Start a new thread	Rozpocznij nowy wątek
 	Start debugging	Rozpocznij debugowanie
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Rozpocznij plik wierszem // SPDX-License-Identifier: MIT OR Apache-2.0.

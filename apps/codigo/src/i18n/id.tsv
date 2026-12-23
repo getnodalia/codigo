@@ -18,6 +18,7 @@
 	A private key is in the source	Kunci privat ada di dalam kode sumber
 	A shell command is run from a string	Perintah shell dijalankan dari sebuah string
 	A weak hash function is used	Fungsi hash yang lemah digunakan
+	A whole project	Seluruh proyek
 	Abort the merge	Batalkan merge
 	About Código	Tentang Código
 	Accept suggestions with Enter	Terima saran dengan Enter
@@ -37,6 +38,7 @@
 	Allow this step?	Izinkan langkah ini?
 	Already formatted.	Sudah diformat.
 	An API key is saved.	Kunci API sudah disimpan.
+	An empty page	Halaman kosong
 	An http:// address sends data in the clear	Alamat http:// mengirim data tanpa enkripsi
 	An overview of the whole file beside the editor.	Ikhtisar seluruh file di samping editor.
 	Analyze	Analisis
@@ -70,6 +72,7 @@
 	Auto save	Simpan otomatis
 	Auto save delay	Jeda simpan otomatis
 	Avoid eval and exec: parse the data, or call the function directly.	Hindari eval dan exec: urai datanya, atau panggil fungsinya secara langsung.
+	Back to the editor	Kembali ke editor
 	Background	Latar belakang
 	Blinking cursor	Kursor berkedip
 	Block	Blok
@@ -273,6 +276,7 @@
 	Fold	Lipat
 	Fold all	Lipat semua
 	Folder	Folder
+	Folders you open appear here.	Folder yang Anda buka muncul di sini.
 	Follow the system, or always light or dark.	Ikuti sistem, atau selalu terang atau gelap.
 	Font	Font
 	Font size	Ukuran font
@@ -281,6 +285,8 @@
 	Forget the recent folders	Lupakan folder terbaru
 	Format document	Format dokumen
 	Formatted.	Sudah diformat.
+	From GitHub or a link	Dari GitHub atau tautan
+	From your computer	Dari komputer Anda
 	Function {} is too complex	Fungsi {} terlalu kompleks
 	Function {} is too long	Fungsi {} terlalu panjang
 	Function {} takes too many parameters	Fungsi {} memiliki terlalu banyak parameter
@@ -723,6 +729,7 @@
 	Staged changes ({})	Perubahan yang di-stage ({})
 	Staged everything	Semuanya di-stage
 	Standard	Standar
+	Start	Mulai
 	Start a new thread	Mulai thread baru
 	Start debugging	Mulai debug
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Mulai file dengan // SPDX-License-Identifier: MIT OR Apache-2.0.

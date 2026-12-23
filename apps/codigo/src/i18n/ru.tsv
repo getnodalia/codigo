@@ -18,6 +18,7 @@
 	A private key is in the source	В исходном коде есть закрытый ключ
 	A shell command is run from a string	Команда оболочки запускается из строки
 	A weak hash function is used	Используется слабая хеш-функция
+	A whole project	Весь проект
 	Abort the merge	Прервать слияние
 	About Código	О программе Código
 	Accept suggestions with Enter	Принимать подсказки клавишей Enter
@@ -37,6 +38,7 @@
 	Allow this step?	Разрешить этот шаг?
 	Already formatted.	Уже отформатировано.
 	An API key is saved.	Ключ API сохранён.
+	An empty page	Пустая страница
 	An http:// address sends data in the clear	Адрес http:// передаёт данные в открытом виде
 	An overview of the whole file beside the editor.	Обзор всего файла рядом с редактором.
 	Analyze	Анализировать
@@ -70,6 +72,7 @@
 	Auto save	Автосохранение
 	Auto save delay	Задержка автосохранения
 	Avoid eval and exec: parse the data, or call the function directly.	Избегайте eval и exec: разбирайте данные или вызывайте функцию напрямую.
+	Back to the editor	Назад к редактору
 	Background	Фон
 	Blinking cursor	Мигающий курсор
 	Block	Блок
@@ -273,6 +276,7 @@
 	Fold	Свернуть
 	Fold all	Свернуть все
 	Folder	Папка
+	Folders you open appear here.	Здесь появятся открытые вами папки.
 	Follow the system, or always light or dark.	Следовать системной теме или всегда использовать светлую или тёмную.
 	Font	Шрифт
 	Font size	Размер шрифта
@@ -281,6 +285,8 @@
 	Forget the recent folders	Забыть недавние папки
 	Format document	Форматировать документ
 	Formatted.	Отформатировано.
+	From GitHub or a link	С GitHub или по ссылке
+	From your computer	С компьютера
 	Function {} is too complex	Функция {} слишком сложная
 	Function {} is too long	Функция {} слишком длинная
 	Function {} takes too many parameters	У функции {} слишком много параметров
@@ -320,7 +326,7 @@
 	Highlight the current line	Подсвечивать текущую строку
 	Highlighting	Подсветка синтаксиса
 	History	История
-	Home	Начальный экран
+	Home	Главная
 	How do you build this project?	Как собирается этот проект?
 	How do you check this project?	Как проверяется этот проект?
 	How do you run this project?	Как запускается этот проект?
@@ -723,6 +729,7 @@
 	Staged changes ({})	Изменения в индексе ({})
 	Staged everything	Всё добавлено в индекс
 	Standard	Обычный
+	Start	Начать
 	Start a new thread	Начать новую тему
 	Start debugging	Начать отладку
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Начните файл со строки // SPDX-License-Identifier: MIT OR Apache-2.0.

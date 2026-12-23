@@ -18,6 +18,7 @@
 	A private key is in the source	Een privésleutel staat in de broncode
 	A shell command is run from a string	Een shell-opdracht wordt uitgevoerd vanuit een string
 	A weak hash function is used	Een zwakke hashfunctie wordt gebruikt
+	A whole project	Een heel project
 	Abort the merge	Samenvoegen afbreken
 	About Código	Over Código
 	Accept suggestions with Enter	Suggesties accepteren met Enter
@@ -37,6 +38,7 @@
 	Allow this step?	Deze stap toestaan?
 	Already formatted.	Al opgemaakt.
 	An API key is saved.	Er is een API-sleutel opgeslagen.
+	An empty page	Een lege pagina
 	An http:// address sends data in the clear	Een http://-adres verstuurt gegevens onversleuteld
 	An overview of the whole file beside the editor.	Een overzicht van het hele bestand naast de editor.
 	Analyze	Analyseren
@@ -70,6 +72,7 @@
 	Auto save	Automatisch opslaan
 	Auto save delay	Vertraging voor automatisch opslaan
 	Avoid eval and exec: parse the data, or call the function directly.	Vermijd eval en exec: parseer de gegevens, of roep de functie rechtstreeks aan.
+	Back to the editor	Terug naar de editor
 	Background	Achtergrond
 	Blinking cursor	Knipperende cursor
 	Block	Blok
@@ -273,6 +276,7 @@
 	Fold	Samenvouwen
 	Fold all	Alles samenvouwen
 	Folder	Map
+	Folders you open appear here.	Mappen die je opent, verschijnen hier.
 	Follow the system, or always light or dark.	Volg het systeem, of altijd licht of donker.
 	Font	Lettertype
 	Font size	Lettergrootte
@@ -281,6 +285,8 @@
 	Forget the recent folders	Recente mappen vergeten
 	Format document	Document opmaken
 	Formatted.	Opgemaakt.
+	From GitHub or a link	Van GitHub of een link
+	From your computer	Van je computer
 	Function {} is too complex	Functie {} is te complex
 	Function {} is too long	Functie {} is te lang
 	Function {} takes too many parameters	Functie {} heeft te veel parameters
@@ -723,6 +729,7 @@
 	Staged changes ({})	Gestagede wijzigingen ({})
 	Staged everything	Alles gestaged
 	Standard	Standaard
+	Start	Beginnen
 	Start a new thread	Een nieuwe thread starten
 	Start debugging	Debuggen starten
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Begin het bestand met // SPDX-License-Identifier: MIT OR Apache-2.0.
