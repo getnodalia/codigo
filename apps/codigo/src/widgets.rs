@@ -15,22 +15,12 @@ pub fn icon(ui: &mut Ui, name: &str, size: f32, ink: Color32) -> Response {
     response
 }
 
-/// A round, borderless icon button with an accessible label.
+/// A button of the title bar, borderless and with an accessible label: the suite's 30 points with
+/// an 18-point icon.
 pub fn icon_button(ui: &mut Ui, look: &Look, name: &str, label: &str, active: bool) -> Response {
-    icon_button_sized(ui, look, name, label, active, 28.0)
-}
-
-/// [`icon_button`] in a square of `size` points, for rows that must fit a narrow panel.
-pub fn icon_button_sized(
-    ui: &mut Ui,
-    look: &Look,
-    name: &str,
-    label: &str,
-    active: bool,
-    size: f32,
-) -> Response {
-    let (rect, response) = ui.allocate_exact_size(vec2(size, size), Sense::click());
-    paint_icon_button(ui, look, rect, &response, name, active);
+    let (rect, response) = ui.allocate_exact_size(vec2(30.0, 30.0), Sense::click());
+    let ink = look.palette.text_primary;
+    paint_icon_button(ui, look, rect, &response, name, active, color(ink));
     response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));
     response.on_hover_text(label)
 }
@@ -100,7 +90,15 @@ pub fn small_icon_button(
     active: bool,
 ) -> Response {
     let (rect, response) = ui.allocate_exact_size(vec2(22.0, 22.0), Sense::click());
-    paint_icon_button(ui, look, rect, &response, name, active);
+    paint_icon_button(
+        ui,
+        look,
+        rect,
+        &response,
+        name,
+        active,
+        color(look.palette.text_secondary),
+    );
     response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));
     response.on_hover_text(label)
 }
@@ -112,6 +110,7 @@ fn paint_icon_button(
     response: &Response,
     name: &str,
     active: bool,
+    idle: Color32,
 ) {
     let p = &look.palette;
     let fill = if active {
@@ -130,12 +129,8 @@ fn paint_icon_button(
             egui::StrokeKind::Outside,
         );
     }
-    let ink = if active {
-        color(p.accent_text)
-    } else {
-        color(p.text_secondary)
-    };
-    let inset = (rect.width() * 0.22).round();
+    let ink = if active { color(p.accent_text) } else { idle };
+    let inset = (rect.width() * 0.21).round();
     paint_named(ui.painter(), rect.shrink(inset), name, ink);
 }
 
