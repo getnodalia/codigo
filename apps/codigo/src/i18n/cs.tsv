@@ -17,6 +17,7 @@
 	A private key is in the source	Ve zdrojovém kódu je soukromý klíč
 	A shell command is run from a string	Příkaz shellu se spouští z řetězce
 	A weak hash function is used	Používá se slabá hashovací funkce
+	A whole project	Celý projekt
 	Abort the merge	Přerušit slučování
 	About Código	O aplikaci Código
 	Accept suggestions with Enter	Přijímat návrhy klávesou Enter
@@ -36,6 +37,7 @@
 	Allow this step?	Povolit tento krok?
 	Already formatted.	Již naformátováno.
 	An API key is saved.	Klíč API je uložen.
+	An empty page	Prázdná stránka
 	An http:// address sends data in the clear	Adresa http:// posílá data nezašifrovaně
 	An overview of the whole file beside the editor.	Přehled celého souboru vedle editoru.
 	Analyze	Analyzovat
@@ -68,6 +70,7 @@
 	Auto save	Automatické ukládání
 	Auto save delay	Prodleva automatického ukládání
 	Avoid eval and exec: parse the data, or call the function directly.	Nepoužívejte eval a exec: zpracujte data nebo zavolejte funkci přímo.
+	Back to the editor	Zpět do editoru
 	Background	Pozadí
 	Blinking cursor	Blikající kurzor
 	Block	Blok
@@ -269,6 +272,7 @@
 	Fold	Sbalit
 	Fold all	Sbalit vše
 	Folder	Složka
+	Folders you open appear here.	Zde se zobrazí složky, které otevřete.
 	Follow the system, or always light or dark.	Řídit se systémem, nebo vždy světlý či tmavý.
 	Font	Písmo
 	Font size	Velikost písma
@@ -277,6 +281,8 @@
 	Forget the recent folders	Zapomenout nedávné složky
 	Format document	Formátovat dokument
 	Formatted.	Naformátováno.
+	From GitHub or a link	Z GitHubu nebo odkazu
+	From your computer	Z vašeho počítače
 	Function {} is too complex	Funkce {} je příliš složitá
 	Function {} is too long	Funkce {} je příliš dlouhá
 	Function {} takes too many parameters	Funkce {} má příliš mnoho parametrů
@@ -316,6 +322,7 @@
 	Highlight the current line	Zvýraznit aktuální řádek
 	Highlighting	Zvýrazňování
 	History	Historie
+	Home	Domů
 	How do you build this project?	Jak tento projekt sestavujete?
 	How do you check this project?	Jak tento projekt kontrolujete?
 	How do you run this project?	Jak tento projekt spouštíte?
@@ -715,6 +722,7 @@
 	Stage the changes to commit first.	Nejprve připravte změny k potvrzení.
 	Staged changes ({})	Připravené změny ({})
 	Staged everything	Vše připraveno
+	Start	Začít
 	Start a new thread	Zahájit nové vlákno
 	Start debugging	Spustit ladění
 	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	Začněte soubor řádkem // SPDX-License-Identifier: MIT OR Apache-2.0.

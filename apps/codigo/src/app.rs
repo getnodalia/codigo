@@ -14,7 +14,7 @@ use codigo_text::{Query, Selection};
 use codigo_workspace::{self as ws, GitInfo, SearchOptions, SearchResult};
 use egui::{Event, Key, Modifiers};
 use nodalia_theme::creator::Look;
-use nodalia_theme::for_egui::{self, Appearance as NdlAppearance};
+use nodalia_theme::for_egui::Appearance as NdlAppearance;
 use nodalia_theme::{Accent, Mode};
 
 use crate::editor::{self, Output};
@@ -459,6 +459,8 @@ impl App {
         for path in open {
             app.open_from_path(path);
         }
+        // With nothing to show, Home is the only useful screen, whatever the setting says.
+        app.home |= !app.has_work();
         app
     }
 
@@ -496,7 +498,10 @@ impl App {
             is_dark(self.settings.appearance, ctx),
             self.settings.high_contrast,
         );
-        (Look::new(mode.palette_with(Accent::Codigo)), mode)
+        (
+            Look::new(nodalia_theme::engineering::palette(mode, Accent::Codigo)),
+            mode,
+        )
     }
 
     fn apply_appearance(&mut self, ctx: &egui::Context) {
@@ -515,12 +520,11 @@ impl App {
             reduced_motion: self.settings.reduced_motion,
             ..NdlAppearance::default()
         };
-        match self.settings.appearance {
-            Appearance::System => for_egui::apply_system(ctx, &appearance(false)),
-            Appearance::Light => for_egui::apply(ctx, &appearance(false)),
-            Appearance::Dark => for_egui::apply(ctx, &appearance(true)),
-        }
-        nodalia_theme::engineering::apply_text_styles(ctx);
+        nodalia_theme::engineering::apply(
+            ctx,
+            &appearance(self.settings.appearance == Appearance::Dark),
+            self.settings.appearance == Appearance::System,
+        );
     }
 
     /// List the installed fonts off the window thread, once.
@@ -680,6 +684,7 @@ impl App {
     }
 
     pub fn new_file(&mut self) {
+        self.home = false;
         let id = self.new_id();
         let mut view = editor::View::new();
         view.reveal = true;
@@ -985,6 +990,7 @@ impl App {
         }
         self.focus_editor = true;
         self.session_dirty = true;
+        self.home |= !self.has_work();
     }
 
     /// Close a tab, asking first when it has unsaved edits.
@@ -1058,6 +1064,7 @@ impl App {
         self.files = None;
         self.files_cancel.store(true, Ordering::Relaxed);
         self.session_dirty = true;
+        self.home |= !self.has_work();
     }
 
     pub fn refresh_git(&mut self) {
@@ -1384,12 +1391,31 @@ impl App {
         }
     }
 
+    /// Whether something is open for Home to go back to.
+    pub fn has_work(&self) -> bool {
+        self.project.is_some() || !self.tabs.is_empty() || !self.opening.is_empty()
+    }
+
+    /// Whether `cmd` shows or hides a panel that is showing now.
+    fn panel_shown(&self, cmd: Cmd) -> bool {
+        match cmd {
+            Cmd::ToggleSidebar => self.sidebar_visible,
+            Cmd::ToggleAssistant => self.assistant_open,
+            Cmd::ToggleTerminal => self.term.open,
+            _ => false,
+        }
+    }
+
     // --- Commands ------------------------------------------------------------------------------
 
     pub fn run(&mut self, ctx: &egui::Context, cmd: Cmd) {
         use Cmd::*;
-        if !keeps_home(cmd) {
+        if self.home && !keeps_home(cmd) {
             self.home = false;
+            // Home hides the panels: asking for one that waits behind it shows it, not the reverse.
+            if self.panel_shown(cmd) {
+                return;
+            }
         }
         match cmd {
             NewFile => self.new_file(),
@@ -2590,7 +2616,8 @@ impl eframe::App for App {
     }
 }
 
-/// A command works on what is open, so Home gives way to it; the ones about the window don't.
+/// A command works on what is open, so Home gives way to it. The ones about the window don't, nor
+/// the ones that ask what to open first: Home leaves when that opens.
 fn keeps_home(cmd: Cmd) -> bool {
     use Cmd::*;
     matches!(
@@ -2600,9 +2627,9 @@ fn keeps_home(cmd: Cmd) -> bool {
             | KeyboardShortcuts
             | EditKeybindings
             | About
-            | ToggleSidebar
-            | ToggleAssistant
-            | ToggleTerminal
+            | OpenFile
+            | OpenFolder
+            | CloneRepository
             | ZoomIn
             | ZoomOut
             | ZoomReset
@@ -2619,7 +2646,10 @@ mod tests {
         assert!(keeps_home(Cmd::Preferences));
         assert!(keeps_home(Cmd::CommandPalette));
         assert!(!keeps_home(Cmd::NewFile));
-        assert!(!keeps_home(Cmd::OpenFile));
+        assert!(!keeps_home(Cmd::ToggleTerminal));
+        // These ask first, and a cancelled dialog leaves Home as it was.
+        assert!(keeps_home(Cmd::OpenFile));
+        assert!(keeps_home(Cmd::OpenFolder));
     }
 
     /// Codigo 0.16.0 hung for 38 s at launch on macOS: a small restored tab lived in iCloud

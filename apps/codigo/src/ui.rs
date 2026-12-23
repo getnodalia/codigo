@@ -18,6 +18,7 @@ use nodalia_theme::for_egui::color;
 use nodalia_theme::{font_size, Mode};
 
 use crate::app::{App, Panel};
+use crate::home::{self, HomeAction};
 use crate::i18n::{tr, trf};
 use crate::overlays::{Confirm, Overlay};
 use crate::widgets::{icon, icon_button, small_icon_button, toggle_chip, trailing};
@@ -53,6 +54,8 @@ enum Act {
     OpenProject(PathBuf),
     CloseProject,
     Panel(Panel),
+    /// Show Home, or leave it for what is open.
+    Home(bool),
     ProjectSearch,
     FindNext,
     FindPrevious,
@@ -77,10 +80,51 @@ pub fn show(ui: &mut Ui, app: &mut App) {
         .rect_filled(full, 0.0, color(look.palette.surface_window));
 
     let mut acts: Vec<Act> = Vec::new();
-    let gap = layout::GAP;
-    let bar = full.with_max_y(full.top() + layout::APP_BAR);
+    let bar = full.with_max_y(full.top() + eng::layout::TITLE_BAR);
     top_bar(ui, bar, app, &look, mode, ndl, &mut acts);
+    if app.home {
+        home_screen(ui, full, bar, app, &look, &mut acts);
+    } else {
+        work_screen(ui, full, bar, app, &look, &mut acts);
+    }
 
+    overlays::show(&ctx, app, &look);
+    crate::lsp_ui::show(&ctx, app, &look);
+    toasts(ui, app, &look);
+    if ndl {
+        chrome::resize_edges(ui, full);
+    }
+    for act in acts {
+        apply(&ctx, app, act);
+    }
+}
+
+/// Home, from the top bar to the window's edges.
+fn home_screen(ui: &mut Ui, full: Rect, bar: Rect, app: &App, look: &Look, acts: &mut Vec<Act>) {
+    let area = Rect::from_min_max(pos2(full.left(), bar.bottom()), full.max);
+    let asked = ui
+        .scope_builder(UiBuilder::new().max_rect(area).id_salt("home"), |ui| {
+            home::show(ui, look, &app.settings.recent_projects, app.has_work())
+        })
+        .inner;
+    match asked {
+        Some(HomeAction::Run(cmd)) => acts.push(Act::Run(cmd)),
+        Some(HomeAction::Project(path)) => acts.push(Act::OpenProject(path)),
+        Some(HomeAction::Back) => acts.push(Act::Home(false)),
+        None => {}
+    }
+}
+
+/// The islands of the editor (sidebar, editor, terminal, assistant) and the status bar.
+fn work_screen(
+    ui: &mut Ui,
+    full: Rect,
+    bar: Rect,
+    app: &mut App,
+    look: &Look,
+    acts: &mut Vec<Act>,
+) {
+    let gap = layout::GAP;
     let status = Rect::from_min_max(
         pos2(full.left() + gap, full.bottom() - STATUS_H),
         pos2(full.right() - gap, full.bottom()),
@@ -98,9 +142,7 @@ pub fn show(ui: &mut Ui, app: &mut App) {
     let mut center = body;
     if show_sidebar {
         let side = Rect::from_min_max(body.min, pos2(body.left() + side_width, body.bottom()));
-        island(ui, &look, side, "sidebar", |ui| {
-            sidebar(ui, app, &look, &mut acts)
-        });
+        island(ui, look, side, "sidebar", |ui| sidebar(ui, app, look, acts));
         let handle = Rect::from_min_max(
             pos2(side.right(), body.top()),
             pos2(side.right() + gap, body.bottom()),
@@ -117,8 +159,8 @@ pub fn show(ui: &mut Ui, app: &mut App) {
     }
     if show_assistant {
         let dock = Rect::from_min_max(pos2(body.right() - assist_width, body.top()), body.max);
-        island(ui, &look, dock, "assistant", |ui| {
-            assistant_dock(ui, app, &look, &mut acts)
+        island(ui, look, dock, "assistant", |ui| {
+            assistant_dock(ui, app, look, acts)
         });
         let handle = Rect::from_min_max(
             pos2(dock.left() - gap, body.top()),
@@ -151,12 +193,12 @@ pub fn show(ui: &mut Ui, app: &mut App) {
     } else {
         (center, None)
     };
-    island(ui, &look, editor_area, "editor", |ui| {
-        workspace(ui, app, &look, &mut acts)
+    island(ui, look, editor_area, "editor", |ui| {
+        workspace(ui, app, look, acts)
     });
     if let Some(term_area) = term_area {
-        island(ui, &look, term_area, "terminal", |ui| {
-            crate::terminal_ui::show(ui, app, &look)
+        island(ui, look, term_area, "terminal", |ui| {
+            crate::terminal_ui::show(ui, app, look)
         });
         let handle = Rect::from_min_max(
             pos2(term_area.left(), term_area.top() - gap),
@@ -170,17 +212,7 @@ pub fn show(ui: &mut Ui, app: &mut App) {
                 (term_area.height() - response.drag_delta().y).max(crate::terminal_ui::MIN_HEIGHT);
         }
     }
-    status_bar(ui, status, app, &look, &mut acts);
-
-    overlays::show(&ctx, app, &look);
-    crate::lsp_ui::show(&ctx, app, &look);
-    toasts(ui, app, &look);
-    if ndl {
-        chrome::resize_edges(ui, full);
-    }
-    for act in acts {
-        apply(&ctx, app, act);
-    }
+    status_bar(ui, status, app, look, acts);
 }
 
 fn apply(ctx: &egui::Context, app: &mut App, act: Act) {
@@ -195,6 +227,7 @@ fn apply(ctx: &egui::Context, app: &mut App, act: Act) {
                 app.session_dirty = true;
             }
         }
+        Act::Home(shown) => app.home = shown,
         Act::CloseTab(i) => app.close_tab(i),
         Act::Toggle(dir) => {
             if let Some(p) = app.project.as_mut() {
@@ -326,50 +359,25 @@ fn top_bar(
                 .max_rect(inner)
                 .layout(Layout::left_to_right(Align::Center)),
             |ui| {
-                let menu = icon_button(ui, look, "menu", tr("Main menu"), false);
-                egui::Popup::menu(&menu).show(|ui| {
-                    ui.set_min_width(220.0);
-                    for (label, cmd) in [
-                        (tr("Preferences"), Cmd::Preferences),
-                        (tr("Keyboard shortcuts"), Cmd::KeyboardShortcuts),
-                        (tr("About Código"), Cmd::About),
-                    ] {
-                        if ui.button(label).clicked() {
-                            acts.push(Act::Run(cmd));
-                        }
-                    }
-                    if ui.button(tr("Check for updates…")).clicked() {
-                        acts.push(Act::Updates);
-                    }
-                    ui.separator();
-                    for (label, cmd) in [
-                        (tr("Open folder…"), Cmd::OpenFolder),
-                        (tr("Open file…"), Cmd::OpenFile),
-                        (tr("New file"), Cmd::NewFile),
-                        (tr("Clone repository…"), Cmd::CloneRepository),
-                    ] {
-                        if ui.button(label).clicked() {
-                            acts.push(Act::Run(cmd));
-                        }
-                    }
-                    ui.separator();
-                    if ui.button(tr("Quit")).clicked() {
-                        acts.push(Act::Run(Cmd::Quit));
-                    }
-                });
-                if icon_button(
-                    ui,
-                    look,
-                    "sidebar",
-                    tr("Show or hide the sidebar"),
-                    app.sidebar_visible,
-                )
-                .clicked()
+                ui.spacing_mut().item_spacing.x = 2.0;
+                logo(ui, 24.0);
+                ui.add_space(10.0);
+                if icon_button(ui, look, "home", tr("Home"), false).clicked() {
+                    acts.push(Act::Home(true));
+                }
+                file_menu(ui, look, acts);
+                if !app.home
+                    && icon_button(
+                        ui,
+                        look,
+                        "sidebar",
+                        tr("Show or hide the sidebar"),
+                        app.sidebar_visible,
+                    )
+                    .clicked()
                 {
                     acts.push(Act::Run(Cmd::ToggleSidebar));
                 }
-                ui.add_space(4.0);
-                logo(ui, 24.0);
             },
         )
         .response
@@ -415,6 +423,10 @@ fn actions(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
     let p = &look.palette;
     ui.spacing_mut().item_spacing.x = 4.0;
     ui.add_space(6.0);
+    main_menu(ui, look, acts);
+    if app.home {
+        return;
+    }
     let has_project = app.project.is_some();
     let running = crate::terminal_ui::task_running(app);
     let debugging = app.debug.active();
@@ -479,6 +491,62 @@ fn actions(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
         });
 }
 
+/// File: what opens or starts something, as a word in the bar like in the other Engineering apps.
+fn file_menu(ui: &mut Ui, look: &Look, acts: &mut Vec<Act>) {
+    let p = &look.palette;
+    let button = ui
+        .scope(|ui| {
+            ui.spacing_mut().button_padding = vec2(10.0, 6.0);
+            ui.add(
+                egui::Button::new(
+                    RichText::new(tr("File"))
+                        .font(eng::label())
+                        .color(color(p.text_primary)),
+                )
+                .frame_when_inactive(false)
+                .corner_radius(CornerRadius::same(eng::layout::ROW_RADIUS as u8)),
+            )
+        })
+        .inner;
+    egui::Popup::menu(&button).show(|ui| {
+        ui.set_min_width(220.0);
+        for cmd in [
+            Cmd::NewFile,
+            Cmd::OpenFile,
+            Cmd::OpenFolder,
+            Cmd::CloneRepository,
+        ] {
+            if ui.button(tr(cmd.label())).clicked() {
+                acts.push(Act::Run(cmd));
+            }
+        }
+        ui.separator();
+        if ui.button(tr("Quit")).clicked() {
+            acts.push(Act::Run(Cmd::Quit));
+        }
+    });
+}
+
+/// The main menu, beside the window controls.
+fn main_menu(ui: &mut Ui, look: &Look, acts: &mut Vec<Act>) {
+    let menu = icon_button(ui, look, "menu", tr("Main menu"), false);
+    egui::Popup::menu(&menu).show(|ui| {
+        ui.set_min_width(220.0);
+        for (label, cmd) in [
+            (tr("Preferences"), Cmd::Preferences),
+            (tr("Keyboard shortcuts"), Cmd::KeyboardShortcuts),
+            (tr("About Código"), Cmd::About),
+        ] {
+            if ui.button(label).clicked() {
+                acts.push(Act::Run(cmd));
+            }
+        }
+        if ui.button(tr("Check for updates…")).clicked() {
+            acts.push(Act::Updates);
+        }
+    });
+}
+
 fn palette_button(ui: &mut Ui, look: &Look, text: &str, width: f32) -> egui::Response {
     let p = &look.palette;
     let (rect, response) = ui.allocate_exact_size(vec2(width, 28.0), Sense::click());
@@ -487,14 +555,7 @@ fn palette_button(ui: &mut Ui, look: &Look, text: &str, width: f32) -> egui::Res
     } else {
         color(p.control_field_bg)
     };
-    ui.painter()
-        .rect_filled(rect, CornerRadius::same(layout::FIELD_RADIUS), fill);
-    ui.painter().rect_stroke(
-        rect,
-        CornerRadius::same(layout::FIELD_RADIUS),
-        Stroke::new(1.0, color(p.border_default)),
-        egui::StrokeKind::Inside,
-    );
+    ui.painter().rect_filled(rect, CornerRadius::same(14), fill);
     if let Some(i) = nodalia_theme::icons::get("search") {
         let glyph =
             Rect::from_center_size(pos2(rect.left() + 16.0, rect.center().y), vec2(14.0, 14.0));
@@ -1327,14 +1388,10 @@ fn search_panel(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
 
 fn workspace(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
     if app.tabs.is_empty() && app.opening.is_empty() {
-        welcome(ui, app, look, acts);
+        welcome(ui, look);
         return;
     }
     tab_strip(ui, app, look, acts);
-    if app.home {
-        welcome(ui, app, look, acts);
-        return;
-    }
     if app.tabs.is_empty() {
         opening_page(ui, app, look);
         return;
@@ -1885,7 +1942,7 @@ fn find_bar(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
         });
 }
 
-fn welcome(ui: &mut Ui, app: &App, look: &Look, acts: &mut Vec<Act>) {
+fn welcome(ui: &mut Ui, look: &Look) {
     let p = &look.palette;
     let rect = ui.max_rect();
     let width = 420.0_f32.min(rect.width() - 40.0);
@@ -1916,46 +1973,6 @@ fn welcome(ui: &mut Ui, app: &App, look: &Look, acts: &mut Vec<Act>) {
                 RichText::new(tr("Code in any language, with AI beside you."))
                     .color(color(p.text_secondary)),
             );
-            ui.add_space(14.0);
-            ui.horizontal(|ui| {
-                let total = 120.0 + 100.0 + 120.0 + 150.0 + 24.0;
-                ui.add_space(((ui.available_width() - total) / 2.0).max(0.0));
-                if cr::primary_button_min(ui, look, tr("Open folder…"), true, 120.0).clicked() {
-                    acts.push(Act::Run(Cmd::OpenFolder));
-                }
-                if cr::secondary_button_min(ui, look, tr("Open file…"), true, 100.0).clicked() {
-                    acts.push(Act::Run(Cmd::OpenFile));
-                }
-                if cr::secondary_button_min(ui, look, tr("New file"), true, 120.0).clicked() {
-                    acts.push(Act::Run(Cmd::NewFile));
-                }
-                if cr::secondary_button_min(ui, look, tr("Clone repository…"), true, 150.0)
-                    .clicked()
-                {
-                    acts.push(Act::Run(Cmd::CloneRepository));
-                }
-            });
-            if !app.settings.recent_projects.is_empty() {
-                ui.add_space(22.0);
-                ui.label(
-                    RichText::new(tr("Recent folders"))
-                        .strong()
-                        .color(color(p.text_primary)),
-                );
-                ui.add_space(4.0);
-                for path in app.settings.recent_projects.iter().take(6) {
-                    let name = path.file_name().map_or_else(
-                        || path.display().to_string(),
-                        |n| n.to_string_lossy().into_owned(),
-                    );
-                    if cr::home_row(ui, look, "folder", &name, false)
-                        .on_hover_text(path.display().to_string())
-                        .clicked()
-                    {
-                        acts.push(Act::OpenProject(path.clone()));
-                    }
-                }
-            }
             ui.add_space(24.0);
             // What to press to start, one command a row: its name and its keys in the mono face.
             let hint = |ui: &mut Ui, cmd: Cmd| {
