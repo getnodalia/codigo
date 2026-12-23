@@ -34,7 +34,7 @@ pub use document::{detect_indent, DocId, Document, DocumentPrefs, OpenError, Sav
 pub use keymap::Keymap;
 pub use lsp::{
     char_in_line, edits_for, Answer, CodeAction, Counts, FileChange, Hub, Mark, Place, PlaceEdit,
-    Problem, Query, QueryError, QueryKind, ServerState, ServerStatus, MAX_PROBLEMS,
+    Problem, Query, QueryError, QueryKind, Refusal, ServerState, ServerStatus, MAX_PROBLEMS,
 };
 pub use session::SessionState;
 pub use settings::{Appearance, AutoSave, Settings};

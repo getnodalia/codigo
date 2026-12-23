@@ -106,11 +106,13 @@
 	Check out the branch	Dalı çek (checkout)
 	Check the code	Kodu denetle
 	Checked out the pull request	Çekme isteği checkout edildi
+	Checking the code's quality	Kod kalitesi denetleniyor
 	Checks	Denetimler
 	Chevrons in the gutter to collapse blocks of code.	Kod bloklarını daraltmak için oluktaki ok işaretleri.
 	Choose	Seç
 	Choose a file…	Bir dosya seçin…
 	Choose…	Seç…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude veya başka bir aracı bu pencerede asistanın araçlarıyla çalışır: yalnızca bu projede, asistanın sorduklarını sorarak; her adımı görürsünüz.
 	Clear the conversation	Konuşmayı temizle
 	Click again to discard	Atmak için yeniden tıklayın
 	Click again to discard this file's changes	Bu dosyanın değişikliklerini atmak için yeniden tıklayın
@@ -155,6 +157,7 @@
 	Committed	Commit edildi
 	Configure…	Yapılandır…
 	Conflict {} of {}	Çakışma {} / {}
+	Connect an agent	Bir aracı bağla
 	Connecting to GitHub…	GitHub'a bağlanılıyor…
 	Connecting to GitLab…	GitLab'a bağlanılıyor…
 	Constants	Sabitler
@@ -169,6 +172,7 @@
 	Convert line endings to LF	Satır sonlarını LF'ye dönüştür
 	Copied.	Kopyalandı.
 	Copy	Kopyala
+	Copy MCP setup	MCP yapılandırmasını kopyala
 	Copy code	Kodu kopyala
 	Copy path	Yolu kopyala
 	Copy relative path	Göreli yolu kopyala
@@ -285,6 +289,7 @@
 	Forget the recent folders	Son klasörleri unut
 	Format document	Belgeyi biçimlendir
 	Formatted.	Biçimlendirildi.
+	Formatting {}	{} biçimlendiriliyor
 	From GitHub or a link	GitHub’dan veya bağlantıdan
 	From your computer	Bilgisayarınızdan
 	Function {} is too complex	{} işlevi çok karmaşık
@@ -378,6 +383,7 @@
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Dil sunucuları kapalı. Hataları burada görmek için Tercihler'den açın.
 	Language servers, and how far the assistant may go.	Dil sunucuları ve asistanın ne kadar ileri gidebileceği.
 	Leave a comment	Yorum bırak
+	Let agents on this computer work in Nodalia apps	Bu bilgisayardaki aracıların Nodalia uygulamalarında çalışmasına izin ver
 	Let the assistant see the open file and the project	Asistanın açık dosyayı ve projeyi görmesine izin ver
 	Let the assistant work on its own	Asistanın kendi başına çalışmasına izin ver
 	Letters before suggesting	Öneriden önceki harf sayısı
@@ -399,8 +405,11 @@
 	Logs: {}	Günlükler: {}
 	Long lines continue on the next row instead of scrolling sideways.	Uzun satırlar yana kaydırmak yerine sonraki satırdan devam eder.
 	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Koda gömülü gizli bilgileri, güvensiz kodu, karmaşık işlevleri ve kopyalanmış kodu arayın.
+	Looking at the editor	Düzenleyiciye bakılıyor
 	Looking for a saved key…	Kayıtlı bir anahtar aranıyor…
+	Looking for problems	Sorunlar aranıyor
 	Looking for the installed fonts…	Yüklü yazı tipleri aranıyor…
+	Looking up {}	{} aranıyor
 	Macros	Makrolar
 	Main menu	Ana menü
 	Major	Önemli
@@ -492,6 +501,7 @@
 	Nothing to stash. The working tree is clean.	Stash'lenecek bir şey yok. Çalışma ağacı temiz.
 	Numbers	Sayılar
 	Off	Kapalı
+	Ollama (this computer)	Ollama (bu bilgisayar)
 	Ollama runs on this computer: nothing leaves it.	Ollama bu bilgisayarda çalışır: hiçbir şey dışarı çıkmaz.
 	On Home, your last tabs stay open behind it.	Ana Sayfa'da son sekmeleriniz arkada açık kalır.
 	Only the worst findings are shown.	Yalnızca en kötü bulgular gösterilir.
@@ -513,6 +523,8 @@
 	Open on GitHub	GitHub'da aç
 	Open on GitLab	GitLab'da aç
 	Open recent folder…	Son klasörü aç…
+	OpenAI-compatible	OpenAI uyumlu
+	Opening {}	{} açılıyor
 	Opening {}…	{} açılıyor…
 	Operators	İşleçler
 	Or log this message and keep running; {expression} prints a value:	Ya da bu iletiyi günlüğe yazıp çalışmaya devam edin; {expression} bir değer yazdırır:
@@ -527,6 +539,7 @@
 	Pass the program and its arguments as a list and skip the shell.	Programı ve bağımsız değişkenlerini liste olarak verin ve kabuğu atlayın.
 	Paste	Yapıştır
 	Paste an API key	Bir API anahtarı yapıştırın
+	Paste it into the MCP settings of Claude or another agent.	Claude'un veya başka bir aracının MCP ayarlarına yapıştırın.
 	Path copied.	Yol kopyalandı.
 	Paused: {}	Duraklatıldı: {}
 	Personal access token	Kişisel erişim belirteci
@@ -588,6 +601,7 @@
 	Rename symbol	Sembolü yeniden adlandır
 	Rename symbol…	Sembolü yeniden adlandır…
 	Rename…	Yeniden adlandır…
+	Renaming {}	{} yeniden adlandırılıyor
 	Reopen closed tab	Kapatılan sekmeyi yeniden aç
 	Reopen with encoding…	Kodlamayla yeniden aç…
 	Reopened as {}.	{} olarak yeniden açıldı.
@@ -640,6 +654,7 @@
 	Saved as {}.	{} olarak kaydedildi.
 	Saves changed files by itself.	Değişen dosyaları kendiliğinden kaydeder.
 	Saving	Kaydetme
+	Saving {}	{} kaydediliyor
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Hangi programda hata ayıklanacağını belirtin. Código bunu projenin .codigo klasöründe hatırlar. Yerel bir yürütülebilir dosya, bir Python betiği veya bir Go dosyası olur.
 	Scroll past the end of the file	Dosyanın sonundan öteye kaydır
 	Scrolling	Kaydırma
@@ -778,6 +793,7 @@
 	That is not a server address such as gitlab.com.	Bu, gitlab.com gibi bir sunucu adresi değil.
 	That name is not valid.	Bu ad geçerli değil.
 	That path is outside the project.	Bu yol projenin dışında.
+	The API key saved in another Nodalia app is used.	Başka bir Nodalia uygulamasında kayıtlı API anahtarı kullanılıyor.
 	The answer had no code to put in.	Yanıtta eklenecek kod yoktu.
 	The assistant is asking before it goes on.	Asistan devam etmeden önce soruyor.
 	The assistant is still answering.	Asistan hâlâ yanıt veriyor.

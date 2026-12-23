@@ -106,11 +106,13 @@
 	Check out the branch	Fazer checkout da branch
 	Check the code	Verificar o código
 	Checked out the pull request	Checkout do pull request feito
+	Checking the code's quality	Verificando a qualidade do código
 	Checks	Verificações
 	Chevrons in the gutter to collapse blocks of code.	Setas na margem para recolher blocos de código.
 	Choose	Escolher
 	Choose a file…	Escolher um arquivo…
 	Choose…	Escolher…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	O Claude ou outro agente trabalha nesta janela com as ferramentas do assistente: só neste projeto, perguntando o mesmo que o assistente, e você vê cada passo.
 	Clear the conversation	Limpar a conversa
 	Click again to discard	Clique novamente para descartar
 	Click again to discard this file's changes	Clique novamente para descartar as alterações deste arquivo
@@ -155,6 +157,7 @@
 	Committed	Commit feito
 	Configure…	Configurar…
 	Conflict {} of {}	Conflito {} de {}
+	Connect an agent	Conectar um agente
 	Connecting to GitHub…	Conectando ao GitHub…
 	Connecting to GitLab…	Conectando ao GitLab…
 	Constants	Constantes
@@ -169,6 +172,7 @@
 	Convert line endings to LF	Converter finais de linha para LF
 	Copied.	Copiado.
 	Copy	Copiar
+	Copy MCP setup	Copiar configuração MCP
 	Copy code	Copiar código
 	Copy path	Copiar caminho
 	Copy relative path	Copiar caminho relativo
@@ -285,6 +289,7 @@
 	Forget the recent folders	Esquecer as pastas recentes
 	Format document	Formatar documento
 	Formatted.	Formatado.
+	Formatting {}	Formatando {}
 	From GitHub or a link	Do GitHub ou de um link
 	From your computer	Do seu computador
 	Function {} is too complex	A função {} é complexa demais
@@ -378,6 +383,7 @@
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Os servidores de linguagem estão desativados. Ative-os nas Preferências para ver os erros aqui.
 	Language servers, and how far the assistant may go.	Os servidores de linguagem e até onde o assistente pode ir.
 	Leave a comment	Deixar um comentário
+	Let agents on this computer work in Nodalia apps	Permitir que agentes neste computador trabalhem nos apps da Nodalia
 	Let the assistant see the open file and the project	Permitir que o assistente veja o arquivo aberto e o projeto
 	Let the assistant work on its own	Permitir que o assistente trabalhe por conta própria
 	Letters before suggesting	Letras antes de sugerir
@@ -399,8 +405,11 @@
 	Logs: {}	Logs: {}
 	Long lines continue on the next row instead of scrolling sideways.	Linhas longas continuam na linha seguinte em vez de rolar para o lado.
 	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Procura segredos fixos no código, código inseguro, funções complexas e código copiado.
+	Looking at the editor	Olhando o editor
 	Looking for a saved key…	Procurando uma chave salva…
+	Looking for problems	Procurando problemas
 	Looking for the installed fonts…	Procurando as fontes instaladas…
+	Looking up {}	Consultando {}
 	Macros	Macros
 	Main menu	Menu principal
 	Major	Alto
@@ -492,6 +501,7 @@
 	Nothing to stash. The working tree is clean.	Nada para guardar em stash. A árvore de trabalho está limpa.
 	Numbers	Números
 	Off	Desativado
+	Ollama (this computer)	Ollama (este computador)
 	Ollama runs on this computer: nothing leaves it.	O Ollama é executado neste computador: nada sai dele.
 	On Home, your last tabs stay open behind it.	No Início, suas últimas abas continuam abertas atrás.
 	Only the worst findings are shown.	Somente os piores problemas são mostrados.
@@ -513,6 +523,8 @@
 	Open on GitHub	Abrir no GitHub
 	Open on GitLab	Abrir no GitLab
 	Open recent folder…	Abrir pasta recente…
+	OpenAI-compatible	Compatível com OpenAI
+	Opening {}	Abrindo {}
 	Opening {}…	Abrindo {}…
 	Operators	Operadores
 	Or log this message and keep running; {expression} prints a value:	Ou registre esta mensagem e continue a execução; {expression} imprime um valor:
@@ -527,6 +539,7 @@
 	Pass the program and its arguments as a list and skip the shell.	Passe o programa e seus argumentos como uma lista e dispense o shell.
 	Paste	Colar
 	Paste an API key	Colar uma chave de API
+	Paste it into the MCP settings of Claude or another agent.	Cole-a nas configurações de MCP do Claude ou de outro agente.
 	Path copied.	Caminho copiado.
 	Paused: {}	Pausado: {}
 	Personal access token	Token de acesso pessoal
@@ -588,6 +601,7 @@
 	Rename symbol	Renomear símbolo
 	Rename symbol…	Renomear símbolo…
 	Rename…	Renomear…
+	Renaming {}	Renomeando {}
 	Reopen closed tab	Reabrir aba fechada
 	Reopen with encoding…	Reabrir com codificação…
 	Reopened as {}.	Reaberto como {}.
@@ -640,6 +654,7 @@
 	Saved as {}.	Salvo como {}.
 	Saves changed files by itself.	Salva os arquivos alterados automaticamente.
 	Saving	Salvamento
+	Saving {}	Salvando {}
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Diga qual programa depurar. O Código o memoriza na pasta .codigo do projeto. Funciona com um executável nativo, um script Python ou um arquivo Go.
 	Scroll past the end of the file	Rolar além do fim do arquivo
 	Scrolling	Rolagem
@@ -778,6 +793,7 @@
 	That is not a server address such as gitlab.com.	Isso não é um endereço de servidor como gitlab.com.
 	That name is not valid.	Esse nome não é válido.
 	That path is outside the project.	Esse caminho está fora do projeto.
+	The API key saved in another Nodalia app is used.	É usada a chave de API salva em outro app da Nodalia.
 	The answer had no code to put in.	A resposta não tinha código para inserir.
 	The assistant is asking before it goes on.	O assistente está pedindo confirmação antes de continuar.
 	The assistant is still answering.	O assistente ainda está respondendo.

@@ -106,11 +106,13 @@
 	Check out the branch	Checka ut grenen
 	Check the code	Kontrollera koden
 	Checked out the pull request	Checkade ut pull requesten
+	Checking the code's quality	Kontrollerar kodens kvalitet
 	Checks	Kontroller
 	Chevrons in the gutter to collapse blocks of code.	Vinklar i marginalen för att fälla ihop kodblock.
 	Choose	Välj
 	Choose a file…	Välj en fil…
 	Choose…	Välj…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude eller en annan agent arbetar i det här fönstret med assistentens verktyg: bara i det här projektet, med samma frågor som assistenten, och du ser varje steg.
 	Clear the conversation	Rensa konversationen
 	Click again to discard	Klicka igen för att förkasta
 	Click again to discard this file's changes	Klicka igen för att förkasta ändringarna i den här filen
@@ -155,6 +157,7 @@
 	Committed	Incheckad
 	Configure…	Konfigurera…
 	Conflict {} of {}	Konflikt {} av {}
+	Connect an agent	Anslut en agent
 	Connecting to GitHub…	Ansluter till GitHub…
 	Connecting to GitLab…	Ansluter till GitLab…
 	Constants	Konstanter
@@ -169,6 +172,7 @@
 	Convert line endings to LF	Konvertera radslut till LF
 	Copied.	Kopierat.
 	Copy	Kopiera
+	Copy MCP setup	Kopiera MCP-konfiguration
 	Copy code	Kopiera kod
 	Copy path	Kopiera sökväg
 	Copy relative path	Kopiera relativ sökväg
@@ -285,6 +289,7 @@
 	Forget the recent folders	Glöm de senaste mapparna
 	Format document	Formatera dokument
 	Formatted.	Formaterat.
+	Formatting {}	Formaterar {}
 	From GitHub or a link	Från GitHub eller en länk
 	From your computer	Från din dator
 	Function {} is too complex	Funktionen {} är för komplex
@@ -378,6 +383,7 @@
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Språkservrar är avstängda. Slå på dem i Inställningar för att se fel här.
 	Language servers, and how far the assistant may go.	Språkservrar och hur långt assistenten får gå.
 	Leave a comment	Lämna en kommentar
+	Let agents on this computer work in Nodalia apps	Låt agenter på den här datorn arbeta i Nodalia-appar
 	Let the assistant see the open file and the project	Låt assistenten se den öppna filen och projektet
 	Let the assistant work on its own	Låt assistenten arbeta på egen hand
 	Letters before suggesting	Bokstäver före förslag
@@ -399,8 +405,11 @@
 	Logs: {}	Loggar: {}
 	Long lines continue on the next row instead of scrolling sideways.	Långa rader fortsätter på nästa rad i stället för att rulla i sidled.
 	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Leta efter hårdkodade hemligheter, osäker kod, komplexa funktioner och kopierad kod.
+	Looking at the editor	Tittar på redigeraren
 	Looking for a saved key…	Letar efter en sparad nyckel…
+	Looking for problems	Letar efter problem
 	Looking for the installed fonts…	Letar efter de installerade typsnitten…
+	Looking up {}	Slår upp {}
 	Macros	Makron
 	Main menu	Huvudmeny
 	Major	Större
@@ -492,6 +501,7 @@
 	Nothing to stash. The working tree is clean.	Inget att stasha. Arbetskatalogen är ren.
 	Numbers	Tal
 	Off	Av
+	Ollama (this computer)	Ollama (den här datorn)
 	Ollama runs on this computer: nothing leaves it.	Ollama körs på den här datorn: ingenting lämnar den.
 	On Home, your last tabs stay open behind it.	På Hem ligger dina senaste flikar kvar öppna bakom.
 	Only the worst findings are shown.	Endast de värsta fynden visas.
@@ -513,6 +523,8 @@
 	Open on GitHub	Öppna på GitHub
 	Open on GitLab	Öppna på GitLab
 	Open recent folder…	Öppna senaste mapp…
+	OpenAI-compatible	OpenAI-kompatibel
+	Opening {}	Öppnar {}
 	Opening {}…	Öppnar {}…
 	Operators	Operatorer
 	Or log this message and keep running; {expression} prints a value:	Eller logga det här meddelandet och fortsätt köra; {expression} skriver ut ett värde:
@@ -527,6 +539,7 @@
 	Pass the program and its arguments as a list and skip the shell.	Ange programmet och dess argument som en lista och hoppa över skalet.
 	Paste	Klistra in
 	Paste an API key	Klistra in en API-nyckel
+	Paste it into the MCP settings of Claude or another agent.	Klistra in den i MCP-inställningarna för Claude eller en annan agent.
 	Path copied.	Sökvägen kopierades.
 	Paused: {}	Pausad: {}
 	Personal access token	Personlig åtkomsttoken
@@ -588,6 +601,7 @@
 	Rename symbol	Byt namn på symbol
 	Rename symbol…	Byt namn på symbol…
 	Rename…	Byt namn…
+	Renaming {}	Byter namn på {}
 	Reopen closed tab	Öppna stängd flik igen
 	Reopen with encoding…	Öppna igen med teckenkodning…
 	Reopened as {}.	Öppnades igen som {}.
@@ -640,6 +654,7 @@
 	Saved as {}.	Sparad som {}.
 	Saves changed files by itself.	Sparar ändrade filer automatiskt.
 	Saving	Sparar
+	Saving {}	Sparar {}
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Ange vilket program som ska felsökas. Código kommer ihåg det i projektets .codigo-mapp. En nativ körbar fil, ett Python-skript eller en Go-fil fungerar.
 	Scroll past the end of the file	Rulla förbi filens slut
 	Scrolling	Rullning
@@ -778,6 +793,7 @@
 	That is not a server address such as gitlab.com.	Det är inte en serveradress som gitlab.com.
 	That name is not valid.	Det namnet är inte giltigt.
 	That path is outside the project.	Den sökvägen ligger utanför projektet.
+	The API key saved in another Nodalia app is used.	API-nyckeln som sparats i en annan Nodalia-app används.
 	The answer had no code to put in.	Svaret innehöll ingen kod att sätta in.
 	The assistant is asking before it goes on.	Assistenten frågar innan den fortsätter.
 	The assistant is still answering.	Assistenten svarar fortfarande.

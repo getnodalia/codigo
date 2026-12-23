@@ -39,7 +39,9 @@ restore, language server diagnostics, hover, completion, go to definition, type 
    provider and key chosen by the user, the key kept in the system's keyring), and so is an agent
    that reads and edits files and runs commands in the project on its own, with approvals only for
    dangerous things (Preferences: Everything, Dangerous things or Nothing) and replies drawn as
-   Markdown. Also in: grey suggestions as you type that Tab accepts (off by default, optional
+   Markdown. The agent has the editor's own tools (unsaved text, problems, references, rename,
+   format, quality), and other agents reach the same ones in the open window over MCP
+   (`codigo --mcp`, off by default). Also in: grey suggestions as you type that Tab accepts (off by default, optional
    cheaper model, `Ctrl+Alt+Space` asks for one), *Edit with AI* on the selection or the line
    (`Ctrl+K`, one undo step), a commit message written from the staged changes, a review of the
    staged or working changes, `@codebase` to search the whole project for the question, and a

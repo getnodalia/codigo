@@ -28,8 +28,18 @@ lines and cached per document version.
 ## Commands
 
 `Cmd` is the single list of actions: id, label, menu, default shortcut. The palette, the menus, the
-global menu and key handling all dispatch the same values, which is also what a future scripting or
-agent interface will use.
+global menu and key handling all dispatch the same values.
+
+## Agents
+
+One set of tools (`codigo-ai`'s `tools`), two ways in. The Assistant panel runs the model's loop on
+a thread and `door.rs` serves programs outside over MCP: `codigo --mcp` is a pipe between their
+stdin and stdout and the open window, through the shared `nodalia-assistant` crate (loopback, a
+secret per launch, off unless Preferences allows it). Both ask with the same policy and show
+the same steps. `desk.rs` answers what needs the window: an open tab's text, the language
+servers, the quality panel. A call that has to wait is a `Work` stepped once per frame, so the UI
+thread never blocks; what nobody has open goes to the sandboxed file tools. The door answers "still
+running" before the client's own limit, and the same call again brings the result.
 
 ## Settings and session
 

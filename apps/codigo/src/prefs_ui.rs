@@ -122,6 +122,8 @@ fn parse_rulers(text: &str) -> Vec<u16> {
 enum Action {
     Close,
     OpenAssistant,
+    LetAgentsIn,
+    CopyMcpSetup,
     ShowGitHub,
     ShowGitLab,
     UseGitlabHost,
@@ -148,6 +150,7 @@ pub fn overlay(ctx: &egui::Context, app: &mut App, look: &Look, mut st: Box<Pref
         };
         let fonts = app.fonts.as_deref();
         let settings = &mut app.settings;
+        let agents = &mut app.door.agents;
         // Fixed, so the window never changes size from page to page. In a window too low for the
         // list of pages, the whole of it scrolls.
         egui::ScrollArea::vertical()
@@ -169,6 +172,7 @@ pub fn overlay(ctx: &egui::Context, app: &mut App, look: &Look, mut st: Box<Pref
                 let mut env = Env {
                     look,
                     s: settings,
+                    agents,
                     fonts,
                     st: &mut st,
                     accounts: &accounts,
@@ -197,6 +201,17 @@ pub fn overlay(ctx: &egui::Context, app: &mut App, look: &Look, mut st: Box<Pref
         Some(Action::OpenAssistant) => {
             crate::ai_ui::open_settings(app);
             return (Overlay::None, true);
+        }
+        Some(Action::LetAgentsIn) => {
+            if let Err(e) = app.door.save() {
+                app.toast(e.to_string());
+            }
+        }
+        Some(Action::CopyMcpSetup) => {
+            if let Some(setup) = crate::door::setup() {
+                ctx.copy_text(setup);
+                app.toast(tr("Copied."));
+            }
         }
         Some(Action::ShowGitHub) => {
             app.save_settings();
@@ -263,6 +278,8 @@ struct Accounts {
 struct Env<'a> {
     look: &'a Look,
     s: &'a mut Settings,
+    /// Agents on this computer may work here; kept with the settings all Nodalia apps share.
+    agents: &'a mut bool,
     fonts: Option<&'a [Family]>,
     st: &'a mut PrefsState,
     accounts: &'a Accounts,
@@ -1091,6 +1108,7 @@ impl Env<'_> {
         let s = &mut *self.s;
         let mut changed = false;
         let mut open = false;
+        let mut action = None;
         cx.section(ui, tr("Language servers"), |ui| {
             changed |= cx.switch(
                 ui,
@@ -1100,7 +1118,8 @@ impl Env<'_> {
             );
         });
         cx.section(ui, tr("Assistant"), |ui| {
-            let label = format!("{}  ·  {}", s.ai_provider, tr("Configure…"));
+            let provider = crate::ai_ui::provider_name(codigo_ai::Provider::from_id(&s.ai_provider));
+            let label = format!("{provider}  ·  {}", tr("Configure…"));
             open = button(
                 ui,
                 cx,
@@ -1150,8 +1169,32 @@ impl Env<'_> {
                 s.ai_policy = policy.id().to_owned();
                 changed = true;
             }
+            let door = cx.switch(
+                ui,
+                tr("Let agents on this computer work in Nodalia apps"),
+                tr("Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step."),
+                self.agents,
+            );
+            if door {
+                action = Some(Action::LetAgentsIn);
+            }
+            if *self.agents
+                && button(
+                    ui,
+                    cx,
+                    look,
+                    tr("Connect an agent"),
+                    tr("Paste it into the MCP settings of Claude or another agent."),
+                    tr("Copy MCP setup"),
+                )
+            {
+                action = Some(Action::CopyMcpSetup);
+            }
         });
         self.changed |= changed;
+        if action.is_some() {
+            self.action = action;
+        }
         if open {
             self.action = Some(Action::OpenAssistant);
         }
@@ -1485,10 +1528,12 @@ mod tests {
             query: query.to_owned(),
         };
         let mut count = 0;
+        let mut agents = true;
         let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
             let mut env = Env {
                 look: &look,
                 s,
+                agents: &mut agents,
                 fonts: Some(&[]),
                 st: &mut st,
                 accounts: &accounts,

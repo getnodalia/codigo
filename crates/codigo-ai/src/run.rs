@@ -10,7 +10,7 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use crate::agent::{self, Call, Entry, Outcome};
-use crate::tools::{self, Policy, Risk, Sandbox};
+use crate::tools::{self, Done, Policy, Risk, Sandbox};
 use crate::{Config, Error, Result};
 
 /// The most model calls in one request from the person, so a loop that never ends still ends.
@@ -45,6 +45,12 @@ pub trait Host {
     fn event(&mut self, event: Event);
     /// Whether the person allows this call. Blocks until they answer.
     fn approve(&mut self, approval: &Approval) -> bool;
+    /// The editor's answer to a call: its own tools, and the file tools on a file that is open,
+    /// whose text in the editor may be ahead of the disk. `None` leaves the call to the
+    /// [`Sandbox`].
+    fn editor(&mut self, _call: &Call) -> Option<Done> {
+        None
+    }
 }
 
 /// The output of a tool as the model sees it: never so long that one command fills the request.
@@ -143,7 +149,9 @@ fn one(
             "the person did not allow this. Do not retry it; do something else or ask them.".into(),
         );
     }
-    let done = sandbox.exec(call, cancel);
+    let done = host
+        .editor(call)
+        .unwrap_or_else(|| sandbox.exec(call, cancel));
     if let Some(path) = done.changed {
         host.event(Event::Changed(path));
     }
@@ -289,6 +297,8 @@ mod tests {
         events: Vec<Event>,
         asked: Vec<String>,
         allow: bool,
+        /// What the editor answers to `editor_state`.
+        state: Option<String>,
     }
 
     impl Host for Log {
@@ -298,6 +308,11 @@ mod tests {
         fn approve(&mut self, a: &Approval) -> bool {
             self.asked.push(a.call.name.clone());
             self.allow
+        }
+        fn editor(&mut self, call: &Call) -> Option<Done> {
+            (call.name == "editor_state")
+                .then(|| self.state.clone().map(Done::ok))
+                .flatten()
         }
     }
 
@@ -389,6 +404,27 @@ mod tests {
             assert_eq!(host.asked.len(), asks, "{policy:?}");
             server.join().unwrap();
         }
+    }
+
+    #[test]
+    fn the_editor_answers_its_own_tools_and_the_project_the_rest() {
+        let (dir, sb, cfg, server) = setup(vec![
+            tool_reply("a", "editor_state", json!({})),
+            tool_reply("b", "read_file", json!({ "path": "a.txt" })),
+            json!({ "choices": [{ "message": { "content": "done" } }] }),
+        ]);
+        std::fs::write(dir.path().join("a.txt"), "from disk\n").unwrap();
+        let mut entries = vec![Entry::User("look".into())];
+        let mut host = Log {
+            state: Some("main.rs is open".into()),
+            ..Log::default()
+        };
+        go(&cfg, &sb, Policy::Careful, false, &mut entries, &mut host).unwrap();
+        assert!(host.asked.is_empty(), "looking never asks");
+        let seen = server.join().unwrap();
+        assert!(seen[0].contains("rename_symbol"), "its tools are offered");
+        assert!(seen[1].contains("main.rs is open"));
+        assert!(seen[2].contains("from disk"));
     }
 
     #[test]

@@ -106,11 +106,13 @@
 	Check out the branch	Chuyển sang nhánh
 	Check the code	Kiểm tra mã
 	Checked out the pull request	Đã chuyển sang pull request
+	Checking the code's quality	Đang kiểm tra chất lượng mã
 	Checks	Kiểm tra
 	Chevrons in the gutter to collapse blocks of code.	Mũi tên ở lề để thu gọn các khối mã.
 	Choose	Chọn
 	Choose a file…	Chọn một tệp…
 	Choose…	Chọn…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude hoặc tác nhân khác làm việc trong cửa sổ này bằng công cụ của trợ lý: chỉ trong dự án này, hỏi những gì trợ lý hỏi, và bạn thấy từng bước.
 	Clear the conversation	Xóa cuộc hội thoại
 	Click again to discard	Nhấp lần nữa để loại bỏ
 	Click again to discard this file's changes	Nhấp lần nữa để loại bỏ các thay đổi của tệp này
@@ -155,6 +157,7 @@
 	Committed	Đã commit
 	Configure…	Cấu hình…
 	Conflict {} of {}	Xung đột {} / {}
+	Connect an agent	Kết nối tác nhân
 	Connecting to GitHub…	Đang kết nối với GitHub…
 	Connecting to GitLab…	Đang kết nối với GitLab…
 	Constants	Hằng số
@@ -169,6 +172,7 @@
 	Convert line endings to LF	Chuyển kết thúc dòng thành LF
 	Copied.	Đã sao chép.
 	Copy	Sao chép
+	Copy MCP setup	Sao chép cấu hình MCP
 	Copy code	Sao chép mã
 	Copy path	Sao chép đường dẫn
 	Copy relative path	Sao chép đường dẫn tương đối
@@ -285,6 +289,7 @@
 	Forget the recent folders	Quên các thư mục gần đây
 	Format document	Định dạng tài liệu
 	Formatted.	Đã định dạng.
+	Formatting {}	Đang định dạng {}
 	From GitHub or a link	Từ GitHub hoặc liên kết
 	From your computer	Từ máy tính của bạn
 	Function {} is too complex	Hàm {} quá phức tạp
@@ -378,6 +383,7 @@
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Máy chủ ngôn ngữ đã bị tắt. Hãy bật chúng trong Tùy chọn để thấy lỗi tại đây.
 	Language servers, and how far the assistant may go.	Máy chủ ngôn ngữ và trợ lý được phép làm đến đâu.
 	Leave a comment	Để lại bình luận
+	Let agents on this computer work in Nodalia apps	Cho phép các tác nhân trên máy tính này làm việc trong ứng dụng Nodalia
 	Let the assistant see the open file and the project	Cho phép trợ lý xem tệp đang mở và dự án
 	Let the assistant work on its own	Cho phép trợ lý tự làm việc
 	Letters before suggesting	Số chữ trước khi gợi ý
@@ -399,8 +405,11 @@
 	Logs: {}	Nhật ký: {}
 	Long lines continue on the next row instead of scrolling sideways.	Dòng dài tiếp tục xuống hàng kế tiếp thay vì cuộn ngang.
 	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Tìm các bí mật bị nhúng cứng, mã không an toàn, hàm phức tạp và mã bị sao chép.
+	Looking at the editor	Đang xem trình soạn thảo
 	Looking for a saved key…	Đang tìm khóa đã lưu…
+	Looking for problems	Đang tìm vấn đề
 	Looking for the installed fonts…	Đang tìm các phông chữ đã cài…
+	Looking up {}	Đang tra cứu {}
 	Macros	Macro
 	Main menu	Menu chính
 	Major	Quan trọng
@@ -492,6 +501,7 @@
 	Nothing to stash. The working tree is clean.	Không có gì để stash. Cây làm việc sạch.
 	Numbers	Số
 	Off	Tắt
+	Ollama (this computer)	Ollama (máy tính này)
 	Ollama runs on this computer: nothing leaves it.	Ollama chạy trên máy tính này: không có gì rời khỏi máy.
 	On Home, your last tabs stay open behind it.	Ở Trang chủ, các thẻ gần nhất vẫn mở phía sau.
 	Only the worst findings are shown.	Chỉ hiển thị những phát hiện nghiêm trọng nhất.
@@ -513,6 +523,8 @@
 	Open on GitHub	Mở trên GitHub
 	Open on GitLab	Mở trên GitLab
 	Open recent folder…	Mở thư mục gần đây…
+	OpenAI-compatible	Tương thích với OpenAI
+	Opening {}	Đang mở {}
 	Opening {}…	Đang mở {}…
 	Operators	Toán tử
 	Or log this message and keep running; {expression} prints a value:	Hoặc ghi thông điệp này vào nhật ký và tiếp tục chạy; {expression} in ra một giá trị:
@@ -527,6 +539,7 @@
 	Pass the program and its arguments as a list and skip the shell.	Hãy truyền chương trình và các đối số của nó dưới dạng danh sách và bỏ qua shell.
 	Paste	Dán
 	Paste an API key	Dán một khóa API
+	Paste it into the MCP settings of Claude or another agent.	Dán vào phần cài đặt MCP của Claude hoặc tác nhân khác.
 	Path copied.	Đã sao chép đường dẫn.
 	Paused: {}	Đã tạm dừng: {}
 	Personal access token	Personal access token
@@ -588,6 +601,7 @@
 	Rename symbol	Đổi tên ký hiệu
 	Rename symbol…	Đổi tên ký hiệu…
 	Rename…	Đổi tên…
+	Renaming {}	Đang đổi tên {}
 	Reopen closed tab	Mở lại thẻ đã đóng
 	Reopen with encoding…	Mở lại với bảng mã…
 	Reopened as {}.	Đã mở lại dưới dạng {}.
@@ -640,6 +654,7 @@
 	Saved as {}.	Đã lưu thành {}.
 	Saves changed files by itself.	Tự động lưu các tệp đã thay đổi.
 	Saving	Lưu
+	Saving {}	Đang lưu {}
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Hãy cho biết chương trình cần gỡ lỗi. Código ghi nhớ nó trong thư mục .codigo của dự án. Có thể là tệp thực thi bản địa, tập lệnh Python hoặc tệp Go.
 	Scroll past the end of the file	Cuộn quá cuối tệp
 	Scrolling	Cuộn
@@ -778,6 +793,7 @@
 	That is not a server address such as gitlab.com.	Đó không phải địa chỉ máy chủ như gitlab.com.
 	That name is not valid.	Tên đó không hợp lệ.
 	That path is outside the project.	Đường dẫn đó nằm ngoài dự án.
+	The API key saved in another Nodalia app is used.	Đang dùng khóa API đã lưu trong ứng dụng Nodalia khác.
 	The answer had no code to put in.	Câu trả lời không có mã để chèn.
 	The assistant is asking before it goes on.	Trợ lý đang hỏi trước khi tiếp tục.
 	The assistant is still answering.	Trợ lý vẫn đang trả lời.

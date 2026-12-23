@@ -106,11 +106,13 @@
 	Check out the branch	Переключиться на ветку
 	Check the code	Проверить код
 	Checked out the pull request	Переключились на запрос на вытягивание
+	Checking the code's quality	Проверка качества кода
 	Checks	Проверки
 	Chevrons in the gutter to collapse blocks of code.	Стрелки в поле номеров строк для сворачивания блоков кода.
 	Choose	Выбрать
 	Choose a file…	Выбрать файл…
 	Choose…	Выбрать…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude или другой агент работает в этом окне инструментами помощника: только в этом проекте, спрашивая о том же, что и помощник, и вы видите каждый шаг.
 	Clear the conversation	Очистить беседу
 	Click again to discard	Нажмите ещё раз, чтобы отменить изменения
 	Click again to discard this file's changes	Нажмите ещё раз, чтобы отменить изменения в этом файле
@@ -155,6 +157,7 @@
 	Committed	Закоммичено
 	Configure…	Настроить…
 	Conflict {} of {}	Конфликт {} из {}
+	Connect an agent	Подключить агента
 	Connecting to GitHub…	Подключение к GitHub…
 	Connecting to GitLab…	Подключение к GitLab…
 	Constants	Константы
@@ -169,6 +172,7 @@
 	Convert line endings to LF	Преобразовать концы строк в LF
 	Copied.	Скопировано.
 	Copy	Копировать
+	Copy MCP setup	Копировать конфигурацию MCP
 	Copy code	Копировать код
 	Copy path	Копировать путь
 	Copy relative path	Копировать относительный путь
@@ -285,6 +289,7 @@
 	Forget the recent folders	Забыть недавние папки
 	Format document	Форматировать документ
 	Formatted.	Отформатировано.
+	Formatting {}	Форматирование {}
 	From GitHub or a link	С GitHub или по ссылке
 	From your computer	С компьютера
 	Function {} is too complex	Функция {} слишком сложная
@@ -378,6 +383,7 @@
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Языковые серверы отключены. Включите их в настройках, чтобы видеть здесь ошибки.
 	Language servers, and how far the assistant may go.	Языковые серверы и то, как далеко может зайти ассистент.
 	Leave a comment	Оставить комментарий
+	Let agents on this computer work in Nodalia apps	Разрешить агентам на этом компьютере работать в приложениях Nodalia
 	Let the assistant see the open file and the project	Разрешить ассистенту видеть открытый файл и проект
 	Let the assistant work on its own	Разрешить ассистенту работать самостоятельно
 	Letters before suggesting	Букв до подсказки
@@ -399,8 +405,11 @@
 	Logs: {}	Журналы: {}
 	Long lines continue on the next row instead of scrolling sideways.	Длинные строки переносятся на следующую вместо горизонтальной прокрутки.
 	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Поиск зашитых в код секретов, небезопасного кода, сложных функций и скопированного кода.
+	Looking at the editor	Просмотр редактора
 	Looking for a saved key…	Поиск сохранённого ключа…
+	Looking for problems	Поиск проблем
 	Looking for the installed fonts…	Поиск установленных шрифтов…
+	Looking up {}	Поиск сведений: {}
 	Macros	Макросы
 	Main menu	Главное меню
 	Major	Значительная
@@ -492,6 +501,7 @@
 	Nothing to stash. The working tree is clean.	Нечего прятать. Рабочее дерево чистое.
 	Numbers	Числа
 	Off	Выкл.
+	Ollama (this computer)	Ollama (этот компьютер)
 	Ollama runs on this computer: nothing leaves it.	Ollama работает на этом компьютере: ничего не покидает его.
 	On Home, your last tabs stay open behind it.	На начальном экране последние вкладки остаются открытыми под ним.
 	Only the worst findings are shown.	Показаны только самые серьёзные находки.
@@ -513,6 +523,8 @@
 	Open on GitHub	Открыть на GitHub
 	Open on GitLab	Открыть на GitLab
 	Open recent folder…	Открыть недавнюю папку…
+	OpenAI-compatible	Совместимый с OpenAI
+	Opening {}	Открытие {}
 	Opening {}…	Открытие {}…
 	Operators	Операторы
 	Or log this message and keep running; {expression} prints a value:	Или записать это сообщение в журнал и продолжить; {expression} выводит значение:
@@ -527,6 +539,7 @@
 	Pass the program and its arguments as a list and skip the shell.	Передайте программу и её аргументы списком и обойдитесь без оболочки.
 	Paste	Вставить
 	Paste an API key	Вставить ключ API
+	Paste it into the MCP settings of Claude or another agent.	Вставьте её в настройки MCP в Claude или другом агенте.
 	Path copied.	Путь скопирован.
 	Paused: {}	Приостановлено: {}
 	Personal access token	Персональный токен доступа
@@ -588,6 +601,7 @@
 	Rename symbol	Переименовать символ
 	Rename symbol…	Переименовать символ…
 	Rename…	Переименовать…
+	Renaming {}	Переименование {}
 	Reopen closed tab	Открыть закрытую вкладку снова
 	Reopen with encoding…	Открыть снова в кодировке…
 	Reopened as {}.	Открыто снова в кодировке {}.
@@ -640,6 +654,7 @@
 	Saved as {}.	Сохранено как {}.
 	Saves changed files by itself.	Сам сохраняет изменённые файлы.
 	Saving	Сохранение
+	Saving {}	Сохранение {}
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Укажите, какую программу отлаживать. Código запомнит её в папке .codigo проекта. Подойдёт нативный исполняемый файл, скрипт Python или файл Go.
 	Scroll past the end of the file	Прокручивать за конец файла
 	Scrolling	Прокрутка
@@ -778,6 +793,7 @@
 	That is not a server address such as gitlab.com.	Это не адрес сервера, такой как gitlab.com.
 	That name is not valid.	Это имя недопустимо.
 	That path is outside the project.	Этот путь находится за пределами проекта.
+	The API key saved in another Nodalia app is used.	Используется ключ API, сохранённый в другом приложении Nodalia.
 	The answer had no code to put in.	В ответе не было кода для вставки.
 	The assistant is asking before it goes on.	Ассистент спрашивает, прежде чем продолжить.
 	The assistant is still answering.	Ассистент ещё отвечает.

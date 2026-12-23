@@ -83,12 +83,17 @@ line icons in Código's green, and the suite's own window controls on Linux.
   and it works like an agent: it reads and edits files and runs commands in the project, you see
   every step, and it asks only before dangerous things (deleting, pushing, `sudo`, leaving the
   project), which you can change in Preferences. Turn the agent off and it only answers and
-  proposes changes as a diff you accept or reject. It can also suggest code as you type (grey text
+  proposes changes as a diff you accept or reject. It works with the editor, not only with the
+  files: it sees unsaved text, asks the language server for problems, definitions and references,
+  renames a symbol across the project and runs the quality analysis. It can also suggest code as you type (grey text
   that `Tab` accepts, off until you turn it on), edit the selection from a short instruction
   (`Ctrl+K`), offer the next edit on another line when your change needs it there too (`Tab`,
   off until you turn it on), write your commit message, review your changes, fix a failed run from the console's output and
   search the whole project when you write `@codebase`. Código ships no key and no account, and nothing is sent until you ask (or, for
   suggestions as you type, until you turn them on).
+- **Open to the agent you already use.** Allow it in Preferences and any MCP client drives the open
+  window with the same tools and the same approvals, with each step in the Assistant panel
+  (`codigo --mcp`). It is off until you turn it on, and only programs on your computer can come in.
 - **Tools for building Nodalia apps.** *New Nodalia app* creates a Rust egui app in Nodalia Design,
   and the Quality tab also checks Nodalia's engineering rules in a folder that uses the theme.
 - **Projects and workspace.** A file explorer that respects `.gitignore` and has a right-click menu on files, folders and the empty space (new file or folder, rename, cut, copy, paste, duplicate, copy path, show in the file manager, delete, and analyse the quality of just that file or folder), drag and drop to move or copy (also from other programs), `F2` and `Del`, quick open (`Ctrl+P`),
@@ -148,6 +153,7 @@ cargo fmt --all -- --check && cargo clippy --workspace --all-targets --locked --
 | GitLab | Sign-in error path tried against gitlab.com; lists, comments, approvals, merge request creation, the keyring and private clones not yet run against a real account |
 | GitHub | Status, diffs, staging, committing, cloning and public reads tried; reviews, the keyring and browser sign-in not yet run against a real account |
 | AI assistants | Context, edit proposals, the agent (edits files, runs commands, asks before dangerous ones), suggestions as you type, Edit with AI, commit messages, change review and `@codebase` tried against a local OpenAI-compatible server; the Anthropic and OpenAI services not yet |
+| Agents over MCP | The open window driven through `codigo --mcp` on Linux by a test client, with `rust-analyzer`; other MCP clients, macOS and Windows not tried yet |
 | App icon | Done: portrait of Alan Turing |
 | Nodalia interface | Done: Nodalia theme and icons, rounded islands, main menu, Nodalia window controls on Linux |
 | Global menu | Done on Linux (D-Bus), in the top bar of the shell |
