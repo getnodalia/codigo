@@ -92,6 +92,15 @@ opt-level = 1
 lto = "thin"
 codegen-units = 4
 
-# egui 0.37.0 with a subtler scroll rubber band (https://github.com/getnodalia/foundation, see NODALIA.md there).
+# The interface engine is Nodalia UI (https://github.com/getnodalia/nodalia-ui, 0.3.0), winit included.
 [patch.crates-io]
-egui = { git = "https://github.com/getnodalia/foundation", rev = "6d9b65cee4a63cfe734436cc30dd68a4a02102fb" }
+ecolor = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+emath = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+epaint = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+epaint_default_fonts = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+egui = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+egui-winit = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+egui-wgpu = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+egui_glow = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+eframe = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+winit = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
