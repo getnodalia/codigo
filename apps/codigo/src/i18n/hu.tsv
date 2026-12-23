@@ -8,6 +8,7 @@
 	1 minute ago	1 perce
 	1 month ago	1 hónapja
 	1 year ago	1 éve
+	A change takes effect when Código restarts.	A változás a Código újraindításakor lép életbe.
 	A cloud or service token is in the source	Felhő- vagy szolgáltatástoken van a forráskódban
 	A code editor for any language, with AI built in, native and fast.	Kódszerkesztő bármilyen nyelvhez, beépített MI-vel, natív és gyors.
 	A colour is written in the code	Szín van beleírva a kódba
@@ -45,6 +46,7 @@
 	Analyze the code quality and security	A kód minőségének és biztonságának elemzése
 	Analyzing…	Elemzés…
 	Analyzing… {} of {} files	Elemzés… {} / {} fájl
+	Animated	Animált
 	Another program changed this file while you were editing it.	Egy másik program módosította ezt a fájlt, miközben szerkesztetted.
 	Any font installed on this computer. Fixed-width ones are the best for code.	A számítógépre telepített bármely betűtípus. Kódhoz a fix szélességűek a legjobbak.
 	Appearance	Megjelenés
@@ -114,6 +116,7 @@
 	Click again to discard this file's changes	Kattints újra a fájl módosításainak elvetéséhez
 	Click again to drop this stash	Kattints újra a félretett változtatás eldobásához
 	Click again to reset everything	Kattints újra mindennek a visszaállításához
+	Click one to turn it on or off	Kattintson egy elemre a be- vagy kikapcsoláshoz
 	Click to comment on this line	Kattints, hogy hozzászólj ehhez a sorhoz
 	Click to type	Kattints a gépeléshez
 	Clone	Klónozás
@@ -156,6 +159,7 @@
 	Connecting to GitLab…	Csatlakozás a GitLabhoz…
 	Constants	Konstansok
 	Continue	Folytatás
+	Contrast	Kontraszt
 	Control flow	Vezérlési szerkezetek
 	Conversation	Beszélgetés
 	Conversation ({})	Beszélgetés ({})
@@ -329,6 +333,7 @@
 	How do you test this project?	Hogyan teszteled ezt a projektet?
 	How long after the last edit.	Az utolsó szerkesztés után mennyivel.
 	How much room each line takes, as a multiple of the font size.	Mennyi helyet foglal egy sor, a betűméret többszöröseként.
+	How the window looks and moves.	Hogyan néz ki és mozog az ablak.
 	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Ikon: Alan Turing, 16 évesen készült útlevélfényképe alapján (közkincs).
 	Import	Importálás
 	Import a VS Code theme…	VS Code-téma importálása…
@@ -337,6 +342,7 @@
 	Incoming	Bejövő
 	Indent	Behúzás
 	Indent guides	Behúzási segédvonalak
+	Indentation	Behúzás
 	Indentation of new files	Új fájlok behúzása
 	Info	Információ
 	Initialise repository	Tárház inicializálása
@@ -349,7 +355,6 @@
 	Install it with: {}	Telepítés ezzel: {}
 	Install the debugger from a terminal, then press F6 again.	Telepítsd a hibakeresőt egy terminálból, majd nyomd meg újra az F6-ot.
 	Install the developer tools	A fejlesztői eszközök telepítése
-	Instead of the round Nodalia ones. Takes effect when Código restarts.	A kerek Nodalia-gombok helyett. A Código újraindításakor lép érvénybe.
 	Interface	Felület
 	Interface text does not go through tr()	A felületi szöveg nem megy át a tr() függvényen
 	Interface zoom	Felület nagyítása
@@ -371,6 +376,7 @@
 	Language	Nyelv
 	Language servers	Nyelvi kiszolgálók
 	Language servers are turned off. Turn them on in Preferences to see errors here.	A nyelvi kiszolgálók ki vannak kapcsolva. Kapcsold be őket a Beállításokban, hogy itt lásd a hibákat.
+	Language servers, and how far the assistant may go.	A nyelvi kiszolgálók, és hogy meddig mehet el az asszisztens.
 	Leave a comment	Hozzászólás írása
 	Let the assistant see the open file and the project	Az asszisztens láthassa a megnyitott fájlt és a projektet
 	Let the assistant work on its own	Az asszisztens dolgozhasson önállóan
@@ -472,6 +478,7 @@
 	No type definition found.	Nem található típusdefiníció.
 	No way to run this project was found. Use the terminal.	Nem található mód a projekt futtatására. Használd a terminált.
 	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	A Nodalia az ablakot követi. A többi világosra vagy sötétre is állítja.
 	Nodalia rule	Nodalia-szabály
 	None. Click a line number's margin, or press F9.	Egy sincs. Kattints a sorszámok margójára, vagy nyomd meg az F9-et.
 	Not committed yet	Még nincs commitolva
@@ -486,6 +493,7 @@
 	Numbers	Számok
 	Off	Ki
 	Ollama runs on this computer: nothing leaves it.	Az Ollama ezen a számítógépen fut: semmi nem hagyja el.
+	On Home, your last tabs stay open behind it.	A Kezdőlap mögött nyitva maradnak a legutóbbi lapok.
 	Only the worst findings are shown.	Csak a legrosszabb találatok jelennek meg.
 	Only what you type is sent.	Csak az kerül elküldésre, amit beírsz.
 	Only {}	Csak {}
@@ -504,7 +512,6 @@
 	Open github.com	A github.com megnyitása
 	Open on GitHub	Megnyitás a GitHubon
 	Open on GitLab	Megnyitás a GitLabon
-	Open on Home	Megnyitás a kezdőlapon
 	Open recent folder…	Legutóbbi mappa megnyitása…
 	Opening {}…	{} megnyitása…
 	Operators	Operátorok
@@ -528,7 +535,6 @@
 	Possible hard-coded password or key	Lehetséges beégetett jelszó vagy kulcs
 	Preferences	Beállítások
 	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Nyomd meg az F6-ot vagy a bogár gombot a projekt hibakeresővel való futtatásához. A töréspontok beállításához kattints a szerkesztő margójára.
-	Preview	Előnézet
 	Previous match	Előző találat
 	Previous tab	Előző lap
 	Problem	Probléma
@@ -722,6 +728,7 @@
 	Stage the changes to commit first.	Először készítsd elő a commitolandó módosításokat.
 	Staged changes ({})	Előkészített módosítások ({})
 	Staged everything	Minden előkészítve
+	Standard	Normál
 	Start	Kezdés
 	Start a new thread	Új szál indítása
 	Start debugging	Hibakeresés indítása
@@ -734,6 +741,7 @@
 	Step out	Kilépés
 	Step over	Átlépés
 	Sticky scroll	Ragadós görgetés
+	Still	Mozdulatlan
 	Still reading the project; try again in a moment.	A projekt beolvasása még folyamatban van; próbáld újra egy pillanat múlva.
 	Stop	Leállítás
 	Stop debugging	Hibakeresés leállítása
@@ -747,7 +755,6 @@
 	Suggest completions	Kiegészítések javaslata
 	Suggest the next edit	A következő szerkesztés javaslata
 	Suggest while typing	Javaslat gépelés közben
-	Suggestions	Javaslatok
 	Switch branch	Ág váltása
 	Switch or create a branch	Ág váltása vagy létrehozása
 	Switch or create a branch…	Ág váltása vagy létrehozása…
@@ -779,6 +786,7 @@
 	The branch is pushed to GitLab first.	Az ág előbb fel lesz töltve a GitLabra.
 	The change could not be applied.	A módosítást nem sikerült alkalmazni.
 	The change has no text to replace.	A módosításban nincs lecserélendő szöveg.
+	The colours of the editor. The sample follows every change.	A szerkesztő színei. A minta minden változást követ.
 	The debugging session ended.	A hibakeresési munkamenet véget ért.
 	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Az itteni fejlesztői eszközök túl régiek a hibakereső szállításához. Frissítsd őket Xcode 16-ra vagy újabbra, vagy telepítsd az LLVM-et Homebrew-val.
 	The file already uses {}.	A fájl már ezt használja: {}
@@ -795,6 +803,7 @@
 	The folder and everything in it are removed from the disk for good. This cannot be undone.	A mappa és minden tartalma véglegesen törlődik a lemezről. Ez nem vonható vissza.
 	The folder of {} does not exist.	A(z) {} mappája nem létezik.
 	The font {} could not be loaded.	A(z) {} betűtípust nem sikerült betölteni.
+	The font, the cursor and what is drawn around the code.	A betűtípus, a kurzor és ami a kód köré rajzolódik.
 	The key is kept in the system keyring and is sent only to the provider.	A kulcs a rendszer kulcstartójában van tárolva, és csak a szolgáltatónak lesz elküldve.
 	The language of the interface.	A felület nyelve.
 	The language server could not answer.	A nyelvi kiszolgáló nem tudott válaszolni.
@@ -803,7 +812,9 @@
 	The project folder cannot be read.	A projektmappa nem olvasható.
 	The rest of this diff is on GitLab.	A diff többi része a GitLabon van.
 	The server's changes could not be applied.	A kiszolgáló módosításait nem sikerült alkalmazni.
+	The services Código works with in your name.	A szolgáltatások, amelyekkel a Código az Ön nevében dolgozik.
 	The settings folder could not be found.	A beállítások mappája nem található.
+	The shell it starts and how it is shown.	Melyik parancsértelmező indul, és hogyan jelenik meg.
 	The shortcuts file could not be created.	A billentyűparancs-fájlt nem sikerült létrehozni.
 	The size of the code, in points.	A kód mérete pontban.
 	The snippets file could not be created.	A snippetfájlt nem sikerült létrehozni.
@@ -868,7 +879,6 @@
 	Unstage	Előkészítés visszavonása
 	Unstage hunk	Szakasz előkészítésének visszavonása
 	Untitled	Névtelen
-	Updates	Frissítések
 	Use	Használ
 	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Használj SHA-256-ot vagy jobbat, jelszavakhoz pedig jelszó-hash-t (argon2, bcrypt).
 	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Használj korlátos változatot (snprintf, strncpy, fgets), és ellenőrizd a méreteket.
@@ -878,7 +888,6 @@
 	Use letters, digits and spaces, starting with a letter.	Használj betűket, számjegyeket és szóközöket, betűvel kezdve.
 	Use the GitHub CLI session	A GitHub CLI munkamenetének használata
 	Use the built-in font	A beépített betűtípus használata
-	Use the desktop's own window buttons	Az asztal saját ablakgombjainak használata
 	Use yaml.safe_load, JSON or another format that cannot run code.	Használj yaml.safe_load-ot, JSON-t vagy más, kódot futtatni nem képes formátumot.
 	Variables	Változók
 	Version {}	{} verzió
@@ -886,16 +895,23 @@
 	Vulnerability	Sebezhetőség
 	Waiting for you to authorise…	Várakozás az engedélyezésedre…
 	Website	Weboldal
+	What Código does for you while you write.	Mit tesz Ön helyett a Código írás közben.
+	What Código does while it opens.	Mit tesz a Código megnyitáskor.
 	What is listed above goes to {} with your question.	Ami fent szerepel, a kérdéseddel együtt ide kerül: {}.
 	What should the debugger start?	Mit indítson el a hibakereső?
 	Wheel speed	Görgő sebessége
+	When Código opens	A Código megnyitásakor
+	When files are saved and which ones are listed.	Mikor mentődnek a fájlok, és melyek látszanak.
 	When the window loses focus	Amikor az ablak elveszíti a fókuszt
 	When: {}	Mikor: {}
+	Where the settings are kept, and starting over.	Hol vannak a beállítások, és hogyan lehet elölről kezdeni.
 	Which model answers, and where. Keys are kept in the system's keyring.	Melyik modell válaszol, és hol. A kulcsok a rendszer kulcstartójában vannak tárolva.
 	Who last changed the line the cursor is on, at the end of the line.	Ki módosította utoljára a kurzor alatti sort, a sor végén megjelenítve.
 	Whole project	A teljes projekt
 	Whole word	Teljes szó
 	Width of a tab	Tabulátor szélessége
+	Window	Ablak
+	Window buttons	Az ablak gombjai
 	Window theme	Ablaktéma
 	Word wrap	Sortörés
 	Working…	Dolgozik…
@@ -912,7 +928,7 @@
 	Writing {}	{} írása
 	Writing…	Írás…
 	You	Te
-	Your last tabs stay open behind it. Off, Código goes straight back to them.	A legutóbbi lapjai mögötte nyitva maradnak. Kikapcsolva a Código egyből visszatér hozzájuk.
+	Your last tabs	A legutóbbi lapok
 	Your question goes to {}.	A kérdésed ide megy: {}.
 	Zoom in	Nagyítás
 	Zoom out	Kicsinyítés

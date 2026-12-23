@@ -8,6 +8,7 @@
 	1 minute ago	för 1 minut sedan
 	1 month ago	för 1 månad sedan
 	1 year ago	för 1 år sedan
+	A change takes effect when Código restarts.	En ändring börjar gälla när Código startas om.
 	A cloud or service token is in the source	En moln- eller tjänsttoken finns i källkoden
 	A code editor for any language, with AI built in, native and fast.	En kodredigerare för alla språk, med inbyggd AI, nativ och snabb.
 	A colour is written in the code	En färg är skriven i koden
@@ -45,6 +46,7 @@
 	Analyze the code quality and security	Analysera kodkvalitet och säkerhet
 	Analyzing…	Analyserar…
 	Analyzing… {} of {} files	Analyserar… {} av {} filer
+	Animated	Animerat
 	Another program changed this file while you were editing it.	Ett annat program ändrade den här filen medan du redigerade den.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Valfritt typsnitt som är installerat på den här datorn. Typsnitt med fast breddsteg passar bäst för kod.
 	Appearance	Utseende
@@ -114,6 +116,7 @@
 	Click again to discard this file's changes	Klicka igen för att förkasta ändringarna i den här filen
 	Click again to drop this stash	Klicka igen för att ta bort den här stashen
 	Click again to reset everything	Klicka igen för att återställa allt
+	Click one to turn it on or off	Klicka på ett alternativ för att slå på eller av det
 	Click to comment on this line	Klicka för att kommentera den här raden
 	Click to type	Klicka för att skriva
 	Clone	Klona
@@ -156,6 +159,7 @@
 	Connecting to GitLab…	Ansluter till GitLab…
 	Constants	Konstanter
 	Continue	Fortsätt
+	Contrast	Kontrast
 	Control flow	Kontrollflöde
 	Conversation	Konversation
 	Conversation ({})	Konversation ({})
@@ -329,6 +333,7 @@
 	How do you test this project?	Hur testar du det här projektet?
 	How long after the last edit.	Hur länge efter den senaste redigeringen.
 	How much room each line takes, as a multiple of the font size.	Hur mycket utrymme varje rad tar, som en multipel av teckenstorleken.
+	How the window looks and moves.	Hur fönstret ser ut och rör sig.
 	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Ikon: Alan Turing, från hans passfoto vid 16 års ålder (allmän egendom).
 	Import	Importera
 	Import a VS Code theme…	Importera ett VS Code-tema…
@@ -337,6 +342,7 @@
 	Incoming	Inkommande
 	Indent	Indrag
 	Indent guides	Indragsguider
+	Indentation	Indrag
 	Indentation of new files	Indrag i nya filer
 	Info	Info
 	Initialise repository	Initiera repository
@@ -349,7 +355,6 @@
 	Install it with: {}	Installera det med: {}
 	Install the debugger from a terminal, then press F6 again.	Installera felsökaren från en terminal och tryck sedan på F6 igen.
 	Install the developer tools	Installera utvecklarverktygen
-	Instead of the round Nodalia ones. Takes effect when Código restarts.	I stället för de runda Nodalia-knapparna. Träder i kraft när Código startas om.
 	Interface	Gränssnitt
 	Interface text does not go through tr()	Gränssnittstexten går inte genom tr()
 	Interface zoom	Gränssnittszoom
@@ -371,6 +376,7 @@
 	Language	Språk
 	Language servers	Språkservrar
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Språkservrar är avstängda. Slå på dem i Inställningar för att se fel här.
+	Language servers, and how far the assistant may go.	Språkservrar och hur långt assistenten får gå.
 	Leave a comment	Lämna en kommentar
 	Let the assistant see the open file and the project	Låt assistenten se den öppna filen och projektet
 	Let the assistant work on its own	Låt assistenten arbeta på egen hand
@@ -472,6 +478,7 @@
 	No type definition found.	Ingen typdefinition hittades.
 	No way to run this project was found. Use the terminal.	Inget sätt att köra det här projektet hittades. Använd terminalen.
 	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia följer fönstret. De andra gör det också ljust eller mörkt.
 	Nodalia rule	Nodalia-regel
 	None. Click a line number's margin, or press F9.	Inga. Klicka i marginalen vid ett radnummer eller tryck på F9.
 	Not committed yet	Inte incheckad ännu
@@ -486,6 +493,7 @@
 	Numbers	Tal
 	Off	Av
 	Ollama runs on this computer: nothing leaves it.	Ollama körs på den här datorn: ingenting lämnar den.
+	On Home, your last tabs stay open behind it.	På Hem ligger dina senaste flikar kvar öppna bakom.
 	Only the worst findings are shown.	Endast de värsta fynden visas.
 	Only what you type is sent.	Endast det du skriver skickas.
 	Only {}	Bara {}
@@ -504,7 +512,6 @@
 	Open github.com	Öppna github.com
 	Open on GitHub	Öppna på GitHub
 	Open on GitLab	Öppna på GitLab
-	Open on Home	Öppna på startsidan
 	Open recent folder…	Öppna senaste mapp…
 	Opening {}…	Öppnar {}…
 	Operators	Operatorer
@@ -528,7 +535,6 @@
 	Possible hard-coded password or key	Möjligt hårdkodat lösenord eller möjlig nyckel
 	Preferences	Inställningar
 	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Tryck på F6 eller bugg-knappen för att köra projektet under felsökaren. Klicka i redigerarens marginal för att sätta brytpunkter.
-	Preview	Förhandsgranska
 	Previous match	Föregående träff
 	Previous tab	Föregående flik
 	Problem	Problem
@@ -722,6 +728,7 @@
 	Stage the changes to commit first.	Köa först ändringarna som ska checkas in.
 	Staged changes ({})	Köade ändringar ({})
 	Staged everything	Köade allt
+	Standard	Standard
 	Start	Kom igång
 	Start a new thread	Starta en ny tråd
 	Start debugging	Starta felsökning
@@ -734,6 +741,7 @@
 	Step out	Kliv ut
 	Step over	Kliv över
 	Sticky scroll	Fastklistrad rullning
+	Still	Stilla
 	Still reading the project; try again in a moment.	Läser fortfarande projektet; försök igen om ett ögonblick.
 	Stop	Stoppa
 	Stop debugging	Stoppa felsökning
@@ -747,7 +755,6 @@
 	Suggest completions	Föreslå komplettering
 	Suggest the next edit	Föreslå nästa redigering
 	Suggest while typing	Föreslå medan du skriver
-	Suggestions	Förslag
 	Switch branch	Byt gren
 	Switch or create a branch	Byt eller skapa en gren
 	Switch or create a branch…	Byt eller skapa en gren…
@@ -779,6 +786,7 @@
 	The branch is pushed to GitLab first.	Grenen pushas först till GitLab.
 	The change could not be applied.	Ändringen kunde inte tillämpas.
 	The change has no text to replace.	Ändringen har ingen text att ersätta.
+	The colours of the editor. The sample follows every change.	Redigerarens färger. Exemplet följer varje ändring.
 	The debugging session ended.	Felsökningssessionen avslutades.
 	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Utvecklarverktygen här är för gamla för att innehålla felsökaren. Uppdatera dem till Xcode 16 eller senare, eller installera LLVM med Homebrew.
 	The file already uses {}.	Filen använder redan {}.
@@ -795,6 +803,7 @@
 	The folder and everything in it are removed from the disk for good. This cannot be undone.	Mappen och allt i den tas bort från disken för gott. Det går inte att ångra.
 	The folder of {} does not exist.	Mappen för {} finns inte.
 	The font {} could not be loaded.	Typsnittet {} kunde inte läsas in.
+	The font, the cursor and what is drawn around the code.	Typsnittet, markören och det som ritas runt koden.
 	The key is kept in the system keyring and is sent only to the provider.	Nyckeln sparas i systemets nyckelring och skickas bara till leverantören.
 	The language of the interface.	Gränssnittets språk.
 	The language server could not answer.	Språkservern kunde inte svara.
@@ -803,7 +812,9 @@
 	The project folder cannot be read.	Projektmappen kan inte läsas.
 	The rest of this diff is on GitLab.	Resten av den här diffen finns på GitLab.
 	The server's changes could not be applied.	Serverns ändringar kunde inte tillämpas.
+	The services Código works with in your name.	Tjänsterna som Código arbetar med i ditt namn.
 	The settings folder could not be found.	Inställningsmappen hittades inte.
+	The shell it starts and how it is shown.	Vilket skal som startas och hur det visas.
 	The shortcuts file could not be created.	Kortkommandofilen kunde inte skapas.
 	The size of the code, in points.	Kodens storlek, i punkter.
 	The snippets file could not be created.	Snuttfilen kunde inte skapas.
@@ -868,7 +879,6 @@
 	Unstage	Ta bort från kön
 	Unstage hunk	Ta bort hunk från kön
 	Untitled	Namnlös
-	Updates	Uppdateringar
 	Use	Använd
 	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Använd SHA-256 eller bättre, och en lösenordshash (argon2, bcrypt) för lösenord.
 	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Använd en begränsad version (snprintf, strncpy, fgets) och kontrollera storlekarna.
@@ -878,7 +888,6 @@
 	Use letters, digits and spaces, starting with a letter.	Använd bokstäver, siffror och blanksteg, och börja med en bokstav.
 	Use the GitHub CLI session	Använd GitHub CLI-sessionen
 	Use the built-in font	Använd det inbyggda typsnittet
-	Use the desktop's own window buttons	Använd skrivbordets egna fönsterknappar
 	Use yaml.safe_load, JSON or another format that cannot run code.	Använd yaml.safe_load, JSON eller ett annat format som inte kan köra kod.
 	Variables	Variabler
 	Version {}	Version {}
@@ -886,16 +895,23 @@
 	Vulnerability	Sårbarhet
 	Waiting for you to authorise…	Väntar på att du ska godkänna…
 	Website	Webbplats
+	What Código does for you while you write.	Vad Código gör åt dig medan du skriver.
+	What Código does while it opens.	Vad Código gör när det öppnas.
 	What is listed above goes to {} with your question.	Det som listas ovan skickas till {} tillsammans med din fråga.
 	What should the debugger start?	Vad ska felsökaren starta?
 	Wheel speed	Hjulets hastighet
+	When Código opens	När Código öppnas
+	When files are saved and which ones are listed.	När filer sparas och vilka som visas.
 	When the window loses focus	När fönstret förlorar fokus
 	When: {}	När: {}
+	Where the settings are kept, and starting over.	Var inställningarna sparas och hur du börjar om.
 	Which model answers, and where. Keys are kept in the system's keyring.	Vilken modell som svarar, och var. Nycklar sparas i systemets nyckelring.
 	Who last changed the line the cursor is on, at the end of the line.	Vem som senast ändrade raden där markören står, i slutet av raden.
 	Whole project	Hela projektet
 	Whole word	Helt ord
 	Width of a tab	Tabbens bredd
+	Window	Fönster
+	Window buttons	Fönsterknappar
 	Window theme	Fönstertema
 	Word wrap	Radbrytning
 	Working…	Arbetar…
@@ -912,7 +928,7 @@
 	Writing {}	Skriver {}
 	Writing…	Skriver …
 	You	Du
-	Your last tabs stay open behind it. Off, Código goes straight back to them.	Dina senaste flikar är kvar bakom den. Avstängt går Código direkt tillbaka till dem.
+	Your last tabs	Dina senaste flikar
 	Your question goes to {}.	Din fråga skickas till {}.
 	Zoom in	Zooma in
 	Zoom out	Zooma ut
