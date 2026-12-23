@@ -13,7 +13,7 @@ use egui::{
     RichText, ScrollArea, Sense, Stroke, Ui, UiBuilder,
 };
 use nodalia_theme::creator::{self as cr, layout, Look};
-use nodalia_theme::engineering as eng;
+use nodalia_theme::engineering::{self as eng, menu};
 use nodalia_theme::for_egui::color;
 use nodalia_theme::{font_size, Mode};
 
@@ -342,88 +342,80 @@ fn top_bar(
         pos2(bar.left() + left_reserved, bar.top()),
         pos2(bar.right() - right_reserved, bar.bottom()),
     );
-    // What runs and what opens panels sits on the right, from the edge in; it is laid out first
-    // so the search field in the middle knows how far it may reach.
-    let cluster = ui
-        .scope_builder(
-            UiBuilder::new()
-                .max_rect(inner)
-                .layout(Layout::right_to_left(Align::Center)),
-            |ui| actions(ui, app, look, acts),
-        )
-        .response
-        .rect;
-    let left = ui
-        .scope_builder(
-            UiBuilder::new()
-                .max_rect(inner)
-                .layout(Layout::left_to_right(Align::Center)),
-            |ui| {
-                ui.spacing_mut().item_spacing.x = 2.0;
-                logo(ui, 24.0);
-                ui.add_space(10.0);
-                if icon_button(ui, look, "home", tr("Home"), false).clicked() {
-                    acts.push(Act::Home(true));
-                }
-                file_menu(ui, look, acts);
-                if !app.home
-                    && icon_button(
-                        ui,
-                        look,
-                        "sidebar",
-                        tr("Show or hide the sidebar"),
-                        app.sidebar_visible,
-                    )
-                    .clicked()
-                {
-                    acts.push(Act::Run(Cmd::ToggleSidebar));
-                }
-            },
-        )
-        .response
-        .rect;
+    // The menu, the search and then what opens panels and runs, from the right edge in: the order of
+    // the suite's title bar (`nodalia_theme::engineering::title_bar`).
+    ui.scope_builder(
+        UiBuilder::new()
+            .max_rect(inner)
+            .layout(Layout::right_to_left(Align::Center)),
+        |ui| {
+            // The buttons on the window's edge bring their own margin.
+            if !ndl || controls_left {
+                ui.add_space(layout::GAP);
+            }
+            actions(ui, app, look, acts);
+        },
+    );
+    ui.scope_builder(
+        UiBuilder::new()
+            .max_rect(inner)
+            .layout(Layout::left_to_right(Align::Center)),
+        |ui| {
+            ui.spacing_mut().item_spacing.x = 2.0;
+            logo(ui, 24.0);
+            ui.add_space(10.0);
+            if icon_button(ui, look, "home", tr("Home"), false).clicked() {
+                acts.push(Act::Home(true));
+            }
+            file_menu(ui, look, acts);
+            if !app.home
+                && icon_button(
+                    ui,
+                    look,
+                    "sidebar",
+                    tr("Show or hide the sidebar"),
+                    app.sidebar_visible,
+                )
+                .clicked()
+            {
+                acts.push(Act::Run(Cmd::ToggleSidebar));
+            }
+        },
+    );
 
-    // The search field is centred on the window when there is room, and otherwise takes what
-    // is left between the two clusters.
-    let from = left.right() + 14.0;
-    let to = (cluster.left() - 14.0).max(from);
-    let width = (bar.width() * 0.36).clamp(240.0, 480.0).min(to - from);
-    if width >= 120.0 {
-        let x = (bar.center().x - width / 2.0).clamp(from, (to - width).max(from));
-        let field = Rect::from_min_size(pos2(x, bar.center().y - 14.0), vec2(width, 28.0));
-        let hint = match &app.project {
-            Some(p) => p
-                .root
-                .file_name()
-                .map_or_else(String::new, |n| n.to_string_lossy().into_owned()),
-            None => tr("Search files and commands").to_owned(),
-        };
-        let clicked = ui
-            .scope_builder(UiBuilder::new().max_rect(field), |ui| {
-                palette_button(ui, look, &hint, width).clicked()
-            })
-            .inner;
-        if clicked {
+    if ndl {
+        chrome::controls(ui, bar, p, mode);
+    }
+}
+
+/// The width of the search field in a bar `room` points wide: the suite's 200, less when the window
+/// is too narrow for it, and none (the shortcut still opens it) when it would not hold its text.
+fn search_width(room: f32) -> Option<f32> {
+    /// What the bar holds besides the search with a project open and the debugger running.
+    const REST: f32 = 500.0;
+    let width = (room - REST).min(200.0);
+    (width >= 110.0).then_some(width)
+}
+
+/// The right side of the bar, laid out from the edge in: the menu, the search, the assistant and
+/// the terminal, then the run controls in a pill of their own so they read as one group.
+fn actions(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
+    use crate::widgets::tool_button;
+    let p = &look.palette;
+    ui.spacing_mut().item_spacing.x = 2.0;
+    let room = ui.max_rect().width();
+    main_menu(ui, look, acts);
+    if let Some(width) = search_width(room) {
+        ui.add_space(4.0);
+        if search_button(ui, look, width).clicked() {
             acts.push(Act::Run(if app.project.is_some() {
                 Cmd::QuickOpen
             } else {
                 Cmd::CommandPalette
             }));
         }
+        ui.add_space(4.0);
     }
-    if ndl {
-        chrome::controls(ui, bar, p, mode);
-    }
-}
-
-/// The right side of the bar, laid out from the edge in: the assistant and the terminal, then
-/// the run controls in a pill of their own so they read as one group.
-fn actions(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
-    use crate::widgets::tool_button;
-    let p = &look.palette;
-    ui.spacing_mut().item_spacing.x = 4.0;
-    ui.add_space(6.0);
-    main_menu(ui, look, acts);
     if app.home {
         return;
     }
@@ -497,6 +489,11 @@ fn file_menu(ui: &mut Ui, look: &Look, acts: &mut Vec<Act>) {
     let button = ui
         .scope(|ui| {
             ui.spacing_mut().button_padding = vec2(10.0, 6.0);
+            // One fill, as the suite's buttons: hovered, pressed (and focused) or with its menu open.
+            let widgets = &mut ui.visuals_mut().widgets;
+            for state in [&mut widgets.hovered, &mut widgets.active, &mut widgets.open] {
+                state.weak_bg_fill = color(p.control_bg_hover);
+            }
             ui.add(
                 egui::Button::new(
                     RichText::new(tr("File"))
@@ -508,46 +505,67 @@ fn file_menu(ui: &mut Ui, look: &Look, acts: &mut Vec<Act>) {
             )
         })
         .inner;
-    egui::Popup::menu(&button).show(|ui| {
-        ui.set_min_width(220.0);
-        for cmd in [
-            Cmd::NewFile,
-            Cmd::OpenFile,
-            Cmd::OpenFolder,
-            Cmd::CloneRepository,
+    let look = eng_look(look);
+    menu::popup(egui::Popup::menu(&button), &look).show(|ui| {
+        ui.set_min_width(menu::metric::MIN_WIDTH);
+        for (cmd, icon) in [
+            (Cmd::NewFile, "plus"),
+            (Cmd::OpenFile, "file-text"),
+            (Cmd::OpenFolder, "folder"),
+            (Cmd::CloneRepository, "import"),
         ] {
-            if ui.button(tr(cmd.label())).clicked() {
+            if menu_row(ui, &look, tr(cmd.label()), icon, Some(cmd)) {
                 acts.push(Act::Run(cmd));
             }
         }
-        ui.separator();
-        if ui.button(tr("Quit")).clicked() {
+        menu::separator(ui, &look);
+        if menu_row(ui, &look, tr("Quit"), "log-out", Some(Cmd::Quit)) {
             acts.push(Act::Run(Cmd::Quit));
         }
     });
 }
 
-/// The main menu, beside the window controls.
+/// A row of the title bar's menus, with the shortcut of `cmd` when it has one.
+fn menu_row(ui: &mut Ui, look: &eng::Look, label: &str, icon: &str, cmd: Option<Cmd>) -> bool {
+    let keys = cmd
+        .and_then(|cmd| cmd.shortcut())
+        .map(|s| shortcut_label(&s));
+    let mut row = menu::Item::new(label).icon(icon);
+    if let Some(keys) = &keys {
+        row = row.shortcut(keys);
+    }
+    let clicked = menu::item(ui, look, &row).clicked();
+    if clicked {
+        ui.close();
+    }
+    clicked
+}
+
+/// The main menu, beside the window controls: the suite's entries in the suite's order.
 fn main_menu(ui: &mut Ui, look: &Look, acts: &mut Vec<Act>) {
-    let menu = icon_button(ui, look, "menu", tr("Main menu"), false);
-    egui::Popup::menu(&menu).show(|ui| {
-        ui.set_min_width(220.0);
-        for (label, cmd) in [
-            (tr("Preferences"), Cmd::Preferences),
-            (tr("Keyboard shortcuts"), Cmd::KeyboardShortcuts),
-            (tr("About Código"), Cmd::About),
+    let button = icon_button(ui, look, "menu", tr("Main menu"), false);
+    let look = eng_look(look);
+    menu::popup(egui::Popup::menu(&button), &look).show(|ui| {
+        ui.set_min_width(menu::metric::MIN_WIDTH);
+        for (label, icon, cmd) in [
+            (tr("Preferences"), "settings", Some(Cmd::Preferences)),
+            (
+                tr("Keyboard shortcuts"),
+                "keyboard",
+                Some(Cmd::KeyboardShortcuts),
+            ),
+            (tr("Check for updates…"), "refresh", None),
+            (tr("About Código"), "info", Some(Cmd::About)),
         ] {
-            if ui.button(label).clicked() {
-                acts.push(Act::Run(cmd));
+            if menu_row(ui, &look, label, icon, cmd) {
+                acts.push(cmd.map_or(Act::Updates, Act::Run));
             }
-        }
-        if ui.button(tr("Check for updates…")).clicked() {
-            acts.push(Act::Updates);
         }
     });
 }
 
-fn palette_button(ui: &mut Ui, look: &Look, text: &str, width: f32) -> egui::Response {
+/// The search field: a button that opens the palette, its text cut with "…" when it does not fit.
+fn search_button(ui: &mut Ui, look: &Look, width: f32) -> egui::Response {
     let p = &look.palette;
     let (rect, response) = ui.allocate_exact_size(vec2(width, 28.0), Sense::click());
     let fill = if response.hovered() {
@@ -563,18 +581,21 @@ fn palette_button(ui: &mut Ui, look: &Look, text: &str, width: f32) -> egui::Res
             ui.painter(),
             glyph,
             i,
-            nodalia_theme::icons::Style::bold(color(p.text_tertiary)),
+            nodalia_theme::icons::Style::bold(color(p.text_secondary)),
         );
     }
-    ui.painter().text(
-        pos2(rect.left() + 30.0, rect.center().y),
-        egui::Align2::LEFT_CENTER,
-        text,
-        FontId::proportional(font_size::BODY),
-        color(p.text_secondary),
+    let mut job = egui::text::LayoutJob::simple_singleline(
+        tr("Search").to_owned(),
+        eng::body(),
+        color(p.text_tertiary),
     );
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, text));
-    response
+    job.wrap = egui::text::TextWrapping::truncate_at_width(width - 42.0);
+    let galley = ui.painter().layout_job(job);
+    let at = pos2(rect.left() + 30.0, rect.center().y - galley.size().y / 2.0);
+    ui.painter().galley(at, galley, color(p.text_tertiary));
+    let name = tr("Search files and commands");
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::SearchInput, true, name));
+    response.on_hover_text(name)
 }
 
 /// The app icon, drawn from the embedded PNG.
@@ -2365,6 +2386,41 @@ mod tab_tests {
         });
         out.textures_delta.clear();
         assert!(checked);
+    }
+}
+
+#[cfg(test)]
+mod bar_tests {
+    use super::search_width;
+
+    #[test]
+    fn the_search_is_the_suites_width_and_gives_way_in_a_narrow_window() {
+        assert_eq!(search_width(1300.0), Some(200.0));
+        assert_eq!(search_width(650.0), Some(150.0));
+        assert_eq!(search_width(560.0), None);
+    }
+
+    #[test]
+    fn every_icon_of_the_bar_and_its_menus_exists() {
+        for name in [
+            "home",
+            "sidebar",
+            "menu",
+            "sparkle",
+            "terminal",
+            "search",
+            "plus",
+            "file-text",
+            "folder",
+            "import",
+            "log-out",
+            "settings",
+            "keyboard",
+            "refresh",
+            "info",
+        ] {
+            assert!(nodalia_theme::icons::get(name).is_some(), "{name}");
+        }
     }
 }
 
