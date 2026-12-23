@@ -111,9 +111,13 @@ impl std::error::Error for DecodeError {}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Decoded {
-    /// The text with `\n` line endings.
+    /// The text with `\n` line endings. A file that mixes both kinds keeps its `\r\n` here, so
+    /// saving it changes no line the person did not touch.
     pub text: String,
+    /// How the lines end; for a mixed file, how new ones will.
     pub line_ending: LineEnding,
+    /// Some lines end in `\r\n` and others in `\n`.
+    pub mixed_endings: bool,
     pub bom: bool,
     /// The encoding the bytes were read as, and the one they are written back in.
     pub charset: Charset,
@@ -166,10 +170,11 @@ fn finish(body: &[u8], charset: Charset, bom: bool) -> Decoded {
     let text = text.into_owned();
     let crlf = text.matches("\r\n").count();
     let lf = text.matches('\n').count() - crlf;
-    if crlf > lf {
+    if crlf > 0 && lf == 0 {
         Decoded {
             text: text.replace("\r\n", "\n"),
             line_ending: LineEnding::CrLf,
+            mixed_endings: false,
             bom,
             charset,
         }
@@ -177,6 +182,7 @@ fn finish(body: &[u8], charset: Charset, bom: bool) -> Decoded {
         Decoded {
             text,
             line_ending: LineEnding::Lf,
+            mixed_endings: crlf > 0,
             bom,
             charset,
         }
@@ -191,9 +197,14 @@ pub fn encode(text: &str, line_ending: LineEnding, bom: bool) -> Vec<u8> {
     }
     match line_ending {
         LineEnding::Lf => out.extend_from_slice(text.as_bytes()),
-        LineEnding::CrLf => out.extend_from_slice(text.replace('\n', "\r\n").as_bytes()),
+        LineEnding::CrLf => out.extend_from_slice(with_crlf(text).as_bytes()),
     }
     out
+}
+
+/// Every line break as `\r\n`, also those that already are.
+fn with_crlf(text: &str) -> String {
+    text.replace("\r\n", "\n").replace('\n', "\r\n")
 }
 
 /// The text has a character the encoding cannot write.
@@ -216,7 +227,7 @@ pub fn encode_as(
     let text = match line_ending {
         LineEnding::Lf => text,
         LineEnding::CrLf => {
-            owned = text.replace('\n', "\r\n");
+            owned = with_crlf(text);
             owned.as_str()
         }
     };
@@ -264,9 +275,27 @@ mod tests {
     }
 
     #[test]
-    fn a_mostly_lf_file_stays_lf() {
-        let d = decode(b"a\nb\nc\r\n").unwrap();
-        assert_eq!(d.line_ending, LineEnding::Lf);
+    fn a_file_with_both_line_endings_keeps_each_one() {
+        for bytes in [
+            &b"a\nb\nc\r\n"[..],
+            b"a\r\nb\r\nc\nd\r\n",
+            b"\r\n\n",
+            b"a\rb\r\nc\n",
+        ] {
+            let d = decode(bytes).unwrap();
+            assert!(d.mixed_endings);
+            assert_eq!(encode(&d.text, d.line_ending, d.bom), bytes);
+        }
+        assert!(!decode(b"a\r\nb\r\n").unwrap().mixed_endings);
+        assert!(!decode(b"a\nb\n").unwrap().mixed_endings);
+    }
+
+    #[test]
+    fn crlf_is_never_doubled() {
+        let mixed = "a\r\nb\nc\r\n";
+        assert_eq!(encode(mixed, LineEnding::CrLf, false), b"a\r\nb\r\nc\r\n");
+        let latin = encode_as(mixed, LineEnding::CrLf, false, Charset::WINDOWS_1252);
+        assert_eq!(latin.unwrap(), b"a\r\nb\r\nc\r\n");
     }
 
     #[test]

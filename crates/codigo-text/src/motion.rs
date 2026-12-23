@@ -20,7 +20,7 @@ pub fn is_word_char(c: char) -> bool {
 }
 
 pub fn class(c: char) -> CharClass {
-    if c == '\n' {
+    if c == '\n' || c == '\r' {
         CharClass::Newline
     } else if c.is_whitespace() {
         CharClass::Space
@@ -34,6 +34,15 @@ pub fn class(c: char) -> CharClass {
 /// Lines longer than this move one character at a time instead of one grapheme.
 const GRAPHEME_LINE_LIMIT: usize = 4096;
 
+/// Where the line after `line` starts, or the end of the text.
+fn next_line_start(rope: &Rope, line: usize) -> usize {
+    if line + 1 < rope.len_lines() {
+        rope.line_to_char(line + 1)
+    } else {
+        rope.len_chars()
+    }
+}
+
 /// The offset one grapheme cluster after `idx`.
 pub fn next_grapheme(rope: &Rope, idx: usize) -> usize {
     let len = rope.len_chars();
@@ -42,7 +51,7 @@ pub fn next_grapheme(rope: &Rope, idx: usize) -> usize {
     }
     let line = rope.char_to_line(idx);
     let start = rope.line_to_char(line);
-    let end = (line_end_char(rope, line) + 1).min(len);
+    let end = next_line_start(rope, line);
     if end - start > GRAPHEME_LINE_LIMIT {
         return idx + 1;
     }
@@ -66,7 +75,7 @@ pub fn prev_grapheme(rope: &Rope, idx: usize) -> usize {
     let idx = idx.min(rope.len_chars());
     let line = rope.char_to_line(idx - 1);
     let start = rope.line_to_char(line);
-    let end = (line_end_char(rope, line) + 1).min(rope.len_chars());
+    let end = next_line_start(rope, line);
     if end - start > GRAPHEME_LINE_LIMIT {
         return idx - 1;
     }
@@ -89,8 +98,9 @@ pub fn word_start_before(rope: &Rope, idx: usize) -> usize {
     if i == 0 {
         return 0;
     }
-    if rope.char(i - 1) == '\n' {
-        return i - 1;
+    if class(rope.char(i - 1)) == CharClass::Newline {
+        let crlf = i >= 2 && rope.char(i - 1) == '\n' && rope.char(i - 2) == '\r';
+        return if crlf { i - 2 } else { i - 1 };
     }
     while i > 0 && class(rope.char(i - 1)) == CharClass::Space {
         i -= 1;
@@ -115,8 +125,9 @@ pub fn word_end_after(rope: &Rope, idx: usize) -> usize {
     if i >= len {
         return len;
     }
-    if rope.char(i) == '\n' {
-        return i + 1;
+    if class(rope.char(i)) == CharClass::Newline {
+        let crlf = i + 1 < len && rope.char(i) == '\r' && rope.char(i + 1) == '\n';
+        return if crlf { i + 2 } else { i + 1 };
     }
     while i < len && class(rope.char(i)) == CharClass::Space {
         i += 1;
@@ -233,6 +244,22 @@ mod tests {
         assert_eq!(prev_grapheme(&rope, 0), 0);
         assert_eq!(next_grapheme(&rope, 0), 1);
         assert_eq!(prev_grapheme(&rope, 2), 1);
+    }
+
+    /// A file that mixes line endings keeps its `\r\n` in the text.
+    #[test]
+    fn a_crlf_break_is_one_step() {
+        let rope = Rope::from_str("ab\r\ncd\n");
+        assert_eq!(next_grapheme(&rope, 2), 4);
+        assert_eq!(prev_grapheme(&rope, 4), 2);
+        assert_eq!(word_end_after(&rope, 0), 2);
+        assert_eq!(word_end_after(&rope, 2), 4);
+        assert_eq!(word_start_before(&rope, 4), 2);
+        assert_eq!(line_end_char(&rope, 0), 2);
+        assert_eq!(line_end_char(&rope, 1), 6);
+        let lone = Rope::from_str("a\rb");
+        assert_eq!(word_end_after(&lone, 1), 2);
+        assert_eq!(word_start_before(&lone, 2), 1);
     }
 
     #[test]

@@ -109,6 +109,9 @@ pub fn line_end_char(rope: &Rope, line: usize) -> usize {
     let mut end = next;
     if end > start && rope.char(end - 1) == '\n' {
         end -= 1;
+        if end > start && rope.char(end - 1) == '\r' {
+            end -= 1;
+        }
     }
     end
 }
