@@ -45,6 +45,7 @@ pub const LANGUAGES: &[LangInfo] = &[
         catalog: "",
     },
     lang!("es", "Español"),
+    lang!("ar", "العربية"),
     lang!("bg", "Български"),
     lang!("bs", "Bosanski"),
     lang!("cs", "Čeština"),
@@ -52,9 +53,13 @@ pub const LANGUAGES: &[LangInfo] = &[
     lang!("de", "Deutsch"),
     lang!("fi", "Suomi"),
     lang!("fr", "Français"),
+    lang!("he", "עברית"),
     lang!("hu", "Magyar"),
     lang!("id", "Bahasa Indonesia"),
     lang!("it", "Italiano"),
+    lang!("ja", "日本語"),
+    lang!("ka", "ქართული"),
+    lang!("ko", "한국어"),
     lang!("nb", "Norsk bokmål"),
     lang!("nl", "Nederlands"),
     lang!("pl", "Polski"),
@@ -66,6 +71,8 @@ pub const LANGUAGES: &[LangInfo] = &[
     lang!("tr", "Türkçe"),
     lang!("uk", "Українська"),
     lang!("vi", "Tiếng Việt"),
+    lang!("zh-hans", "简体中文"),
+    lang!("zh-hant", "繁體中文"),
 ];
 
 /// A position in [`LANGUAGES`]; only built from it, so always valid.
@@ -98,6 +105,9 @@ impl Lang {
         let tag = tag.split(['.', '@']).next().unwrap_or("");
         let language = tag.split('-').next().unwrap_or("");
         let code = match language {
+            "zh" => chinese(tag),
+            "iw" => "he",
+            "in" => "id",
             "no" | "nn" => "nb",
             "pt" => "pt-br",
             other => other,
@@ -118,6 +128,17 @@ impl Lang {
     /// The language a settings value names: a code such as `es`, or `auto` for the system's.
     pub fn from_setting(value: &str) -> Lang {
         Lang::from_code(value).unwrap_or_else(Lang::system)
+    }
+}
+
+/// Which Chinese catalog a `zh` tag asks for: Traditional when it names that script or a
+/// region that writes it, Simplified otherwise.
+fn chinese(tag: &str) -> &'static str {
+    let mut parts = tag.split('-').skip(1);
+    if parts.any(|p| matches!(p, "hant" | "tw" | "hk" | "mo")) && !tag.contains("hans") {
+        "zh-hant"
+    } else {
+        "zh-hans"
     }
 }
 
@@ -326,6 +347,14 @@ mod tests {
             ("nn_NO", "nb"),
             ("no", "nb"),
             ("sr@latin", "sr"),
+            ("zh_CN.UTF-8", "zh-hans"),
+            ("zh", "zh-hans"),
+            ("zh-Hant", "zh-hant"),
+            ("zh_TW", "zh-hant"),
+            ("zh-HK", "zh-hant"),
+            ("zh-Hans-HK", "zh-hans"),
+            ("iw_IL", "he"),
+            ("ja_JP.UTF-8", "ja"),
             ("en_US", "en"),
         ] {
             assert_eq!(Lang::from_tag(tag).map(Lang::code), Some(code), "{tag}");

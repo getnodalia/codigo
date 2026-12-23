@@ -1,0 +1,1012 @@
+# Hebrew (he) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(מנותק)
+	(nothing)	(ללא)
+	1 day ago	לפני יום אחד
+	1 hour ago	לפני שעה
+	1 minute ago	לפני דקה
+	1 month ago	לפני חודש
+	1 year ago	לפני שנה
+	A change takes effect when Código restarts.	השינוי ייכנס לתוקף כאשר Código יופעל מחדש.
+	A cloud or service token is in the source	קיים טוקן של שירות או ענן בקוד המקור
+	A code editor for any language, with AI built in, native and fast.	עורך קוד לכל שפה, עם בינה מלאכותית מובנית, מקורי ומהיר.
+	A colour is written in the code	צבע כתוב בתוך הקוד
+	A comment promises work	הערה מבטיחה עבודה
+	A debugging session is already running.	סשן ניפוי באגים כבר פועל.
+	A path or a name such as fish or zsh. Empty uses your login shell.	נתיב או שם כגון fish או zsh. ריק משתמש בטרמינל של הכניסה שלך.
+	A private key is in the source	מפתח פרטי נמצא בקוד המקור
+	A shell command is run from a string	פקודת מעטפת מופעלת ממחרוזת
+	A weak hash function is used	נעשה שימוש בפונקציית hash חלשה
+	A whole project	פרויקט שלם
+	Abort the merge	בטל את המיזוג
+	About Código	אודות Código
+	Accept suggestions with Enter	אשר הצעות עם Enter
+	Accounts	חשבונות
+	Add cursor above	הוסף סמן מעל
+	Add cursor below	הוסף סמן מתחת
+	Add next occurrence	הוסף את ההופעה הבאה
+	Add the string and its translation to the sorted SPANISH table.	הוסף את המחרוזת ואת תרגומה לטבלת SPANISH הממוינת.
+	Add your API key in the assistant settings first.	הוסף תחילה את מפתח ה-API בהגדרות העוזר.
+	Address (leave empty for the usual one)	כתובת (השאר ריק לכתובת הרגילה)
+	Address, or group/project on GitLab	כתובת, או קבוצה/פרויקט ב-GitLab
+	Address, or owner/name on GitHub	כתובת, או בעלים/שם ב-GitHub
+	Advanced	מתקדם
+	After a delay	לאחר השהיה
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	לאחר הפסקה, כאשר השינוי שביצעת נראה נדרש בשורה אחרת (שם ששונה ועדיין בשימוש למטה, קריאה ל-update), טקסט השורה החדשה מופיע בסופה, ו-Tab מחיל אותו. לאחר כל הפסקה נשלח הקובץ הפתוח לספק, ולכן האפשרות כבויה עד שתפעיל אותה.
+	Allow	אפשר
+	Allow this step?	לאשר את השלב הזה?
+	Already formatted.	כבר מעוצב.
+	An API key is saved.	מפתח ה-API נשמר.
+	An empty page	דף ריק
+	An http:// address sends data in the clear	כתובת http:// שולחת נתונים בלי הצפנה
+	An overview of the whole file beside the editor.	תצוגה כללית של הקובץ כולו לצד העורך.
+	Analyze	נתח
+	Analyze quality	נתח איכות
+	Analyze the code quality and security	נתח את איכות הקוד ואבטחתו
+	Analyzing…	מנתח…
+	Analyzing… {} of {} files	מנתח… {} מתוך {} קבצים
+	Animated	מונפש
+	Another program changed this file while you were editing it.	תוכנית אחרת שינתה את הקובץ הזה בזמן שערכת אותו.
+	Any font installed on this computer. Fixed-width ones are the best for code.	כל גופן מותקן במחשב. גופנים ברוחב קבוע מתאימים ביותר לקוד.
+	Appearance	מראה
+	Applied. Undo brings the old code back.	הוחל. ביטול יחזיר את הקוד הישן.
+	Apply	החל
+	Apply all {} changes	החל את כל {} השינויים
+	Apply the latest stash and remove it	החל את ה-stash האחרון והסר אותו
+	Apply the stash and keep it	החל את ה-stash ושמור אותו
+	Apply to {}	החל על {}
+	Approve	אשר
+	Approved.	אושר.
+	Arguments	ארגומנטים
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	שאל על הקוד שלך, או השתמש בתפריט העוזר על בחירה. הוא רואה את הקובץ הפתוח ומציע שינויים שאתה מאשר או דוחה. ציין קובץ עם @name. דבר לא נשלח עד שתבקש.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	שאל על הקוד שלך, או השתמש בתפריט העוזר על בחירה. דבר לא נשלח עד שתבקש.
+	Ask before	שאל לפני
+	Ask the assistant about the selected output	שאל את העוזר על הפלט שנבחר
+	Ask the assistant…	שאל את העוזר…
+	Assistant	עוזר
+	Assistant provider and key	ספק העוזר והמפתח
+	Assistant settings	הגדרות העוזר
+	Assistant settings…	הגדרות העוזר…
+	Attributes	מאפיינים
+	Auto save	שמירה אוטומטית
+	Auto save delay	השהיית שמירה אוטומטית
+	Avoid eval and exec: parse the data, or call the function directly.	הימנע מ-eval ומ-exec: נתח את הנתונים, או קרא לפונקציה ישירות.
+	Back to the editor	חזרה לעורך
+	Background	רקע
+	Blinking cursor	סמן מהבהב
+	Block	בלוק
+	Blocker	חוסם
+	Booleans	בוליאנים
+	Brackets	סוגריים
+	Branch name	שם הענף
+	Break the branches into smaller functions or simplify the conditions.	פצל את הענפים לפונקציות קטנות יותר, או פשט את התנאים.
+	Breakpoint on line {}	נקודת עצירה בשורה {}
+	Breakpoints	נקודות עצירה
+	Browse…	עיון…
+	Bug	באג
+	Build command	פקודת בנייה
+	Build the project	בנה את הפרויקט
+	Building and starting the debugger…	בונה ומפעיל את מנפה הבאגים…
+	Built-in	מובנה
+	Built-in types	טיפוסים מובנים
+	By language	לפי שפה
+	Call stack	מחסנית קריאות
+	Cancel	ביטול
+	Certificate checks are turned off	בדיקות התעודות כבויות
+	Change	שנה
+	Change language mode…	שנה מצב שפה…
+	Change the language of this file	שנה את שפת הקובץ הזה
+	Changed {} places in {} files.	שונו {} מקומות ב-{} קבצים.
+	Changes ({})	שינויים ({})
+	Changes requested.	התבקשו שינויים.
+	Changes {} line(s) of {}. Undo brings the old code back.	משנה {} שורות מתוך {}. ביטול יחזיר את הקוד הישן.
+	Check for updates when Código starts	בדוק עדכונים בעת הפעלת Código
+	Check for updates…	בדוק עדכונים…
+	Check out the branch	עבור לענף
+	Check the code	בדוק את הקוד
+	Checked out the pull request	עבר לבקשת המשיכה
+	Checking the code's quality	בודק את איכות הקוד
+	Checks	בדיקות
+	Chevrons in the gutter to collapse blocks of code.	חיצים בשוליים לקיפול בלוקים של קוד.
+	Choose	בחר
+	Choose a file…	בחר קובץ…
+	Choose…	בחר…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude או סוכן אחר פועל בחלון הזה עם כלי העוזר: רק בפרויקט הזה, שואל מה שהעוזר שואל, ואתה רואה כל צעד.
+	Clear the conversation	נקה את השיחה
+	Click again to discard	לחץ שוב כדי לבטל
+	Click again to discard this file's changes	לחץ שוב כדי לבטל את השינויים בקובץ הזה
+	Click again to drop this stash	לחץ שוב כדי למחוק את ה-stash הזה
+	Click again to reset everything	לחץ שוב כדי לאפס הכול
+	Click one to turn it on or off	לחץ על אחד כדי להפעיל או לכבות
+	Click to comment on this line	לחץ כדי להגיב על השורה הזו
+	Click to type	לחץ כדי להקליד
+	Clone	שכפל
+	Clone a GitLab project…	שכפל פרויקט GitLab…
+	Clone a repository	שכפל מאגר
+	Clone a repository…	שכפל מאגר…
+	Clone repository…	שכפל מאגר…
+	Cloned. The project is open.	שוכפל. הפרויקט פתוח.
+	Cloning…	משכפל…
+	Close	סגור
+	Close all tabs	סגור את כל הכרטיסיות
+	Close brackets and quotes automatically	סגור סוגריים וגרשיים אוטומטית
+	Close folder	סגור תיקייה
+	Close other tabs	סגור כרטיסיות אחרות
+	Close tab	סגור כרטיסייה
+	Close the terminal	סגור את הטרמינל
+	Code colours	צבעי קוד
+	Code folding	קיפול קוד
+	Code font	גופן קוד
+	Code in any language, with AI beside you.	כתוב קוד בכל שפה, עם בינה מלאכותית לצדך.
+	Code is run from a string	הקוד מופעל ממחרוזת
+	Code smell	ריח קוד
+	Colour	צבע
+	Colour theme	ערכת צבעים
+	Columns where a thin line is drawn, such as 80, 100.	עמודות שבהן מצויר קו דק, כגון 80, 100.
+	Command	פקודה
+	Command palette…	פלטת פקודות…
+	Comment	הערה
+	Comment on the line	הגב על השורה
+	Comment on this line…	הגב על השורה הזו…
+	Comment posted.	ההערה פורסמה.
+	Comments	הערות
+	Commit	קומיט
+	Commit ({})	קומיט ({})
+	Commit the staged changes	בצע קומיט לשינויים המוכנים
+	Committed	בוצע קומיט
+	Configure…	הגדר…
+	Conflict {} of {}	התנגשות {} מתוך {}
+	Connect an agent	חבר סוכן
+	Connecting to GitHub…	מתחבר ל-GitHub…
+	Connecting to GitLab…	מתחבר ל-GitLab…
+	Constants	קבועים
+	Continue	המשך
+	Contrast	ניגודיות
+	Control flow	זרימת בקרה
+	Conversation	שיחה
+	Conversation ({})	שיחה ({})
+	Convert indentation to spaces	המר הזחה לרווחים
+	Convert indentation to tabs	המר הזחה לטאבים
+	Convert line endings to CRLF	המר סיומות שורה ל-CRLF
+	Convert line endings to LF	המר סיומות שורה ל-LF
+	Copied.	הועתק.
+	Copy	העתק
+	Copy MCP setup	העתק הגדרת MCP
+	Copy code	העתק קוד
+	Copy path	העתק נתיב
+	Copy relative path	העתק נתיב יחסי
+	Copy the code	העתק את הקוד
+	Copy the command	העתק את הפקודה
+	Copy the file's path	העתק את נתיב הקובץ
+	Copy the file's path in the project	העתק את נתיב הקובץ בתוך הפרויקט
+	Could not create the app: {}	לא ניתן ליצור את האפליקציה: {}
+	Could not save the preferences.	לא ניתן לשמור את ההעדפות.
+	Could not start the debugger.	לא ניתן להפעיל את מנפה הבאגים.
+	Create	צור
+	Create a merge request	צור בקשת מיזוג
+	Create a merge request…	צור בקשת מיזוג…
+	Create a pull request	צור בקשת משיכה
+	Create a pull request…	צור בקשת משיכה…
+	Create a token on the server	צור טוקן בשרת
+	Create branch “{}”	צור ענף “{}”
+	Create merge request	צור בקשת מיזוג
+	Create pull request	צור בקשת משיכה
+	Created pull request #{}.	נוצרה בקשת המשיכה #{}.
+	Created the branch	הענף נוצר
+	Created the merge request.	בקשת המיזוג נוצרה.
+	Created {}	נוצר {}
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	יוצר אפליקציית egui בשפת העיצוב של Nodalia עם ערכת הנושא המשותפת, חלון אודות, ספרדית ואנגלית, כללי הבדיקה וה-CI של שאר האפליקציות.
+	Creating…	יוצר…
+	Critical	קריטי
+	Current	נוכחי
+	Current line	השורה הנוכחית
+	Cursor	סמן
+	Cursor style	סגנון סמן
+	Customize keyboard shortcuts…	התאם קיצורי מקלדת…
+	Cut	גזור
+	Código can debug Rust, C, C++, Python and Go so far.	Código יכול עד כה לנפות באגים ב-Rust, C, C++, Python ו-Go.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código לא זיהה את הפרויקט הזה. הקלד את הפקודה פעם אחת; היא נשמרת בתיקיית .codigo של הפרויקט ומשמשת מכאן והלאה.
+	Código's banner while the window gets ready.	הבאנר של Código בזמן שהחלון נטען.
+	Dangerous things	דברים מסוכנים
+	Dark	כהה
+	Data is loaded in a way that can run code	נתונים נטענים בצורה שעלולה להריץ קוד
+	Debug	ניפוי באגים
+	Debug output left in the code	פלט ניפוי באגים שנשאר בקוד
+	Delete	מחק
+	Delete line	מחק שורה
+	Delete {}?	למחוק את {}?
+	Describe the change	תאר את השינוי
+	Describe the change…	תאר את השינוי…
+	Development	פיתוח
+	Discard changes	בטל שינויים
+	Discard hunk	בטל קטע
+	Display	תצוגה
+	Do it now, or track it as an issue and remove the comment.	עשה זאת עכשיו, או עקוב אחריו כבעיה והסר את ההערה.
+	Document	מסמך
+	Document this code	תעד את הקוד הזה
+	Documentation comments	הערות תיעוד
+	Don't allow	אל תאפשר
+	Don't save	אל תשמור
+	Drop the stash	מחק את ה-stash
+	Drop to copy into {}	שחרר כדי להעתיק אל {}
+	Drop to open	שחרר כדי לפתוח
+	Duplicate	שכפל
+	Duplicate line down	שכפל שורה למטה
+	Duplicate line up	שכפל שורה למעלה
+	Edit	ערוך
+	Edit breakpoint (condition or log message)…	ערוך נקודת עצירה (תנאי או הודעת יומן)…
+	Edit user snippets	ערוך קטעי קוד של משתמש
+	Edit with AI	ערוך בעזרת AI
+	Edit with AI…	ערוך בעזרת AI…
+	Editing {}	עורך את {}
+	Editor	עורך
+	Editor colours	צבעי העורך
+	Emphasis	הדגשה
+	Enter this code on github.com:	הזן את הקוד הזה ב-github.com:
+	Errors, completions and go to definition.	שגיאות, השלמות ומעבר להגדרה.
+	Escape sequences	רצפי בריחה
+	Evaluate	הערך
+	Everything	הכול
+	Everything here is saved in this file. You can also edit it by hand.	כל מה שכאן נשמר בקובץ הזה. אפשר גם לערוך אותו ביד.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	הכול: לפני כל שינוי ופקודה. דברים מסוכנים: לפני מחיקת קבצים, דחיפה, sudo או גישה מחוץ לפרויקט. ללא: לעולם לא שואל, אבל פקודות שעלולות למחוק את הקבצים שלך עדיין נדחות.
+	Expand selection	הרחב בחירה
+	Explain	הסבר
+	Explain the output of {}	הסבר את הפלט של {}
+	Explain this code	הסבר את הקוד הזה
+	Explorer	סייר
+	Expression, then Enter	ביטוי, ואז Enter
+	Failed	נכשל
+	Fetch	משוך
+	Fetched	נמשך
+	File	קובץ
+	Files	קבצים
+	Files ({})	קבצים ({})
+	Files and saving	קבצים ושמירה
+	Filter commands…	סנן פקודות…
+	Find	חפש
+	Find all references	מצא את כל ההפניות
+	Find next	מצא הבא
+	Find previous	מצא קודם
+	Finished	הסתיים
+	Fix	תקן
+	Fix the error in the console with AI	תקן את השגיאה בקונסולה בעזרת AI
+	Fix the error in {}	תקן את השגיאה ב-{}
+	Fix this code	תקן את הקוד הזה
+	Fix this error with AI	תקן את השגיאה הזו בעזרת AI
+	Fixed-width only	רוחב קבוע בלבד
+	Focus editor	מיקוד העורך
+	Focus explorer	מיקוד הסייר
+	Fold	קפל
+	Fold all	קפל הכול
+	Folder	תיקייה
+	Folders you open appear here.	תיקיות שתפתח יופיעו כאן.
+	Follow the system, or always light or dark.	עקוב אחר המערכת, או תמיד בהירה או כהה.
+	Font	גופן
+	Font size	גודל גופן
+	For the terminals opened from now on.	למסופים שייפתחו מעתה.
+	Forget	שכח
+	Forget the recent folders	שכח את התיקיות האחרונות
+	Format document	עצב מסמך
+	Formatted.	עוצב.
+	Formatting {}	מעצב את {}
+	From GitHub or a link	מ-GitHub או מקישור
+	From your computer	מהמחשב שלך
+	Function {} is too complex	הפונקציה {} מורכבת מדי
+	Function {} is too long	הפונקציה {} ארוכה מדי
+	Function {} takes too many parameters	לפונקציה {} יש יותר מדי פרמטרים
+	Functions	פונקציות
+	Git	Git
+	Git is busy; wait for it to finish.	Git עסוק; המתן לסיומו.
+	Git is working…	Git עובד…
+	GitHub	GitHub
+	GitHub account	חשבון GitHub
+	GitHub has no diff to show for this file.	ל-GitHub אין הבדלים להציג עבור הקובץ הזה.
+	GitLab	GitLab
+	GitLab account	חשבון GitLab
+	GitLab server	שרת GitLab
+	Go	Go
+	Go back	חזור אחורה
+	Go forward	קדימה
+	Go to definition	מעבר להגדרה
+	Go to file…	מעבר לקובץ…
+	Go to implementations	מעבר למימושים
+	Go to line…	מעבר לשורה…
+	Go to matching bracket	מעבר לסוגר התואם
+	Go to symbol in file…	מעבר לסמל בקובץ…
+	Go to the next problem	מעבר לבעיה הבאה
+	Go to the previous problem	מעבר לבעיה הקודמת
+	Go to type definition	מעבר להגדרת הטיפוס
+	Goes back to how Código was when it was installed. Your recent projects are kept.	חוזר למצבו של Código בעת ההתקנה. הפרויקטים האחרונים שלך נשמרים.
+	Goes back to the colours of the theme.	חוזר לצבעי ערכת הנושא.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	טקסט אפור אחרי הסמן שאותו מקבל Tab. אחרי כל הפסקה בהקלדה הוא שולח את הקוד סביב הסמן לספק, ולכן הוא כבוי עד שתפעיל אותו. Ctrl+Alt+Space מבקש הצעה אחת, לא משנה מה מוגדר כאן.
+	Group related parameters into a struct.	קבץ פרמטרים קשורים למבנה אחד.
+	HTML is written from a string	HTML נכתב ממחרוזת
+	Has merge conflicts	יש התנגשויות מיזוג
+	Headings	כותרות
+	Help	עזרה
+	Hide the terminal	הסתר את המסוף
+	High contrast	ניגודיות גבוהה
+	Highlight occurrences	הדגש מופעים
+	Highlight the current line	הדגש את השורה הנוכחית
+	Highlighting	הדגשה
+	History	היסטוריה
+	Home	דף הבית
+	How do you build this project?	איך בונים את הפרויקט הזה?
+	How do you check this project?	איך בודקים את הפרויקט הזה?
+	How do you run this project?	איך מפעילים את הפרויקט הזה?
+	How do you test this project?	איך בודקים (מריצים מבחנים) את הפרויקט הזה?
+	How long after the last edit.	כמה זמן אחרי העריכה האחרונה.
+	How much room each line takes, as a multiple of the font size.	כמה מקום תופסת כל שורה, כפולה של גודל הגופן.
+	How the window looks and moves.	איך החלון נראה ונע.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	אייקון: אלן טיורינג, מתוך תמונת הדרכון שלו בגיל 16 (נחלת הכלל).
+	Import	ייבוא
+	Import a VS Code theme…	ייבא ערכת נושא של VS Code…
+	Imported the theme {}.	ערכת הנושא {} יובאה.
+	Include the selected code	כלול את הקוד שנבחר
+	Incoming	נכנס
+	Indent	הזחה
+	Indent guides	מדריכי הזחה
+	Indentation	הזחה
+	Indentation of new files	הזחה של קבצים חדשים
+	Info	מידע
+	Initialise repository	אתחל מאגר
+	Initialised	אותחל
+	Insert a final newline on save	הוסף שורה ריקה בסוף בשמירה
+	Insert line above	הוסף שורה מעל
+	Insert line below	הוסף שורה מתחת
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	התקן את כלי המפתחים של Apple: הם מביאים את מנפה הבאגים. ואז לחץ F6 שוב.
+	Install Python, then its debugger, and press F6 again.	התקן את Python ואת מנפה הבאגים שלו, ולחץ F6 שוב.
+	Install it with: {}	התקן אותו בעזרת: {}
+	Install the debugger from a terminal, then press F6 again.	התקן את מנפה הבאגים מהמסוף, ואז לחץ F6 שוב.
+	Install the developer tools	התקן את כלי המפתחים
+	Interface	ממשק
+	Interface text does not go through tr()	טקסט הממשק אינו עובר דרך tr()
+	Interface zoom	זום ממשק
+	Into this folder	לתיקייה הזו
+	Issues	בעיות
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	הוא קורא קבצים, עורך אותם ומריץ פקודות בפרויקט בעצמו, ואתה רואה כל צעד. כבוי: הוא רק עונה ומציע שינויים שאתה מיישם.
+	It will be cloned to {}	הוא ישוכפל אל {}
+	Join lines	חבר שורות
+	Keep TLS verification on; trust a private authority instead.	השאר את אימות TLS פעיל; במקום זאת סמוך על רשות פרטית.
+	Keep both	שמור את שניהם
+	Keep current	שמור את הנוכחי
+	Keep incoming	שמור את הנכנס
+	Keep the lines that open the blocks you are inside pinned to the top.	נעץ בראש את השורות שפותחות את הבלוקים שבתוכם אתה נמצא.
+	Key removed.	המפתח הוסר.
+	Key saved in the system keyring.	המפתח נשמר במחזיק המפתחות של המערכת.
+	Keyboard shortcuts	קיצורי מקלדת
+	Keywords	מילות מפתח
+	Labels	תוויות
+	Language	שפה
+	Language servers	שרתי שפה
+	Language servers are turned off. Turn them on in Preferences to see errors here.	שרתי השפה כבויים. הפעל אותם בהעדפות כדי לראות כאן שגיאות.
+	Language servers, and how far the assistant may go.	שרתי שפה, ועד כמה העוזר רשאי להמשיך.
+	Leave a comment	השאר הערה
+	Let agents on this computer work in Nodalia apps	אפשר לסוכנים במחשב הזה לעבוד באפליקציות Nodalia
+	Let the assistant see the open file and the project	אפשר לעוזר לראות את הקובץ הפתוח ואת הפרויקט
+	Let the assistant work on its own	אפשר לעוזר לעבוד בעצמו
+	Letters before suggesting	אותיות לפני הצעה
+	Light	בהיר
+	Line	שורה
+	Line endings of new files	סיומות שורה של קבצים חדשים
+	Line height	גובה שורה
+	Line number (1–{})	מספר שורה (1–{})
+	Line numbers	מספרי שורות
+	Line {}	שורה {}
+	Line {} (before the change)	שורה {} (לפני השינוי)
+	Line {}, column {}	שורה {}, עמודה {}
+	Lines the terminal remembers	שורות שהמסוף זוכר
+	Links	קישורים
+	Listing the project	מציג את רשימת הפרויקט
+	Listing {}	מציג את {}
+	Loading…	טוען…
+	Login shell	מעטפת הכניסה
+	Logs: {}	יומנים: {}
+	Long lines continue on the next row instead of scrolling sideways.	שורות ארוכות ממשיכות בשורה הבאה במקום גלילה הצידה.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	חפש סודות קשיחים בקוד, קוד לא בטוח, פונקציות מורכבות וקוד מועתק.
+	Looking at the editor	מביט בעורך
+	Looking for a saved key…	מחפש מפתח שמור…
+	Looking for problems	מחפש בעיות
+	Looking for the installed fonts…	מחפש את הגופנים המותקנים…
+	Looking up {}	מחפש את {}
+	Macros	מאקרו
+	Main menu	התפריט הראשי
+	Major	מרכזי
+	Makes the whole window bigger or smaller.	מגדיל או מקטין את החלון כולו.
+	Mark as resolved	סמן כנפתר
+	Mark the bracket beside the cursor and the one it pairs with.	סמן את הסוגר לצד הסמן ואת הסוגר המתאים לו.
+	Match brackets	התאמת סוגריים
+	Match case	התאם רישיות
+	Maximize	הגדל
+	Merge a branch into this one	מזג ענף לתוך זה
+	Merge a branch into this one…	מזג ענף לתוך זה…
+	Merge requests	בקשות מיזוג
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	בקשות מיזוג, בעיות ושכפול. הטוקן נשמר במחזיק המפתחות של המערכת.
+	Merging: all conflicts are resolved. Commit to finish.	מיזוג: כל ההתנגשויות נפתרו. בצע קומיט לסיום.
+	Merging: {} files still have conflicts.	מיזוג: ל-{} קבצים עדיין יש התנגשויות.
+	Message	הודעה
+	Methods	מתודות
+	Mine	שלי
+	Minimize	מזער
+	Minor	משני
+	Model	מודל
+	Model for suggestions as you type (optional)	מודל להצעות בזמן ההקלדה (אופציונלי)
+	More panels	חלונות נוספים
+	Move line down	העבר שורה למטה
+	Move line up	העבר שורה למעלה
+	Move the shared code into one function.	העבר את הקוד המשותף לפונקציה אחת.
+	My app	האפליקציה שלי
+	Name	שם
+	Namespaces	מרחבי שמות
+	New Nodalia app	אפליקציית Nodalia חדשה
+	New Nodalia app…	אפליקציית Nodalia חדשה…
+	New file	קובץ חדש
+	New file…	קובץ חדש…
+	New folder	תיקייה חדשה
+	New folder…	תיקייה חדשה…
+	New name	שם חדש
+	New terminal	מסוף חדש
+	Next match	ההתאמה הבאה
+	Next tab	הכרטיסייה הבאה
+	No API key is saved yet.	עדיין לא נשמר מפתח API.
+	No branches match.	אין ענפים תואמים.
+	No changes to show.	אין שינויים להצגה.
+	No command matches.	אין פקודה תואמת.
+	No conflicts are left in this file.	לא נותרו התנגשויות בקובץ הזה.
+	No debugger found for {}.	לא נמצא מנפה באגים עבור {}.
+	No definition found.	לא נמצאה הגדרה.
+	No encoding matches.	אין קידוד תואם.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	לא נפתח בורר קבצים. התקן את xdg-desktop-portal או את zenity, או הקלד את הנתיב כאן.
+	No file chooser opened. Type the folder in the field instead.	לא נפתח בורר קבצים. הקלד את התיקייה בשדה במקום זאת.
+	No file matches.	אין קובץ תואם.
+	No folder is open.	אין תיקייה פתוחה.
+	No font matches.	אין גופן תואם.
+	No implementation found.	לא נמצא מימוש.
+	No information here.	אין מידע כאן.
+	No keyring is available: the key is kept until Código closes.	מחזיק מפתחות אינו זמין: המפתח נשמר עד שייסגר Código.
+	No language matches.	אין שפה תואמת.
+	No merge is in progress.	אין מיזוג בתהליך.
+	No open issues.	אין בעיות פתוחות.
+	No open merge requests.	אין בקשות מיזוג פתוחות.
+	No open pull requests.	אין בקשות משיכה פתוחות.
+	No parameter hints here.	אין רמזים לפרמטרים כאן.
+	No problems in the files a language server has looked at.	אין בעיות בקבצים שבדק שרת השפה.
+	No problems in this file.	אין בעיות בקובץ הזה.
+	No projects.	אין פרויקטים.
+	No quick fixes here.	אין תיקונים מהירים כאן.
+	No recent folder matches.	אין תיקייה אחרונה תואמת.
+	No references found.	לא נמצאו הפניות.
+	No repositories.	אין מאגרים.
+	No results	אין תוצאות
+	No results.	אין תוצאות.
+	No settings match “{}”.	אין הגדרות תואמות ל-“{}”.
+	No symbol matches.	אין סמל תואם.
+	No symbols found.	לא נמצאו סמלים.
+	No text changes to show.	אין שינויי טקסט להצגה.
+	No type definition found.	לא נמצאה הגדרת טיפוס.
+	No way to run this project was found. Use the terminal.	לא נמצאה דרך להפעיל את הפרויקט הזה. השתמש במסוף.
+	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia עוקבת אחרי החלון. האחרות מגדירות אותו גם הן כבהיר או כהה.
+	Nodalia rule	כלל Nodalia
+	None. Click a line number's margin, or press F9.	אין. לחץ על השוליים של מספר שורה, או לחץ F9.
+	Not committed yet	עוד לא בוצע קומיט
+	Nothing	כלום
+	Nothing is waiting for your review.	שום דבר לא ממתין לבדיקתך.
+	Nothing to change.	אין מה לשנות.
+	Nothing to commit. The working tree is clean.	אין מה לבצע קומיט. עץ העבודה נקי.
+	Nothing to go back to.	אין למה לחזור.
+	Nothing to go forward to.	אין למה להמשיך.
+	Nothing to report.	אין מה לדווח.
+	Nothing to stash. The working tree is clean.	אין מה לשמור ב-stash. עץ העבודה נקי.
+	Numbers	מספרים
+	Off	כבוי
+	Ollama (this computer)	Ollama (המחשב הזה)
+	Ollama runs on this computer: nothing leaves it.	Ollama פועל על המחשב הזה: שום דבר לא יוצא ממנו.
+	On Home, your last tabs stay open behind it.	בדף הבית, הכרטיסיות האחרונות שלך נשארות פתוחות מאחוריו.
+	Only the worst findings are shown.	מוצגים רק הממצאים הגרועים ביותר.
+	Only what you type is sent.	נשלח רק מה שאתה מקליד.
+	Only {}	רק {}
+	Open	פתח
+	Open a file and the assistant can see it.	פתח קובץ כדי שהעוזר יוכל לראות אותו.
+	Open a file first.	פתח קובץ תחילה.
+	Open a folder first.	פתח תיקייה תחילה.
+	Open a folder to run its tasks.	פתח תיקייה כדי להריץ את המשימות שלה.
+	Open a folder to see its changes.	פתח תיקייה כדי לראות את השינויים שלה.
+	Open a recent folder…	פתח תיקייה אחרונה…
+	Open as a draft	פתח כטיוטה
+	Open file	פתח קובץ
+	Open file…	פתח קובץ…
+	Open folder	פתח תיקייה
+	Open folder…	פתח תיקייה…
+	Open github.com	פתח את github.com
+	Open on GitHub	פתח ב-GitHub
+	Open on GitLab	פתח ב-GitLab
+	Open recent folder…	פתח תיקייה אחרונה…
+	OpenAI-compatible	תואם OpenAI
+	Opening {}	פותח את {}
+	Opening {}…	פותח את {}…
+	Operators	אופרטורים
+	Or log this message and keep running; {expression} prints a value:	או רשום את ההודעה הזו והמשך לרוץ; {expression} מדפיס ערך:
+	Or paste a personal access token	או הדבק טוקן גישה אישי
+	Other literals	ליטרלים אחרים
+	Outdent	הקטן הזחה
+	Output	פלט
+	Overwrite	דרוס
+	Own text size for the terminal	גודל טקסט משלו למסוף
+	Parameters	פרמטרים
+	Part of Nodalia · Engineering	חלק מ-Nodalia · הנדסה
+	Pass the program and its arguments as a list and skip the shell.	העבר את התוכנית וארגומנטים שלה כרשימה, ודלג על הטרמינל.
+	Paste	הדבק
+	Paste an API key	הדבק מפתח API
+	Paste it into the MCP settings of Claude or another agent.	הדבק אותו בהגדרות MCP של Claude או של סוכן אחר.
+	Path copied.	הנתיב הועתק.
+	Paused: {}	מושהה: {}
+	Personal access token	טוקן גישה אישי
+	Pipeline {}	צינור {}
+	Plain text	טקסט רגיל
+	Possible hard-coded password or key	ייתכן סיסמה או מפתח קשיח בקוד
+	Preferences	העדפות
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	לחץ F6 או על כפתור הבאג כדי להריץ את הפרויקט תחת מנפה הבאגים. לחץ על השוליים של העורך כדי להגדיר נקודות עצירה.
+	Previous match	ההתאמה הקודמת
+	Previous tab	הכרטיסייה הקודמת
+	Problem	בעיה
+	Problems	בעיות
+	Program	תוכנית
+	Projects	פרויקטים
+	Properties	מאפיינים
+	Provider	ספק
+	Pull	משוך
+	Pull requests	בקשות משיכה
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	בקשות משיכה, בעיות ושכפול. הטוקן נשמר במחזיק המפתחות של המערכת.
+	Pulled	נמשך
+	Punctuation	פיסוק
+	Push	דחוף
+	Pushed	נדחף
+	Put the caret on a name to rename it.	הצב את הסמן על שם כדי לשנות את שמו.
+	Quality	איכות
+	Quality gate failed	שער האיכות נכשל
+	Quality gate passed	שער האיכות עבר
+	Quality gate: needs attention	שער האיכות: דורש תשומת לב
+	Quick fix	תיקון מהיר
+	Quick fix…	תיקון מהיר…
+	Quit	יציאה
+	Read secrets from the environment or a secret store, never from the source.	קרא סודות מהסביבה או ממאגר סודות, לעולם לא מקוד המקור.
+	Reading the changes…	קורא את השינויים…
+	Reading the file…	קורא את הקובץ…
+	Reading the project…	קורא את הפרויקט…
+	Reading the repository…	קורא את המאגר…
+	Reading {}	קורא את {}
+	Reads a theme file (.json) and uses its colours for the editor.	קורא קובץ ערכת נושא (.json) ומשתמש בצבעיו לעורך.
+	Reason: {}	סיבה: {}
+	Recent folders	תיקיות אחרונות
+	Recent folders to remember	תיקיות אחרונות לזכור
+	Redo	בצע שוב
+	Reduce motion	הפחת תנועה
+	Refactor	ריפקטורינג
+	Refactor this code	בצע ריפקטורינג לקוד הזה
+	Refresh	רענן
+	Refresh GitHub	רענן GitHub
+	Refresh GitLab	רענן GitLab
+	Regular expression	ביטוי רגולרי
+	Reject	דחה
+	Rejected	נדחה
+	Reload from disk	טען מחדש מהדיסק
+	Remove breakpoint	הסר נקודת עצירה
+	Remove duplicate lines	הסר שורות כפולות
+	Remove it, or use the project's logging.	הסר אותו, או השתמש ברישום היומן של הפרויקט.
+	Remove key	הסר מפתח
+	Remove the key, rotate it, and load it from a file or a secret store.	הסר את המפתח, החלף אותו וטען אותו מקובץ או ממאגר סודות.
+	Rename	שנה שם
+	Rename symbol	שנה שם לסמל
+	Rename symbol…	שנה שם לסמל…
+	Rename…	שנה שם…
+	Renaming {}	משנה את השם של {}
+	Reopen closed tab	פתח מחדש כרטיסייה שנסגרה
+	Reopen with encoding…	פתח מחדש עם קידוד…
+	Reopened as {}.	נפתח מחדש כ-{}.
+	Replace	החלף
+	Replace all	החלף הכול
+	Replace with	החלף ב-
+	Replace {} matches in {} files? Press again	להחליף {} התאמות ב-{} קבצים? לחץ שוב
+	Replaced {} matches in {} files.	הוחלפו {} התאמות ב-{} קבצים.
+	Replaced {} matches.	הוחלפו {} התאמות.
+	Reply	השב
+	Report a problem	דווח על בעיה
+	Repositories	מאגרים
+	Request changes	בקש שינויים
+	Reset	אפס
+	Reset all preferences	אפס את כל ההעדפות
+	Reset colours	אפס צבעים
+	Reset zoom	אפס זום
+	Resolve the conflicts	פתור את ההתנגשויות
+	Resolve…	פתור…
+	Restore	שחזר
+	Return an error with ? or handle the None and Err cases.	החזר שגיאה עם ? או טפל במקרים None ו-Err.
+	Reverse lines	הפוך שורות
+	Review my changes	בדוק את השינויים שלי
+	Review my changes with AI	בדוק את השינויים שלי בעזרת AI
+	Review posted.	הבדיקה פורסמה.
+	Review the staged changes	בדוק את השינויים המוכנים
+	Review with AI	בדיקה בעזרת AI
+	Revoke the token, create a new one and keep it out of the repository.	בטל את הטוקן, צור חדש, והשאר אותו מחוץ למאגר.
+	Rulers	סרגלים
+	Run	הפעל
+	Run the project	הפעל את הפרויקט
+	Run the tests	הפעל את המבחנים
+	Running	רץ
+	Running {}	רץ: {}
+	Running…	מפעיל…
+	SQL built by joining strings	SQL שנבנה על ידי חיבור מחרוזות
+	Same as above	זהה לעיל
+	Save	שמור
+	Save all	שמור הכול
+	Save and debug	שמור ונפה באגים
+	Save and run	שמור והפעל
+	Save as	שמור בשם
+	Save as…	שמור בשם…
+	Save key	שמור מפתח
+	Save the file first to choose its encoding.	שמור את הקובץ תחילה כדי לבחור את הקידוד שלו.
+	Save the file first to copy its path.	שמור את הקובץ תחילה כדי להעתיק את הנתיב שלו.
+	Save the file first to set a breakpoint in it.	שמור את הקובץ תחילה כדי להגדיר בו נקודת עצירה.
+	Save the file, or close it without saving, to reopen it in another encoding.	שמור את הקובץ, או סגור אותו בלי לשמור, כדי לפתוח אותו מחדש בקידוד אחר.
+	Save with encoding…	שמור עם קידוד…
+	Saved as {}.	נשמר בשם {}.
+	Saves changed files by itself.	שומר קבצים ששונו באופן אוטומטי.
+	Saving	שומר
+	Saving {}	שומר את {}
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	ציין איזו תוכנית לנפות. Código זוכר אותה בתיקיית .codigo של הפרויקט. קובץ הפעלה מקורי, סקריפט Python או קובץ Go עובדים.
+	Scroll past the end of the file	גלילה מעבר לסוף הקובץ
+	Scrolling	גלילה
+	Search	חיפוש
+	Search files and commands	חפש קבצים ופקודות
+	Search fonts	חפש גופנים
+	Search in project	חפש בפרויקט
+	Search in the folder	חפש בתיקייה
+	Search settings	חפש הגדרות
+	Searching for {}	מחפש את {}
+	Searching…	מחפש…
+	Secret	סוד
+	Security hotspot	נקודה רגישה לאבטחה
+	Select a language…	בחר שפה…
+	Select all	בחר הכול
+	Select all occurrences	בחר את כל ההופעות
+	Select less code to edit at once.	בחר פחות קוד לעריכה בבת אחת.
+	Select line	בחר שורה
+	Selection	בחירה
+	Send	שלח
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	שולח את הקובץ שבעורך, את הבחירה שלך ואת רשימת הקבצים בתיקייה עם כל שאלה, כדי שיוכל לענות על הקוד שלך ולהציע שינויים. כבוי: נשלח רק מה שאתה מקליד.
+	Server	שרת
+	Set textContent, or sanitise the markup before it reaches the page.	הגדר textContent, או נקה את הסימון לפני שהוא מגיע לדף.
+	Settings file	קובץ הגדרות
+	Shade the other places the word under the cursor appears.	צבע ברקע את המקומות האחרים שבהם מופיעה המילה שמתחת לסמן.
+	Shell	מעטפת
+	Shell program	תוכנית מעטפת
+	Show GitHub pull requests and issues	הצג בקשות משיכה ובעיות של GitHub
+	Show GitLab merge requests and issues	הצג בקשות מיזוג ובעיות של GitLab
+	Show hidden files	הצג קבצים מוסתרים
+	Show in file manager	הצג במנהל הקבצים
+	Show information about the symbol	הצג מידע על הסמל
+	Show minimap	הצג מפת-על
+	Show or hide the assistant	הצג או הסתר את העוזר
+	Show or hide the sidebar	הצג או הסתר את הסרגל הצדי
+	Show or hide the terminal	הצג או הסתר את המסוף
+	Show parameter hints	הצג רמזים לפרמטרים
+	Show replace	הצג החלפה
+	Show source control	הצג בקרת מקור
+	Show the assistant	הצג את העוזר
+	Show the debugger	הצג את מנפה הבאגים
+	Show the files Git ignores	הצג את הקבצים ש-Git מתעלם מהם
+	Show the loading banner	הצג את באנר הטעינה
+	Show the minimap	הצג את מפת-העל
+	Show the problems	הצג את הבעיות
+	Show whitespace	הצג רווחים
+	Show who changed each line	הצג מי שינה כל שורה
+	Show who changed the line	הצג מי שינה את השורה
+	Shrink selection	כווץ בחירה
+	Sign in	התחבר
+	Sign in to GitHub first.	התחבר ל-GitHub תחילה.
+	Sign in to GitHub…	התחבר ל-GitHub…
+	Sign in to GitLab first.	התחבר ל-GitLab תחילה.
+	Sign in to GitLab…	התחבר ל-GitLab…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	התחבר כדי לשכפל פרויקטים, ולראות ולבדוק בקשות מיזוג ובעיות בלי לעזוב את Código. פועל עם gitlab.com ועם שרת GitLab משלך.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	התחבר כדי לשכפל מאגרים, ולראות ולבדוק בקשות משיכה ובעיות בלי לעזוב את Código.
+	Sign in with GitHub	התחבר עם GitHub
+	Sign in with the GitHub CLI	התחבר עם GitHub CLI
+	Sign in…	התחבר…
+	Sign out of GitHub	התנתק מ-GitHub
+	Sign out of GitLab	התנתק מ-GitLab
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	התחברות מהדפדפן דורשת אפליקציית GitHub OAuth. השתמש ב-GitHub CLI או בטוקן במקום זאת.
+	Signed in as {}	מחובר כ-{}
+	Signed in as {} on {}	מחובר כ-{} ב-{}
+	Signed in to GitHub as {}.	מחובר ל-GitHub כ-{}.
+	Signed in to GitLab as {}.	מחובר ל-GitLab כ-{}.
+	Signed out of GitHub.	התנתקת מ-GitHub.
+	Signed out of GitLab.	התנתקת מ-GitLab.
+	Single cursor	סמן יחיד
+	Some of what you dropped could not be opened.	חלק ממה שהשלכת לא נפתח.
+	Something with that name already exists here.	כבר קיים כאן משהו בשם הזה.
+	Sort lines ascending	מיין שורות בסדר עולה
+	Sort lines descending	מיין שורות בסדר יורד
+	Source code	קוד מקור
+	Source control	בקרת מקור
+	Spaces	רווחים
+	Spaces and tabs as dots and arrows.	רווחים וטאבים כנקודות וחיצים.
+	Spaces per level	רווחים לכל רמה
+	Spaces: {}	רווחים: {}
+	Split it into smaller functions that each do one thing.	פצל אותו לפונקציות קטנות, שכל אחת עושה דבר אחד.
+	Split the editor	פצל את העורך
+	Stage	הכן
+	Stage all	הכן הכול
+	Stage all changes	הכן את כל השינויים
+	Stage hunk	הכן קטע
+	Stage the changes to commit first.	הכן את השינויים לקומיט תחילה.
+	Staged changes ({})	שינויים מוכנים ({})
+	Staged everything	הכול הוכן
+	Standard	רגיל
+	Start	התחל
+	Start a new thread	התחל שרשור חדש
+	Start debugging	התחל ניפוי באגים
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	התחל את הקובץ ב-// SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	מתחיל…
+	Startup	הפעלה
+	Stash the changes	שמור את השינויים ב-stash
+	Stashes ({})	stash ({})
+	Step into	היכנס לתוך
+	Step out	צא החוצה
+	Step over	דלג מעל
+	Sticky scroll	גלילה דביקה
+	Still	עדיין
+	Still reading the project; try again in a moment.	עדיין קורא את הפרויקט; נסה שוב בעוד רגע.
+	Stop	עצור
+	Stop debugging	עצור ניפוי באגים
+	Stop only when this expression is true:	עצור רק כאשר הביטוי הזה נכון:
+	Stop the running program	עצור את התוכנית שרצה
+	Stopped.	נעצר.
+	Strings	מחרוזות
+	Stronger borders and text, for easier reading.	גבולות וטקסט חזקים יותר, לקריאה קלה יותר.
+	Suggest code as you type	הצע קוד בזמן ההקלדה
+	Suggest code at the caret	הצע קוד במיקום הסמן
+	Suggest completions	הצע השלמות
+	Suggest the next edit	הצע את העריכה הבאה
+	Suggest while typing	הצע בזמן ההקלדה
+	Switch branch	החלף ענף
+	Switch or create a branch	החלף ענף או צור ענף
+	Switch or create a branch…	החלף ענף או צור ענף…
+	Switch to a branch first.	עבור תחילה לענף.
+	Switched branch	הענף הוחלף
+	System	מערכת
+	Tabs	טאבים
+	Tags	תגיות
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	קח אותו מאסימוני ערכת הנושא (look.palette) כדי שכל ערכת נושא ומצב ניגודיות יעבדו.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	אמור לעוזר מה לעשות והוא יעשה זאת: הוא קורא את הפרויקט שלך, עורך קבצים ומריץ פקודות, ואתה רואה כל צעד. אפשר לעצור אותו בכל עת. ציין קובץ עם @name. דבר לא נשלח עד שתבקש.
+	Terminal	מסוף
+	Terminal {}	מסוף {}
+	Text	טקסט
+	Text without Spanish: {}	טקסט בלי ספרדית: {}
+	That did not work: {}	זה לא עבד: {}
+	That file already exists.	הקובץ הזה כבר קיים.
+	That file does not exist.	הקובץ הזה לא קיים.
+	That file is closed.	הקובץ הזה סגור.
+	That file is not a theme: {}	הקובץ הזה אינו ערכת נושא: {}
+	That folder no longer exists.	התיקייה הזו כבר לא קיימת.
+	That is not a server address such as gitlab.com.	זו לא כתובת שרת כמו gitlab.com.
+	That name is not valid.	השם הזה אינו תקין.
+	That path is outside the project.	הנתיב הזה נמצא מחוץ לפרויקט.
+	The API key saved in another Nodalia app is used.	נעשה שימוש במפתח ה-API ששמור באפליקציית Nodalia אחרת.
+	The answer had no code to put in.	התשובה לא הכילה קוד להכניס.
+	The assistant is asking before it goes on.	העוזר שואל לפני שהוא ממשיך.
+	The assistant is still answering.	העוזר עדיין עונה.
+	The assistant sees: {}.	העוזר רואה: {}.
+	The branch is pushed to GitHub first.	הענף נדחף תחילה ל-GitHub.
+	The branch is pushed to GitLab first.	הענף נדחף תחילה ל-GitLab.
+	The change could not be applied.	לא ניתן היה להחיל את השינוי.
+	The change has no text to replace.	לשינוי אין טקסט להחלפה.
+	The colours of the editor. The sample follows every change.	צבעי העורך. הדוגמה מתעדכנת עם כל שינוי.
+	The debugging session ended.	סשן ניפוי הבאגים הסתיים.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	כלי המפתחים כאן ישנים מדי להפעלת מנפה הבאגים. עדכן אותם ל-Xcode 16 או חדש יותר, או התקן LLVM עם Homebrew.
+	The file already uses {}.	לקובץ כבר יש {}.
+	The file changed on disk	הקובץ השתנה על הדיסק
+	The file changed on disk and was reloaded.	הקובץ השתנה על הדיסק ונטען מחדש.
+	The file changed since you asked. Ask again to get an up-to-date answer.	הקובץ השתנה מאז שביקשת. בקש שוב כדי לקבל תשובה עדכנית.
+	The file could not be read.	לא ניתן לקרוא את הקובץ.
+	The file could not be saved.	לא ניתן לשמור את הקובץ.
+	The file has no licence header	לקובץ אין כותרת רישיון
+	The file is removed from the disk for good. This cannot be undone.	הקובץ יוסר מהדיסק לתמיד. אי אפשר לבטל את הפעולה.
+	The file is still opening. Try again in a moment.	הקובץ עדיין נפתח. נסה שוב בעוד רגע.
+	The file is too big to be a theme.	הקובץ גדול מדי כדי להיות ערכת נושא.
+	The file is too large to open (the limit is 64 MB).	הקובץ גדול מדי לפתיחה (המגבלה היא 64 MB).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	התיקייה וכל מה שבתוכה יוסרו מהדיסק לתמיד. אי אפשר לבטל את הפעולה.
+	The folder of {} does not exist.	התיקייה של {} אינה קיימת.
+	The font {} could not be loaded.	לא ניתן לטעון את הגופן {}.
+	The font, the cursor and what is drawn around the code.	הגופן, הסמן ומה שמצויר סביב הקוד.
+	The key is kept in the system keyring and is sent only to the provider.	המפתח נשמר במחזיק המפתחות של המערכת ונשלח רק לספק.
+	The language of the interface.	שפת הממשק.
+	The language server could not answer.	שרת השפה לא הצליח לענות.
+	The language server is not ready yet.	שרת השפה עדיין לא מוכן.
+	The program exited with code {}.	התוכנית יצאה עם קוד {}.
+	The project folder cannot be read.	לא ניתן לקרוא את תיקיית הפרויקט.
+	The rest of this diff is on GitLab.	שאר הדיף הזה נמצא ב-GitLab.
+	The server's changes could not be applied.	לא ניתן היה להחיל את השינויים של השרת.
+	The services Código works with in your name.	השירותים ש-Código פועל מולם בשמך.
+	The settings folder could not be found.	לא נמצאה תיקיית ההגדרות.
+	The shell it starts and how it is shown.	המעטפת שממנה הוא מתחיל ואופן ההצגה שלה.
+	The shortcuts file could not be created.	לא ניתן ליצור את קובץ קיצורי המקלדת.
+	The size of the code, in points.	גודל הקוד, בנקודות.
+	The snippets file could not be created.	לא ניתן ליצור את קובץ הקטעים.
+	The system file chooser is not available, so type the path.	בורר הקבצים של המערכת אינו זמין, לכן הקלד את הנתיב.
+	The terminal could not be started.	לא ניתן היה להפעיל את המסוף.
+	The terminal could not be started: {}	לא ניתן היה להפעיל את המסוף: {}
+	The text changed while the server was working. Try again.	הטקסט השתנה בזמן שהשרת עבד. נסה שוב.
+	The text to replace is in the file {} times, so it is not clear which one.	הטקסט להחלפה מופיע בקובץ {} פעמים, ולכן לא ברור איזה מהם.
+	The text to replace is not in the file any more. Ask again.	הטקסט להחלפה כבר לא נמצא בקובץ. בקש שוב.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	הטוקן נשמר במחזיק המפתחות של המערכת, לעולם לא בקובץ, ונשלח רק לשרת הזה. נדרש היקף api.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	הטוקן נשמר במחזיק המפתחות של המערכת, לעולם לא בקובץ. נדרש היקף repo.
+	Theme	ערכת נושא
+	There are no changes to review.	אין שינויים לבדיקה.
+	There are no recent folders yet.	אין עדיין תיקיות אחרונות.
+	There is no code to ask about.	אין קוד לשאול עליו.
+	There is no language server for this file.	אין שרת שפה לקובץ הזה.
+	There is no output to ask about.	אין פלט לשאול עליו.
+	There is no suggestion here.	אין הצעה כאן.
+	There is nothing stashed.	אין שום דבר שנשמר ב-stash.
+	These files have changes that are not saved.	לקבצים האלה יש שינויים שלא נשמרו.
+	Thin vertical lines at each level of indentation.	קווים אנכיים דקים בכל רמה של הזחה.
+	Thinking…	חושב…
+	This block is copied from {}	הבלוק הזה הועתק מ-{}
+	This can panic and stop the program	זה עלול לגרום ל-panic ולעצור את התוכנית
+	This could lose work or reach outside the project. Allow it?	זה עלול לגרום לאובדן עבודה או לגישה מחוץ לפרויקט. לאשר?
+	This document has no file yet.	למסמך הזה עדיין אין קובץ.
+	This encoding cannot write the character {}. Nothing was saved.	הקידוד הזה לא יכול לכתוב את התו {}. שום דבר לא נשמר.
+	This file changed on disk while you had unsaved edits.	הקובץ הזה השתנה על הדיסק בזמן שהיו לך עריכות שלא נשמרו.
+	This file is not UTF-8 text.	הקובץ הזה אינו טקסט בקידוד UTF-8.
+	This file is too large to suggest code in.	הקובץ הזה גדול מדי כדי להציע בו קוד.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	לתיקייה הזו אין מרחק (remote) של GitHub. פתח מאגר משוכפל, או הסתכל בבקשות המשיכה שלך.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	לתיקייה הזו אין מרחק (remote) ב-{}. פתח פרויקט משוכפל, או הסתכל בבקשות המיזוג שלך.
+	This folder is not a GitHub repository.	התיקייה הזו אינה מאגר GitHub.
+	This folder is not a GitLab project.	התיקייה הזו אינה פרויקט GitLab.
+	This folder is not a git repository.	התיקייה הזו אינה מאגר git.
+	This language has no line comments.	לשפה הזו אין הערות שורה.
+	This looks like a binary file, so it was not opened.	נראה שזה קובץ בינארי, ולכן לא נפתח.
+	Title	כותרת
+	To review	לבדיקה
+	Toggle breakpoint	החלף נקודת עצירה
+	Toggle line comment	החלף הערת שורה
+	Tools and assistant	כלים ועוזר
+	Transform to lower case	המר לאותיות קטנות
+	Transform to title case	המר לאותיות רישיות בתחילת מילה
+	Transform to upper case	המר לאותיות גדולות
+	Transpose characters	החלף תווים
+	Trim trailing whitespace	קצץ רווחים בסוף השורה
+	Trim trailing whitespace on save	קצץ רווחים בסוף השורה בזמן השמירה
+	Try again	נסה שוב
+	Turns the animations off.	מכבה את האנימציות.
+	Type a command…	הקלד פקודה…
+	Type a path.	הקלד נתיב.
+	Types	טיפוסים
+	Typing	הקלדה
+	Underline	קו תחתון
+	Undo	בטל
+	Unfold	פתח קיפול
+	Unfold all	פתח את כל הקיפולים
+	Unsafe C function {}	פונקציית C לא בטוחה {}
+	Unsafe code	קוד לא בטוח
+	Unsaved changes	שינויים שלא נשמרו
+	Unstage	הסר מהכנה
+	Unstage hunk	הסר קטע מהכנה
+	Untitled	ללא שם
+	Use	השתמש
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	השתמש ב-SHA-256 ומעלה, ולסיסמאות השתמש בגיבוב סיסמה (argon2, bcrypt).
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	השתמש בגרסה מוגבלת (snprintf, strncpy, fgets) ובדוק את הגדלים.
+	Use bound parameters so input can never become part of the query.	השתמש בפרמטרים קשורים כדי שקלט לא יוכל להפוך לחלק מהשאילתה.
+	Use https:// unless this really is a local address.	השתמש ב-https:// אלא אם מדובר בכתובת מקומית באמת.
+	Use language servers for diagnostics when one is installed	השתמש בשרתי שפה לאבחון כשאחד מותקן
+	Use letters, digits and spaces, starting with a letter.	השתמש באותיות, ספרות ורווחים, והתחל באות.
+	Use the GitHub CLI session	השתמש בסשן של GitHub CLI
+	Use the built-in font	השתמש בגופן המובנה
+	Use yaml.safe_load, JSON or another format that cannot run code.	השתמש ב-yaml.safe_load, ב-JSON או בפורמט אחר שאינו יכול להריץ קוד.
+	Variables	משתנים
+	Version {}	גרסה {}
+	View	תצוגה
+	Vulnerability	פגיעות
+	Waiting for you to authorise…	ממתין לאישור שלך…
+	Website	אתר
+	What Código does for you while you write.	מה Código עושה בשבילך בזמן שאתה כותב.
+	What Código does while it opens.	מה Código עושה בזמן הפתיחה שלו.
+	What is listed above goes to {} with your question.	מה שמופיע למעלה נשלח אל {} יחד עם השאלה שלך.
+	What should the debugger start?	מה התוכנית לנפות צריכה להתחיל?
+	Wheel speed	מהירות גלגלת
+	When Código opens	כש-Código נפתח
+	When files are saved and which ones are listed.	מתי הקבצים נשמרים ואילו קבצים מוצגים.
+	When the window loses focus	כאשר החלון מאבד את המיקוד
+	When: {}	מתי: {}
+	Where the settings are kept, and starting over.	היכן נשמרות ההגדרות, והתחלה מחדש.
+	Which model answers, and where. Keys are kept in the system's keyring.	איזה מודל עונה, ואיפה. המפתחות נשמרים במחזיק המפתחות של המערכת.
+	Who last changed the line the cursor is on, at the end of the line.	מי שינה לאחרונה את השורה שבה נמצא הסמן, בסוף השורה.
+	Whole project	כל הפרויקט
+	Whole word	מילה שלמה
+	Width of a tab	רוחב של טאב
+	Window	חלון
+	Window buttons	כפתורי חלון
+	Window theme	ערכת נושא לחלון
+	Word wrap	גלישת מילים
+	Working…	עובד…
+	Wrap the unsafe part in a small safe function and say why it is sound.	עטוף את החלק הלא בטוח בפונקציה קטנה ובטוחה, וציין למה היא תקינה.
+	Write @codebase to search the whole project.	כתוב @codebase כדי לחפש בכל הפרויקט.
+	Write a comment…	כתוב הערה…
+	Write a commit message first.	כתוב תחילה הודעת קומיט.
+	Write a reply…	כתוב תגובה…
+	Write tests for	כתוב מבחנים עבור
+	Write tests for this code	כתוב מבחנים לקוד הזה
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	כתוב את האנגלית דרך tr() או trf() והוסף את הספרדית לטבלת SPANISH.
+	Write the commit message with AI	כתוב את הודעת הקומיט בעזרת AI
+	Write with AI	כתוב בעזרת AI
+	Writing {}	כותב את {}
+	Writing…	כותב…
+	You	אתה
+	Your last tabs	הכרטיסיות האחרונות שלך
+	Your question goes to {}.	השאלה שלך נשלחת אל {}.
+	Zoom in	הגדל תצוגה
+	Zoom out	הקטן תצוגה
+	approved	אושר
+	build/app, main.py…	build/app, main.py…
+	by {}	על ידי {}
+	class	מחלקה
+	constant	קבוע
+	constructor	בנאי
+	detached	מנותק
+	dismissed	נדחה
+	draft	טיוטה
+	enum	enum
+	enum member	איבר enum
+	event	אירוע
+	field	שדה
+	for example i > 3	לדוגמה i > 3
+	for example i is {i}	לדוגמה i הוא {i}
+	function	פונקציה
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com, או הכתובת של שרת GitLab משלך. טוקן פועל רק בשרת שעבורו נוצר.
+	interface	ממשק
+	internal	פנימי
+	just now	ממש עכשיו
+	keybindings.json: {}	keybindings.json: {}
+	method	מתודה
+	module	מודול
+	namespace	מרחב שמות
+	not published yet	עדיין לא פורסם
+	npm run dev, python3 app.py, make run…	npm run dev, python3 app.py, make run…
+	optional	אופציונלי
+	optional, run before debugging	אופציונלי, מורץ לפני ניפוי באגים
+	private	פרטי
+	property	מאפיין
+	requested changes	התבקשו שינויים
+	reviewed	נבדק
+	staged	מוכן להגשה
+	struct	struct
+	the project's file list	רשימת הקבצים של הפרויקט
+	the selection	הבחירה
+	type parameter	פרמטר טיפוס
+	variable	משתנה
+	{} already exists.	{} כבר קיים.
+	{} cursors	{} סמנים
+	{} days ago	לפני {} ימים
+	{} errors, {} warnings	{} שגיאות, {} אזהרות
+	{} files changed, +{} −{}	{} קבצים השתנו, +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} קבצים נשארו ללא שינוי: יש בהם שינויים שלא נשמרו או שהם אינם UTF-8.
+	{} files, {} lines	{} קבצים, {} שורות
+	{} hours ago	לפני {} שעות
+	{} into {}	{} אל {}
+	{} is a folder.	{} היא תיקייה.
+	{} is not a file.	{} אינו קובץ.
+	{} is not a folder.	{} אינו תיקייה.
+	{} is not installed	{} לא מותקן
+	{} is starting…	{} מתחיל…
+	{} matches	{} התאמות
+	{} minutes ago	לפני {} דקות
+	{} months ago	לפני {} חודשים
+	{} of {}	{} מתוך {}
+	{} references to “{}”	{} הפניות ל-“{}”
+	{} results	{} תוצאות
+	{} stopped	{} נעצר
+	{} to pull	{} למשיכה
+	{} to push	{} לדחיפה
+	{} years ago	לפני {} שנים

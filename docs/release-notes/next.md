@@ -12,7 +12,7 @@
 - **Agentes de fuera, por MCP.** Actívalo en Preferencias, *Herramientas y asistente*, y copia la configuración para tu
 - **La barra de título y los menús** siguen el diseño de la suite de ingeniería.
 - El icono estrena el nuevo estilo de Nodalia.
-- El texto nuevo está traducido a los 22 idiomas.
+- **Siete idiomas más.** Árabe, chino simplificado y tradicional, coreano, georgiano, hebreo y japonés, hasta un total de 29.
 
 ### Notas
 
@@ -30,7 +30,7 @@
 - **Agents from outside, over MCP.** Turn it on in Preferences, *Tools and assistant*, and copy the setup for your
 - **The title bar and the menus** follow the design of the Engineering suite.
 - The icon has the new Nodalia style.
-- The new text is translated into all 22 languages.
+- **Seven more languages.** Arabic, Simplified and Traditional Chinese, Georgian, Hebrew, Japanese and Korean, 29 in all.
 
 ### Notes
 

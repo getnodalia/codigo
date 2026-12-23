@@ -1,0 +1,1012 @@
+# Chinese (Simplified) (zh-hans) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(分离)
+	(nothing)	(无)
+	1 day ago	1 天前
+	1 hour ago	1 小时前
+	1 minute ago	1 分钟前
+	1 month ago	1 个月前
+	1 year ago	1 年前
+	A change takes effect when Código restarts.	更改将在 Código 重启后生效。
+	A cloud or service token is in the source	源代码中包含云服务或服务令牌
+	A code editor for any language, with AI built in, native and fast.	一款适用于任何语言的代码编辑器，内置 AI，原生且快速。
+	A colour is written in the code	代码中写入了颜色值
+	A comment promises work	注释中承诺了待办工作
+	A debugging session is already running.	调试会话已在运行。
+	A path or a name such as fish or zsh. Empty uses your login shell.	路径或名称，例如 fish 或 zsh。留空则使用登录 shell。
+	A private key is in the source	源代码中包含私钥
+	A shell command is run from a string	从字符串运行 shell 命令
+	A weak hash function is used	使用了弱哈希函数
+	A whole project	整个项目
+	Abort the merge	中止合并
+	About Código	关于 Código
+	Accept suggestions with Enter	按 Enter 接受建议
+	Accounts	账户
+	Add cursor above	在上方添加光标
+	Add cursor below	在下方添加光标
+	Add next occurrence	添加下一个匹配项
+	Add the string and its translation to the sorted SPANISH table.	将该字符串及其译文添加到已排序的 SPANISH 表中。
+	Add your API key in the assistant settings first.	请先在助手设置中添加 API 密钥。
+	Address (leave empty for the usual one)	地址（留空则使用默认地址）
+	Address, or group/project on GitLab	地址，或 GitLab 上的 group/project
+	Address, or owner/name on GitHub	地址，或 GitHub 上的 owner/name
+	Advanced	高级
+	After a delay	延迟后
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	停顿后，当你刚做的更改看起来需要在另一行同步修改（例如仍在下文使用的已重命名名称、需要更新的调用）时，该行的新文本会出现在行末，按 Tab 即可应用。每次停顿后都会把打开的文件发送给提供方，因此默认关闭，需手动开启。
+	Allow	允许
+	Allow this step?	允许此步骤？
+	Already formatted.	已经格式化。
+	An API key is saved.	API 密钥已保存。
+	An empty page	空白页
+	An http:// address sends data in the clear	http:// 地址会以明文发送数据
+	An overview of the whole file beside the editor.	编辑器旁边的整个文件概览。
+	Analyze	分析
+	Analyze quality	分析质量
+	Analyze the code quality and security	分析代码质量与安全性
+	Analyzing…	分析中…
+	Analyzing… {} of {} files	分析中… {} / {} 个文件
+	Animated	动画
+	Another program changed this file while you were editing it.	你编辑时，另一个程序修改了此文件。
+	Any font installed on this computer. Fixed-width ones are the best for code.	本机安装的任意字体。等宽字体最适合代码。
+	Appearance	外观
+	Applied. Undo brings the old code back.	已应用。撤销可恢复原代码。
+	Apply	应用
+	Apply all {} changes	应用全部 {} 处更改
+	Apply the latest stash and remove it	应用最新的储藏并将其删除
+	Apply the stash and keep it	应用储藏并保留
+	Apply to {}	应用到 {}
+	Approve	批准
+	Approved.	已批准。
+	Arguments	参数
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	询问关于代码的问题，或在选中内容上使用助手菜单。助手可以看到打开的文件，并提出你可以接受或拒绝的更改。输入 @名称 可提及文件。在你提问之前不会发送任何内容。
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	询问关于代码的问题，或在选中内容上使用助手菜单。在你提问之前不会发送任何内容。
+	Ask before	先询问
+	Ask the assistant about the selected output	就所选输出询问助手
+	Ask the assistant…	询问助手…
+	Assistant	助手
+	Assistant provider and key	助手提供方与密钥
+	Assistant settings	助手设置
+	Assistant settings…	助手设置…
+	Attributes	属性
+	Auto save	自动保存
+	Auto save delay	自动保存延迟
+	Avoid eval and exec: parse the data, or call the function directly.	避免使用 eval 和 exec：解析数据，或直接调用函数。
+	Back to the editor	返回编辑器
+	Background	背景
+	Blinking cursor	光标闪烁
+	Block	块
+	Blocker	阻断项
+	Booleans	布尔值
+	Brackets	括号
+	Branch name	分支名称
+	Break the branches into smaller functions or simplify the conditions.	将分支拆分为更小的函数，或简化条件。
+	Breakpoint on line {}	第 {} 行的断点
+	Breakpoints	断点
+	Browse…	浏览…
+	Bug	缺陷
+	Build command	构建命令
+	Build the project	构建项目
+	Building and starting the debugger…	正在构建并启动调试器…
+	Built-in	内置
+	Built-in types	内置类型
+	By language	按语言
+	Call stack	调用堆栈
+	Cancel	取消
+	Certificate checks are turned off	证书检查已关闭
+	Change	更改
+	Change language mode…	更改语言模式…
+	Change the language of this file	更改此文件的语言
+	Changed {} places in {} files.	更改了 {} 处，涉及 {} 个文件。
+	Changes ({})	更改（{}）
+	Changes requested.	已请求修改。
+	Changes {} line(s) of {}. Undo brings the old code back.	更改 {} 行，共 {} 行。撤销可恢复原代码。
+	Check for updates when Código starts	Código 启动时检查更新
+	Check for updates…	检查更新…
+	Check out the branch	检出该分支
+	Check the code	检查代码
+	Checked out the pull request	已检出该拉取请求
+	Checking the code's quality	正在检查代码质量
+	Checks	检查项
+	Chevrons in the gutter to collapse blocks of code.	边栏中的折叠箭头，用于折叠代码块。
+	Choose	选择
+	Choose a file…	选择文件…
+	Choose…	选择…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude 或其他代理可通过助手工具在此窗口中工作：仅限本项目，会询问助手所询问的内容，并且你能看到每一步。
+	Clear the conversation	清空对话
+	Click again to discard	再次点击以放弃
+	Click again to discard this file's changes	再次点击以放弃此文件的更改
+	Click again to drop this stash	再次点击以删除此储藏
+	Click again to reset everything	再次点击以重置全部
+	Click one to turn it on or off	点击某项即可开启或关闭
+	Click to comment on this line	点击以在此行添加评论
+	Click to type	点击即可输入
+	Clone	克隆
+	Clone a GitLab project…	克隆 GitLab 项目…
+	Clone a repository	克隆仓库
+	Clone a repository…	克隆仓库…
+	Clone repository…	克隆仓库…
+	Cloned. The project is open.	已克隆，项目已打开。
+	Cloning…	正在克隆…
+	Close	关闭
+	Close all tabs	关闭所有标签页
+	Close brackets and quotes automatically	自动闭合括号和引号
+	Close folder	关闭文件夹
+	Close other tabs	关闭其他标签页
+	Close tab	关闭标签页
+	Close the terminal	关闭终端
+	Code colours	代码颜色
+	Code folding	代码折叠
+	Code font	代码字体
+	Code in any language, with AI beside you.	任何语言的代码，AI 随时相伴。
+	Code is run from a string	从字符串运行代码
+	Code smell	代码坏味道
+	Colour	颜色
+	Colour theme	颜色主题
+	Columns where a thin line is drawn, such as 80, 100.	绘制细线的列，例如 80、100。
+	Command	命令
+	Command palette…	命令面板…
+	Comment	注释
+	Comment on the line	对该行添加评论
+	Comment on this line…	对此行添加评论…
+	Comment posted.	评论已发布。
+	Comments	评论
+	Commit	提交
+	Commit ({})	提交（{}）
+	Commit the staged changes	提交已暂存的更改
+	Committed	已提交
+	Configure…	配置…
+	Conflict {} of {}	冲突 {}/{}
+	Connect an agent	连接代理
+	Connecting to GitHub…	正在连接 GitHub…
+	Connecting to GitLab…	正在连接 GitLab…
+	Constants	常量
+	Continue	继续
+	Contrast	对比度
+	Control flow	控制流
+	Conversation	对话
+	Conversation ({})	对话（{}）
+	Convert indentation to spaces	将缩进转换为空格
+	Convert indentation to tabs	将缩进转换为制表符
+	Convert line endings to CRLF	将换行符转换为 CRLF
+	Convert line endings to LF	将换行符转换为 LF
+	Copied.	已复制。
+	Copy	复制
+	Copy MCP setup	复制 MCP 设置
+	Copy code	复制代码
+	Copy path	复制路径
+	Copy relative path	复制相对路径
+	Copy the code	复制代码
+	Copy the command	复制命令
+	Copy the file's path	复制文件路径
+	Copy the file's path in the project	复制文件在项目中的路径
+	Could not create the app: {}	无法创建应用：{}
+	Could not save the preferences.	无法保存偏好设置。
+	Could not start the debugger.	无法启动调试器。
+	Create	创建
+	Create a merge request	创建合并请求
+	Create a merge request…	创建合并请求…
+	Create a pull request	创建拉取请求
+	Create a pull request…	创建拉取请求…
+	Create a token on the server	在服务器上创建令牌
+	Create branch “{}”	创建分支“{}”
+	Create merge request	创建合并请求
+	Create pull request	创建拉取请求
+	Created pull request #{}.	已创建拉取请求 #{}。
+	Created the branch	已创建分支
+	Created the merge request.	已创建合并请求。
+	Created {}	已创建 {}
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	使用共享主题、“关于”窗口、中英文界面，以及其他应用的 lint 和 CI，创建一个采用 Nodalia 设计语言的 egui 应用。
+	Creating…	正在创建…
+	Critical	严重
+	Current	当前
+	Current line	当前行
+	Cursor	光标
+	Cursor style	光标样式
+	Customize keyboard shortcuts…	自定义键盘快捷键…
+	Cut	剪切
+	Código can debug Rust, C, C++, Python and Go so far.	目前 Código 可以调试 Rust、C、C++、Python 和 Go。
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código 无法识别此项目。请输入一次该命令，它会保存在项目的 .codigo 文件夹中，之后直接使用。
+	Código's banner while the window gets ready.	窗口准备期间显示的 Código 横幅。
+	Dangerous things	危险操作
+	Dark	深色
+	Data is loaded in a way that can run code	以可执行代码的方式加载数据
+	Debug	调试
+	Debug output left in the code	代码中残留调试输出
+	Delete	删除
+	Delete line	删除行
+	Delete {}?	删除 {}？
+	Describe the change	描述更改
+	Describe the change…	描述更改…
+	Development	开发
+	Discard changes	放弃更改
+	Discard hunk	放弃此代码块
+	Display	显示
+	Do it now, or track it as an issue and remove the comment.	立即处理，或将其记录为议题并删除该注释。
+	Document	文档
+	Document this code	为此代码编写文档
+	Documentation comments	文档注释
+	Don't allow	不允许
+	Don't save	不保存
+	Drop the stash	删除储藏
+	Drop to copy into {}	拖放以复制到 {}
+	Drop to open	拖放以打开
+	Duplicate	复制副本
+	Duplicate line down	向下复制行
+	Duplicate line up	向上复制行
+	Edit	编辑
+	Edit breakpoint (condition or log message)…	编辑断点（条件或日志消息）…
+	Edit user snippets	编辑用户代码片段
+	Edit with AI	使用 AI 编辑
+	Edit with AI…	使用 AI 编辑…
+	Editing {}	正在编辑 {}
+	Editor	编辑器
+	Editor colours	编辑器颜色
+	Emphasis	强调
+	Enter this code on github.com:	在 github.com 上输入此代码：
+	Errors, completions and go to definition.	错误提示、补全与跳转到定义。
+	Escape sequences	转义序列
+	Evaluate	求值
+	Everything	全部
+	Everything here is saved in this file. You can also edit it by hand.	此处的所有内容都保存在此文件中，你也可以手动编辑。
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	全部：每次更改和命令执行前询问。危险操作：删除文件、推送、sudo 或访问项目外部之前询问。无：从不询问，但可能清空文件的命令仍会被拒绝。
+	Expand selection	扩展选区
+	Explain	解释
+	Explain the output of {}	解释 {} 的输出
+	Explain this code	解释此代码
+	Explorer	资源管理器
+	Expression, then Enter	表达式，然后按 Enter
+	Failed	失败
+	Fetch	获取
+	Fetched	已获取
+	File	文件
+	Files	文件
+	Files ({})	文件（{}）
+	Files and saving	文件与保存
+	Filter commands…	筛选命令…
+	Find	查找
+	Find all references	查找所有引用
+	Find next	查找下一个
+	Find previous	查找上一个
+	Finished	已完成
+	Fix	修复
+	Fix the error in the console with AI	用 AI 修复控制台中的错误
+	Fix the error in {}	修复 {} 中的错误
+	Fix this code	修复此代码
+	Fix this error with AI	用 AI 修复此错误
+	Fixed-width only	仅等宽字体
+	Focus editor	聚焦编辑器
+	Focus explorer	聚焦资源管理器
+	Fold	折叠
+	Fold all	全部折叠
+	Folder	文件夹
+	Folders you open appear here.	你打开的文件夹会显示在这里。
+	Follow the system, or always light or dark.	跟随系统，或始终使用浅色或深色。
+	Font	字体
+	Font size	字号
+	For the terminals opened from now on.	针对此后新打开的终端生效。
+	Forget	忘记
+	Forget the recent folders	忘记最近的文件夹
+	Format document	格式化文档
+	Formatted.	已格式化。
+	Formatting {}	正在格式化 {}
+	From GitHub or a link	来自 GitHub 或链接
+	From your computer	来自你的电脑
+	Function {} is too complex	函数 {} 过于复杂
+	Function {} is too long	函数 {} 过长
+	Function {} takes too many parameters	函数 {} 的参数过多
+	Functions	函数
+	Git	Git
+	Git is busy; wait for it to finish.	Git 正忙，请等待其完成。
+	Git is working…	Git 正在工作…
+	GitHub	GitHub
+	GitHub account	GitHub 账户
+	GitHub has no diff to show for this file.	GitHub 无法显示此文件的差异。
+	GitLab	GitLab
+	GitLab account	GitLab 账户
+	GitLab server	GitLab 服务器
+	Go	Go
+	Go back	后退
+	Go forward	前进
+	Go to definition	转到定义
+	Go to file…	转到文件…
+	Go to implementations	转到实现
+	Go to line…	转到行…
+	Go to matching bracket	转到匹配的括号
+	Go to symbol in file…	转到文件中的符号…
+	Go to the next problem	转到下一个问题
+	Go to the previous problem	转到上一个问题
+	Go to type definition	转到类型定义
+	Goes back to how Código was when it was installed. Your recent projects are kept.	恢复到安装 Código 时的状态。你最近的项目会被保留。
+	Goes back to the colours of the theme.	恢复为主题的颜色。
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	光标后的灰色文字，按 Tab 接受。每次停止输入后，它会把光标附近的代码发送给提供方，因此默认关闭，需手动开启。无论此处如何设置，Ctrl+Alt+Space 都会请求一条建议。
+	Group related parameters into a struct.	将相关参数归入一个结构体。
+	HTML is written from a string	HTML 由字符串生成
+	Has merge conflicts	存在合并冲突
+	Headings	标题
+	Help	帮助
+	Hide the terminal	隐藏终端
+	High contrast	高对比度
+	Highlight occurrences	高亮显示匹配项
+	Highlight the current line	高亮当前行
+	Highlighting	语法高亮
+	History	历史记录
+	Home	主页
+	How do you build this project?	如何构建此项目？
+	How do you check this project?	如何检查此项目？
+	How do you run this project?	如何运行此项目？
+	How do you test this project?	如何测试此项目？
+	How long after the last edit.	上次编辑后等待多久。
+	How much room each line takes, as a multiple of the font size.	每行占用的宽度，以字号的倍数表示。
+	How the window looks and moves.	窗口的外观与移动方式。
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	图标：艾伦·图灵 16 岁时的护照照片（公有领域）。
+	Import	导入
+	Import a VS Code theme…	导入 VS Code 主题…
+	Imported the theme {}.	已导入主题 {}。
+	Include the selected code	包含所选代码
+	Incoming	传入
+	Indent	缩进
+	Indent guides	缩进参考线
+	Indentation	缩进
+	Indentation of new files	新文件的缩进
+	Info	信息
+	Initialise repository	初始化仓库
+	Initialised	已初始化
+	Insert a final newline on save	保存时在末尾插入换行符
+	Insert line above	在上方插入行
+	Insert line below	在下方插入行
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	安装 Apple 的开发者工具：它们带有调试器。然后再次按 F6。
+	Install Python, then its debugger, and press F6 again.	安装 Python 及其调试器，然后再次按 F6。
+	Install it with: {}	使用以下命令安装：{}
+	Install the debugger from a terminal, then press F6 again.	在终端中安装调试器，然后再次按 F6。
+	Install the developer tools	安装开发者工具
+	Interface	界面
+	Interface text does not go through tr()	界面文本未经过 tr()
+	Interface zoom	界面缩放
+	Into this folder	到此文件夹中
+	Issues	问题
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	它会自行读取文件、编辑文件并在项目中运行命令，你可以看到每一步。关闭后：它只会回答，并提出你可以应用的更改。
+	It will be cloned to {}	将被克隆到 {}
+	Join lines	合并行
+	Keep TLS verification on; trust a private authority instead.	保持 TLS 验证开启；请改为信任私有证书颁发机构。
+	Keep both	保留两者
+	Keep current	保留当前
+	Keep incoming	保留传入
+	Keep the lines that open the blocks you are inside pinned to the top.	将你所在代码块的起始行固定在顶部。
+	Key removed.	密钥已移除。
+	Key saved in the system keyring.	密钥已保存到系统密钥环。
+	Keyboard shortcuts	键盘快捷键
+	Keywords	关键字
+	Labels	标签
+	Language	语言
+	Language servers	语言服务器
+	Language servers are turned off. Turn them on in Preferences to see errors here.	语言服务器已关闭。在偏好设置中开启后即可在此查看错误。
+	Language servers, and how far the assistant may go.	语言服务器，以及助手可以走多远。
+	Leave a comment	留下评论
+	Let agents on this computer work in Nodalia apps	允许此计算机上的代理在 Nodalia 应用中工作
+	Let the assistant see the open file and the project	允许助手查看打开的文件和项目
+	Let the assistant work on its own	允许助手自行工作
+	Letters before suggesting	建议前等待的字符数
+	Light	浅色
+	Line	行
+	Line endings of new files	新文件的行尾符
+	Line height	行高
+	Line number (1–{})	行号（1–{}）
+	Line numbers	行号
+	Line {}	第 {} 行
+	Line {} (before the change)	第 {} 行（更改前）
+	Line {}, column {}	第 {} 行，第 {} 列
+	Lines the terminal remembers	终端保留的行数
+	Links	链接
+	Listing the project	正在列出项目
+	Listing {}	正在列出 {}
+	Loading…	加载中…
+	Login shell	登录 shell
+	Logs: {}	日志：{}
+	Long lines continue on the next row instead of scrolling sideways.	长行会在下一行继续显示，而不是横向滚动。
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	查找硬编码的密钥、不安全代码、复杂函数和复制的代码。
+	Looking at the editor	正在查看编辑器
+	Looking for a saved key…	正在查找已保存的密钥…
+	Looking for problems	正在查找问题
+	Looking for the installed fonts…	正在查找已安装的字体…
+	Looking up {}	正在查询 {}
+	Macros	宏
+	Main menu	主菜单
+	Major	主要
+	Makes the whole window bigger or smaller.	使整个窗口变大或变小。
+	Mark as resolved	标记为已解决
+	Mark the bracket beside the cursor and the one it pairs with.	标出光标旁的括号及其配对括号。
+	Match brackets	匹配括号
+	Match case	区分大小写
+	Maximize	最大化
+	Merge a branch into this one	将一个分支合并到此分支
+	Merge a branch into this one…	将一个分支合并到此分支…
+	Merge requests	合并请求
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	合并请求、议题与克隆。令牌保存在系统密钥环中。
+	Merging: all conflicts are resolved. Commit to finish.	正在合并：所有冲突已解决。提交以完成。
+	Merging: {} files still have conflicts.	正在合并：{} 个文件仍有冲突。
+	Message	消息
+	Methods	方法
+	Mine	我的
+	Minimize	最小化
+	Minor	次要
+	Model	模型
+	Model for suggestions as you type (optional)	输入时用于建议的模型（可选）
+	More panels	更多面板
+	Move line down	下移行
+	Move line up	上移行
+	Move the shared code into one function.	将共享代码移入一个函数。
+	My app	我的应用
+	Name	名称
+	Namespaces	命名空间
+	New Nodalia app	新建 Nodalia 应用
+	New Nodalia app…	新建 Nodalia 应用…
+	New file	新建文件
+	New file…	新建文件…
+	New folder	新建文件夹
+	New folder…	新建文件夹…
+	New name	新名称
+	New terminal	新建终端
+	Next match	下一个匹配项
+	Next tab	下一个标签页
+	No API key is saved yet.	尚未保存任何 API 密钥。
+	No branches match.	没有匹配的分支。
+	No changes to show.	没有可显示的更改。
+	No command matches.	没有匹配的命令。
+	No conflicts are left in this file.	此文件中已没有冲突。
+	No debugger found for {}.	未找到 {} 的调试器。
+	No definition found.	未找到定义。
+	No encoding matches.	没有匹配的编码。
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	未打开文件选择器。请安装 xdg-desktop-portal 或 zenity，或在此输入路径。
+	No file chooser opened. Type the folder in the field instead.	未打开文件选择器。请改为在输入框中输入文件夹。
+	No file matches.	没有匹配的文件。
+	No folder is open.	未打开任何文件夹。
+	No font matches.	没有匹配的字体。
+	No implementation found.	未找到实现。
+	No information here.	此处没有信息。
+	No keyring is available: the key is kept until Código closes.	没有可用的密钥环：密钥会保留到 Código 关闭为止。
+	No language matches.	没有匹配的语言。
+	No merge is in progress.	当前没有进行中的合并。
+	No open issues.	没有未关闭的议题。
+	No open merge requests.	没有未关闭的合并请求。
+	No open pull requests.	没有未关闭的拉取请求。
+	No parameter hints here.	此处没有参数提示。
+	No problems in the files a language server has looked at.	语言服务器检查过的文件中没有问题。
+	No problems in this file.	此文件中没有问题。
+	No projects.	没有项目。
+	No quick fixes here.	此处没有快速修复。
+	No recent folder matches.	没有匹配的最近文件夹。
+	No references found.	未找到引用。
+	No repositories.	没有仓库。
+	No results	没有结果
+	No results.	没有结果。
+	No settings match “{}”.	没有与“{}”匹配的设置。
+	No symbol matches.	没有匹配的符号。
+	No symbols found.	未找到符号。
+	No text changes to show.	没有可显示的文本更改。
+	No type definition found.	未找到类型定义。
+	No way to run this project was found. Use the terminal.	未找到运行此项目的方法。请使用终端。
+	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia 跟随窗口。其他主题也可以设为浅色或深色。
+	Nodalia rule	Nodalia 规则
+	None. Click a line number's margin, or press F9.	无。点击行号边距，或按 F9。
+	Not committed yet	尚未提交
+	Nothing	无
+	Nothing is waiting for your review.	没有等待你审阅的内容。
+	Nothing to change.	没有需要更改的内容。
+	Nothing to commit. The working tree is clean.	没有可提交的内容。工作树是干净的。
+	Nothing to go back to.	没有可返回的位置。
+	Nothing to go forward to.	没有可前进的位置。
+	Nothing to report.	没有可报告的内容。
+	Nothing to stash. The working tree is clean.	没有可储藏的内容。工作树是干净的。
+	Numbers	数字
+	Off	关闭
+	Ollama (this computer)	Ollama（本机）
+	Ollama runs on this computer: nothing leaves it.	Ollama 在本机运行：内容不会离开此计算机。
+	On Home, your last tabs stay open behind it.	在主页上，你上次打开的标签页会保留在其后。
+	Only the worst findings are shown.	只显示最严重的问题。
+	Only what you type is sent.	只发送你输入的内容。
+	Only {}	仅 {}
+	Open	打开
+	Open a file and the assistant can see it.	打开文件，助手即可看到它。
+	Open a file first.	请先打开一个文件。
+	Open a folder first.	请先打开一个文件夹。
+	Open a folder to run its tasks.	打开一个文件夹以运行其任务。
+	Open a folder to see its changes.	打开一个文件夹以查看其更改。
+	Open a recent folder…	打开最近的文件夹…
+	Open as a draft	以草稿形式打开
+	Open file	打开文件
+	Open file…	打开文件…
+	Open folder	打开文件夹
+	Open folder…	打开文件夹…
+	Open github.com	在 github.com 上打开
+	Open on GitHub	在 GitHub 上打开
+	Open on GitLab	在 GitLab 上打开
+	Open recent folder…	打开最近的文件夹…
+	OpenAI-compatible	兼容 OpenAI
+	Opening {}	正在打开 {}
+	Opening {}…	正在打开 {}…
+	Operators	运算符
+	Or log this message and keep running; {expression} prints a value:	或记录此消息并继续运行；{expression} 会输出一个值：
+	Or paste a personal access token	或粘贴个人访问令牌
+	Other literals	其他字面量
+	Outdent	减少缩进
+	Output	输出
+	Overwrite	覆盖
+	Own text size for the terminal	终端专用的文字大小
+	Parameters	参数
+	Part of Nodalia · Engineering	Nodalia · 工程 的一部分
+	Pass the program and its arguments as a list and skip the shell.	将程序及其参数作为列表传递，并跳过 shell。
+	Paste	粘贴
+	Paste an API key	粘贴 API 密钥
+	Paste it into the MCP settings of Claude or another agent.	将其粘贴到 Claude 或其他代理的 MCP 设置中。
+	Path copied.	路径已复制。
+	Paused: {}	已暂停：{}
+	Personal access token	个人访问令牌
+	Pipeline {}	流水线 {}
+	Plain text	纯文本
+	Possible hard-coded password or key	可能存在硬编码的密码或密钥
+	Preferences	偏好设置
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	按 F6 或调试按钮可在调试器下运行项目。点击编辑器的边距可设置断点。
+	Previous match	上一个匹配项
+	Previous tab	上一个标签页
+	Problem	问题
+	Problems	问题
+	Program	程序
+	Projects	项目
+	Properties	属性
+	Provider	提供方
+	Pull	拉取
+	Pull requests	拉取请求
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	拉取请求、议题与克隆。令牌保存在系统密钥环中。
+	Pulled	已拉取
+	Punctuation	标点符号
+	Push	推送
+	Pushed	已推送
+	Put the caret on a name to rename it.	将光标放在名称上即可重命名。
+	Quality	质量
+	Quality gate failed	质量门禁未通过
+	Quality gate passed	质量门禁已通过
+	Quality gate: needs attention	质量门禁：需要关注
+	Quick fix	快速修复
+	Quick fix…	快速修复…
+	Quit	退出
+	Read secrets from the environment or a secret store, never from the source.	从环境变量或密钥存储中读取机密信息，切勿从源代码中读取。
+	Reading the changes…	正在读取更改…
+	Reading the file…	正在读取文件…
+	Reading the project…	正在读取项目…
+	Reading the repository…	正在读取仓库…
+	Reading {}	正在读取 {}
+	Reads a theme file (.json) and uses its colours for the editor.	读取主题文件（.json），并将其颜色用于编辑器。
+	Reason: {}	原因：{}
+	Recent folders	最近的文件夹
+	Recent folders to remember	记住的最近文件夹数量
+	Redo	重做
+	Reduce motion	减少动效
+	Refactor	重构
+	Refactor this code	重构此代码
+	Refresh	刷新
+	Refresh GitHub	刷新 GitHub
+	Refresh GitLab	刷新 GitLab
+	Regular expression	正则表达式
+	Reject	拒绝
+	Rejected	已拒绝
+	Reload from disk	从磁盘重新加载
+	Remove breakpoint	移除断点
+	Remove duplicate lines	删除重复行
+	Remove it, or use the project's logging.	移除它，或使用项目的日志功能。
+	Remove key	移除密钥
+	Remove the key, rotate it, and load it from a file or a secret store.	移除该密钥，轮换后从文件或密钥存储中加载。
+	Rename	重命名
+	Rename symbol	重命名符号
+	Rename symbol…	重命名符号…
+	Rename…	重命名…
+	Renaming {}	正在重命名 {}
+	Reopen closed tab	重新打开已关闭的标签页
+	Reopen with encoding…	以其他编码重新打开…
+	Reopened as {}.	已以 {} 重新打开。
+	Replace	替换
+	Replace all	全部替换
+	Replace with	替换为
+	Replace {} matches in {} files? Press again	是否在 {} 个文件中替换 {} 处匹配？再按一次确认
+	Replaced {} matches in {} files.	已在 {} 个文件中替换 {} 处匹配。
+	Replaced {} matches.	已替换 {} 处匹配。
+	Reply	回复
+	Report a problem	报告问题
+	Repositories	仓库
+	Request changes	请求修改
+	Reset	重置
+	Reset all preferences	重置所有偏好设置
+	Reset colours	重置颜色
+	Reset zoom	重置缩放
+	Resolve the conflicts	解决冲突
+	Resolve…	解决…
+	Restore	恢复
+	Return an error with ? or handle the None and Err cases.	使用 ? 返回错误，或处理 None 和 Err 的情况。
+	Reverse lines	反转行
+	Review my changes	审阅我的更改
+	Review my changes with AI	用 AI 审阅我的更改
+	Review posted.	审阅已发布。
+	Review the staged changes	审阅已暂存的更改
+	Review with AI	用 AI 审阅
+	Revoke the token, create a new one and keep it out of the repository.	撤销该令牌，新建一个令牌，并将其排除在仓库之外。
+	Rulers	标尺
+	Run	运行
+	Run the project	运行项目
+	Run the tests	运行测试
+	Running	正在运行
+	Running {}	正在运行 {}
+	Running…	正在运行…
+	SQL built by joining strings	通过拼接字符串构建的 SQL
+	Same as above	同上
+	Save	保存
+	Save all	全部保存
+	Save and debug	保存并调试
+	Save and run	保存并运行
+	Save as	另存为
+	Save as…	另存为…
+	Save key	保存密钥
+	Save the file first to choose its encoding.	请先保存文件，再选择其编码。
+	Save the file first to copy its path.	请先保存文件，再复制其路径。
+	Save the file first to set a breakpoint in it.	请先保存文件，再在其中设置断点。
+	Save the file, or close it without saving, to reopen it in another encoding.	请保存文件，或不保存直接关闭，以便用其他编码重新打开。
+	Save with encoding…	以其他编码保存…
+	Saved as {}.	已另存为 {}。
+	Saves changed files by itself.	自动保存已更改的文件。
+	Saving	正在保存
+	Saving {}	正在保存 {}
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	请指定要调试的程序。Código 会将其记录在项目的 .codigo 文件夹中。原生可执行文件、Python 脚本或 Go 文件均可。
+	Scroll past the end of the file	允许滚动到文件末尾之后
+	Scrolling	滚动
+	Search	搜索
+	Search files and commands	搜索文件与命令
+	Search fonts	搜索字体
+	Search in project	在项目中搜索
+	Search in the folder	在文件夹中搜索
+	Search settings	搜索设置
+	Searching for {}	正在搜索 {}
+	Searching…	正在搜索…
+	Secret	机密
+	Security hotspot	安全热点
+	Select a language…	选择语言…
+	Select all	全选
+	Select all occurrences	选择所有匹配项
+	Select less code to edit at once.	一次选择较少的代码进行编辑。
+	Select line	选择行
+	Selection	选区
+	Send	发送
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	每次提问时，都会发送编辑器中的文件、你的选区以及文件夹的文件列表，以便它能就你的代码作答并提出更改。关闭后：只发送你输入的内容。
+	Server	服务器
+	Set textContent, or sanitise the markup before it reaches the page.	请设置 textContent，或在标记到达页面前对其进行清理。
+	Settings file	设置文件
+	Shade the other places the word under the cursor appears.	为光标下单词在其他位置的出现处添加底纹。
+	Shell	Shell
+	Shell program	Shell 程序
+	Show GitHub pull requests and issues	显示 GitHub 拉取请求与议题
+	Show GitLab merge requests and issues	显示 GitLab 合并请求与议题
+	Show hidden files	显示隐藏文件
+	Show in file manager	在文件管理器中显示
+	Show information about the symbol	显示此符号的相关信息
+	Show minimap	显示缩略图
+	Show or hide the assistant	显示或隐藏助手
+	Show or hide the sidebar	显示或隐藏侧边栏
+	Show or hide the terminal	显示或隐藏终端
+	Show parameter hints	显示参数提示
+	Show replace	显示替换
+	Show source control	显示源代码管理
+	Show the assistant	显示助手
+	Show the debugger	显示调试器
+	Show the files Git ignores	显示 Git 忽略的文件
+	Show the loading banner	显示加载横幅
+	Show the minimap	显示缩略图
+	Show the problems	显示问题
+	Show whitespace	显示空白字符
+	Show who changed each line	显示每一行的最后修改者
+	Show who changed the line	显示该行的最后修改者
+	Shrink selection	缩小选区
+	Sign in	登录
+	Sign in to GitHub first.	请先登录 GitHub。
+	Sign in to GitHub…	登录 GitHub…
+	Sign in to GitLab first.	请先登录 GitLab。
+	Sign in to GitLab…	登录 GitLab…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	登录后即可克隆项目，并在不离开 Código 的情况下查看和审阅合并请求与议题。支持 gitlab.com 以及你自己的 GitLab 服务器。
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	登录后即可克隆仓库，并在不离开 Código 的情况下查看和审阅拉取请求与议题。
+	Sign in with GitHub	使用 GitHub 登录
+	Sign in with the GitHub CLI	使用 GitHub CLI 登录
+	Sign in…	登录…
+	Sign out of GitHub	退出 GitHub
+	Sign out of GitLab	退出 GitLab
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	从浏览器登录需要 GitHub OAuth 应用。请改用 GitHub CLI 或令牌。
+	Signed in as {}	已以 {} 身份登录
+	Signed in as {} on {}	已以 {} 身份登录 {}
+	Signed in to GitHub as {}.	已以 {} 身份登录 GitHub。
+	Signed in to GitLab as {}.	已以 {} 身份登录 GitLab。
+	Signed out of GitHub.	已退出 GitHub。
+	Signed out of GitLab.	已退出 GitLab。
+	Single cursor	单个光标
+	Some of what you dropped could not be opened.	你拖放的部分内容无法打开。
+	Something with that name already exists here.	此处已存在同名项目。
+	Sort lines ascending	将行升序排序
+	Sort lines descending	将行降序排序
+	Source code	源代码
+	Source control	源代码管理
+	Spaces	空格
+	Spaces and tabs as dots and arrows.	以圆点和箭头显示空格与制表符。
+	Spaces per level	每级空格数
+	Spaces: {}	空格：{}
+	Split it into smaller functions that each do one thing.	将其拆分为更小的函数，每个函数只做一件事。
+	Split the editor	拆分编辑器
+	Stage	暂存
+	Stage all	全部暂存
+	Stage all changes	暂存所有更改
+	Stage hunk	暂存代码块
+	Stage the changes to commit first.	请先暂存要提交的更改。
+	Staged changes ({})	已暂存的更改（{}）
+	Staged everything	已全部暂存
+	Standard	标准
+	Start	开始
+	Start a new thread	开始新会话
+	Start debugging	开始调试
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	在文件开头添加 // SPDX-License-Identifier: MIT OR Apache-2.0。
+	Starting…	正在启动…
+	Startup	启动
+	Stash the changes	储藏更改
+	Stashes ({})	储藏（{}）
+	Step into	单步进入
+	Step out	单步跳出
+	Step over	单步跳过
+	Sticky scroll	粘性滚动
+	Still	仍在
+	Still reading the project; try again in a moment.	仍在读取项目；请稍后再试。
+	Stop	停止
+	Stop debugging	停止调试
+	Stop only when this expression is true:	仅当此表达式为真时停止：
+	Stop the running program	停止正在运行的程序
+	Stopped.	已停止。
+	Strings	字符串
+	Stronger borders and text, for easier reading.	更强的边框与文字，便于阅读。
+	Suggest code as you type	输入时建议代码
+	Suggest code at the caret	在光标处建议代码
+	Suggest completions	建议补全
+	Suggest the next edit	建议下一处编辑
+	Suggest while typing	输入时建议
+	Switch branch	切换分支
+	Switch or create a branch	切换或创建分支
+	Switch or create a branch…	切换或创建分支…
+	Switch to a branch first.	请先切换到一个分支。
+	Switched branch	已切换分支
+	System	系统
+	Tabs	制表符
+	Tags	标签
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	请从主题标记（look.palette）中取值，以便所有主题和对比度模式都能正常工作。
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	告诉助手要做什么，它便会着手处理：它会读取你的项目、编辑文件并运行命令，你可以看到每一步。随时可以让它停止。输入 @名称 可提及文件。在你提问之前不会发送任何内容。
+	Terminal	终端
+	Terminal {}	终端 {}
+	Text	文本
+	Text without Spanish: {}	不含西班牙语的文本：{}
+	That did not work: {}	操作失败：{}
+	That file already exists.	该文件已存在。
+	That file does not exist.	该文件不存在。
+	That file is closed.	该文件已关闭。
+	That file is not a theme: {}	该文件不是主题：{}
+	That folder no longer exists.	该文件夹已不存在。
+	That is not a server address such as gitlab.com.	这不是 gitlab.com 之类的服务器地址。
+	That name is not valid.	该名称无效。
+	That path is outside the project.	该路径位于项目之外。
+	The API key saved in another Nodalia app is used.	将使用在其他 Nodalia 应用中保存的 API 密钥。
+	The answer had no code to put in.	回答中没有可插入的代码。
+	The assistant is asking before it goes on.	助手在继续之前正在询问。
+	The assistant is still answering.	助手仍在回答。
+	The assistant sees: {}.	助手会看到：{}。
+	The branch is pushed to GitHub first.	请先将分支推送到 GitHub。
+	The branch is pushed to GitLab first.	请先将分支推送到 GitLab。
+	The change could not be applied.	无法应用此更改。
+	The change has no text to replace.	更改中没有要替换的文本。
+	The colours of the editor. The sample follows every change.	编辑器的颜色。示例会随每次更改而更新。
+	The debugging session ended.	调试会话已结束。
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	此处的开发者工具版本过旧，无法支持调试器。请更新到 Xcode 16 或更高版本，或使用 Homebrew 安装 LLVM。
+	The file already uses {}.	该文件已在使用 {}。
+	The file changed on disk	文件在磁盘上已更改
+	The file changed on disk and was reloaded.	文件在磁盘上已更改，已重新加载。
+	The file changed since you asked. Ask again to get an up-to-date answer.	自你提问以来文件已更改。请重新提问以获得最新回答。
+	The file could not be read.	无法读取该文件。
+	The file could not be saved.	无法保存该文件。
+	The file has no licence header	该文件没有许可证头
+	The file is removed from the disk for good. This cannot be undone.	该文件将从磁盘上永久删除，且无法撤销。
+	The file is still opening. Try again in a moment.	文件仍在打开。请稍后再试。
+	The file is too big to be a theme.	文件太大，无法作为主题。
+	The file is too large to open (the limit is 64 MB).	文件过大，无法打开（上限为 64 MB）。
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	该文件夹及其中的所有内容将从磁盘上永久删除，且无法撤销。
+	The folder of {} does not exist.	{} 的文件夹不存在。
+	The font {} could not be loaded.	无法加载字体 {}。
+	The font, the cursor and what is drawn around the code.	字体、光标以及代码周围的绘制内容。
+	The key is kept in the system keyring and is sent only to the provider.	密钥保存在系统密钥环中，且只发送给提供方。
+	The language of the interface.	界面语言。
+	The language server could not answer.	语言服务器无法应答。
+	The language server is not ready yet.	语言服务器尚未就绪。
+	The program exited with code {}.	程序已以代码 {} 退出。
+	The project folder cannot be read.	无法读取项目文件夹。
+	The rest of this diff is on GitLab.	此差异的其余部分位于 GitLab 上。
+	The server's changes could not be applied.	无法应用服务器的更改。
+	The services Código works with in your name.	Código 代表你使用的服务。
+	The settings folder could not be found.	找不到设置文件夹。
+	The shell it starts and how it is shown.	启动时使用的 shell 及其显示方式。
+	The shortcuts file could not be created.	无法创建快捷键文件。
+	The size of the code, in points.	代码的字号（磅）。
+	The snippets file could not be created.	无法创建程式片段文件。
+	The system file chooser is not available, so type the path.	系统文件选择器不可用，请输入路径。
+	The terminal could not be started.	无法启动终端。
+	The terminal could not be started: {}	无法启动终端：{}
+	The text changed while the server was working. Try again.	服务器工作期间文本已更改。请重试。
+	The text to replace is in the file {} times, so it is not clear which one.	要替换的文本在文件中出现了 {} 次，无法确定是哪一处。
+	The text to replace is not in the file any more. Ask again.	要替换的文本已不在文件中。请重新提问。
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	令牌保存在系统密钥环中，绝不会写入文件，且只发送给该服务器。需要 api 权限范围。
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	令牌保存在系统密钥环中，绝不会写入文件。需要 repo 权限范围。
+	Theme	主题
+	There are no changes to review.	没有需要审阅的更改。
+	There are no recent folders yet.	还没有最近的文件夹。
+	There is no code to ask about.	没有可提问的代码。
+	There is no language server for this file.	此文件没有对应的语言服务器。
+	There is no output to ask about.	没有可提问的输出。
+	There is no suggestion here.	此处没有建议。
+	There is nothing stashed.	没有已储藏的内容。
+	These files have changes that are not saved.	这些文件有未保存的更改。
+	Thin vertical lines at each level of indentation.	每级缩进处的细垂直线。
+	Thinking…	思考中…
+	This block is copied from {}	此代码块复制自 {}
+	This can panic and stop the program	这可能导致程序崩溃并停止运行
+	This could lose work or reach outside the project. Allow it?	这可能会丢失工作内容，或访问项目之外的位置。是否允许？
+	This document has no file yet.	此文档还没有对应的文件。
+	This encoding cannot write the character {}. Nothing was saved.	此编码无法写入字符 {}。未保存任何内容。
+	This file changed on disk while you had unsaved edits.	你有未保存的编辑时，该文件在磁盘上已更改。
+	This file is not UTF-8 text.	此文件不是 UTF-8 文本。
+	This file is too large to suggest code in.	文件太大，无法为其建议代码。
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	此文件夹没有 GitHub 远程仓库。请打开已克隆的仓库，或查看你自己的拉取请求。
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	此文件夹在 {} 上没有远程仓库。请打开已克隆的项目，或查看你自己的合并请求。
+	This folder is not a GitHub repository.	此文件夹不是 GitHub 仓库。
+	This folder is not a GitLab project.	此文件夹不是 GitLab 项目。
+	This folder is not a git repository.	此文件夹不是 git 仓库。
+	This language has no line comments.	此语言没有行注释。
+	This looks like a binary file, so it was not opened.	这看起来是二进制文件，因此未打开。
+	Title	标题
+	To review	待审阅
+	Toggle breakpoint	切换断点
+	Toggle line comment	切换行注释
+	Tools and assistant	工具与助手
+	Transform to lower case	转换为小写
+	Transform to title case	转换为标题格式
+	Transform to upper case	转换为大写
+	Transpose characters	交换字符
+	Trim trailing whitespace	修剪行尾空白
+	Trim trailing whitespace on save	保存时修剪行尾空白
+	Try again	重试
+	Turns the animations off.	关闭动画。
+	Type a command…	输入命令…
+	Type a path.	请输入路径。
+	Types	类型
+	Typing	输入
+	Underline	下划线
+	Undo	撤销
+	Unfold	展开
+	Unfold all	全部展开
+	Unsafe C function {}	不安全的 C 函数 {}
+	Unsafe code	不安全代码
+	Unsaved changes	未保存的更改
+	Unstage	取消暂存
+	Unstage hunk	取消暂存代码块
+	Untitled	未命名
+	Use	使用
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	密码请使用 SHA-256 或更强的算法，并配合密码哈希（argon2、bcrypt）。
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	使用有界版本（snprintf、strncpy、fgets）并检查大小。
+	Use bound parameters so input can never become part of the query.	使用绑定参数，使输入永远不会成为查询的一部分。
+	Use https:// unless this really is a local address.	除非确实是本地地址，否则请使用 https://。
+	Use language servers for diagnostics when one is installed	安装语言服务器后，使用其进行诊断
+	Use letters, digits and spaces, starting with a letter.	使用字母、数字和空格，并以字母开头。
+	Use the GitHub CLI session	使用 GitHub CLI 会话
+	Use the built-in font	使用内置字体
+	Use yaml.safe_load, JSON or another format that cannot run code.	使用 yaml.safe_load、JSON 或其他无法执行代码的格式。
+	Variables	变量
+	Version {}	版本 {}
+	View	视图
+	Vulnerability	漏洞
+	Waiting for you to authorise…	等待你授权…
+	Website	网站
+	What Código does for you while you write.	Código 在你编写时为你做的事。
+	What Código does while it opens.	Código 在打开时做的事。
+	What is listed above goes to {} with your question.	上方列出的内容会与你的问题一起发送给 {}。
+	What should the debugger start?	调试器应该启动什么？
+	Wheel speed	滚轮速度
+	When Código opens	Código 打开时
+	When files are saved and which ones are listed.	保存文件时以及列出哪些文件。
+	When the window loses focus	窗口失去焦点时
+	When: {}	时间：{}
+	Where the settings are kept, and starting over.	设置保存在哪里，以及如何重新开始。
+	Which model answers, and where. Keys are kept in the system's keyring.	哪个模型作答，以及在哪里运行。密钥保存在系统密钥环中。
+	Who last changed the line the cursor is on, at the end of the line.	光标所在行的最后修改者，显示在行尾。
+	Whole project	整个项目
+	Whole word	全字匹配
+	Width of a tab	制表符宽度
+	Window	窗口
+	Window buttons	窗口按钮
+	Window theme	窗口主题
+	Word wrap	自动换行
+	Working…	处理中…
+	Wrap the unsafe part in a small safe function and say why it is sound.	将不安全部分包装在一个小型安全函数中，并说明其安全性的理由。
+	Write @codebase to search the whole project.	输入 @codebase 可搜索整个项目。
+	Write a comment…	输入注释…
+	Write a commit message first.	请先编写提交信息。
+	Write a reply…	输入回复…
+	Write tests for	为以下内容编写测试
+	Write tests for this code	为此代码编写测试
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	通过 tr() 或 trf() 编写英文，并将其西班牙语译文添加到 SPANISH 表中。
+	Write the commit message with AI	用 AI 编写提交信息
+	Write with AI	用 AI 编写
+	Writing {}	正在编写 {}
+	Writing…	正在编写…
+	You	你
+	Your last tabs	你上次打开的标签页
+	Your question goes to {}.	你的问题将发送给 {}。
+	Zoom in	放大
+	Zoom out	缩小
+	approved	已批准
+	build/app, main.py…	build/app、main.py…
+	by {}	由 {}
+	class	类
+	constant	常量
+	constructor	构造函数
+	detached	已分离
+	dismissed	已驳回
+	draft	草稿
+	enum	枚举
+	enum member	枚举成员
+	event	事件
+	field	字段
+	for example i > 3	例如 i > 3
+	for example i is {i}	例如 i 为 {i}
+	function	函数
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com，或你自己的 GitLab 服务器地址。令牌只对创建它的服务器有效。
+	interface	接口
+	internal	内部
+	just now	刚刚
+	keybindings.json: {}	keybindings.json：{}
+	method	方法
+	module	模块
+	namespace	命名空间
+	not published yet	尚未发布
+	npm run dev, python3 app.py, make run…	npm run dev、python3 app.py、make run…
+	optional	可选
+	optional, run before debugging	可选，在调试前运行
+	private	私有
+	property	属性
+	requested changes	已请求修改
+	reviewed	已审阅
+	staged	已暂存
+	struct	结构体
+	the project's file list	项目的文件列表
+	the selection	所选内容
+	type parameter	类型参数
+	variable	变量
+	{} already exists.	{} 已存在。
+	{} cursors	{} 个光标
+	{} days ago	{} 天前
+	{} errors, {} warnings	{} 个错误，{} 个警告
+	{} files changed, +{} −{}	已更改 {} 个文件，+{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} 个文件未被处理：它们有未保存的更改，或不是 UTF-8 编码。
+	{} files, {} lines	{} 个文件，{} 行
+	{} hours ago	{} 小时前
+	{} into {}	将 {} 移入 {}
+	{} is a folder.	{} 是一个文件夹。
+	{} is not a file.	{} 不是文件。
+	{} is not a folder.	{} 不是文件夹。
+	{} is not installed	未安装 {}
+	{} is starting…	{} 正在启动…
+	{} matches	{} 处匹配
+	{} minutes ago	{} 分钟前
+	{} months ago	{} 个月前
+	{} of {}	第 {} 个，共 {} 个
+	{} references to “{}”	“{}” 的 {} 处引用
+	{} results	{} 个结果
+	{} stopped	{} 已停止
+	{} to pull	待拉取 {}
+	{} to push	待推送 {}
+	{} years ago	{} 年前

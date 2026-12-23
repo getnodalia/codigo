@@ -1,0 +1,1012 @@
+# Chinese (Traditional) (zh-hant) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(分離)
+	(nothing)	(無)
+	1 day ago	1 天前
+	1 hour ago	1 小時前
+	1 minute ago	1 分鐘前
+	1 month ago	1 個月前
+	1 year ago	1 年前
+	A change takes effect when Código restarts.	變更將在 Código 重新啟動後生效。
+	A cloud or service token is in the source	原始碼中含有雲端或服務權杖
+	A code editor for any language, with AI built in, native and fast.	一款適用於任何語言的程式碼編輯器，內建 AI，原生且快速。
+	A colour is written in the code	程式碼中寫入了顏色值
+	A comment promises work	註解中承諾了待辦工作
+	A debugging session is already running.	偵錯工作階段已在執行。
+	A path or a name such as fish or zsh. Empty uses your login shell.	路徑或名稱，例如 fish 或 zsh。留空則使用登入 shell。
+	A private key is in the source	原始碼中含有私密金鑰
+	A shell command is run from a string	從字串執行 shell 指令
+	A weak hash function is used	使用了弱雜湊函式
+	A whole project	整個專案
+	Abort the merge	中止合併
+	About Código	關於 Código
+	Accept suggestions with Enter	按 Enter 接受建議
+	Accounts	帳戶
+	Add cursor above	在上方新增游標
+	Add cursor below	在下方新增游標
+	Add next occurrence	新增下一個相符項目
+	Add the string and its translation to the sorted SPANISH table.	將該字串及其譯文加入已排序的 SPANISH 表格中。
+	Add your API key in the assistant settings first.	請先在助理設定中新增 API 金鑰。
+	Address (leave empty for the usual one)	位址（留空則使用預設位址）
+	Address, or group/project on GitLab	位址，或 GitLab 上的 group/project
+	Address, or owner/name on GitHub	位址，或 GitHub 上的 owner/name
+	Advanced	進階
+	After a delay	延遲後
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	停頓後，當你剛做的變更看起來需要在另一行同步修改（例如仍在下文使用的已重新命名名稱、需要更新的呼叫）時，該行的新文字會出現在行尾，按 Tab 即可套用。每次停頓後都會把開啟的檔案傳送給提供者，因此預設關閉，需手動開啟。
+	Allow	允許
+	Allow this step?	允許此步驟？
+	Already formatted.	已經格式化。
+	An API key is saved.	API 金鑰已儲存。
+	An empty page	空白頁
+	An http:// address sends data in the clear	http:// 位址會以明文傳送資料
+	An overview of the whole file beside the editor.	編輯器旁邊的整個檔案概覽。
+	Analyze	分析
+	Analyze quality	分析品質
+	Analyze the code quality and security	分析程式碼品質與安全性
+	Analyzing…	分析中…
+	Analyzing… {} of {} files	分析中… {} / {} 個檔案
+	Animated	動畫
+	Another program changed this file while you were editing it.	你編輯時，另一個程式修改了此檔案。
+	Any font installed on this computer. Fixed-width ones are the best for code.	本機安裝的任何字型。等寬字型最適合程式碼。
+	Appearance	外觀
+	Applied. Undo brings the old code back.	已套用。復原可還原原本的程式碼。
+	Apply	套用
+	Apply all {} changes	套用全部 {} 處變更
+	Apply the latest stash and remove it	套用最新的暫存並將其刪除
+	Apply the stash and keep it	套用暫存並保留
+	Apply to {}	套用到 {}
+	Approve	核准
+	Approved.	已核准。
+	Arguments	引數
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	詢問關於程式碼的問題，或在選取內容上使用助理選單。助理可以看到開啟的檔案，並提出你可以接受或拒絕的變更。輸入 @名稱 可提及檔案。在你提問之前不會傳送任何內容。
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	詢問關於程式碼的問題，或在選取內容上使用助理選單。在你提問之前不會傳送任何內容。
+	Ask before	先詢問
+	Ask the assistant about the selected output	就所選輸出詢問助理
+	Ask the assistant…	詢問助理…
+	Assistant	助理
+	Assistant provider and key	助理提供者與金鑰
+	Assistant settings	助理設定
+	Assistant settings…	助理設定…
+	Attributes	屬性
+	Auto save	自動儲存
+	Auto save delay	自動儲存延遲
+	Avoid eval and exec: parse the data, or call the function directly.	避免使用 eval 和 exec：解析資料，或直接呼叫函式。
+	Back to the editor	返回編輯器
+	Background	背景
+	Blinking cursor	游標閃爍
+	Block	區塊
+	Blocker	阻擋項
+	Booleans	布林值
+	Brackets	括號
+	Branch name	分支名稱
+	Break the branches into smaller functions or simplify the conditions.	將分支拆分為更小的函式，或簡化條件。
+	Breakpoint on line {}	第 {} 行的中斷點
+	Breakpoints	中斷點
+	Browse…	瀏覽…
+	Bug	錯誤
+	Build command	建置指令
+	Build the project	建置專案
+	Building and starting the debugger…	正在建置並啟動偵錯器…
+	Built-in	內建
+	Built-in types	內建型別
+	By language	依語言
+	Call stack	呼叫堆疊
+	Cancel	取消
+	Certificate checks are turned off	憑證檢查已關閉
+	Change	變更
+	Change language mode…	變更語言模式…
+	Change the language of this file	變更此檔案的語言
+	Changed {} places in {} files.	已在 {} 個檔案中變更 {} 處。
+	Changes ({})	變更（{}）
+	Changes requested.	已要求修改。
+	Changes {} line(s) of {}. Undo brings the old code back.	變更 {} 行，共 {} 行。復原可還原原本的程式碼。
+	Check for updates when Código starts	Código 啟動時檢查更新
+	Check for updates…	檢查更新…
+	Check out the branch	簽出該分支
+	Check the code	檢查程式碼
+	Checked out the pull request	已簽出該提取要求
+	Checking the code's quality	正在檢查程式碼品質
+	Checks	檢查項目
+	Chevrons in the gutter to collapse blocks of code.	邊欄中的摺疊箭頭，用於摺疊程式碼區塊。
+	Choose	選擇
+	Choose a file…	選擇檔案…
+	Choose…	選擇…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude 或其他代理可透過助理工具在此視窗中工作：僅限本專案，會詢問助理所詢問的內容，且你能看到每一步。
+	Clear the conversation	清除對話
+	Click again to discard	再按一次以捨棄
+	Click again to discard this file's changes	再按一次以捨棄此檔案的變更
+	Click again to drop this stash	再按一次以刪除此暫存
+	Click again to reset everything	再按一次以重設全部
+	Click one to turn it on or off	點選某項即可開啟或關閉
+	Click to comment on this line	點選以在此行新增註解
+	Click to type	點選即可輸入
+	Clone	複製（克隆）
+	Clone a GitLab project…	克隆 GitLab 專案…
+	Clone a repository	複製儲存庫
+	Clone a repository…	複製儲存庫…
+	Clone repository…	複製儲存庫…
+	Cloned. The project is open.	已複製，專案已開啟。
+	Cloning…	正在複製…
+	Close	關閉
+	Close all tabs	關閉所有分頁
+	Close brackets and quotes automatically	自動閉合括號與引號
+	Close folder	關閉資料夾
+	Close other tabs	關閉其他分頁
+	Close tab	關閉分頁
+	Close the terminal	關閉終端機
+	Code colours	程式碼顏色
+	Code folding	程式碼摺疊
+	Code font	程式碼字型
+	Code in any language, with AI beside you.	任何語言的程式碼，AI 隨時陪伴。
+	Code is run from a string	從字串執行程式碼
+	Code smell	程式碼異味
+	Colour	顏色
+	Colour theme	配色主題
+	Columns where a thin line is drawn, such as 80, 100.	繪製細線的欄，例如 80、100。
+	Command	指令
+	Command palette…	命令面板…
+	Comment	註解
+	Comment on the line	對該行加上註解
+	Comment on this line…	對此行加上註解…
+	Comment posted.	註解已發佈。
+	Comments	註解
+	Commit	提交
+	Commit ({})	提交（{}）
+	Commit the staged changes	提交已暫存的變更
+	Committed	已提交
+	Configure…	設定…
+	Conflict {} of {}	衝突 {}/{}
+	Connect an agent	連接代理
+	Connecting to GitHub…	正在連接 GitHub…
+	Connecting to GitLab…	正在連接 GitLab…
+	Constants	常數
+	Continue	繼續
+	Contrast	對比度
+	Control flow	控制流程
+	Conversation	對話
+	Conversation ({})	對話（{}）
+	Convert indentation to spaces	將縮排轉換為空格
+	Convert indentation to tabs	將縮排轉換為定位字元
+	Convert line endings to CRLF	將換行字元轉換為 CRLF
+	Convert line endings to LF	將換行字元轉換為 LF
+	Copied.	已複製。
+	Copy	複製
+	Copy MCP setup	複製 MCP 設定
+	Copy code	複製程式碼
+	Copy path	複製路徑
+	Copy relative path	複製相對路徑
+	Copy the code	複製程式碼
+	Copy the command	複製指令
+	Copy the file's path	複製檔案路徑
+	Copy the file's path in the project	複製檔案在專案中的路徑
+	Could not create the app: {}	無法建立應用程式：{}
+	Could not save the preferences.	無法儲存偏好設定。
+	Could not start the debugger.	無法啟動偵錯器。
+	Create	建立
+	Create a merge request	建立合併要求
+	Create a merge request…	建立合併要求…
+	Create a pull request	建立提取要求
+	Create a pull request…	建立提取要求…
+	Create a token on the server	在伺服器上建立權杖
+	Create branch “{}”	建立分支「{}」
+	Create merge request	建立合併要求
+	Create pull request	建立提取要求
+	Created pull request #{}.	已建立提取要求 #{}。
+	Created the branch	已建立分支
+	Created the merge request.	已建立合併要求。
+	Created {}	已建立 {}
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	以共用主題、「關於」視窗、中英文介面，以及其他應用程式的 lint 與 CI，建立一個採用 Nodalia 設計語言的 egui 應用程式。
+	Creating…	正在建立…
+	Critical	嚴重
+	Current	目前
+	Current line	目前行
+	Cursor	游標
+	Cursor style	游標樣式
+	Customize keyboard shortcuts…	自訂鍵盤快捷鍵…
+	Cut	剪下
+	Código can debug Rust, C, C++, Python and Go so far.	目前 Código 可以偵錯 Rust、C、C++、Python 和 Go。
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código 無法辨識此專案。請輸入一次該指令，它會儲存在專案的 .codigo 資料夾中，之後直接使用。
+	Código's banner while the window gets ready.	視窗準備期間顯示的 Código 橫幅。
+	Dangerous things	危險操作
+	Dark	深色
+	Data is loaded in a way that can run code	以可執行程式碼的方式載入資料
+	Debug	偵錯
+	Debug output left in the code	程式碼中殘留偵錯輸出
+	Delete	刪除
+	Delete line	刪除行
+	Delete {}?	刪除 {}？
+	Describe the change	描述變更
+	Describe the change…	描述變更…
+	Development	開發
+	Discard changes	捨棄變更
+	Discard hunk	捨棄此區塊
+	Display	顯示
+	Do it now, or track it as an issue and remove the comment.	立即處理，或將其記錄為議題並刪除該註解。
+	Document	文件
+	Document this code	為此程式碼撰寫文件
+	Documentation comments	文件註解
+	Don't allow	不允許
+	Don't save	不儲存
+	Drop the stash	刪除暫存
+	Drop to copy into {}	拖放以複製到 {}
+	Drop to open	拖放以開啟
+	Duplicate	複製副本
+	Duplicate line down	向下複製行
+	Duplicate line up	向上複製行
+	Edit	編輯
+	Edit breakpoint (condition or log message)…	編輯中斷點（條件或記錄訊息）…
+	Edit user snippets	編輯使用者程式片段
+	Edit with AI	使用 AI 編輯
+	Edit with AI…	使用 AI 編輯…
+	Editing {}	正在編輯 {}
+	Editor	編輯器
+	Editor colours	編輯器顏色
+	Emphasis	強調
+	Enter this code on github.com:	在 github.com 上輸入此驗證碼：
+	Errors, completions and go to definition.	錯誤提示、自動完成與跳至定義。
+	Escape sequences	跳脫序列
+	Evaluate	求值
+	Everything	全部
+	Everything here is saved in this file. You can also edit it by hand.	此處的所有內容都儲存在此檔案中，你也可以手動編輯。
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	全部：每次變更和指令執行前詢問。危險操作：刪除檔案、推送、sudo 或存取專案以外的位置前詢問。無：從不詢問，但可能清空檔案的指令仍會被拒絕。
+	Expand selection	擴展選取範圍
+	Explain	解釋
+	Explain the output of {}	解釋 {} 的輸出
+	Explain this code	解釋此程式碼
+	Explorer	檔案總管
+	Expression, then Enter	運算式，然後按 Enter
+	Failed	失敗
+	Fetch	擷取
+	Fetched	已擷取
+	File	檔案
+	Files	檔案
+	Files ({})	檔案（{}）
+	Files and saving	檔案與儲存
+	Filter commands…	篩選指令…
+	Find	尋找
+	Find all references	尋找所有參照
+	Find next	尋找下一個
+	Find previous	尋找上一個
+	Finished	已完成
+	Fix	修正
+	Fix the error in the console with AI	用 AI 修正主控台中的錯誤
+	Fix the error in {}	修正 {} 中的錯誤
+	Fix this code	修正此程式碼
+	Fix this error with AI	用 AI 修正此錯誤
+	Fixed-width only	僅限等寬字型
+	Focus editor	聚焦編輯器
+	Focus explorer	聚焦檔案總管
+	Fold	摺疊
+	Fold all	全部摺疊
+	Folder	資料夾
+	Folders you open appear here.	你開啟的資料夾會顯示在這裡。
+	Follow the system, or always light or dark.	跟隨系統，或一律使用淺色或深色。
+	Font	字型
+	Font size	字型大小
+	For the terminals opened from now on.	套用於之後開啟的終端機。
+	Forget	忘記
+	Forget the recent folders	忘記最近的資料夾
+	Format document	格式化文件
+	Formatted.	已格式化。
+	Formatting {}	正在格式化 {}
+	From GitHub or a link	來自 GitHub 或連結
+	From your computer	來自你的電腦
+	Function {} is too complex	函式 {} 過於複雜
+	Function {} is too long	函式 {} 過長
+	Function {} takes too many parameters	函式 {} 的參數過多
+	Functions	函式
+	Git	Git
+	Git is busy; wait for it to finish.	Git 忙碌中，請等待其完成。
+	Git is working…	Git 正在運作…
+	GitHub	GitHub
+	GitHub account	GitHub 帳戶
+	GitHub has no diff to show for this file.	GitHub 無法顯示此檔案的差異。
+	GitLab	GitLab
+	GitLab account	GitLab 帳戶
+	GitLab server	GitLab 伺服器
+	Go	Go
+	Go back	返回
+	Go forward	前進
+	Go to definition	跳至定義
+	Go to file…	跳至檔案…
+	Go to implementations	跳至實作
+	Go to line…	跳至行…
+	Go to matching bracket	跳至對應的括號
+	Go to symbol in file…	跳至檔案中的符號…
+	Go to the next problem	跳至下一個問題
+	Go to the previous problem	跳至上一個問題
+	Go to type definition	跳至型別定義
+	Goes back to how Código was when it was installed. Your recent projects are kept.	還原為 Código 安裝時的狀態。你最近的專案會被保留。
+	Goes back to the colours of the theme.	還原為主題的顏色。
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	游標後的灰色文字，按 Tab 接受。每次停止輸入後，它會把游標附近的程式碼傳送給提供者，因此預設關閉，需手動開啟。不論此處如何設定，Ctrl+Alt+Space 都會要求一則建議。
+	Group related parameters into a struct.	將相關參數歸入一個結構。
+	HTML is written from a string	HTML 由字串產生
+	Has merge conflicts	存在合併衝突
+	Headings	標題
+	Help	說明
+	Hide the terminal	隱藏終端機
+	High contrast	高對比
+	Highlight occurrences	突顯相符項目
+	Highlight the current line	突顯目前行
+	Highlighting	語法突顯
+	History	歷程記錄
+	Home	首頁
+	How do you build this project?	如何建置此專案？
+	How do you check this project?	如何檢查此專案？
+	How do you run this project?	如何執行此專案？
+	How do you test this project?	如何測試此專案？
+	How long after the last edit.	距離上次編輯多久之後。
+	How much room each line takes, as a multiple of the font size.	每行佔用的寬度，以字型大小的倍數表示。
+	How the window looks and moves.	視窗的外觀與移動方式。
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	圖示：Alan Turing 16 歲時的護照照片（公有領域）。
+	Import	匯入
+	Import a VS Code theme…	匯入 VS Code 主題…
+	Imported the theme {}.	已匯入主題 {}。
+	Include the selected code	包含所選程式碼
+	Incoming	傳入
+	Indent	縮排
+	Indent guides	縮排參考線
+	Indentation	縮排
+	Indentation of new files	新檔案的縮排
+	Info	資訊
+	Initialise repository	初始化儲存庫
+	Initialised	已初始化
+	Insert a final newline on save	儲存時在結尾加入換行字元
+	Insert line above	在上方插入行
+	Insert line below	在下方插入行
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	安裝 Apple 的開發者工具：它們附帶偵錯器。然後再按一次 F6。
+	Install Python, then its debugger, and press F6 again.	安裝 Python 及其偵錯器，然後再按一次 F6。
+	Install it with: {}	使用以下指令安裝：{}
+	Install the debugger from a terminal, then press F6 again.	在終端機中安裝偵錯器，然後再按一次 F6。
+	Install the developer tools	安裝開發者工具
+	Interface	介面
+	Interface text does not go through tr()	介面文字未經過 tr()
+	Interface zoom	介面縮放
+	Into this folder	到此資料夾中
+	Issues	問題
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	它會自行讀取檔案、編輯檔案並在專案中執行指令，你可以看到每一步。關閉時：它只會回答，並提出你可以套用的變更。
+	It will be cloned to {}	將被複製到 {}
+	Join lines	合併行
+	Keep TLS verification on; trust a private authority instead.	保持 TLS 驗證開啟；請改為信任私人憑證授權單位。
+	Keep both	保留兩者
+	Keep current	保留目前
+	Keep incoming	保留傳入
+	Keep the lines that open the blocks you are inside pinned to the top.	將你所在區塊的起始行固定在頂端。
+	Key removed.	金鑰已移除。
+	Key saved in the system keyring.	金鑰已儲存到系統金鑰圈。
+	Keyboard shortcuts	鍵盤快捷鍵
+	Keywords	關鍵字
+	Labels	標籤
+	Language	語言
+	Language servers	語言伺服器
+	Language servers are turned off. Turn them on in Preferences to see errors here.	語言伺服器已關閉。在偏好設定中開啟後，即可在此查看錯誤。
+	Language servers, and how far the assistant may go.	語言伺服器，以及助理可以走多遠。
+	Leave a comment	留下註解
+	Let agents on this computer work in Nodalia apps	允許此電腦上的代理在 Nodalia 應用程式中工作
+	Let the assistant see the open file and the project	允許助理查看開啟的檔案與專案
+	Let the assistant work on its own	允許助理自行工作
+	Letters before suggesting	建議前需輸入的字母數
+	Light	淺色
+	Line	行
+	Line endings of new files	新檔案的換行字元
+	Line height	行高
+	Line number (1–{})	行號（1–{}）
+	Line numbers	行號
+	Line {}	第 {} 行
+	Line {} (before the change)	第 {} 行（變更前）
+	Line {}, column {}	第 {} 行，第 {} 欄
+	Lines the terminal remembers	終端機保留的行數
+	Links	連結
+	Listing the project	正在列出專案
+	Listing {}	正在列出 {}
+	Loading…	載入中…
+	Login shell	登入 shell
+	Logs: {}	記錄：{}
+	Long lines continue on the next row instead of scrolling sideways.	長行會在下一列繼續顯示，而不是橫向捲動。
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	尋找寫死的機密、不安全的程式碼、複雜函式與複製貼上的程式碼。
+	Looking at the editor	正在查看編輯器
+	Looking for a saved key…	正在尋找已儲存的金鑰…
+	Looking for problems	正在尋找問題
+	Looking for the installed fonts…	正在尋找已安裝的字型…
+	Looking up {}	正在查詢 {}
+	Macros	巨集
+	Main menu	主選單
+	Major	主要
+	Makes the whole window bigger or smaller.	讓整個視窗變大或變小。
+	Mark as resolved	標記為已解決
+	Mark the bracket beside the cursor and the one it pairs with.	標示游標旁的括號及其配對括號。
+	Match brackets	比對括號
+	Match case	區分大小寫
+	Maximize	最大化
+	Merge a branch into this one	將一個分支合併到此分支
+	Merge a branch into this one…	將一個分支合併到此分支…
+	Merge requests	合併要求
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	合併要求、議題與複製。權杖保存在系統金鑰圈中。
+	Merging: all conflicts are resolved. Commit to finish.	正在合併：所有衝突已解決。提交以完成。
+	Merging: {} files still have conflicts.	正在合併：{} 個檔案仍有衝突。
+	Message	訊息
+	Methods	方法
+	Mine	我的
+	Minimize	最小化
+	Minor	次要
+	Model	模型
+	Model for suggestions as you type (optional)	輸入時用於建議的模型（選用）
+	More panels	更多面板
+	Move line down	下移行
+	Move line up	上移行
+	Move the shared code into one function.	將共用程式碼移入一個函式。
+	My app	我的應用程式
+	Name	名稱
+	Namespaces	命名空間
+	New Nodalia app	新增 Nodalia 應用程式
+	New Nodalia app…	新增 Nodalia 應用程式…
+	New file	新增檔案
+	New file…	新增檔案…
+	New folder	新增資料夾
+	New folder…	新增資料夾…
+	New name	新名稱
+	New terminal	新增終端機
+	Next match	下一個相符項目
+	Next tab	下一個分頁
+	No API key is saved yet.	尚未儲存任何 API 金鑰。
+	No branches match.	沒有相符的分支。
+	No changes to show.	沒有可顯示的變更。
+	No command matches.	沒有相符的指令。
+	No conflicts are left in this file.	此檔案中已沒有衝突。
+	No debugger found for {}.	找不到 {} 的偵錯器。
+	No definition found.	找不到定義。
+	No encoding matches.	沒有相符的編碼。
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	未開啟檔案選擇器。請安裝 xdg-desktop-portal 或 zenity，或在此輸入路徑。
+	No file chooser opened. Type the folder in the field instead.	未開啟檔案選擇器。請改為在欄位中輸入資料夾。
+	No file matches.	沒有相符的檔案。
+	No folder is open.	沒有開啟的資料夾。
+	No font matches.	沒有相符的字型。
+	No implementation found.	找不到實作。
+	No information here.	此處沒有資訊。
+	No keyring is available: the key is kept until Código closes.	沒有可用的金鑰圈：金鑰會保留到 Código 關閉為止。
+	No language matches.	沒有相符的語言。
+	No merge is in progress.	目前沒有進行中的合併。
+	No open issues.	沒有未關閉的議題。
+	No open merge requests.	沒有未關閉的合併要求。
+	No open pull requests.	沒有未關閉的提取要求。
+	No parameter hints here.	此處沒有參數提示。
+	No problems in the files a language server has looked at.	語言伺服器檢查過的檔案中沒有問題。
+	No problems in this file.	此檔案中沒有問題。
+	No projects.	沒有專案。
+	No quick fixes here.	此處沒有快速修正。
+	No recent folder matches.	沒有相符的最近資料夾。
+	No references found.	找不到參照。
+	No repositories.	沒有儲存庫。
+	No results	沒有結果
+	No results.	沒有結果。
+	No settings match “{}”.	沒有符合「{}」的設定。
+	No symbol matches.	沒有相符的符號。
+	No symbols found.	找不到符號。
+	No text changes to show.	沒有可顯示的文字變更。
+	No type definition found.	找不到型別定義。
+	No way to run this project was found. Use the terminal.	找不到執行此專案的方法。請使用終端機。
+	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia 跟隨視窗。其他主題也可以設為淺色或深色。
+	Nodalia rule	Nodalia 規則
+	None. Click a line number's margin, or press F9.	無。點擊行號邊界，或按 F9。
+	Not committed yet	尚未提交
+	Nothing	無
+	Nothing is waiting for your review.	沒有等待你審閱的項目。
+	Nothing to change.	沒有需要變更的內容。
+	Nothing to commit. The working tree is clean.	沒有可提交的內容。工作樹是乾淨的。
+	Nothing to go back to.	沒有可返回的位置。
+	Nothing to go forward to.	沒有可前進的位置。
+	Nothing to report.	沒有需要回報的內容。
+	Nothing to stash. The working tree is clean.	沒有可暫存的內容。工作樹是乾淨的。
+	Numbers	數字
+	Off	關閉
+	Ollama (this computer)	Ollama（本機）
+	Ollama runs on this computer: nothing leaves it.	Ollama 在本機執行：內容不會離開此電腦。
+	On Home, your last tabs stay open behind it.	在首頁上，你上次開啟的分頁會保留在其後。
+	Only the worst findings are shown.	只顯示最嚴重的問題。
+	Only what you type is sent.	只傳送你輸入的內容。
+	Only {}	僅 {}
+	Open	開啟
+	Open a file and the assistant can see it.	開啟檔案，助理即可看到它。
+	Open a file first.	請先開啟一個檔案。
+	Open a folder first.	請先開啟一個資料夾。
+	Open a folder to run its tasks.	開啟一個資料夾以執行其工作。
+	Open a folder to see its changes.	開啟一個資料夾以查看其變更。
+	Open a recent folder…	開啟最近的資料夾…
+	Open as a draft	以草稿形式開啟
+	Open file	開啟檔案
+	Open file…	開啟檔案…
+	Open folder	開啟資料夾
+	Open folder…	開啟資料夾…
+	Open github.com	在 github.com 上開啟
+	Open on GitHub	在 GitHub 上開啟
+	Open on GitLab	在 GitLab 上開啟
+	Open recent folder…	開啟最近的資料夾…
+	OpenAI-compatible	相容 OpenAI
+	Opening {}	正在開啟 {}
+	Opening {}…	正在開啟 {}…
+	Operators	運算子
+	Or log this message and keep running; {expression} prints a value:	或記錄此訊息並繼續執行；{expression} 會輸出一個值：
+	Or paste a personal access token	或貼上個人存取權杖
+	Other literals	其他常值
+	Outdent	減少縮排
+	Output	輸出
+	Overwrite	覆寫
+	Own text size for the terminal	終端機專用的文字大小
+	Parameters	參數
+	Part of Nodalia · Engineering	Nodalia · 工程 的一部分
+	Pass the program and its arguments as a list and skip the shell.	將程式及其引數以清單傳遞，並略過 shell。
+	Paste	貼上
+	Paste an API key	貼上 API 金鑰
+	Paste it into the MCP settings of Claude or another agent.	將其貼到 Claude 或其他代理的 MCP 設定中。
+	Path copied.	路徑已複製。
+	Paused: {}	已暫停：{}
+	Personal access token	個人存取權杖
+	Pipeline {}	管線 {}
+	Plain text	純文字
+	Possible hard-coded password or key	可能存在寫死的密碼或金鑰
+	Preferences	偏好設定
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	按 F6 或偵錯按鈕可在偵錯器下執行專案。點擊編輯器的邊界可設定中斷點。
+	Previous match	上一個相符項目
+	Previous tab	上一個分頁
+	Problem	問題
+	Problems	問題
+	Program	程式
+	Projects	專案
+	Properties	屬性
+	Provider	提供者
+	Pull	提取
+	Pull requests	提取要求
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	提取要求、議題與複製。權杖保存在系統金鑰圈中。
+	Pulled	已提取
+	Punctuation	標點符號
+	Push	推送
+	Pushed	已推送
+	Put the caret on a name to rename it.	將游標放在名稱上即可重新命名。
+	Quality	品質
+	Quality gate failed	品質閘門未通過
+	Quality gate passed	品質閘門已通過
+	Quality gate: needs attention	品質閘門：需要注意
+	Quick fix	快速修正
+	Quick fix…	快速修正…
+	Quit	結束
+	Read secrets from the environment or a secret store, never from the source.	從環境變數或機密儲存區讀取機密資訊，切勿從原始碼讀取。
+	Reading the changes…	正在讀取變更…
+	Reading the file…	正在讀取檔案…
+	Reading the project…	正在讀取專案…
+	Reading the repository…	正在讀取儲存庫…
+	Reading {}	正在讀取 {}
+	Reads a theme file (.json) and uses its colours for the editor.	讀取主題檔案（.json），並將其顏色用於編輯器。
+	Reason: {}	原因：{}
+	Recent folders	最近的資料夾
+	Recent folders to remember	要記住的最近資料夾數量
+	Redo	重做
+	Reduce motion	減少動態效果
+	Refactor	重構
+	Refactor this code	重構此程式碼
+	Refresh	重新整理
+	Refresh GitHub	重新整理 GitHub
+	Refresh GitLab	重新整理 GitLab
+	Regular expression	正規表示式
+	Reject	拒絕
+	Rejected	已拒絕
+	Reload from disk	從磁碟重新載入
+	Remove breakpoint	移除中斷點
+	Remove duplicate lines	刪除重複行
+	Remove it, or use the project's logging.	移除它，或使用專案的記錄功能。
+	Remove key	移除金鑰
+	Remove the key, rotate it, and load it from a file or a secret store.	移除該金鑰，輪替後從檔案或機密儲存區載入。
+	Rename	重新命名
+	Rename symbol	重新命名符號
+	Rename symbol…	重新命名符號…
+	Rename…	重新命名…
+	Renaming {}	正在重新命名 {}
+	Reopen closed tab	重新開啟已關閉的分頁
+	Reopen with encoding…	以其他編碼重新開啟…
+	Reopened as {}.	已以 {} 重新開啟。
+	Replace	取代
+	Replace all	全部取代
+	Replace with	取代為
+	Replace {} matches in {} files? Press again	是否在 {} 個檔案中取代 {} 處相符項目？再按一次確認
+	Replaced {} matches in {} files.	已在 {} 個檔案中取代 {} 處相符項目。
+	Replaced {} matches.	已取代 {} 處相符項目。
+	Reply	回覆
+	Report a problem	回報問題
+	Repositories	儲存庫
+	Request changes	要求修改
+	Reset	重設
+	Reset all preferences	重設所有偏好設定
+	Reset colours	重設顏色
+	Reset zoom	重設縮放
+	Resolve the conflicts	解決衝突
+	Resolve…	解決…
+	Restore	還原
+	Return an error with ? or handle the None and Err cases.	使用 ? 回傳錯誤，或處理 None 和 Err 的情況。
+	Reverse lines	反轉行
+	Review my changes	審閱我的變更
+	Review my changes with AI	用 AI 審閱我的變更
+	Review posted.	審閱已發佈。
+	Review the staged changes	審閱已暫存的變更
+	Review with AI	用 AI 審閱
+	Revoke the token, create a new one and keep it out of the repository.	撤銷該權杖，建立新權杖，並將其排除在儲存庫之外。
+	Rulers	標尺
+	Run	執行
+	Run the project	執行專案
+	Run the tests	執行測試
+	Running	執行中
+	Running {}	正在執行 {}
+	Running…	執行中…
+	SQL built by joining strings	以字串串接建立的 SQL
+	Same as above	同上
+	Save	儲存
+	Save all	全部儲存
+	Save and debug	儲存並偵錯
+	Save and run	儲存並執行
+	Save as	另存新檔
+	Save as…	另存新檔…
+	Save key	儲存金鑰
+	Save the file first to choose its encoding.	請先儲存檔案，再選擇其編碼。
+	Save the file first to copy its path.	請先儲存檔案，再複製其路徑。
+	Save the file first to set a breakpoint in it.	請先儲存檔案，再在其中設定中斷點。
+	Save the file, or close it without saving, to reopen it in another encoding.	請儲存檔案，或不儲存直接關閉，以便用其他編碼重新開啟。
+	Save with encoding…	以編碼另存新檔…
+	Saved as {}.	已另存新檔為 {}。
+	Saves changed files by itself.	自動儲存已變更的檔案。
+	Saving	正在儲存
+	Saving {}	正在儲存 {}
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	請指定要偵錯的程式。Código 會將其記錄在專案的 .codigo 資料夾中。原生可執行檔、Python 指令碼或 Go 檔案均可。
+	Scroll past the end of the file	允許捲動到檔案結尾之後
+	Scrolling	捲動
+	Search	搜尋
+	Search files and commands	搜尋檔案與指令
+	Search fonts	搜尋字型
+	Search in project	在專案中搜尋
+	Search in the folder	在資料夾中搜尋
+	Search settings	搜尋設定
+	Searching for {}	正在搜尋 {}
+	Searching…	搜尋中…
+	Secret	機密
+	Security hotspot	安全性熱點
+	Select a language…	選擇語言…
+	Select all	全選
+	Select all occurrences	選取所有相符項目
+	Select less code to edit at once.	一次選取較少的程式碼進行編輯。
+	Select line	選取行
+	Selection	選取範圍
+	Send	傳送
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	每次提問時，都會傳送編輯器中的檔案、你的選取範圍以及資料夾的檔案清單，以便它能就你的程式碼回答並提出變更。關閉後：只傳送你輸入的內容。
+	Server	伺服器
+	Set textContent, or sanitise the markup before it reaches the page.	請設定 textContent，或在標記抵達頁面前先清理它。
+	Settings file	設定檔
+	Shade the other places the word under the cursor appears.	為游標下單字在其他位置的出現處加上底色。
+	Shell	Shell
+	Shell program	Shell 程式
+	Show GitHub pull requests and issues	顯示 GitHub 提取要求與議題
+	Show GitLab merge requests and issues	顯示 GitLab 合併要求與議題
+	Show hidden files	顯示隱藏檔案
+	Show in file manager	在檔案管理員中顯示
+	Show information about the symbol	顯示此符號的相關資訊
+	Show minimap	顯示縮圖
+	Show or hide the assistant	顯示或隱藏助理
+	Show or hide the sidebar	顯示或隱藏側邊欄
+	Show or hide the terminal	顯示或隱藏終端機
+	Show parameter hints	顯示參數提示
+	Show replace	顯示取代
+	Show source control	顯示原始碼管理
+	Show the assistant	顯示助理
+	Show the debugger	顯示偵錯器
+	Show the files Git ignores	顯示 Git 忽略的檔案
+	Show the loading banner	顯示載入橫幅
+	Show the minimap	顯示縮圖
+	Show the problems	顯示問題
+	Show whitespace	顯示空白字元
+	Show who changed each line	顯示每一行的最後修改者
+	Show who changed the line	顯示該行的最後修改者
+	Shrink selection	縮小選取範圍
+	Sign in	登入
+	Sign in to GitHub first.	請先登入 GitHub。
+	Sign in to GitHub…	登入 GitHub…
+	Sign in to GitLab first.	請先登入 GitLab。
+	Sign in to GitLab…	登入 GitLab…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	登入後即可複製專案，並在不離開 Código 的情況下查看和審閱合併要求與議題。支援 gitlab.com 以及你自己的 GitLab 伺服器。
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	登入後即可複製儲存庫，並在不離開 Código 的情況下查看和審閱提取要求與議題。
+	Sign in with GitHub	使用 GitHub 登入
+	Sign in with the GitHub CLI	使用 GitHub CLI 登入
+	Sign in…	登入…
+	Sign out of GitHub	登出 GitHub
+	Sign out of GitLab	登出 GitLab
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	從瀏覽器登入需要 GitHub OAuth 應用程式。請改用 GitHub CLI 或權杖。
+	Signed in as {}	已以 {} 身分登入
+	Signed in as {} on {}	已以 {} 身分登入 {}
+	Signed in to GitHub as {}.	已以 {} 身分登入 GitHub。
+	Signed in to GitLab as {}.	已以 {} 身分登入 GitLab。
+	Signed out of GitHub.	已登出 GitHub。
+	Signed out of GitLab.	已登出 GitLab。
+	Single cursor	單一游標
+	Some of what you dropped could not be opened.	你拖放的部分內容無法開啟。
+	Something with that name already exists here.	此處已存在同名項目。
+	Sort lines ascending	將行遞增排序
+	Sort lines descending	將行遞減排序
+	Source code	原始碼
+	Source control	原始碼管理
+	Spaces	空格
+	Spaces and tabs as dots and arrows.	以圓點和箭頭顯示空格與定位字元。
+	Spaces per level	每層縮排的空格數
+	Spaces: {}	空格：{}
+	Split it into smaller functions that each do one thing.	將其拆分為更小的函式，每個函式只做一件事。
+	Split the editor	拆分編輯器
+	Stage	暫存
+	Stage all	全部暫存
+	Stage all changes	暫存所有變更
+	Stage hunk	暫存區塊
+	Stage the changes to commit first.	請先暫存要提交的變更。
+	Staged changes ({})	已暫存的變更（{}）
+	Staged everything	已全部暫存
+	Standard	標準
+	Start	開始
+	Start a new thread	開始新對話
+	Start debugging	開始偵錯
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	在檔案開頭加入 // SPDX-License-Identifier: MIT OR Apache-2.0。
+	Starting…	正在啟動…
+	Startup	啟動
+	Stash the changes	儲藏變更
+	Stashes ({})	儲藏（{}）
+	Step into	逐步執行
+	Step out	跳出
+	Step over	逐步跳過
+	Sticky scroll	黏性捲動
+	Still	仍在
+	Still reading the project; try again in a moment.	仍在讀取專案；請稍後再試。
+	Stop	停止
+	Stop debugging	停止偵錯
+	Stop only when this expression is true:	僅當此運算式為真時停止：
+	Stop the running program	停止正在執行的程式
+	Stopped.	已停止。
+	Strings	字串
+	Stronger borders and text, for easier reading.	更強的邊框與文字，便於閱讀。
+	Suggest code as you type	輸入時建議程式碼
+	Suggest code at the caret	在游標處建議程式碼
+	Suggest completions	建議自動完成
+	Suggest the next edit	建議下一處編輯
+	Suggest while typing	輸入時建議
+	Switch branch	切換分支
+	Switch or create a branch	切換或建立分支
+	Switch or create a branch…	切換或建立分支…
+	Switch to a branch first.	請先切換到一個分支。
+	Switched branch	已切換分支
+	System	系統
+	Tabs	定位字元
+	Tags	標籤
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	請從主題權杖（look.palette）取值，以便所有主題與對比模式都能正常運作。
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	告訴助理要做什麼，它便會著手處理：它會讀取你的專案、編輯檔案並執行指令，你可以看到每一步。隨時可以讓它停止。輸入 @名稱 可提及檔案。在你提問之前不會傳送任何內容。
+	Terminal	終端機
+	Terminal {}	終端機 {}
+	Text	文字
+	Text without Spanish: {}	不含西班牙文的文字：{}
+	That did not work: {}	操作失敗：{}
+	That file already exists.	該檔案已存在。
+	That file does not exist.	該檔案不存在。
+	That file is closed.	該檔案已關閉。
+	That file is not a theme: {}	該檔案不是主題：{}
+	That folder no longer exists.	該資料夾已不存在。
+	That is not a server address such as gitlab.com.	這不是 gitlab.com 之類的伺服器位址。
+	That name is not valid.	該名稱無效。
+	That path is outside the project.	該路徑位於專案之外。
+	The API key saved in another Nodalia app is used.	將使用在其他 Nodalia 應用程式中儲存的 API 金鑰。
+	The answer had no code to put in.	回答中沒有可放入的程式碼。
+	The assistant is asking before it goes on.	助理在繼續之前正在詢問。
+	The assistant is still answering.	助理仍在回答。
+	The assistant sees: {}.	助理會看到：{}。
+	The branch is pushed to GitHub first.	請先將分支推送到 GitHub。
+	The branch is pushed to GitLab first.	請先將分支推送到 GitLab。
+	The change could not be applied.	無法套用此變更。
+	The change has no text to replace.	變更中沒有要取代的文字。
+	The colours of the editor. The sample follows every change.	編輯器的顏色。範例會隨每次變更而更新。
+	The debugging session ended.	偵錯工作階段已結束。
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	此處的開發者工具版本過舊，無法支援偵錯器。請更新到 Xcode 16 或更新版本，或使用 Homebrew 安裝 LLVM。
+	The file already uses {}.	該檔案已在使用 {}。
+	The file changed on disk	檔案在磁碟上已變更
+	The file changed on disk and was reloaded.	檔案在磁碟上已變更，已重新載入。
+	The file changed since you asked. Ask again to get an up-to-date answer.	自你提問以來檔案已變更。請重新提問以取得最新回答。
+	The file could not be read.	無法讀取該檔案。
+	The file could not be saved.	無法儲存該檔案。
+	The file has no licence header	該檔案沒有授權標頭
+	The file is removed from the disk for good. This cannot be undone.	該檔案將從磁碟上永久刪除，且無法復原。
+	The file is still opening. Try again in a moment.	檔案仍在開啟中。請稍後再試。
+	The file is too big to be a theme.	檔案太大，無法作為主題。
+	The file is too large to open (the limit is 64 MB).	檔案過大，無法開啟（上限為 64 MB）。
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	該資料夾及其中的所有內容將從磁碟上永久刪除，且無法復原。
+	The folder of {} does not exist.	{} 的資料夾不存在。
+	The font {} could not be loaded.	無法載入字型 {}。
+	The font, the cursor and what is drawn around the code.	字型、游標以及程式碼周圍的繪製內容。
+	The key is kept in the system keyring and is sent only to the provider.	金鑰保存在系統金鑰圈中，且只會傳送給提供者。
+	The language of the interface.	介面語言。
+	The language server could not answer.	語言伺服器無法回應。
+	The language server is not ready yet.	語言伺服器尚未就緒。
+	The program exited with code {}.	程式已以代碼 {} 結束。
+	The project folder cannot be read.	無法讀取專案資料夾。
+	The rest of this diff is on GitLab.	此差異的其餘部分位於 GitLab 上。
+	The server's changes could not be applied.	無法套用伺服器的變更。
+	The services Código works with in your name.	Código 代表你使用的服務。
+	The settings folder could not be found.	找不到設定資料夾。
+	The shell it starts and how it is shown.	啟動時使用的 shell 及其顯示方式。
+	The shortcuts file could not be created.	無法建立快捷鍵檔案。
+	The size of the code, in points.	程式碼的字號（點）。
+	The snippets file could not be created.	無法建立程式片段檔案。
+	The system file chooser is not available, so type the path.	系統檔案選擇器無法使用，請輸入路徑。
+	The terminal could not be started.	無法啟動終端機。
+	The terminal could not be started: {}	無法啟動終端機：{}
+	The text changed while the server was working. Try again.	伺服器工作期間文字已變更。請重試。
+	The text to replace is in the file {} times, so it is not clear which one.	要取代的文字在檔案中出現了 {} 次，無法確定是哪一處。
+	The text to replace is not in the file any more. Ask again.	要取代的文字已不在檔案中。請重新提問。
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	權杖保存在系統金鑰圈中，絕不寫入檔案，且只會傳送給該伺服器。需要 api 範圍。
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	權杖保存在系統金鑰圈中，絕不寫入檔案。需要 repo 範圍。
+	Theme	主題
+	There are no changes to review.	沒有需要審閱的變更。
+	There are no recent folders yet.	還沒有最近的資料夾。
+	There is no code to ask about.	沒有可詢問的程式碼。
+	There is no language server for this file.	此檔案沒有對應的語言伺服器。
+	There is no output to ask about.	沒有可詢問的輸出。
+	There is no suggestion here.	此處沒有建議。
+	There is nothing stashed.	沒有已儲藏的內容。
+	These files have changes that are not saved.	這些檔案有未儲存的變更。
+	Thin vertical lines at each level of indentation.	每層縮排處的細垂直線。
+	Thinking…	思考中…
+	This block is copied from {}	此區塊複製自 {}
+	This can panic and stop the program	這可能導致程式當機並停止執行
+	This could lose work or reach outside the project. Allow it?	這可能會遺失工作內容，或存取專案之外的位置。是否允許？
+	This document has no file yet.	此文件還沒有對應的檔案。
+	This encoding cannot write the character {}. Nothing was saved.	此編碼無法寫入字元 {}。未儲存任何內容。
+	This file changed on disk while you had unsaved edits.	你有未儲存的編輯時，該檔案在磁碟上已變更。
+	This file is not UTF-8 text.	此檔案不是 UTF-8 文字。
+	This file is too large to suggest code in.	檔案太大，無法為其建議程式碼。
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	此資料夾沒有 GitHub 遠端儲存庫。請開啟已複製的儲存庫，或查看你自己的提取要求。
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	此資料夾在 {} 上沒有遠端儲存庫。請開啟已複製的專案，或查看你自己的合併要求。
+	This folder is not a GitHub repository.	此資料夾不是 GitHub 儲存庫。
+	This folder is not a GitLab project.	此資料夾不是 GitLab 專案。
+	This folder is not a git repository.	此資料夾不是 git 儲存庫。
+	This language has no line comments.	此語言沒有行註解。
+	This looks like a binary file, so it was not opened.	這看起來是二進位檔案，因此未開啟。
+	Title	標題
+	To review	待審閱
+	Toggle breakpoint	切換中斷點
+	Toggle line comment	切換行註解
+	Tools and assistant	工具與助理
+	Transform to lower case	轉換為小寫
+	Transform to title case	轉換為標題格式
+	Transform to upper case	轉換為大寫
+	Transpose characters	交換字元
+	Trim trailing whitespace	修剪行尾空白
+	Trim trailing whitespace on save	儲存時修剪行尾空白
+	Try again	重試
+	Turns the animations off.	關閉動態效果。
+	Type a command…	輸入指令…
+	Type a path.	請輸入路徑。
+	Types	型別
+	Typing	輸入
+	Underline	底線
+	Undo	復原
+	Unfold	展開
+	Unfold all	全部展開
+	Unsafe C function {}	不安全的 C 函式 {}
+	Unsafe code	不安全的程式碼
+	Unsaved changes	未儲存的變更
+	Unstage	取消暫存
+	Unstage hunk	取消暫存區塊
+	Untitled	未命名
+	Use	使用
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	密碼請使用 SHA-256 或更強的演算法，並搭配密碼雜湊（argon2、bcrypt）。
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	使用有界版本（snprintf、strncpy、fgets）並檢查大小。
+	Use bound parameters so input can never become part of the query.	使用繫結參數，使輸入永遠不會成為查詢的一部分。
+	Use https:// unless this really is a local address.	除非確實是本機位址，否則請使用 https://。
+	Use language servers for diagnostics when one is installed	安裝語言伺服器後，使用其進行診斷
+	Use letters, digits and spaces, starting with a letter.	使用字母、數字和空格，並以字母開頭。
+	Use the GitHub CLI session	使用 GitHub CLI 工作階段
+	Use the built-in font	使用內建字型
+	Use yaml.safe_load, JSON or another format that cannot run code.	使用 yaml.safe_load、JSON 或其他無法執行程式碼的格式。
+	Variables	變數
+	Version {}	版本 {}
+	View	檢視
+	Vulnerability	弱點
+	Waiting for you to authorise…	等待你授權…
+	Website	網站
+	What Código does for you while you write.	Código 在你撰寫時為你做的事。
+	What Código does while it opens.	Código 在開啟時做的事。
+	What is listed above goes to {} with your question.	上方列出的內容會與你的問題一起傳送給 {}。
+	What should the debugger start?	偵錯器應該啟動什麼？
+	Wheel speed	滾輪速度
+	When Código opens	Código 開啟時
+	When files are saved and which ones are listed.	儲存檔案時以及列出哪些檔案。
+	When the window loses focus	視窗失去焦點時
+	When: {}	時間：{}
+	Where the settings are kept, and starting over.	設定保存在哪裡，以及如何重新開始。
+	Which model answers, and where. Keys are kept in the system's keyring.	哪個模型作答，以及在哪裡執行。金鑰保存在系統金鑰圈中。
+	Who last changed the line the cursor is on, at the end of the line.	游標所在行的最後修改者，顯示在行尾。
+	Whole project	整個專案
+	Whole word	全字比對
+	Width of a tab	定位字元寬度
+	Window	視窗
+	Window buttons	視窗按鈕
+	Window theme	視窗主題
+	Word wrap	自動換行
+	Working…	處理中…
+	Wrap the unsafe part in a small safe function and say why it is sound.	將不安全的部分包裝在一個小型安全函式中，並說明其安全性的理由。
+	Write @codebase to search the whole project.	輸入 @codebase 可搜尋整個專案。
+	Write a comment…	輸入註解…
+	Write a commit message first.	請先撰寫提交訊息。
+	Write a reply…	輸入回覆…
+	Write tests for	為以下內容撰寫測試
+	Write tests for this code	為此程式碼撰寫測試
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	透過 tr() 或 trf() 撰寫英文，並將其西班牙文譯文加入 SPANISH 表格中。
+	Write the commit message with AI	用 AI 撰寫提交訊息
+	Write with AI	用 AI 撰寫
+	Writing {}	正在撰寫 {}
+	Writing…	撰寫中…
+	You	你
+	Your last tabs	你上次開啟的分頁
+	Your question goes to {}.	你的問題將傳送給 {}。
+	Zoom in	放大
+	Zoom out	縮小
+	approved	已核准
+	build/app, main.py…	build/app、main.py…
+	by {}	由 {}
+	class	類別
+	constant	常數
+	constructor	建構函式
+	detached	已分離
+	dismissed	已駁回
+	draft	草稿
+	enum	列舉
+	enum member	列舉成員
+	event	事件
+	field	欄位
+	for example i > 3	例如 i > 3
+	for example i is {i}	例如 i 為 {i}
+	function	函式
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com，或你自己的 GitLab 伺服器位址。權杖只對建立它的伺服器有效。
+	interface	介面
+	internal	內部
+	just now	剛剛
+	keybindings.json: {}	keybindings.json：{}
+	method	方法
+	module	模組
+	namespace	命名空間
+	not published yet	尚未發佈
+	npm run dev, python3 app.py, make run…	npm run dev、python3 app.py、make run…
+	optional	選用
+	optional, run before debugging	選用，於偵錯前執行
+	private	私人
+	property	屬性
+	requested changes	已要求修改
+	reviewed	已審閱
+	staged	已暫存
+	struct	結構
+	the project's file list	專案的檔案清單
+	the selection	所選內容
+	type parameter	型別參數
+	variable	變數
+	{} already exists.	{} 已存在。
+	{} cursors	{} 個游標
+	{} days ago	{} 天前
+	{} errors, {} warnings	{} 個錯誤，{} 個警告
+	{} files changed, +{} −{}	已變更 {} 個檔案，+{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} 個檔案未被處理：它們有未儲存的變更，或不是 UTF-8 編碼。
+	{} files, {} lines	{} 個檔案，{} 行
+	{} hours ago	{} 小時前
+	{} into {}	將 {} 移入 {}
+	{} is a folder.	{} 是一個資料夾。
+	{} is not a file.	{} 不是檔案。
+	{} is not a folder.	{} 不是資料夾。
+	{} is not installed	未安裝 {}
+	{} is starting…	{} 正在啟動…
+	{} matches	{} 處相符項目
+	{} minutes ago	{} 分鐘前
+	{} months ago	{} 個月前
+	{} of {}	第 {} 個，共 {} 個
+	{} references to “{}”	「{}」的 {} 處參照
+	{} results	{} 個結果
+	{} stopped	{} 已停止
+	{} to pull	待提取 {}
+	{} to push	待推送 {}
+	{} years ago	{} 年前

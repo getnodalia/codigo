@@ -1,0 +1,1012 @@
+# Japanese (ja) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(デタッチ済み)
+	(nothing)	(なし)
+	1 day ago	1 日前
+	1 hour ago	1 時間前
+	1 minute ago	1 分前
+	1 month ago	1 か月前
+	1 year ago	1 年前
+	A change takes effect when Código restarts.	変更は Código を再起動すると反映されます。
+	A cloud or service token is in the source	ソースにクラウドまたはサービスのトークンが含まれています
+	A code editor for any language, with AI built in, native and fast.	あらゆる言語に対応したコードエディタ。AI を内蔵し、ネイティブで高速です。
+	A colour is written in the code	コード内に色が直接書かれています
+	A comment promises work	コメントが作業を約束しています
+	A debugging session is already running.	デバッグセッションが既に実行中です。
+	A path or a name such as fish or zsh. Empty uses your login shell.	パス、または fish や zsh などの名前。空欄の場合はログインシェルを使います。
+	A private key is in the source	ソースに秘密鍵が含まれています
+	A shell command is run from a string	文字列からシェルコマンドを実行しています
+	A weak hash function is used	弱いハッシュ関数が使われています
+	A whole project	プロジェクト全体
+	Abort the merge	マージを中止
+	About Código	Código について
+	Accept suggestions with Enter	Enter で候補を確定
+	Accounts	アカウント
+	Add cursor above	上にカーソルを追加
+	Add cursor below	下にカーソルを追加
+	Add next occurrence	次の出現箇所を追加
+	Add the string and its translation to the sorted SPANISH table.	文字列とその翻訳を、並べ替え済みの SPANISH 表に追加してください。
+	Add your API key in the assistant settings first.	先にアシスタントの設定で API キーを追加してください。
+	Address (leave empty for the usual one)	アドレス（通常のものを使う場合は空欄）
+	Address, or group/project on GitLab	アドレス、または GitLab のグループ/プロジェクト
+	Address, or owner/name on GitHub	アドレス、または GitHub の所有者/名前
+	Advanced	詳細
+	After a delay	一定時間後
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	一時停止後、直前の変更が別の行でも必要に見える場合（名前を変更したが下ではまだ古い名前が使われている、update の呼び出しが必要など）、その行の新しいテキストが行末に表示され、Tab で適用されます。一時停止のたびに開いているファイルがプロバイダーへ送信されるため、オンにするまでは無効のままです。
+	Allow	許可
+	Allow this step?	この手順を許可しますか？
+	Already formatted.	既に整形済みです。
+	An API key is saved.	API キーが保存されています。
+	An empty page	空のページ
+	An http:// address sends data in the clear	http:// のアドレスではデータが平文で送信されます
+	An overview of the whole file beside the editor.	エディタの横に表示される、ファイル全体の概要。
+	Analyze	分析
+	Analyze quality	品質を分析
+	Analyze the code quality and security	コードの品質とセキュリティを分析
+	Analyzing…	分析中…
+	Analyzing… {} of {} files	分析中… {} / {} ファイル
+	Animated	アニメーション
+	Another program changed this file while you were editing it.	編集中に別のプログラムがこのファイルを変更しました。
+	Any font installed on this computer. Fixed-width ones are the best for code.	このコンピューターにインストールされている任意のフォント。コードには等幅フォントが適しています。
+	Appearance	外観
+	Applied. Undo brings the old code back.	適用しました。元に戻すと古いコードが復元されます。
+	Apply	適用
+	Apply all {} changes	{} 件の変更をすべて適用
+	Apply the latest stash and remove it	最新のスタッシュを適用して削除
+	Apply the stash and keep it	スタッシュを適用して保持
+	Apply to {}	{} に適用
+	Approve	承認
+	Approved.	承認済み。
+	Arguments	引数
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	コードについて質問するか、選択範囲でアシスタントメニューを使ってください。開いているファイルを参照し、承認または却下できる変更を提案します。@名前 でファイルを指定できます。依頼するまで何も送信されません。
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	コードについて質問するか、選択範囲でアシスタントメニューを使ってください。依頼するまで何も送信されません。
+	Ask before	確認してから
+	Ask the assistant about the selected output	選択した出力についてアシスタントに質問
+	Ask the assistant…	アシスタントに質問…
+	Assistant	アシスタント
+	Assistant provider and key	アシスタントのプロバイダーとキー
+	Assistant settings	アシスタントの設定
+	Assistant settings…	アシスタントの設定…
+	Attributes	属性
+	Auto save	自動保存
+	Auto save delay	自動保存の遅延
+	Avoid eval and exec: parse the data, or call the function directly.	eval と exec は避けてください。データを解析するか、関数を直接呼び出してください。
+	Back to the editor	エディタに戻る
+	Background	背景
+	Blinking cursor	カーソルの点滅
+	Block	ブロック
+	Blocker	ブロッカー
+	Booleans	真偽値
+	Brackets	括弧
+	Branch name	ブランチ名
+	Break the branches into smaller functions or simplify the conditions.	分岐を小さな関数に分けるか、条件を単純化してください。
+	Breakpoint on line {}	{} 行目のブレークポイント
+	Breakpoints	ブレークポイント
+	Browse…	参照…
+	Bug	バグ
+	Build command	ビルドコマンド
+	Build the project	プロジェクトをビルド
+	Building and starting the debugger…	ビルドしてデバッガーを起動しています…
+	Built-in	組み込み
+	Built-in types	組み込み型
+	By language	言語別
+	Call stack	コールスタック
+	Cancel	キャンセル
+	Certificate checks are turned off	証明書の検証が無効になっています
+	Change	変更
+	Change language mode…	言語モードを変更…
+	Change the language of this file	このファイルの言語を変更
+	Changed {} places in {} files.	{} ファイルの {} 箇所を変更しました。
+	Changes ({})	変更 ({})
+	Changes requested.	変更が要求されました。
+	Changes {} line(s) of {}. Undo brings the old code back.	{} 行中 {} 行を変更します。元に戻すと古いコードが復元されます。
+	Check for updates when Código starts	Código の起動時に更新を確認
+	Check for updates…	更新を確認…
+	Check out the branch	ブランチをチェックアウト
+	Check the code	コードを確認
+	Checked out the pull request	プルリクエストをチェックアウトしました
+	Checking the code's quality	コードの品質を確認しています
+	Checks	チェック
+	Chevrons in the gutter to collapse blocks of code.	コードブロックを折りたたむための、行番号の余白内の山形記号。
+	Choose	選択
+	Choose a file…	ファイルを選択…
+	Choose…	選択…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude などのエージェントが、アシスタントのツールを使ってこのウィンドウで作業します。作業はこのプロジェクト内に限られ、アシスタントが求める内容を確認し、すべての手順が表示されます。
+	Clear the conversation	会話をクリア
+	Click again to discard	もう一度クリックして破棄
+	Click again to discard this file's changes	もう一度クリックしてこのファイルの変更を破棄
+	Click again to drop this stash	もう一度クリックしてこのスタッシュを削除
+	Click again to reset everything	もう一度クリックしてすべてリセット
+	Click one to turn it on or off	項目をクリックしてオン/オフを切り替え
+	Click to comment on this line	クリックしてこの行にコメント
+	Click to type	クリックして入力
+	Clone	クローン
+	Clone a GitLab project…	GitLab のプロジェクトをクローン…
+	Clone a repository	リポジトリをクローン
+	Clone a repository…	リポジトリをクローン…
+	Clone repository…	リポジトリをクローン…
+	Cloned. The project is open.	クローンしました。プロジェクトを開きました。
+	Cloning…	クローン中…
+	Close	閉じる
+	Close all tabs	すべてのタブを閉じる
+	Close brackets and quotes automatically	括弧と引用符を自動で閉じる
+	Close folder	フォルダーを閉じる
+	Close other tabs	他のタブを閉じる
+	Close tab	タブを閉じる
+	Close the terminal	ターミナルを閉じる
+	Code colours	コードの色
+	Code folding	コードの折りたたみ
+	Code font	コードのフォント
+	Code in any language, with AI beside you.	あらゆる言語のコードを、AI と一緒に書けます。
+	Code is run from a string	文字列からコードを実行しています
+	Code smell	コードの臭い
+	Colour	色
+	Colour theme	カラーテーマ
+	Columns where a thin line is drawn, such as 80, 100.	細い線を引く桁位置（80、100 など）。
+	Command	コマンド
+	Command palette…	コマンドパレット…
+	Comment	コメント
+	Comment on the line	行にコメント
+	Comment on this line…	この行にコメント…
+	Comment posted.	コメントを投稿しました。
+	Comments	コメント
+	Commit	コミット
+	Commit ({})	コミット ({})
+	Commit the staged changes	ステージ済みの変更をコミット
+	Committed	コミット済み
+	Configure…	設定…
+	Conflict {} of {}	競合 {} / {}
+	Connect an agent	エージェントを接続
+	Connecting to GitHub…	GitHub に接続しています…
+	Connecting to GitLab…	GitLab に接続しています…
+	Constants	定数
+	Continue	続行
+	Contrast	コントラスト
+	Control flow	制御フロー
+	Conversation	会話
+	Conversation ({})	会話 ({})
+	Convert indentation to spaces	インデントをスペースに変換
+	Convert indentation to tabs	インデントをタブに変換
+	Convert line endings to CRLF	改行コードを CRLF に変換
+	Convert line endings to LF	改行コードを LF に変換
+	Copied.	コピーしました。
+	Copy	コピー
+	Copy MCP setup	MCP の設定をコピー
+	Copy code	コードをコピー
+	Copy path	パスをコピー
+	Copy relative path	相対パスをコピー
+	Copy the code	コードをコピー
+	Copy the command	コマンドをコピー
+	Copy the file's path	ファイルのパスをコピー
+	Copy the file's path in the project	プロジェクト内のファイルのパスをコピー
+	Could not create the app: {}	アプリを作成できませんでした: {}
+	Could not save the preferences.	環境設定を保存できませんでした。
+	Could not start the debugger.	デバッガーを起動できませんでした。
+	Create	作成
+	Create a merge request	マージリクエストを作成
+	Create a merge request…	マージリクエストを作成…
+	Create a pull request	プルリクエストを作成
+	Create a pull request…	プルリクエストを作成…
+	Create a token on the server	サーバーでトークンを作成
+	Create branch “{}”	ブランチ「{}」を作成
+	Create merge request	マージリクエストを作成
+	Create pull request	プルリクエストを作成
+	Created pull request #{}.	プルリクエスト #{} を作成しました。
+	Created the branch	ブランチを作成しました
+	Created the merge request.	マージリクエストを作成しました。
+	Created {}	{} を作成しました
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	共有テーマ、About ウィンドウ、スペイン語と英語、他のアプリと同じリントと CI を備えた、Nodalia Design Language の egui アプリを作成します。
+	Creating…	作成中…
+	Critical	重大
+	Current	現在
+	Current line	現在の行
+	Cursor	カーソル
+	Cursor style	カーソルの形式
+	Customize keyboard shortcuts…	キーボードショートカットをカスタマイズ…
+	Cut	切り取り
+	Código can debug Rust, C, C++, Python and Go so far.	現時点で Código がデバッグできるのは Rust、C、C++、Python、Go です。
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código はこのプロジェクトを認識できませんでした。コマンドを一度入力してください。プロジェクトの .codigo フォルダーに保存され、以降はそれが使われます。
+	Código's banner while the window gets ready.	ウィンドウの準備中に表示される Código のバナー。
+	Dangerous things	危険な操作
+	Dark	ダーク
+	Data is loaded in a way that can run code	コードを実行しうる方法でデータを読み込んでいます
+	Debug	デバッグ
+	Debug output left in the code	コードに残ったデバッグ出力
+	Delete	削除
+	Delete line	行を削除
+	Delete {}?	{} を削除しますか？
+	Describe the change	変更内容を説明
+	Describe the change…	変更内容を説明…
+	Development	開発
+	Discard changes	変更を破棄
+	Discard hunk	差分を破棄
+	Display	表示
+	Do it now, or track it as an issue and remove the comment.	今すぐ対応するか、Issue として管理したうえでコメントを削除してください。
+	Document	ドキュメント
+	Document this code	このコードをドキュメント化
+	Documentation comments	ドキュメントコメント
+	Don't allow	許可しない
+	Don't save	保存しない
+	Drop the stash	スタッシュを削除
+	Drop to copy into {}	ドロップして {} にコピー
+	Drop to open	ドロップして開く
+	Duplicate	複製
+	Duplicate line down	行を下に複製
+	Duplicate line up	行を上に複製
+	Edit	編集
+	Edit breakpoint (condition or log message)…	ブレークポイントを編集（条件またはログメッセージ）…
+	Edit user snippets	ユーザースニペットを編集
+	Edit with AI	AI で編集
+	Edit with AI…	AI で編集…
+	Editing {}	{} を編集中
+	Editor	エディタ
+	Editor colours	エディタの色
+	Emphasis	強調
+	Enter this code on github.com:	github.com でこのコードを入力してください:
+	Errors, completions and go to definition.	エラー、補完、定義へ移動。
+	Escape sequences	エスケープシーケンス
+	Evaluate	評価
+	Everything	すべて
+	Everything here is saved in this file. You can also edit it by hand.	ここにある内容はすべてこのファイルに保存されます。手作業で編集することもできます。
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	すべて: 変更とコマンドのたびに確認します。危険な操作: ファイルの削除、プッシュ、sudo、プロジェクト外へのアクセスの前に確認します。なし: 確認は行いませんが、ファイルを消去しうるコマンドは引き続き拒否されます。
+	Expand selection	選択範囲を拡張
+	Explain	説明
+	Explain the output of {}	{} の出力を説明
+	Explain this code	このコードを説明
+	Explorer	エクスプローラー
+	Expression, then Enter	式を入力して Enter
+	Failed	失敗
+	Fetch	フェッチ
+	Fetched	フェッチしました
+	File	ファイル
+	Files	ファイル
+	Files ({})	ファイル ({})
+	Files and saving	ファイルと保存
+	Filter commands…	コマンドを絞り込み…
+	Find	検索
+	Find all references	すべての参照を検索
+	Find next	次を検索
+	Find previous	前を検索
+	Finished	完了
+	Fix	修正
+	Fix the error in the console with AI	コンソールのエラーを AI で修正
+	Fix the error in {}	{} のエラーを修正
+	Fix this code	このコードを修正
+	Fix this error with AI	このエラーを AI で修正
+	Fixed-width only	等幅のみ
+	Focus editor	エディタにフォーカス
+	Focus explorer	エクスプローラーにフォーカス
+	Fold	折りたたむ
+	Fold all	すべて折りたたむ
+	Folder	フォルダー
+	Folders you open appear here.	開いたフォルダーがここに表示されます。
+	Follow the system, or always light or dark.	システムに従うか、常にライトまたはダークにします。
+	Font	フォント
+	Font size	フォントサイズ
+	For the terminals opened from now on.	今後開くターミナルに適用されます。
+	Forget	削除
+	Forget the recent folders	最近のフォルダーを削除
+	Format document	ドキュメントを整形
+	Formatted.	整形しました。
+	Formatting {}	{} を整形中
+	From GitHub or a link	GitHub またはリンクから
+	From your computer	このコンピューターから
+	Function {} is too complex	関数 {} は複雑すぎます
+	Function {} is too long	関数 {} は長すぎます
+	Function {} takes too many parameters	関数 {} の引数が多すぎます
+	Functions	関数
+	Git	Git
+	Git is busy; wait for it to finish.	Git が処理中です。完了するまでお待ちください。
+	Git is working…	Git が処理中…
+	GitHub	GitHub
+	GitHub account	GitHub アカウント
+	GitHub has no diff to show for this file.	GitHub にはこのファイルの差分がありません。
+	GitLab	GitLab
+	GitLab account	GitLab アカウント
+	GitLab server	GitLab サーバー
+	Go	Go
+	Go back	戻る
+	Go forward	進む
+	Go to definition	定義へ移動
+	Go to file…	ファイルへ移動…
+	Go to implementations	実装へ移動
+	Go to line…	行へ移動…
+	Go to matching bracket	対応する括弧へ移動
+	Go to symbol in file…	ファイル内のシンボルへ移動…
+	Go to the next problem	次の問題へ移動
+	Go to the previous problem	前の問題へ移動
+	Go to type definition	型定義へ移動
+	Goes back to how Código was when it was installed. Your recent projects are kept.	Código をインストール直後の状態に戻します。最近のプロジェクトは残ります。
+	Goes back to the colours of the theme.	テーマの既定の色に戻します。
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	キャレットの後ろに表示され、Tab で確定できるグレーのテキスト。入力の一時停止のたびにキャレット周辺のコードがプロバイダーへ送信されるため、オンにするまでは無効のままです。Ctrl+Alt+Space を押すと、この設定に関係なく候補を 1 件表示します。
+	Group related parameters into a struct.	関連する引数を 1 つの構造体にまとめてください。
+	HTML is written from a string	HTML を文字列から書き出しています
+	Has merge conflicts	マージの競合があります
+	Headings	見出し
+	Help	ヘルプ
+	Hide the terminal	ターミナルを隠す
+	High contrast	ハイコントラスト
+	Highlight occurrences	出現箇所をハイライト
+	Highlight the current line	現在の行をハイライト
+	Highlighting	ハイライト
+	History	履歴
+	Home	ホーム
+	How do you build this project?	このプロジェクトはどのようにビルドしますか？
+	How do you check this project?	このプロジェクトはどのように検査しますか？
+	How do you run this project?	このプロジェクトはどのように実行しますか？
+	How do you test this project?	このプロジェクトはどのようにテストしますか？
+	How long after the last edit.	最後の編集からどれくらい後か。
+	How much room each line takes, as a multiple of the font size.	各行が占める高さ。フォントサイズの倍率で指定します。
+	How the window looks and moves.	ウィンドウの見た目と動作。
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	アイコン: アラン・チューリング、16 歳のときのパスポート写真から（パブリックドメイン）。
+	Import	インポート
+	Import a VS Code theme…	VS Code のテーマをインポート…
+	Imported the theme {}.	テーマ {} をインポートしました。
+	Include the selected code	選択したコードを含める
+	Incoming	受信
+	Indent	インデント
+	Indent guides	インデントガイド
+	Indentation	インデント
+	Indentation of new files	新規ファイルのインデント
+	Info	情報
+	Initialise repository	リポジトリを初期化
+	Initialised	初期化しました
+	Insert a final newline on save	保存時に末尾に改行を挿入
+	Insert line above	上に行を挿入
+	Insert line below	下に行を挿入
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	Apple の開発者ツールをインストールしてください。デバッガーが含まれています。その後、もう一度 F6 を押してください。
+	Install Python, then its debugger, and press F6 again.	Python をインストールし、そのデバッガーも入れてから、もう一度 F6 を押してください。
+	Install it with: {}	次のコマンドでインストールしてください: {}
+	Install the debugger from a terminal, then press F6 again.	ターミナルからデバッガーをインストールし、もう一度 F6 を押してください。
+	Install the developer tools	開発者ツールをインストール
+	Interface	インターフェース
+	Interface text does not go through tr()	インターフェースの文字列が tr() を経由していません
+	Interface zoom	インターフェースの拡大率
+	Into this folder	このフォルダーへ
+	Issues	Issue
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	プロジェクト内のファイルを自分で読み、編集し、コマンドを実行します。すべての手順が表示されます。オフの場合は回答するだけで、適用する変更を提案します。
+	It will be cloned to {}	{} にクローンされます
+	Join lines	行を結合
+	Keep TLS verification on; trust a private authority instead.	TLS の検証はオンのままにし、代わりに独自の認証局を信頼してください。
+	Keep both	両方を残す
+	Keep current	現在の内容を残す
+	Keep incoming	受信側を残す
+	Keep the lines that open the blocks you are inside pinned to the top.	現在いるブロックを開いている行を上部に固定します。
+	Key removed.	キーを削除しました。
+	Key saved in the system keyring.	キーをシステムのキーリングに保存しました。
+	Keyboard shortcuts	キーボードショートカット
+	Keywords	キーワード
+	Labels	ラベル
+	Language	言語
+	Language servers	言語サーバー
+	Language servers are turned off. Turn them on in Preferences to see errors here.	言語サーバーは無効です。ここにエラーを表示するには、環境設定で有効にしてください。
+	Language servers, and how far the assistant may go.	言語サーバーと、アシスタントが行える範囲。
+	Leave a comment	コメントを残す
+	Let agents on this computer work in Nodalia apps	このコンピューター上のエージェントに Nodalia のアプリでの作業を許可
+	Let the assistant see the open file and the project	アシスタントに開いているファイルとプロジェクトを見せる
+	Let the assistant work on its own	アシスタントに自律的な作業を許可
+	Letters before suggesting	候補を出す前に入力する文字数
+	Light	ライト
+	Line	行
+	Line endings of new files	新規ファイルの改行コード
+	Line height	行の高さ
+	Line number (1–{})	行番号 (1〜{})
+	Line numbers	行番号
+	Line {}	{} 行目
+	Line {} (before the change)	{} 行目（変更前）
+	Line {}, column {}	{} 行目、{} 列目
+	Lines the terminal remembers	ターミナルが保持する行数
+	Links	リンク
+	Listing the project	プロジェクトを一覧表示中
+	Listing {}	{} を一覧表示中
+	Loading…	読み込み中…
+	Login shell	ログインシェル
+	Logs: {}	ログ: {}
+	Long lines continue on the next row instead of scrolling sideways.	長い行は横にスクロールせず、次の行に折り返されます。
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	ハードコードされた秘密情報、安全でないコード、複雑な関数、コピーされたコードを探します。
+	Looking at the editor	エディタを確認中
+	Looking for a saved key…	保存済みのキーを検索中…
+	Looking for problems	問題を検索中
+	Looking for the installed fonts…	インストール済みのフォントを検索中…
+	Looking up {}	{} を検索中
+	Macros	マクロ
+	Main menu	メインメニュー
+	Major	メジャー
+	Makes the whole window bigger or smaller.	ウィンドウ全体を大きくまたは小さくします。
+	Mark as resolved	解決済みにする
+	Mark the bracket beside the cursor and the one it pairs with.	カーソルの横の括弧と、対応する括弧をマークします。
+	Match brackets	括弧の対応を表示
+	Match case	大文字と小文字を区別
+	Maximize	最大化
+	Merge a branch into this one	別のブランチをこのブランチにマージ
+	Merge a branch into this one…	別のブランチをこのブランチにマージ…
+	Merge requests	マージリクエスト
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	マージリクエスト、Issue、クローン。トークンはシステムのキーリングに保存されます。
+	Merging: all conflicts are resolved. Commit to finish.	マージ中: すべての競合が解決されました。コミットして完了してください。
+	Merging: {} files still have conflicts.	マージ中: {} 件のファイルにまだ競合があります。
+	Message	メッセージ
+	Methods	メソッド
+	Mine	自分
+	Minimize	最小化
+	Minor	マイナー
+	Model	モデル
+	Model for suggestions as you type (optional)	入力中の候補に使うモデル（任意）
+	More panels	その他のパネル
+	Move line down	行を下に移動
+	Move line up	行を上に移動
+	Move the shared code into one function.	共通のコードを 1 つの関数にまとめてください。
+	My app	マイアプリ
+	Name	名前
+	Namespaces	名前空間
+	New Nodalia app	新しい Nodalia アプリ
+	New Nodalia app…	新しい Nodalia アプリ…
+	New file	新規ファイル
+	New file…	新規ファイル…
+	New folder	新規フォルダー
+	New folder…	新規フォルダー…
+	New name	新しい名前
+	New terminal	新しいターミナル
+	Next match	次の一致
+	Next tab	次のタブ
+	No API key is saved yet.	API キーはまだ保存されていません。
+	No branches match.	一致するブランチはありません。
+	No changes to show.	表示する変更はありません。
+	No command matches.	一致するコマンドはありません。
+	No conflicts are left in this file.	このファイルに残っている競合はありません。
+	No debugger found for {}.	{} 用のデバッガーが見つかりません。
+	No definition found.	定義が見つかりません。
+	No encoding matches.	一致するエンコーディングはありません。
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	ファイル選択ダイアログを開けませんでした。xdg-desktop-portal または zenity をインストールするか、ここにパスを入力してください。
+	No file chooser opened. Type the folder in the field instead.	ファイル選択ダイアログを開けませんでした。代わりにフォルダーを欄に入力してください。
+	No file matches.	一致するファイルはありません。
+	No folder is open.	開いているフォルダーはありません。
+	No font matches.	一致するフォントはありません。
+	No implementation found.	実装が見つかりません。
+	No information here.	ここに情報はありません。
+	No keyring is available: the key is kept until Código closes.	利用できるキーリングがありません。キーは Código を閉じるまで保持されます。
+	No language matches.	一致する言語はありません。
+	No merge is in progress.	マージは進行中ではありません。
+	No open issues.	未解決の Issue はありません。
+	No open merge requests.	開いているマージリクエストはありません。
+	No open pull requests.	開いているプルリクエストはありません。
+	No parameter hints here.	ここにはパラメーターのヒントはありません。
+	No problems in the files a language server has looked at.	言語サーバーが確認したファイルに問題はありません。
+	No problems in this file.	このファイルに問題はありません。
+	No projects.	プロジェクトはありません。
+	No quick fixes here.	ここにクイック修正はありません。
+	No recent folder matches.	一致する最近のフォルダーはありません。
+	No references found.	参照が見つかりません。
+	No repositories.	リポジトリはありません。
+	No results	結果なし
+	No results.	結果はありません。
+	No settings match “{}”.	「{}」に一致する設定はありません。
+	No symbol matches.	一致するシンボルはありません。
+	No symbols found.	シンボルが見つかりません。
+	No text changes to show.	表示するテキストの変更はありません。
+	No type definition found.	型定義が見つかりません。
+	No way to run this project was found. Use the terminal.	このプロジェクトを実行する方法が見つかりませんでした。ターミナルを使ってください。
+	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia はウィンドウに従います。その他のテーマはライトまたはダークに設定されます。
+	Nodalia rule	Nodalia のルール
+	None. Click a line number's margin, or press F9.	なし。行番号の余白をクリックするか、F9 を押してください。
+	Not committed yet	まだコミットされていません
+	Nothing	なし
+	Nothing is waiting for your review.	レビュー待ちの項目はありません。
+	Nothing to change.	変更はありません。
+	Nothing to commit. The working tree is clean.	コミットする内容はありません。作業ツリーはクリーンです。
+	Nothing to go back to.	戻る先はありません。
+	Nothing to go forward to.	進む先はありません。
+	Nothing to report.	報告する内容はありません。
+	Nothing to stash. The working tree is clean.	スタッシュする内容はありません。作業ツリーはクリーンです。
+	Numbers	数値
+	Off	オフ
+	Ollama (this computer)	Ollama（このコンピューター）
+	Ollama runs on this computer: nothing leaves it.	Ollama はこのコンピューター上で動作し、データは外部に送信されません。
+	On Home, your last tabs stay open behind it.	ホームでは、前回のタブがその後ろに開いたままになります。
+	Only the worst findings are shown.	最も重大な検出結果のみ表示します。
+	Only what you type is sent.	入力した内容のみ送信されます。
+	Only {}	{} のみ
+	Open	開く
+	Open a file and the assistant can see it.	ファイルを開くと、アシスタントがそれを参照できます。
+	Open a file first.	先にファイルを開いてください。
+	Open a folder first.	先にフォルダーを開いてください。
+	Open a folder to run its tasks.	タスクを実行するにはフォルダーを開いてください。
+	Open a folder to see its changes.	変更を確認するにはフォルダーを開いてください。
+	Open a recent folder…	最近のフォルダーを開く…
+	Open as a draft	下書きとして開く
+	Open file	ファイルを開く
+	Open file…	ファイルを開く…
+	Open folder	フォルダーを開く
+	Open folder…	フォルダーを開く…
+	Open github.com	github.com を開く
+	Open on GitHub	GitHub で開く
+	Open on GitLab	GitLab で開く
+	Open recent folder…	最近のフォルダーを開く…
+	OpenAI-compatible	OpenAI 互換
+	Opening {}	{} を開いています
+	Opening {}…	{} を開いています…
+	Operators	演算子
+	Or log this message and keep running; {expression} prints a value:	または、このメッセージをログに出力して実行を続けます。{expression} は値を出力します:
+	Or paste a personal access token	または個人用アクセストークンを貼り付け
+	Other literals	その他のリテラル
+	Outdent	インデントを減らす
+	Output	出力
+	Overwrite	上書き
+	Own text size for the terminal	ターミナル専用のテキストサイズ
+	Parameters	パラメーター
+	Part of Nodalia · Engineering	Nodalia · Engineering の一部
+	Pass the program and its arguments as a list and skip the shell.	プログラムとその引数をリストとして渡し、シェルを経由しないようにしてください。
+	Paste	貼り付け
+	Paste an API key	API キーを貼り付け
+	Paste it into the MCP settings of Claude or another agent.	Claude などのエージェントの MCP 設定に貼り付けてください。
+	Path copied.	パスをコピーしました。
+	Paused: {}	一時停止: {}
+	Personal access token	個人用アクセストークン
+	Pipeline {}	パイプライン {}
+	Plain text	プレーンテキスト
+	Possible hard-coded password or key	ハードコードされたパスワードまたはキーの可能性があります
+	Preferences	環境設定
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	F6 を押すか、バグボタンをクリックすると、デバッガーの下でプロジェクトを実行します。エディタの余白をクリックするとブレークポイントを設定できます。
+	Previous match	前の一致
+	Previous tab	前のタブ
+	Problem	問題
+	Problems	問題
+	Program	プログラム
+	Projects	プロジェクト
+	Properties	プロパティ
+	Provider	プロバイダー
+	Pull	プル
+	Pull requests	プルリクエスト
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	プルリクエスト、Issue、クローン。トークンはシステムのキーリングに保存されます。
+	Pulled	プルしました
+	Punctuation	句読点
+	Push	プッシュ
+	Pushed	プッシュしました
+	Put the caret on a name to rename it.	名前にキャレットを置くと名前を変更できます。
+	Quality	品質
+	Quality gate failed	品質ゲートに失敗しました
+	Quality gate passed	品質ゲートに合格しました
+	Quality gate: needs attention	品質ゲート: 要確認
+	Quick fix	クイック修正
+	Quick fix…	クイック修正…
+	Quit	終了
+	Read secrets from the environment or a secret store, never from the source.	秘密情報はソースからではなく、環境変数またはシークレットストアから読み込んでください。
+	Reading the changes…	変更を読み込んでいます…
+	Reading the file…	ファイルを読み込んでいます…
+	Reading the project…	プロジェクトを読み込んでいます…
+	Reading the repository…	リポジトリを読み込んでいます…
+	Reading {}	{} を読み込んでいます
+	Reads a theme file (.json) and uses its colours for the editor.	テーマファイル（.json）を読み込み、その色をエディタに適用します。
+	Reason: {}	理由: {}
+	Recent folders	最近のフォルダー
+	Recent folders to remember	保存する最近のフォルダー数
+	Redo	やり直し
+	Reduce motion	動きを減らす
+	Refactor	リファクタリング
+	Refactor this code	このコードをリファクタリング
+	Refresh	更新
+	Refresh GitHub	GitHub を更新
+	Refresh GitLab	GitLab を更新
+	Regular expression	正規表現
+	Reject	却下
+	Rejected	却下されました
+	Reload from disk	ディスクから再読み込み
+	Remove breakpoint	ブレークポイントを削除
+	Remove duplicate lines	重複行を削除
+	Remove it, or use the project's logging.	削除するか、プロジェクトのログ機能を使ってください。
+	Remove key	キーを削除
+	Remove the key, rotate it, and load it from a file or a secret store.	キーを削除して再発行し、ファイルまたはシークレットストアから読み込んでください。
+	Rename	名前の変更
+	Rename symbol	シンボル名を変更
+	Rename symbol…	シンボル名を変更…
+	Rename…	名前の変更…
+	Renaming {}	{} の名前を変更中
+	Reopen closed tab	閉じたタブを再度開く
+	Reopen with encoding…	エンコーディングを指定して再度開く…
+	Reopened as {}.	{} として再度開きました。
+	Replace	置換
+	Replace all	すべて置換
+	Replace with	置換後
+	Replace {} matches in {} files? Press again	{} ファイルの {} 件の一致を置換しますか？もう一度押してください
+	Replaced {} matches in {} files.	{} ファイルの {} 件の一致を置換しました。
+	Replaced {} matches.	{} 件の一致を置換しました。
+	Reply	返信
+	Report a problem	問題を報告
+	Repositories	リポジトリ
+	Request changes	変更を要求
+	Reset	リセット
+	Reset all preferences	すべての環境設定をリセット
+	Reset colours	色をリセット
+	Reset zoom	拡大率をリセット
+	Resolve the conflicts	競合を解決
+	Resolve…	解決…
+	Restore	復元
+	Return an error with ? or handle the None and Err cases.	? でエラーを返すか、None と Err の場合を処理してください。
+	Reverse lines	行を逆順にする
+	Review my changes	自分の変更をレビュー
+	Review my changes with AI	AI で自分の変更をレビュー
+	Review posted.	レビューを投稿しました。
+	Review the staged changes	ステージ済みの変更をレビュー
+	Review with AI	AI でレビュー
+	Revoke the token, create a new one and keep it out of the repository.	トークンを取り消して新しく作成し、リポジトリに含めないようにしてください。
+	Rulers	ルーラー
+	Run	実行
+	Run the project	プロジェクトを実行
+	Run the tests	テストを実行
+	Running	実行中
+	Running {}	{} を実行中
+	Running…	実行中…
+	SQL built by joining strings	文字列を連結して組み立てられた SQL
+	Same as above	上と同じ
+	Save	保存
+	Save all	すべて保存
+	Save and debug	保存してデバッグ
+	Save and run	保存して実行
+	Save as	名前を付けて保存
+	Save as…	名前を付けて保存…
+	Save key	キーを保存
+	Save the file first to choose its encoding.	エンコーディングを選ぶには、先にファイルを保存してください。
+	Save the file first to copy its path.	パスをコピーするには、先にファイルを保存してください。
+	Save the file first to set a breakpoint in it.	ブレークポイントを設定するには、先にファイルを保存してください。
+	Save the file, or close it without saving, to reopen it in another encoding.	別のエンコーディングで開き直すには、ファイルを保存するか、保存せずに閉じてください。
+	Save with encoding…	エンコーディングを指定して保存…
+	Saved as {}.	{} として保存しました。
+	Saves changed files by itself.	変更されたファイルを自動的に保存します。
+	Saving	保存中
+	Saving {}	{} を保存中
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	デバッグするプログラムを指定してください。Código はプロジェクトの .codigo フォルダーに記憶します。ネイティブの実行ファイル、Python スクリプト、Go ファイルを使えます。
+	Scroll past the end of the file	ファイルの末尾を超えてスクロール
+	Scrolling	スクロール
+	Search	検索
+	Search files and commands	ファイルとコマンドを検索
+	Search fonts	フォントを検索
+	Search in project	プロジェクト内を検索
+	Search in the folder	フォルダー内を検索
+	Search settings	設定を検索
+	Searching for {}	{} を検索中
+	Searching…	検索中…
+	Secret	シークレット
+	Security hotspot	セキュリティホットスポット
+	Select a language…	言語を選択…
+	Select all	すべて選択
+	Select all occurrences	すべての出現箇所を選択
+	Select less code to edit at once.	一度に編集するコードを減らしてください。
+	Select line	行を選択
+	Selection	選択
+	Send	送信
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	質問のたびに、エディタのファイル、選択範囲、フォルダーのファイル一覧を送信します。これによりコードについて回答し、変更を提案できます。オフの場合は、入力した内容のみ送信されます。
+	Server	サーバー
+	Set textContent, or sanitise the markup before it reaches the page.	textContent を設定するか、ページに届く前にマークアップをサニタイズしてください。
+	Settings file	設定ファイル
+	Shade the other places the word under the cursor appears.	カーソル下の単語が現れる他の箇所に色を付けます。
+	Shell	シェル
+	Shell program	シェルプログラム
+	Show GitHub pull requests and issues	GitHub のプルリクエストと Issue を表示
+	Show GitLab merge requests and issues	GitLab のマージリクエストと Issue を表示
+	Show hidden files	隠しファイルを表示
+	Show in file manager	ファイルマネージャーで表示
+	Show information about the symbol	シンボルの情報を表示
+	Show minimap	ミニマップを表示
+	Show or hide the assistant	アシスタントを表示または非表示
+	Show or hide the sidebar	サイドバーを表示または非表示
+	Show or hide the terminal	ターミナルを表示または非表示
+	Show parameter hints	パラメーターのヒントを表示
+	Show replace	置換を表示
+	Show source control	ソース管理を表示
+	Show the assistant	アシスタントを表示
+	Show the debugger	デバッガーを表示
+	Show the files Git ignores	Git が無視するファイルを表示
+	Show the loading banner	読み込みバナーを表示
+	Show the minimap	ミニマップを表示
+	Show the problems	問題を表示
+	Show whitespace	空白文字を表示
+	Show who changed each line	各行の変更者を表示
+	Show who changed the line	この行の変更者を表示
+	Shrink selection	選択範囲を縮小
+	Sign in	サインイン
+	Sign in to GitHub first.	先に GitHub にサインインしてください。
+	Sign in to GitHub…	GitHub にサインイン…
+	Sign in to GitLab first.	先に GitLab にサインインしてください。
+	Sign in to GitLab…	GitLab にサインイン…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	Código を離れずに、プロジェクトのクローンやマージリクエスト、Issue の確認とレビューを行うにはサインインしてください。gitlab.com と自前の GitLab サーバーの両方で使えます。
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	Código を離れずに、リポジトリのクローンやプルリクエスト、Issue の確認とレビューを行うにはサインインしてください。
+	Sign in with GitHub	GitHub でサインイン
+	Sign in with the GitHub CLI	GitHub CLI でサインイン
+	Sign in…	サインイン…
+	Sign out of GitHub	GitHub からサインアウト
+	Sign out of GitLab	GitLab からサインアウト
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	ブラウザーからのサインインには GitHub OAuth アプリが必要です。代わりに GitHub CLI またはトークンを使ってください。
+	Signed in as {}	{} としてサインインしました
+	Signed in as {} on {}	{} で {} としてサインインしました
+	Signed in to GitHub as {}.	{} として GitHub にサインインしました。
+	Signed in to GitLab as {}.	{} として GitLab にサインインしました。
+	Signed out of GitHub.	GitHub からサインアウトしました。
+	Signed out of GitLab.	GitLab からサインアウトしました。
+	Single cursor	単一カーソル
+	Some of what you dropped could not be opened.	ドロップされたものの一部を開けませんでした。
+	Something with that name already exists here.	この名前のものは既にここに存在します。
+	Sort lines ascending	行を昇順に並べ替え
+	Sort lines descending	行を降順に並べ替え
+	Source code	ソースコード
+	Source control	ソース管理
+	Spaces	スペース
+	Spaces and tabs as dots and arrows.	スペースとタブを点と矢印で表示します。
+	Spaces per level	1 階層あたりのスペース数
+	Spaces: {}	スペース: {}
+	Split it into smaller functions that each do one thing.	1 つの役割だけを持つ小さな関数に分割してください。
+	Split the editor	エディタを分割
+	Stage	ステージ
+	Stage all	すべてステージ
+	Stage all changes	すべての変更をステージ
+	Stage hunk	差分をステージ
+	Stage the changes to commit first.	コミットするため、先に変更をステージしてください。
+	Staged changes ({})	ステージ済みの変更 ({})
+	Staged everything	すべてステージしました
+	Standard	標準
+	Start	開始
+	Start a new thread	新しいスレッドを開始
+	Start debugging	デバッグを開始
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	ファイルの先頭に // SPDX-License-Identifier: MIT OR Apache-2.0 を記述してください。
+	Starting…	開始中…
+	Startup	起動
+	Stash the changes	変更をスタッシュ
+	Stashes ({})	スタッシュ ({})
+	Step into	ステップイン
+	Step out	ステップアウト
+	Step over	ステップオーバー
+	Sticky scroll	スティッキースクロール
+	Still	まだ
+	Still reading the project; try again in a moment.	まだプロジェクトを読み込んでいます。しばらくしてから再度お試しください。
+	Stop	停止
+	Stop debugging	デバッグを停止
+	Stop only when this expression is true:	この式が真のときだけ停止:
+	Stop the running program	実行中のプログラムを停止
+	Stopped.	停止しました。
+	Strings	文字列
+	Stronger borders and text, for easier reading.	読みやすくするため、枠線と文字を濃くします。
+	Suggest code as you type	入力しながらコードを提案
+	Suggest code at the caret	キャレット位置でコードを提案
+	Suggest completions	補完を提案
+	Suggest the next edit	次の編集を提案
+	Suggest while typing	入力中に提案
+	Switch branch	ブランチを切り替え
+	Switch or create a branch	ブランチを切り替えまたは作成
+	Switch or create a branch…	ブランチを切り替えまたは作成…
+	Switch to a branch first.	先にブランチを切り替えてください。
+	Switched branch	ブランチを切り替えました
+	System	システム
+	Tabs	タブ
+	Tags	タグ
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	テーマのトークン（look.palette）から取得して、すべてのテーマとコントラストモードで動作するようにします。
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	アシスタントに実行内容を伝えると、作業を進めます。プロジェクトを読み、ファイルを編集し、コマンドを実行します。すべての手順が表示されます。いつでも停止できます。@名前 でファイルを指定できます。依頼するまで何も送信されません。
+	Terminal	ターミナル
+	Terminal {}	ターミナル {}
+	Text	テキスト
+	Text without Spanish: {}	スペイン語のない文字列: {}
+	That did not work: {}	うまくいきませんでした: {}
+	That file already exists.	そのファイルは既に存在します。
+	That file does not exist.	そのファイルは存在しません。
+	That file is closed.	そのファイルは閉じられています。
+	That file is not a theme: {}	そのファイルはテーマではありません: {}
+	That folder no longer exists.	そのフォルダーはもう存在しません。
+	That is not a server address such as gitlab.com.	gitlab.com のようなサーバーアドレスではありません。
+	That name is not valid.	その名前は無効です。
+	That path is outside the project.	そのパスはプロジェクトの外にあります。
+	The API key saved in another Nodalia app is used.	別の Nodalia アプリに保存された API キーを使用します。
+	The answer had no code to put in.	回答には挿入するコードがありませんでした。
+	The assistant is asking before it goes on.	アシスタントは続行する前に確認しています。
+	The assistant is still answering.	アシスタントはまだ回答中です。
+	The assistant sees: {}.	アシスタントが参照する内容: {}。
+	The branch is pushed to GitHub first.	先にブランチを GitHub にプッシュしてください。
+	The branch is pushed to GitLab first.	先にブランチを GitLab にプッシュしてください。
+	The change could not be applied.	変更を適用できませんでした。
+	The change has no text to replace.	変更には置換するテキストがありません。
+	The colours of the editor. The sample follows every change.	エディタの色。サンプルはすべての変更に追従します。
+	The debugging session ended.	デバッグセッションが終了しました。
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	ここにある開発者ツールは古すぎて、デバッガーを動かせません。Xcode 16 以降に更新するか、Homebrew で LLVM をインストールしてください。
+	The file already uses {}.	そのファイルは既に {} を使用しています。
+	The file changed on disk	ディスク上でファイルが変更されました
+	The file changed on disk and was reloaded.	ディスク上でファイルが変更されたため、再読み込みしました。
+	The file changed since you asked. Ask again to get an up-to-date answer.	質問してから、ファイルが変更されました。最新の回答を得るには、もう一度質問してください。
+	The file could not be read.	ファイルを読み込めませんでした。
+	The file could not be saved.	ファイルを保存できませんでした。
+	The file has no licence header	ファイルにライセンスヘッダーがありません
+	The file is removed from the disk for good. This cannot be undone.	ファイルはディスクから完全に削除されます。この操作は元に戻せません。
+	The file is still opening. Try again in a moment.	ファイルをまだ開いています。しばらくしてから再度お試しください。
+	The file is too big to be a theme.	ファイルが大きすぎてテーマにできません。
+	The file is too large to open (the limit is 64 MB).	ファイルが大きすぎて開けません（上限は 64 MB）。
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	フォルダーとその中身はすべてディスクから完全に削除されます。この操作は元に戻せません。
+	The folder of {} does not exist.	{} のフォルダーは存在しません。
+	The font {} could not be loaded.	フォント {} を読み込めませんでした。
+	The font, the cursor and what is drawn around the code.	フォント、カーソル、コードの周囲に描画される要素。
+	The key is kept in the system keyring and is sent only to the provider.	キーはシステムのキーリングに保存され、プロバイダーにのみ送信されます。
+	The language of the interface.	インターフェースの言語。
+	The language server could not answer.	言語サーバーが応答できませんでした。
+	The language server is not ready yet.	言語サーバーはまだ準備できていません。
+	The program exited with code {}.	プログラムは終了コード {} で終了しました。
+	The project folder cannot be read.	プロジェクトのフォルダーを読み込めません。
+	The rest of this diff is on GitLab.	この差分の残りは GitLab にあります。
+	The server's changes could not be applied.	サーバー側の変更を適用できませんでした。
+	The services Código works with in your name.	Código があなたの代わりに利用するサービス。
+	The settings folder could not be found.	設定フォルダーが見つかりません。
+	The shell it starts and how it is shown.	起動するシェルと、その表示方法。
+	The shortcuts file could not be created.	ショートカットファイルを作成できませんでした。
+	The size of the code, in points.	コードの大きさ（ポイント単位）。
+	The snippets file could not be created.	スニペットファイルを作成できませんでした。
+	The system file chooser is not available, so type the path.	システムのファイル選択ダイアログを利用できないため、パスを入力してください。
+	The terminal could not be started.	ターミナルを起動できませんでした。
+	The terminal could not be started: {}	ターミナルを起動できませんでした: {}
+	The text changed while the server was working. Try again.	サーバーの処理中にテキストが変わりました。もう一度お試しください。
+	The text to replace is in the file {} times, so it is not clear which one.	置換対象のテキストがファイル内に {} 回あるため、どれか分かりません。
+	The text to replace is not in the file any more. Ask again.	置換対象のテキストがファイル内にもうありません。もう一度依頼してください。
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	トークンはシステムのキーリングに保存され、ファイルには保存されません。そのサーバーにのみ送信されます。api スコープが必要です。
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	トークンはシステムのキーリングに保存され、ファイルには保存されません。repo スコープが必要です。
+	Theme	テーマ
+	There are no changes to review.	レビューする変更はありません。
+	There are no recent folders yet.	最近のフォルダーはまだありません。
+	There is no code to ask about.	質問するコードがありません。
+	There is no language server for this file.	このファイルの言語サーバーはありません。
+	There is no output to ask about.	質問する出力がありません。
+	There is no suggestion here.	ここには提案がありません。
+	There is nothing stashed.	スタッシュされたものはありません。
+	These files have changes that are not saved.	これらのファイルには保存されていない変更があります。
+	Thin vertical lines at each level of indentation.	各インデントレベルに表示される細い縦線。
+	Thinking…	考え中…
+	This block is copied from {}	このブロックは {} からコピーされています
+	This can panic and stop the program	パニックが発生してプログラムが停止する可能性があります
+	This could lose work or reach outside the project. Allow it?	作業内容が失われたり、プロジェクト外に影響したりする可能性があります。許可しますか？
+	This document has no file yet.	このドキュメントにはまだファイルがありません。
+	This encoding cannot write the character {}. Nothing was saved.	このエンコーディングでは文字 {} を書き込めません。何も保存されませんでした。
+	This file changed on disk while you had unsaved edits.	保存されていない編集がある間に、ディスク上でこのファイルが変更されました。
+	This file is not UTF-8 text.	このファイルは UTF-8 のテキストではありません。
+	This file is too large to suggest code in.	このファイルは大きすぎて、コードを提案できません。
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	このフォルダーには GitHub のリモートがありません。クローンしたリポジトリを開くか、自分のプルリクエストを確認してください。
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	このフォルダーには {} のリモートがありません。クローンしたプロジェクトを開くか、自分のマージリクエストを確認してください。
+	This folder is not a GitHub repository.	このフォルダーは GitHub のリポジトリではありません。
+	This folder is not a GitLab project.	このフォルダーは GitLab のプロジェクトではありません。
+	This folder is not a git repository.	このフォルダーは Git リポジトリではありません。
+	This language has no line comments.	この言語には行コメントがありません。
+	This looks like a binary file, so it was not opened.	バイナリファイルのようなので、開きませんでした。
+	Title	タイトル
+	To review	レビュー待ち
+	Toggle breakpoint	ブレークポイントを切り替え
+	Toggle line comment	行コメントを切り替え
+	Tools and assistant	ツールとアシスタント
+	Transform to lower case	小文字に変換
+	Transform to title case	タイトルケースに変換
+	Transform to upper case	大文字に変換
+	Transpose characters	文字を入れ替え
+	Trim trailing whitespace	末尾の空白を削除
+	Trim trailing whitespace on save	保存時に末尾の空白を削除
+	Try again	再試行
+	Turns the animations off.	アニメーションを無効にします。
+	Type a command…	コマンドを入力…
+	Type a path.	パスを入力してください。
+	Types	型
+	Typing	入力
+	Underline	下線
+	Undo	元に戻す
+	Unfold	展開
+	Unfold all	すべて展開
+	Unsafe C function {}	安全でない C 関数 {}
+	Unsafe code	安全でないコード
+	Unsaved changes	未保存の変更
+	Unstage	ステージを取り消し
+	Unstage hunk	差分のステージを取り消し
+	Untitled	無題
+	Use	使用
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	SHA-256 以上を使用し、パスワードにはパスワードハッシュ（argon2、bcrypt）を使用してください。
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	サイズを指定できる版（snprintf、strncpy、fgets）を使い、サイズを確認してください。
+	Use bound parameters so input can never become part of the query.	入力がクエリの一部になることがないよう、バインドパラメーターを使用してください。
+	Use https:// unless this really is a local address.	本当にローカルアドレスでない限り、https:// を使用してください。
+	Use language servers for diagnostics when one is installed	インストールされている場合は、診断に言語サーバーを使用
+	Use letters, digits and spaces, starting with a letter.	英字で始まり、英字、数字、空白を使ってください。
+	Use the GitHub CLI session	GitHub CLI のセッションを使用
+	Use the built-in font	組み込みフォントを使用
+	Use yaml.safe_load, JSON or another format that cannot run code.	yaml.safe_load、JSON、またはコードを実行できない別の形式を使用してください。
+	Variables	変数
+	Version {}	バージョン {}
+	View	表示
+	Vulnerability	脆弱性
+	Waiting for you to authorise…	承認をお待ちしています…
+	Website	ウェブサイト
+	What Código does for you while you write.	書いている間に Código があなたのために行うこと。
+	What Código does while it opens.	Código が開くときに行うこと。
+	What is listed above goes to {} with your question.	上に表示された内容が、質問とともに {} に送信されます。
+	What should the debugger start?	デバッガーで何を開始しますか？
+	Wheel speed	ホイールの速度
+	When Código opens	Código を開いたとき
+	When files are saved and which ones are listed.	ファイルをいつ保存するか、また一覧に表示するファイルの種類。
+	When the window loses focus	ウィンドウがフォーカスを失ったとき
+	When: {}	タイミング: {}
+	Where the settings are kept, and starting over.	設定の保存場所と、初期状態に戻すこと。
+	Which model answers, and where. Keys are kept in the system's keyring.	どのモデルが、どこで回答するか。キーはシステムのキーリングに保存されます。
+	Who last changed the line the cursor is on, at the end of the line.	カーソルのある行を最後に変更した人を、行末に表示します。
+	Whole project	プロジェクト全体
+	Whole word	単語単位
+	Width of a tab	タブの幅
+	Window	ウィンドウ
+	Window buttons	ウィンドウボタン
+	Window theme	ウィンドウのテーマ
+	Word wrap	折り返し
+	Working…	処理中…
+	Wrap the unsafe part in a small safe function and say why it is sound.	安全でない部分を小さな安全な関数で囲み、その正当性を説明してください。
+	Write @codebase to search the whole project.	プロジェクト全体を検索するには @codebase と入力してください。
+	Write a comment…	コメントを書く…
+	Write a commit message first.	先にコミットメッセージを書いてください。
+	Write a reply…	返信を書く…
+	Write tests for	次のテストを作成
+	Write tests for this code	このコードのテストを作成
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	英語の文字列を tr() または trf() で記述し、そのスペイン語を SPANISH 表に追加してください。
+	Write the commit message with AI	AI でコミットメッセージを作成
+	Write with AI	AI で書く
+	Writing {}	{} を書き込み中
+	Writing…	書き込み中…
+	You	あなた
+	Your last tabs	前回のタブ
+	Your question goes to {}.	質問は {} に送信されます。
+	Zoom in	拡大
+	Zoom out	縮小
+	approved	承認済み
+	build/app, main.py…	build/app、main.py…
+	by {}	作成者: {}
+	class	クラス
+	constant	定数
+	constructor	コンストラクター
+	detached	デタッチ
+	dismissed	却下済み
+	draft	下書き
+	enum	列挙型
+	enum member	列挙型のメンバー
+	event	イベント
+	field	フィールド
+	for example i > 3	例: i > 3
+	for example i is {i}	例: i は {i}
+	function	関数
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com、または自前の GitLab サーバーのアドレス。トークンは発行されたサーバーでのみ使えます。
+	interface	インターフェース
+	internal	内部
+	just now	たった今
+	keybindings.json: {}	keybindings.json: {}
+	method	メソッド
+	module	モジュール
+	namespace	名前空間
+	not published yet	まだ公開されていません
+	npm run dev, python3 app.py, make run…	npm run dev、python3 app.py、make run…
+	optional	任意
+	optional, run before debugging	任意、デバッグの前に実行
+	private	非公開
+	property	プロパティ
+	requested changes	変更要求
+	reviewed	レビュー済み
+	staged	ステージ済み
+	struct	構造体
+	the project's file list	プロジェクトのファイル一覧
+	the selection	選択範囲
+	type parameter	型パラメーター
+	variable	変数
+	{} already exists.	{} は既に存在します。
+	{} cursors	{} 個のカーソル
+	{} days ago	{} 日前
+	{} errors, {} warnings	エラー {} 件、警告 {} 件
+	{} files changed, +{} −{}	{} ファイルを変更、+{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} ファイルはそのままにしました。未保存の変更があるか、UTF-8 ではありません。
+	{} files, {} lines	{} ファイル、{} 行
+	{} hours ago	{} 時間前
+	{} into {}	{} を {} に
+	{} is a folder.	{} はフォルダーです。
+	{} is not a file.	{} はファイルではありません。
+	{} is not a folder.	{} はフォルダーではありません。
+	{} is not installed	{} はインストールされていません
+	{} is starting…	{} を起動しています…
+	{} matches	{} 件の一致
+	{} minutes ago	{} 分前
+	{} months ago	{} か月前
+	{} of {}	{} / {}
+	{} references to “{}”	「{}」への参照 {} 件
+	{} results	{} 件の結果
+	{} stopped	{} 停止
+	{} to pull	プル可能 {} 件
+	{} to push	プッシュ可能 {} 件
+	{} years ago	{} 年前
