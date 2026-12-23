@@ -155,7 +155,7 @@ cargo fmt --all -- --check && cargo clippy --workspace --all-targets --locked --
 
 ## App icon
 
-Nodalia app icons are black-and-white portraits of historical figures over the app colour.
+Nodalia app icons are drawings of historical figures, each suite with its own treatment.
 Código's is Alan Turing, who defined what a program can compute. Provenance and licence are in
 [`ATTRIBUTION.md`](ATTRIBUTION.md).
 
