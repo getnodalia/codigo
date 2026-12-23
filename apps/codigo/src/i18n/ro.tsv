@@ -8,6 +8,7 @@
 	1 minute ago	acum un minut
 	1 month ago	acum o lună
 	1 year ago	acum un an
+	A change takes effect when Código restarts.	Schimbarea are efect la repornirea Código.
 	A cloud or service token is in the source	Un token de cloud sau de serviciu se află în codul sursă
 	A code editor for any language, with AI built in, native and fast.	Un editor de cod pentru orice limbaj, cu IA integrată, nativ și rapid.
 	A colour is written in the code	O culoare este scrisă direct în cod
@@ -45,6 +46,7 @@
 	Analyze the code quality and security	Analizează calitatea și securitatea codului
 	Analyzing…	Se analizează…
 	Analyzing… {} of {} files	Se analizează… {} din {} fișiere
+	Animated	Animat
 	Another program changed this file while you were editing it.	Un alt program a modificat acest fișier în timp ce îl editați.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Orice font instalat pe acest computer. Cele cu lățime fixă sunt cele mai bune pentru cod.
 	Appearance	Aspect
@@ -114,6 +116,7 @@
 	Click again to discard this file's changes	Faceți clic din nou pentru a renunța la modificările acestui fișier
 	Click again to drop this stash	Faceți clic din nou pentru a elimina acest stash
 	Click again to reset everything	Faceți clic din nou pentru a reseta tot
+	Click one to turn it on or off	Fă clic pe un element pentru a-l activa sau dezactiva
 	Click to comment on this line	Faceți clic pentru a comenta această linie
 	Click to type	Faceți clic pentru a scrie
 	Clone	Clonează
@@ -156,6 +159,7 @@
 	Connecting to GitLab…	Se conectează la GitLab…
 	Constants	Constante
 	Continue	Continuă
+	Contrast	Contrast
 	Control flow	Flux de control
 	Conversation	Conversație
 	Conversation ({})	Conversație ({})
@@ -329,6 +333,7 @@
 	How do you test this project?	Cum se testează acest proiect?
 	How long after the last edit.	Cât timp după ultima editare.
 	How much room each line takes, as a multiple of the font size.	Cât spațiu ocupă fiecare linie, ca multiplu al dimensiunii fontului.
+	How the window looks and moves.	Cum arată și cum se mișcă fereastra.
 	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Pictogramă: Alan Turing, după fotografia sa din pașaport de la 16 ani (domeniu public).
 	Import	Importă
 	Import a VS Code theme…	Importă o temă VS Code…
@@ -337,6 +342,7 @@
 	Incoming	Primit
 	Indent	Indentează
 	Indent guides	Ghiduri de indentare
+	Indentation	Indentare
 	Indentation of new files	Indentarea fișierelor noi
 	Info	Informații
 	Initialise repository	Inițializează depozitul
@@ -349,7 +355,6 @@
 	Install it with: {}	Instalați-l cu: {}
 	Install the debugger from a terminal, then press F6 again.	Instalați depanatorul dintr-un terminal, apoi apăsați din nou F6.
 	Install the developer tools	Instalează instrumentele pentru dezvoltatori
-	Instead of the round Nodalia ones. Takes effect when Código restarts.	În locul celor rotunde Nodalia. Se aplică la repornirea Código.
 	Interface	Interfață
 	Interface text does not go through tr()	Textul interfeței nu trece prin tr()
 	Interface zoom	Zoom interfață
@@ -371,6 +376,7 @@
 	Language	Limbă
 	Language servers	Servere de limbaj
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Serverele de limbaj sunt dezactivate. Activați-le în Preferințe pentru a vedea erorile aici.
+	Language servers, and how far the assistant may go.	Serverele de limbaj și cât de departe poate merge asistentul.
 	Leave a comment	Lăsați un comentariu
 	Let the assistant see the open file and the project	Permite asistentului să vadă fișierul deschis și proiectul
 	Let the assistant work on its own	Permite asistentului să lucreze singur
@@ -472,6 +478,7 @@
 	No type definition found.	Nu s-a găsit nicio definiție de tip.
 	No way to run this project was found. Use the terminal.	Nu s-a găsit nicio modalitate de a rula acest proiect. Folosiți terminalul.
 	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia urmează fereastra. Celelalte o fac și luminoasă sau întunecată.
 	Nodalia rule	Regulă Nodalia
 	None. Click a line number's margin, or press F9.	Niciunul. Faceți clic pe marginea numerelor de linie sau apăsați F9.
 	Not committed yet	Încă fără commit
@@ -486,6 +493,7 @@
 	Numbers	Numere
 	Off	Dezactivat
 	Ollama runs on this computer: nothing leaves it.	Ollama rulează pe acest computer: nimic nu îl părăsește.
+	On Home, your last tabs stay open behind it.	Pe Acasă, ultimele file rămân deschise în spate.
 	Only the worst findings are shown.	Sunt afișate doar cele mai grave constatări.
 	Only what you type is sent.	Se trimite doar ce tastați.
 	Only {}	Doar {}
@@ -504,7 +512,6 @@
 	Open github.com	Deschide github.com
 	Open on GitHub	Deschide pe GitHub
 	Open on GitLab	Deschide pe GitLab
-	Open on Home	Deschide pe pagina de start
 	Open recent folder…	Deschide folder recent…
 	Opening {}…	Se deschide {}…
 	Operators	Operatori
@@ -528,7 +535,6 @@
 	Possible hard-coded password or key	Posibilă parolă sau cheie scrisă direct în cod
 	Preferences	Preferințe
 	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Apăsați F6 sau butonul cu gânganul pentru a rula proiectul în depanator. Faceți clic pe marginea editorului pentru a seta puncte de întrerupere.
-	Preview	Previzualizare
 	Previous match	Rezultatul anterior
 	Previous tab	Fila anterioară
 	Problem	Problemă
@@ -722,6 +728,7 @@
 	Stage the changes to commit first.	Pregătiți mai întâi modificările pentru commit.
 	Staged changes ({})	Modificări pregătite ({})
 	Staged everything	Totul a fost pregătit
+	Standard	Standard
 	Start	Începeți
 	Start a new thread	Începe un fir nou
 	Start debugging	Începe depanarea
@@ -734,6 +741,7 @@
 	Step out	Ieși din funcție
 	Step over	Treci peste
 	Sticky scroll	Derulare fixată
+	Still	Nemișcat
 	Still reading the project; try again in a moment.	Proiectul se citește încă; încercați din nou într-o clipă.
 	Stop	Oprește
 	Stop debugging	Oprește depanarea
@@ -747,7 +755,6 @@
 	Suggest completions	Sugerează completări
 	Suggest the next edit	Sugerează următoarea editare
 	Suggest while typing	Sugerează în timpul scrierii
-	Suggestions	Sugestii
 	Switch branch	Schimbă ramura
 	Switch or create a branch	Schimbă sau creează o ramură
 	Switch or create a branch…	Schimbă sau creează o ramură…
@@ -779,6 +786,7 @@
 	The branch is pushed to GitLab first.	Mai întâi se face push al ramurii pe GitLab.
 	The change could not be applied.	Modificarea nu a putut fi aplicată.
 	The change has no text to replace.	Modificarea nu are text de înlocuit.
+	The colours of the editor. The sample follows every change.	Culorile editorului. Mostra urmează fiecare schimbare.
 	The debugging session ended.	Sesiunea de depanare s-a încheiat.
 	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Instrumentele pentru dezvoltatori de aici sunt prea vechi pentru a include depanatorul. Actualizați-le la Xcode 16 sau mai nou ori instalați LLVM cu Homebrew.
 	The file already uses {}.	Fișierul folosește deja {}.
@@ -795,6 +803,7 @@
 	The folder and everything in it are removed from the disk for good. This cannot be undone.	Dosarul și tot ce conține sunt șterse definitiv de pe disc. Acțiunea nu poate fi anulată.
 	The folder of {} does not exist.	Folderul lui {} nu există.
 	The font {} could not be loaded.	Fontul {} nu a putut fi încărcat.
+	The font, the cursor and what is drawn around the code.	Fontul, cursorul și ce se desenează în jurul codului.
 	The key is kept in the system keyring and is sent only to the provider.	Cheia este păstrată în keyring-ul sistemului și este trimisă doar furnizorului.
 	The language of the interface.	Limba interfeței.
 	The language server could not answer.	Serverul de limbaj nu a putut răspunde.
@@ -803,7 +812,9 @@
 	The project folder cannot be read.	Folderul proiectului nu poate fi citit.
 	The rest of this diff is on GitLab.	Restul acestei diferențe se află pe GitLab.
 	The server's changes could not be applied.	Modificările serverului nu au putut fi aplicate.
+	The services Código works with in your name.	Serviciile cu care Código lucrează în numele tău.
 	The settings folder could not be found.	Folderul de setări nu a fost găsit.
+	The shell it starts and how it is shown.	Ce shell pornește și cum este afișat.
 	The shortcuts file could not be created.	Fișierul de comenzi rapide nu a putut fi creat.
 	The size of the code, in points.	Dimensiunea codului, în puncte.
 	The snippets file could not be created.	Fișierul de fragmente de cod nu a putut fi creat.
@@ -868,7 +879,6 @@
 	Unstage	Anulează pregătirea
 	Unstage hunk	Anulează pregătirea hunk-ului
 	Untitled	Fără titlu
-	Updates	Actualizări
 	Use	Folosește
 	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Folosiți SHA-256 sau mai bun, iar pentru parole un hash de parolă (argon2, bcrypt).
 	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Folosiți o variantă cu limită (snprintf, strncpy, fgets) și verificați dimensiunile.
@@ -878,7 +888,6 @@
 	Use letters, digits and spaces, starting with a letter.	Folosiți litere, cifre și spații, începând cu o literă.
 	Use the GitHub CLI session	Folosește sesiunea GitHub CLI
 	Use the built-in font	Folosește fontul încorporat
-	Use the desktop's own window buttons	Folosește butoanele de fereastră ale desktopului
 	Use yaml.safe_load, JSON or another format that cannot run code.	Folosiți yaml.safe_load, JSON sau alt format care nu poate executa cod.
 	Variables	Variabile
 	Version {}	Versiunea {}
@@ -886,16 +895,23 @@
 	Vulnerability	Vulnerabilitate
 	Waiting for you to authorise…	Se așteaptă autorizarea dvs…
 	Website	Site web
+	What Código does for you while you write.	Ce face Código pentru tine în timp ce scrii.
+	What Código does while it opens.	Ce face Código când se deschide.
 	What is listed above goes to {} with your question.	Ce este listat mai sus este trimis la {} împreună cu întrebarea dvs.
 	What should the debugger start?	Ce ar trebui să pornească depanatorul?
 	Wheel speed	Viteza rotiței
+	When Código opens	La deschiderea Código
+	When files are saved and which ones are listed.	Când se salvează fișierele și care sunt afișate.
 	When the window loses focus	Când fereastra pierde focalizarea
 	When: {}	Când: {}
+	Where the settings are kept, and starting over.	Unde se păstrează setările și cum o iei de la capăt.
 	Which model answers, and where. Keys are kept in the system's keyring.	Ce model răspunde și unde. Cheile sunt păstrate în keyring-ul sistemului.
 	Who last changed the line the cursor is on, at the end of the line.	Cine a modificat ultima oară linia pe care se află cursorul, la sfârșitul liniei.
 	Whole project	Tot proiectul
 	Whole word	Cuvânt întreg
 	Width of a tab	Lățimea unui tab
+	Window	Fereastră
+	Window buttons	Butoanele ferestrei
 	Window theme	Tema ferestrei
 	Word wrap	Încadrare text
 	Working…	Se lucrează…
@@ -912,7 +928,7 @@
 	Writing {}	Se scrie {}
 	Writing…	Se scrie…
 	You	Dvs.
-	Your last tabs stay open behind it. Off, Código goes straight back to them.	Ultimele file rămân deschise în spate. Dezactivat, Código revine direct la ele.
+	Your last tabs	Ultimele file
 	Your question goes to {}.	Întrebarea dvs. este trimisă la {}.
 	Zoom in	Mărește
 	Zoom out	Micșorează

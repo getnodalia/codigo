@@ -8,6 +8,7 @@
 	1 minute ago	il y a 1 minute
 	1 month ago	il y a 1 mois
 	1 year ago	il y a 1 an
+	A change takes effect when Código restarts.	Le changement prend effet au redémarrage de Código.
 	A cloud or service token is in the source	Un jeton de cloud ou de service figure dans le code source
 	A code editor for any language, with AI built in, native and fast.	Un éditeur de code natif et rapide pour tous les langages, avec l'IA intégrée.
 	A colour is written in the code	Une couleur est écrite en dur dans le code
@@ -45,6 +46,7 @@
 	Analyze the code quality and security	Analyser la qualité et la sécurité du code
 	Analyzing…	Analyse en cours…
 	Analyzing… {} of {} files	Analyse… {} fichiers sur {}
+	Animated	Animé
 	Another program changed this file while you were editing it.	Un autre programme a modifié ce fichier pendant que vous le modifiiez.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Toute police installée sur cet ordinateur. Les polices à chasse fixe conviennent le mieux au code.
 	Appearance	Apparence
@@ -114,6 +116,7 @@
 	Click again to discard this file's changes	Cliquez à nouveau pour abandonner les modifications de ce fichier
 	Click again to drop this stash	Cliquez à nouveau pour supprimer cette remise
 	Click again to reset everything	Cliquez à nouveau pour tout réinitialiser
+	Click one to turn it on or off	Cliquez sur un élément pour l'activer ou le désactiver
 	Click to comment on this line	Cliquez pour commenter cette ligne
 	Click to type	Cliquez pour saisir
 	Clone	Cloner
@@ -156,6 +159,7 @@
 	Connecting to GitLab…	Connexion à GitLab…
 	Constants	Constantes
 	Continue	Continuer
+	Contrast	Contraste
 	Control flow	Flux de contrôle
 	Conversation	Conversation
 	Conversation ({})	Conversation ({})
@@ -329,6 +333,7 @@
 	How do you test this project?	Comment teste-t-on ce projet ?
 	How long after the last edit.	Délai après la dernière modification.
 	How much room each line takes, as a multiple of the font size.	L'espace occupé par chaque ligne, en multiple de la taille de la police.
+	How the window looks and moves.	L'aspect de la fenêtre et ses mouvements.
 	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Icône : Alan Turing, d'après sa photographie de passeport à 16 ans (domaine public).
 	Import	Importer
 	Import a VS Code theme…	Importer un thème VS Code…
@@ -337,6 +342,7 @@
 	Incoming	Entrant
 	Indent	Augmenter le retrait
 	Indent guides	Guides d'indentation
+	Indentation	Indentation
 	Indentation of new files	Indentation des nouveaux fichiers
 	Info	Info
 	Initialise repository	Initialiser le dépôt
@@ -349,7 +355,6 @@
 	Install it with: {}	Installez-le avec : {}
 	Install the debugger from a terminal, then press F6 again.	Installez le débogueur depuis un terminal, puis appuyez à nouveau sur F6.
 	Install the developer tools	Installer les outils de développement
-	Instead of the round Nodalia ones. Takes effect when Código restarts.	À la place des boutons ronds de Nodalia. Pris en compte au redémarrage de Código.
 	Interface	Interface
 	Interface text does not go through tr()	Le texte de l'interface ne passe pas par tr()
 	Interface zoom	Zoom de l'interface
@@ -371,6 +376,7 @@
 	Language	Langue
 	Language servers	Serveurs de langage
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Les serveurs de langage sont désactivés. Activez-les dans les préférences pour voir les erreurs ici.
+	Language servers, and how far the assistant may go.	Les serveurs de langage et jusqu'où l'assistant peut aller.
 	Leave a comment	Laisser un commentaire
 	Let the assistant see the open file and the project	Laisser l'assistant voir le fichier ouvert et le projet
 	Let the assistant work on its own	Laisser l'assistant travailler de façon autonome
@@ -472,6 +478,7 @@
 	No type definition found.	Aucune définition de type trouvée.
 	No way to run this project was found. Use the terminal.	Aucun moyen d'exécuter ce projet n'a été trouvé. Utilisez le terminal.
 	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia suit la fenêtre. Les autres la passent aussi en clair ou en sombre.
 	Nodalia rule	Règle Nodalia
 	None. Click a line number's margin, or press F9.	Aucun. Cliquez dans la marge des numéros de ligne, ou appuyez sur F9.
 	Not committed yet	Pas encore validé
@@ -486,6 +493,7 @@
 	Numbers	Nombres
 	Off	Désactivé
 	Ollama runs on this computer: nothing leaves it.	Ollama s'exécute sur cet ordinateur : rien n'en sort.
+	On Home, your last tabs stay open behind it.	Sur l'accueil, vos derniers onglets restent ouverts derrière.
 	Only the worst findings are shown.	Seuls les problèmes les plus graves sont affichés.
 	Only what you type is sent.	Seul ce que vous saisissez est envoyé.
 	Only {}	Seulement {}
@@ -504,7 +512,6 @@
 	Open github.com	Ouvrir github.com
 	Open on GitHub	Ouvrir sur GitHub
 	Open on GitLab	Ouvrir sur GitLab
-	Open on Home	Ouvrir sur l'accueil
 	Open recent folder…	Ouvrir un dossier récent…
 	Opening {}…	Ouverture de {}…
 	Operators	Opérateurs
@@ -528,7 +535,6 @@
 	Possible hard-coded password or key	Mot de passe ou clé possiblement en dur
 	Preferences	Préférences
 	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Appuyez sur F6 ou sur le bouton en forme d'insecte pour exécuter le projet sous le débogueur. Cliquez dans la marge de l'éditeur pour placer des points d'arrêt.
-	Preview	Aperçu
 	Previous match	Correspondance précédente
 	Previous tab	Onglet précédent
 	Problem	Problème
@@ -722,6 +728,7 @@
 	Stage the changes to commit first.	Indexez d'abord les modifications à valider.
 	Staged changes ({})	Modifications indexées ({})
 	Staged everything	Tout a été indexé
+	Standard	Standard
 	Start	Commencer
 	Start a new thread	Démarrer un nouveau fil
 	Start debugging	Démarrer le débogage
@@ -734,6 +741,7 @@
 	Step out	Pas à pas sortant
 	Step over	Pas à pas principal
 	Sticky scroll	Défilement épinglé
+	Still	Fixe
 	Still reading the project; try again in a moment.	Lecture du projet en cours ; réessayez dans un instant.
 	Stop	Arrêter
 	Stop debugging	Arrêter le débogage
@@ -747,7 +755,6 @@
 	Suggest completions	Suggérer des complétions
 	Suggest the next edit	Suggérer la modification suivante
 	Suggest while typing	Suggérer pendant la saisie
-	Suggestions	Suggestions
 	Switch branch	Changer de branche
 	Switch or create a branch	Changer de branche ou en créer une
 	Switch or create a branch…	Changer de branche ou en créer une…
@@ -779,6 +786,7 @@
 	The branch is pushed to GitLab first.	La branche est d'abord poussée vers GitLab.
 	The change could not be applied.	La modification n'a pas pu être appliquée.
 	The change has no text to replace.	La modification ne contient aucun texte à remplacer.
+	The colours of the editor. The sample follows every change.	Les couleurs de l'éditeur. L'exemple suit chaque changement.
 	The debugging session ended.	La session de débogage est terminée.
 	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Les outils de développement installés sont trop anciens pour fournir le débogueur. Mettez-les à jour vers Xcode 16 ou une version plus récente, ou installez LLVM avec Homebrew.
 	The file already uses {}.	Le fichier utilise déjà {}.
@@ -795,6 +803,7 @@
 	The folder and everything in it are removed from the disk for good. This cannot be undone.	Le dossier et tout son contenu sont supprimés du disque définitivement. Cette action est irréversible.
 	The folder of {} does not exist.	Le dossier de {} n'existe pas.
 	The font {} could not be loaded.	La police {} n'a pas pu être chargée.
+	The font, the cursor and what is drawn around the code.	La police, le curseur et ce qui est dessiné autour du code.
 	The key is kept in the system keyring and is sent only to the provider.	La clé est conservée dans le trousseau du système et n'est envoyée qu'au fournisseur.
 	The language of the interface.	La langue de l'interface.
 	The language server could not answer.	Le serveur de langage n'a pas pu répondre.
@@ -803,7 +812,9 @@
 	The project folder cannot be read.	Le dossier du projet ne peut pas être lu.
 	The rest of this diff is on GitLab.	Le reste de ce diff se trouve sur GitLab.
 	The server's changes could not be applied.	Les modifications du serveur n'ont pas pu être appliquées.
+	The services Código works with in your name.	Les services avec lesquels Código travaille en votre nom.
 	The settings folder could not be found.	Le dossier des réglages est introuvable.
+	The shell it starts and how it is shown.	Le shell lancé et son affichage.
 	The shortcuts file could not be created.	Le fichier des raccourcis n'a pas pu être créé.
 	The size of the code, in points.	La taille du code, en points.
 	The snippets file could not be created.	Le fichier des extraits de code n'a pas pu être créé.
@@ -868,7 +879,6 @@
 	Unstage	Désindexer
 	Unstage hunk	Désindexer le bloc
 	Untitled	Sans titre
-	Updates	Mises à jour
 	Use	Utiliser
 	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Utilisez SHA-256 ou mieux, et un hachage de mots de passe (argon2, bcrypt) pour les mots de passe.
 	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Utilisez une version bornée (snprintf, strncpy, fgets) et vérifiez les tailles.
@@ -878,7 +888,6 @@
 	Use letters, digits and spaces, starting with a letter.	Utilisez des lettres, des chiffres et des espaces, en commençant par une lettre.
 	Use the GitHub CLI session	Utiliser la session de la CLI GitHub
 	Use the built-in font	Utiliser la police intégrée
-	Use the desktop's own window buttons	Utiliser les boutons de fenêtre du bureau
 	Use yaml.safe_load, JSON or another format that cannot run code.	Utilisez yaml.safe_load, JSON ou un autre format qui ne peut pas exécuter de code.
 	Variables	Variables
 	Version {}	Version {}
@@ -886,16 +895,23 @@
 	Vulnerability	Vulnérabilité
 	Waiting for you to authorise…	En attente de votre autorisation…
 	Website	Site web
+	What Código does for you while you write.	Ce que Código fait pour vous pendant que vous écrivez.
+	What Código does while it opens.	Ce que fait Código à l'ouverture.
 	What is listed above goes to {} with your question.	Ce qui est listé ci-dessus est envoyé à {} avec votre question.
 	What should the debugger start?	Que doit démarrer le débogueur ?
 	Wheel speed	Vitesse de la molette
+	When Código opens	À l'ouverture de Código
+	When files are saved and which ones are listed.	Quand les fichiers sont enregistrés et lesquels sont affichés.
 	When the window loses focus	Quand la fenêtre perd le focus
 	When: {}	Quand : {}
+	Where the settings are kept, and starting over.	Où sont gardés les réglages, et comment repartir de zéro.
 	Which model answers, and where. Keys are kept in the system's keyring.	Quel modèle répond, et où. Les clés sont conservées dans le trousseau du système.
 	Who last changed the line the cursor is on, at the end of the line.	Qui a modifié en dernier la ligne où se trouve le curseur, à la fin de la ligne.
 	Whole project	Tout le projet
 	Whole word	Mot entier
 	Width of a tab	Largeur d’une tabulation
+	Window	Fenêtre
+	Window buttons	Boutons de la fenêtre
 	Window theme	Thème de la fenêtre
 	Word wrap	Retour automatique à la ligne
 	Working…	Travail en cours…
@@ -912,7 +928,7 @@
 	Writing {}	Écriture de {}
 	Writing…	Rédaction…
 	You	Vous
-	Your last tabs stay open behind it. Off, Código goes straight back to them.	Vos derniers onglets restent ouverts derrière. Désactivé, Código y revient directement.
+	Your last tabs	Vos derniers onglets
 	Your question goes to {}.	Votre question est envoyée à {}.
 	Zoom in	Zoom avant
 	Zoom out	Zoom arrière

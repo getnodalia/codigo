@@ -8,6 +8,7 @@
 	1 minute ago	1 minuut geleden
 	1 month ago	1 maand geleden
 	1 year ago	1 jaar geleden
+	A change takes effect when Código restarts.	Een wijziging werkt zodra Código opnieuw start.
 	A cloud or service token is in the source	Een cloud- of servicetoken staat in de broncode
 	A code editor for any language, with AI built in, native and fast.	Een code-editor voor elke taal, met ingebouwde AI, native en snel.
 	A colour is written in the code	Een kleur is in de code geschreven
@@ -45,6 +46,7 @@
 	Analyze the code quality and security	Codekwaliteit en beveiliging analyseren
 	Analyzing…	Analyseren…
 	Analyzing… {} of {} files	Analyseren… {} van {} bestanden
+	Animated	Geanimeerd
 	Another program changed this file while you were editing it.	Een ander programma heeft dit bestand gewijzigd terwijl je het bewerkte.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Elk op deze computer geïnstalleerd lettertype. Lettertypen met vaste breedte zijn het best voor code.
 	Appearance	Weergave
@@ -114,6 +116,7 @@
 	Click again to discard this file's changes	Klik nogmaals om de wijzigingen van dit bestand te verwerpen
 	Click again to drop this stash	Klik nogmaals om deze stash te verwijderen
 	Click again to reset everything	Klik nogmaals om alles terug te zetten
+	Click one to turn it on or off	Klik op een onderdeel om het aan of uit te zetten
 	Click to comment on this line	Klik om commentaar op deze regel te geven
 	Click to type	Klik om te typen
 	Clone	Klonen
@@ -156,6 +159,7 @@
 	Connecting to GitLab…	Verbinding maken met GitLab…
 	Constants	Constanten
 	Continue	Doorgaan
+	Contrast	Contrast
 	Control flow	Control flow
 	Conversation	Gesprek
 	Conversation ({})	Gesprek ({})
@@ -329,6 +333,7 @@
 	How do you test this project?	Hoe test je dit project?
 	How long after the last edit.	Hoelang na de laatste bewerking.
 	How much room each line takes, as a multiple of the font size.	Hoeveel ruimte elke regel inneemt, als veelvoud van de lettergrootte.
+	How the window looks and moves.	Hoe het venster eruitziet en beweegt.
 	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Pictogram: Alan Turing, naar zijn paspoortfoto op 16-jarige leeftijd (publiek domein).
 	Import	Importeren
 	Import a VS Code theme…	Een VS Code-thema importeren…
@@ -337,6 +342,7 @@
 	Incoming	Inkomend
 	Indent	Inspringen
 	Indent guides	Inspringhulplijnen
+	Indentation	Inspringing
 	Indentation of new files	Inspringing van nieuwe bestanden
 	Info	Info
 	Initialise repository	Repository initialiseren
@@ -349,7 +355,6 @@
 	Install it with: {}	Installeer het met: {}
 	Install the debugger from a terminal, then press F6 again.	Installeer de debugger vanuit een terminal en druk daarna opnieuw op F6.
 	Install the developer tools	De ontwikkelaarstools installeren
-	Instead of the round Nodalia ones. Takes effect when Código restarts.	In plaats van de ronde Nodalia-knoppen. Wordt van kracht na een herstart van Código.
 	Interface	Interface
 	Interface text does not go through tr()	Interfacetekst loopt niet via tr()
 	Interface zoom	Interfacezoom
@@ -371,6 +376,7 @@
 	Language	Taal
 	Language servers	Taalservers
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Taalservers staan uit. Zet ze aan in de voorkeuren om hier fouten te zien.
+	Language servers, and how far the assistant may go.	Taalservers en hoe ver de assistent mag gaan.
 	Leave a comment	Een opmerking achterlaten
 	Let the assistant see the open file and the project	De assistent het geopende bestand en het project laten zien
 	Let the assistant work on its own	De assistent zelfstandig laten werken
@@ -472,6 +478,7 @@
 	No type definition found.	Geen typedefinitie gevonden.
 	No way to run this project was found. Use the terminal.	Er is geen manier gevonden om dit project uit te voeren. Gebruik de terminal.
 	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia volgt het venster. De andere maken het ook licht of donker.
 	Nodalia rule	Nodalia-regel
 	None. Click a line number's margin, or press F9.	Geen. Klik in de marge naast een regelnummer, of druk op F9.
 	Not committed yet	Nog niet gecommit
@@ -486,6 +493,7 @@
 	Numbers	Getallen
 	Off	Uit
 	Ollama runs on this computer: nothing leaves it.	Ollama draait op deze computer: er verlaat niets de computer.
+	On Home, your last tabs stay open behind it.	Bij Start blijven je laatste tabbladen erachter open.
 	Only the worst findings are shown.	Alleen de ergste bevindingen worden getoond.
 	Only what you type is sent.	Alleen wat je typt wordt verstuurd.
 	Only {}	Alleen {}
@@ -504,7 +512,6 @@
 	Open github.com	github.com openen
 	Open on GitHub	Openen op GitHub
 	Open on GitLab	Openen op GitLab
-	Open on Home	Openen op Start
 	Open recent folder…	Recente map openen…
 	Opening {}…	{} openen…
 	Operators	Operatoren
@@ -528,7 +535,6 @@
 	Possible hard-coded password or key	Mogelijk hardgecodeerd wachtwoord of sleutel
 	Preferences	Voorkeuren
 	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Druk op F6 of op de bugknop om het project onder de debugger uit te voeren. Klik in de marge van de editor om breakpoints te plaatsen.
-	Preview	Voorbeeld
 	Previous match	Vorige overeenkomst
 	Previous tab	Vorig tabblad
 	Problem	Probleem
@@ -722,6 +728,7 @@
 	Stage the changes to commit first.	Stage eerst de wijzigingen om te committen.
 	Staged changes ({})	Gestagede wijzigingen ({})
 	Staged everything	Alles gestaged
+	Standard	Standaard
 	Start	Beginnen
 	Start a new thread	Een nieuwe thread starten
 	Start debugging	Debuggen starten
@@ -734,6 +741,7 @@
 	Step out	Uitstappen
 	Step over	Overstappen
 	Sticky scroll	Sticky scroll
+	Still	Stil
 	Still reading the project; try again in a moment.	Het project wordt nog gelezen; probeer het zo opnieuw.
 	Stop	Stoppen
 	Stop debugging	Debuggen stoppen
@@ -747,7 +755,6 @@
 	Suggest completions	Aanvullingen voorstellen
 	Suggest the next edit	Volgende bewerking voorstellen
 	Suggest while typing	Suggesties tijdens het typen
-	Suggestions	Suggesties
 	Switch branch	Van branch wisselen
 	Switch or create a branch	Van branch wisselen of een branch aanmaken
 	Switch or create a branch…	Van branch wisselen of een branch aanmaken…
@@ -779,6 +786,7 @@
 	The branch is pushed to GitLab first.	De branch wordt eerst naar GitLab gepusht.
 	The change could not be applied.	De wijziging kon niet worden toegepast.
 	The change has no text to replace.	De wijziging bevat geen tekst om te vervangen.
+	The colours of the editor. The sample follows every change.	De kleuren van de editor. Het voorbeeld volgt elke wijziging.
 	The debugging session ended.	De foutopsporingssessie is beëindigd.
 	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	De ontwikkelaarstools hier zijn te oud om de debugger mee te leveren. Werk ze bij naar Xcode 16 of nieuwer, of installeer LLVM met Homebrew.
 	The file already uses {}.	Het bestand gebruikt al {}.
@@ -795,6 +803,7 @@
 	The folder and everything in it are removed from the disk for good. This cannot be undone.	De map en alles erin worden definitief van de schijf verwijderd. Dit kan niet ongedaan worden gemaakt.
 	The folder of {} does not exist.	De map van {} bestaat niet.
 	The font {} could not be loaded.	Het lettertype {} kon niet worden geladen.
+	The font, the cursor and what is drawn around the code.	Het lettertype, de cursor en wat rond de code wordt getekend.
 	The key is kept in the system keyring and is sent only to the provider.	De sleutel wordt bewaard in de sleutelhanger van het systeem en alleen naar de provider verstuurd.
 	The language of the interface.	De taal van de interface.
 	The language server could not answer.	De taalserver kon niet antwoorden.
@@ -803,7 +812,9 @@
 	The project folder cannot be read.	De projectmap kan niet worden gelezen.
 	The rest of this diff is on GitLab.	De rest van deze diff staat op GitLab.
 	The server's changes could not be applied.	De wijzigingen van de server konden niet worden toegepast.
+	The services Código works with in your name.	De diensten waarmee Código namens jou werkt.
 	The settings folder could not be found.	De instellingenmap kon niet worden gevonden.
+	The shell it starts and how it is shown.	Welke shell start en hoe die wordt getoond.
 	The shortcuts file could not be created.	Het sneltoetsenbestand kon niet worden aangemaakt.
 	The size of the code, in points.	De grootte van de code, in punten.
 	The snippets file could not be created.	Het snippetsbestand kon niet worden aangemaakt.
@@ -868,7 +879,6 @@
 	Unstage	Unstagen
 	Unstage hunk	Hunk unstagen
 	Untitled	Naamloos
-	Updates	Updates
 	Use	Gebruiken
 	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Gebruik SHA-256 of beter, en een wachtwoordhash (argon2, bcrypt) voor wachtwoorden.
 	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Gebruik een begrensde versie (snprintf, strncpy, fgets) en controleer de groottes.
@@ -878,7 +888,6 @@
 	Use letters, digits and spaces, starting with a letter.	Gebruik letters, cijfers en spaties, beginnend met een letter.
 	Use the GitHub CLI session	De GitHub CLI-sessie gebruiken
 	Use the built-in font	Het ingebouwde lettertype gebruiken
-	Use the desktop's own window buttons	De eigen vensterknoppen van het bureaublad gebruiken
 	Use yaml.safe_load, JSON or another format that cannot run code.	Gebruik yaml.safe_load, JSON of een ander formaat dat geen code kan uitvoeren.
 	Variables	Variabelen
 	Version {}	Versie {}
@@ -886,16 +895,23 @@
 	Vulnerability	Kwetsbaarheid
 	Waiting for you to authorise…	Wachten tot je toestemming geeft…
 	Website	Website
+	What Código does for you while you write.	Wat Código voor je doet terwijl je schrijft.
+	What Código does while it opens.	Wat Código doet tijdens het openen.
 	What is listed above goes to {} with your question.	Wat hierboven staat gaat samen met je vraag naar {}.
 	What should the debugger start?	Wat moet de debugger starten?
 	Wheel speed	Snelheid van het wiel
+	When Código opens	Als Código opent
+	When files are saved and which ones are listed.	Wanneer bestanden worden opgeslagen en welke worden getoond.
 	When the window loses focus	Wanneer het venster de focus verliest
 	When: {}	Wanneer: {}
+	Where the settings are kept, and starting over.	Waar de instellingen staan en hoe je opnieuw begint.
 	Which model answers, and where. Keys are kept in the system's keyring.	Welk model antwoordt, en waar. Sleutels worden bewaard in de sleutelhanger van het systeem.
 	Who last changed the line the cursor is on, at the end of the line.	Wie de regel waarop de cursor staat het laatst heeft gewijzigd, aan het einde van de regel.
 	Whole project	Hele project
 	Whole word	Heel woord
 	Width of a tab	Breedte van een tab
+	Window	Venster
+	Window buttons	Vensterknoppen
 	Window theme	Venstertheema
 	Word wrap	Regelterugloop
 	Working…	Bezig…
@@ -912,7 +928,7 @@
 	Writing {}	{} wordt geschreven
 	Writing…	Bezig met schrijven…
 	You	Jij
-	Your last tabs stay open behind it. Off, Código goes straight back to them.	Je laatste tabbladen blijven erachter open. Uit: Código gaat er meteen naar terug.
+	Your last tabs	Je laatste tabbladen
 	Your question goes to {}.	Je vraag gaat naar {}.
 	Zoom in	Inzoomen
 	Zoom out	Uitzoomen

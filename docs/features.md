@@ -24,7 +24,7 @@ service or tool, it says so.
   the lines a long block hangs from stay pinned at the top (up to three, a click goes there). The
   bracket under the caret and its partner are marked (`Ctrl+Shift+\` jumps between them) and so
   are the other occurrences of the word under it; each of the four can be turned off in
-  Preferences ▸ Display. *Expand selection* and *Shrink selection* (`Alt+Shift+→` and `←`) follow
+  Preferences ▸ Editor. *Expand selection* and *Shrink selection* (`Alt+Shift+→` and `←`) follow
   the syntax tree, and *Go back* and *Go forward* (`Alt+←` and `→`) return to where long jumps
   (definitions, references, search results, other tabs) started. Edit commands change the case of
   the selection (upper, lower, title), sort lines either way, reverse them, remove duplicates and
@@ -173,8 +173,9 @@ service or tool, it says so.
   Preferences ▸ Startup, where the banner can also be kept for at least 1, 2, 3 or 5 seconds. After
   two starts that never finished, the banner offers to open with the default settings and keeps a
   copy of yours.
-- **Make it look the way you want.** Preferences is a large window with categories and a search
-  that looks through every setting. Pick a colour theme (Nodalia, which follows the window, or
+- **Make it look the way you want.** Preferences is a large window, the same in every app of
+  the Engineering suite, with a page per subject, a search that looks through every setting and
+  a drawing for each choice that changes how something looks. Pick a colour theme (Nodalia, which follows the window, or
   Dracula, One Dark, Monokai, Solarized, GitHub, Nord, Gruvbox, Tokyo Night and Catppuccin), then
   change any single colour of the editor or of each kind of code; the code font (any font installed
   on the computer), its size and line height; the cursor (line, block or underline, blinking or

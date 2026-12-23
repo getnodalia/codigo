@@ -8,6 +8,7 @@
 	1 minute ago	1 menit lalu
 	1 month ago	1 bulan lalu
 	1 year ago	1 tahun lalu
+	A change takes effect when Código restarts.	Perubahan berlaku saat Código dimulai ulang.
 	A cloud or service token is in the source	Token cloud atau layanan ada di dalam kode sumber
 	A code editor for any language, with AI built in, native and fast.	Editor kode untuk bahasa apa pun, dengan AI bawaan, native, dan cepat.
 	A colour is written in the code	Warna ditulis langsung di dalam kode
@@ -45,6 +46,7 @@
 	Analyze the code quality and security	Analisis kualitas dan keamanan kode
 	Analyzing…	Menganalisis…
 	Analyzing… {} of {} files	Menganalisis… {} dari {} berkas
+	Animated	Beranimasi
 	Another program changed this file while you were editing it.	Program lain mengubah file ini saat Anda mengeditnya.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Font apa pun yang terpasang di komputer ini. Font lebar tetap paling cocok untuk kode.
 	Appearance	Tampilan
@@ -114,6 +116,7 @@
 	Click again to discard this file's changes	Klik lagi untuk membuang perubahan file ini
 	Click again to drop this stash	Klik lagi untuk menghapus stash ini
 	Click again to reset everything	Klik lagi untuk mereset semuanya
+	Click one to turn it on or off	Klik salah satu untuk menyalakan atau mematikannya
 	Click to comment on this line	Klik untuk berkomentar pada baris ini
 	Click to type	Klik untuk mengetik
 	Clone	Klon
@@ -156,6 +159,7 @@
 	Connecting to GitLab…	Menghubungkan ke GitLab…
 	Constants	Konstanta
 	Continue	Lanjutkan
+	Contrast	Kontras
 	Control flow	Alur kontrol
 	Conversation	Percakapan
 	Conversation ({})	Percakapan ({})
@@ -329,6 +333,7 @@
 	How do you test this project?	Bagaimana Anda menguji proyek ini?
 	How long after the last edit.	Berapa lama setelah pengeditan terakhir.
 	How much room each line takes, as a multiple of the font size.	Seberapa besar ruang tiap baris, sebagai kelipatan ukuran font.
+	How the window looks and moves.	Tampilan dan gerakan jendela.
 	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Ikon: Alan Turing, dari foto paspornya pada usia 16 tahun (domain publik).
 	Import	Impor
 	Import a VS Code theme…	Impor tema VS Code…
@@ -337,6 +342,7 @@
 	Incoming	Masuk
 	Indent	Indentasi
 	Indent guides	Panduan indentasi
+	Indentation	Indentasi
 	Indentation of new files	Indentasi berkas baru
 	Info	Info
 	Initialise repository	Inisialisasi repositori
@@ -349,7 +355,6 @@
 	Install it with: {}	Pasang dengan: {}
 	Install the debugger from a terminal, then press F6 again.	Pasang debugger dari terminal, lalu tekan F6 lagi.
 	Install the developer tools	Pasang alat pengembang
-	Instead of the round Nodalia ones. Takes effect when Código restarts.	Sebagai ganti tombol bulat Nodalia. Berlaku setelah Código dimulai ulang.
 	Interface	Antarmuka
 	Interface text does not go through tr()	Teks antarmuka tidak melewati tr()
 	Interface zoom	Zoom antarmuka
@@ -371,6 +376,7 @@
 	Language	Bahasa
 	Language servers	Server bahasa
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Server bahasa dimatikan. Aktifkan di Preferensi untuk melihat error di sini.
+	Language servers, and how far the assistant may go.	Server bahasa dan sejauh mana asisten boleh bertindak.
 	Leave a comment	Tinggalkan komentar
 	Let the assistant see the open file and the project	Biarkan asisten melihat file yang terbuka dan proyek
 	Let the assistant work on its own	Biarkan asisten bekerja sendiri
@@ -472,6 +478,7 @@
 	No type definition found.	Definisi tipe tidak ditemukan.
 	No way to run this project was found. Use the terminal.	Tidak ditemukan cara untuk menjalankan proyek ini. Gunakan terminal.
 	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia mengikuti jendela. Yang lain juga membuatnya terang atau gelap.
 	Nodalia rule	Aturan Nodalia
 	None. Click a line number's margin, or press F9.	Belum ada. Klik margin nomor baris, atau tekan F9.
 	Not committed yet	Belum di-commit
@@ -486,6 +493,7 @@
 	Numbers	Angka
 	Off	Nonaktif
 	Ollama runs on this computer: nothing leaves it.	Ollama berjalan di komputer ini: tidak ada yang keluar darinya.
+	On Home, your last tabs stay open behind it.	Di Beranda, tab terakhir Anda tetap terbuka di belakangnya.
 	Only the worst findings are shown.	Hanya temuan terburuk yang ditampilkan.
 	Only what you type is sent.	Hanya yang Anda ketik yang dikirim.
 	Only {}	Hanya {}
@@ -504,7 +512,6 @@
 	Open github.com	Buka github.com
 	Open on GitHub	Buka di GitHub
 	Open on GitLab	Buka di GitLab
-	Open on Home	Buka di Beranda
 	Open recent folder…	Buka folder terbaru…
 	Opening {}…	Membuka {}…
 	Operators	Operator
@@ -528,7 +535,6 @@
 	Possible hard-coded password or key	Kemungkinan kata sandi atau kunci tertulis langsung
 	Preferences	Preferensi
 	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Tekan F6 atau tombol bug untuk menjalankan proyek di bawah debugger. Klik margin editor untuk menetapkan breakpoint.
-	Preview	Pratinjau
 	Previous match	Kecocokan sebelumnya
 	Previous tab	Tab sebelumnya
 	Problem	Masalah
@@ -722,6 +728,7 @@
 	Stage the changes to commit first.	Stage perubahan untuk di-commit terlebih dahulu.
 	Staged changes ({})	Perubahan yang di-stage ({})
 	Staged everything	Semuanya di-stage
+	Standard	Standar
 	Start	Mulai
 	Start a new thread	Mulai thread baru
 	Start debugging	Mulai debug
@@ -734,6 +741,7 @@
 	Step out	Step out
 	Step over	Step over
 	Sticky scroll	Sticky scroll
+	Still	Diam
 	Still reading the project; try again in a moment.	Masih membaca proyek; coba lagi sebentar lagi.
 	Stop	Berhenti
 	Stop debugging	Hentikan debug
@@ -747,7 +755,6 @@
 	Suggest completions	Sarankan pelengkapan
 	Suggest the next edit	Sarankan penyuntingan berikutnya
 	Suggest while typing	Beri saran saat mengetik
-	Suggestions	Saran
 	Switch branch	Pindah branch
 	Switch or create a branch	Pindah atau buat branch
 	Switch or create a branch…	Pindah atau buat branch…
@@ -779,6 +786,7 @@
 	The branch is pushed to GitLab first.	Branch di-push ke GitLab terlebih dahulu.
 	The change could not be applied.	Perubahan tidak dapat diterapkan.
 	The change has no text to replace.	Perubahan tidak memiliki teks untuk diganti.
+	The colours of the editor. The sample follows every change.	Warna editor. Contoh mengikuti setiap perubahan.
 	The debugging session ended.	Sesi debug berakhir.
 	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Alat pengembang di sini terlalu lama untuk membawa debugger. Perbarui ke Xcode 16 atau lebih baru, atau pasang LLVM dengan Homebrew.
 	The file already uses {}.	File sudah menggunakan {}.
@@ -795,6 +803,7 @@
 	The folder and everything in it are removed from the disk for good. This cannot be undone.	Folder dan semua isinya dihapus dari disk secara permanen. Ini tidak dapat dibatalkan.
 	The folder of {} does not exist.	Folder {} tidak ada.
 	The font {} could not be loaded.	Font {} tidak dapat dimuat.
+	The font, the cursor and what is drawn around the code.	Fon, kursor, dan apa yang digambar di sekitar kode.
 	The key is kept in the system keyring and is sent only to the provider.	Kunci disimpan di keyring sistem dan hanya dikirim ke penyedia.
 	The language of the interface.	Bahasa antarmuka.
 	The language server could not answer.	Server bahasa tidak dapat menjawab.
@@ -803,7 +812,9 @@
 	The project folder cannot be read.	Folder proyek tidak dapat dibaca.
 	The rest of this diff is on GitLab.	Sisa diff ini ada di GitLab.
 	The server's changes could not be applied.	Perubahan dari server tidak dapat diterapkan.
+	The services Código works with in your name.	Layanan yang digunakan Código atas nama Anda.
 	The settings folder could not be found.	Folder pengaturan tidak ditemukan.
+	The shell it starts and how it is shown.	Shell yang dijalankan dan cara menampilkannya.
 	The shortcuts file could not be created.	File pintasan tidak dapat dibuat.
 	The size of the code, in points.	Ukuran kode, dalam poin.
 	The snippets file could not be created.	File snippet tidak dapat dibuat.
@@ -868,7 +879,6 @@
 	Unstage	Unstage
 	Unstage hunk	Unstage hunk
 	Untitled	Tanpa Judul
-	Updates	Pembaruan
 	Use	Gunakan
 	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Gunakan SHA-256 atau lebih baik, dan hash kata sandi (argon2, bcrypt) untuk kata sandi.
 	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Gunakan versi yang dibatasi (snprintf, strncpy, fgets) dan periksa ukurannya.
@@ -878,7 +888,6 @@
 	Use letters, digits and spaces, starting with a letter.	Gunakan huruf, angka, dan spasi, dimulai dengan huruf.
 	Use the GitHub CLI session	Gunakan sesi GitHub CLI
 	Use the built-in font	Gunakan font bawaan
-	Use the desktop's own window buttons	Gunakan tombol jendela bawaan desktop
 	Use yaml.safe_load, JSON or another format that cannot run code.	Gunakan yaml.safe_load, JSON, atau format lain yang tidak dapat menjalankan kode.
 	Variables	Variabel
 	Version {}	Versi {}
@@ -886,16 +895,23 @@
 	Vulnerability	Kerentanan
 	Waiting for you to authorise…	Menunggu Anda memberi otorisasi…
 	Website	Situs web
+	What Código does for you while you write.	Yang dilakukan Código untuk Anda saat menulis.
+	What Código does while it opens.	Yang dilakukan Código saat dibuka.
 	What is listed above goes to {} with your question.	Yang tercantum di atas dikirim ke {} bersama pertanyaan Anda.
 	What should the debugger start?	Apa yang harus dimulai debugger?
 	Wheel speed	Kecepatan roda
+	When Código opens	Saat Código dibuka
+	When files are saved and which ones are listed.	Kapan berkas disimpan dan mana yang ditampilkan.
 	When the window loses focus	Saat jendela kehilangan fokus
 	When: {}	Kapan: {}
+	Where the settings are kept, and starting over.	Tempat pengaturan disimpan dan cara memulai dari awal.
 	Which model answers, and where. Keys are kept in the system's keyring.	Model mana yang menjawab, dan di mana. Kunci disimpan di keyring sistem.
 	Who last changed the line the cursor is on, at the end of the line.	Siapa yang terakhir mengubah baris tempat kursor berada, di akhir baris.
 	Whole project	Seluruh proyek
 	Whole word	Kata utuh
 	Width of a tab	Lebar tab
+	Window	Jendela
+	Window buttons	Tombol jendela
 	Window theme	Tema jendela
 	Word wrap	Bungkus baris
 	Working…	Bekerja…
@@ -912,7 +928,7 @@
 	Writing {}	Menulis {}
 	Writing…	Menulis…
 	You	Anda
-	Your last tabs stay open behind it. Off, Código goes straight back to them.	Tab terakhir Anda tetap terbuka di belakangnya. Jika nonaktif, Código langsung kembali ke tab itu.
+	Your last tabs	Tab terakhir Anda
 	Your question goes to {}.	Pertanyaan Anda dikirim ke {}.
 	Zoom in	Perbesar
 	Zoom out	Perkecil

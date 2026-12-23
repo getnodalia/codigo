@@ -8,6 +8,7 @@
 	1 minute ago	преди 1 минута
 	1 month ago	преди 1 месец
 	1 year ago	преди 1 година
+	A change takes effect when Código restarts.	Промяната влиза в сила след рестартиране на Código.
 	A cloud or service token is in the source	Токен за облачна услуга е в изходния код
 	A code editor for any language, with AI built in, native and fast.	Редактор на код за всеки език, с вграден ИИ – роден (native) и бърз.
 	A colour is written in the code	Цвят е зададен директно в кода
@@ -45,6 +46,7 @@
 	Analyze the code quality and security	Анализ на качеството и сигурността на кода
 	Analyzing…	Анализиране…
 	Analyzing… {} of {} files	Анализ… {} от {} файла
+	Animated	С анимации
 	Another program changed this file while you were editing it.	Друга програма промени този файл, докато го редактирахте.
 	Any font installed on this computer. Fixed-width ones are the best for code.	Всеки шрифт, инсталиран на този компютър. Шрифтовете с фиксирана ширина са най-подходящи за код.
 	Appearance	Външен вид
@@ -114,6 +116,7 @@
 	Click again to discard this file's changes	Щракнете отново, за да отхвърлите промените в този файл
 	Click again to drop this stash	Щракнете отново, за да изхвърлите тези отложени промени
 	Click again to reset everything	Щракнете отново, за да нулирате всичко
+	Click one to turn it on or off	Щракнете върху елемент, за да го включите или изключите
 	Click to comment on this line	Щракнете, за да коментирате този ред
 	Click to type	Щракнете, за да пишете
 	Clone	Клониране
@@ -156,6 +159,7 @@
 	Connecting to GitLab…	Свързване с GitLab…
 	Constants	Константи
 	Continue	Продължаване
+	Contrast	Контраст
 	Control flow	Управление на потока
 	Conversation	Разговор
 	Conversation ({})	Разговор ({})
@@ -329,6 +333,7 @@
 	How do you test this project?	Как се тества този проект?
 	How long after the last edit.	Колко време след последната редакция.
 	How much room each line takes, as a multiple of the font size.	Колко място заема всеки ред, като кратно на размера на шрифта.
+	How the window looks and moves.	Как изглежда и се движи прозорецът.
 	Icon: Alan Turing, from his passport photograph at 16 (public domain).	Икона: Алън Тюринг, от паспортната му снимка на 16 години (обществено достояние).
 	Import	Импортиране
 	Import a VS Code theme…	Импортиране на тема на VS Code…
@@ -337,6 +342,7 @@
 	Incoming	Входящи
 	Indent	Увеличаване на отстъпа
 	Indent guides	Водачи за отстъп
+	Indentation	Отстъп
 	Indentation of new files	Отстъп в новите файлове
 	Info	Информация
 	Initialise repository	Инициализиране на хранилище
@@ -349,7 +355,6 @@
 	Install it with: {}	Инсталирайте го с: {}
 	Install the debugger from a terminal, then press F6 again.	Инсталирайте дебъгера от терминал, след това натиснете F6 отново.
 	Install the developer tools	Инсталиране на инструментите за разработчици
-	Instead of the round Nodalia ones. Takes effect when Código restarts.	Вместо кръглите на Nodalia. Влиза в сила при рестартиране на Código.
 	Interface	Интерфейс
 	Interface text does not go through tr()	Текстът на интерфейса не минава през tr()
 	Interface zoom	Мащаб на интерфейса
@@ -371,6 +376,7 @@
 	Language	Език
 	Language servers	Езикови сървъри
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Езиковите сървъри са изключени. Включете ги в Предпочитанията, за да виждате грешки тук.
+	Language servers, and how far the assistant may go.	Езиковите сървъри и докъде може да стигне асистентът.
 	Leave a comment	Оставете коментар
 	Let the assistant see the open file and the project	Асистентът да вижда отворения файл и проекта
 	Let the assistant work on its own	Асистентът да работи самостоятелно
@@ -472,6 +478,7 @@
 	No type definition found.	Не е намерена дефиниция на типа.
 	No way to run this project was found. Use the terminal.	Не е намерен начин за стартиране на този проект. Използвайте терминала.
 	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia следва прозореца. Останалите също го правят светъл или тъмен.
 	Nodalia rule	Правило на Nodalia
 	None. Click a line number's margin, or press F9.	Няма. Щракнете в полето до номерата на редовете или натиснете F9.
 	Not committed yet	Още не е комитнато
@@ -486,6 +493,7 @@
 	Numbers	Числа
 	Off	Изключено
 	Ollama runs on this computer: nothing leaves it.	Ollama работи на този компютър: нищо не го напуска.
+	On Home, your last tabs stay open behind it.	В „Начало“ последните ви раздели остават отворени отзад.
 	Only the worst findings are shown.	Показват се само най-сериозните находки.
 	Only what you type is sent.	Изпраща се само това, което напишете.
 	Only {}	Само {}
@@ -504,7 +512,6 @@
 	Open github.com	Отваряне на github.com
 	Open on GitHub	Отваряне в GitHub
 	Open on GitLab	Отваряне в GitLab
-	Open on Home	Отваряне на началната страница
 	Open recent folder…	Отваряне на скорошна папка…
 	Opening {}…	Отваряне на {}…
 	Operators	Оператори
@@ -528,7 +535,6 @@
 	Possible hard-coded password or key	Възможна вградена в кода парола или ключ
 	Preferences	Настройки
 	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	Натиснете F6 или бутона с буболечката, за да стартирате проекта под дебъгер. Щракнете в полето на редактора, за да зададете точки на прекъсване.
-	Preview	Преглед
 	Previous match	Предишно съвпадение
 	Previous tab	Предишен раздел
 	Problem	Проблем
@@ -722,6 +728,7 @@
 	Stage the changes to commit first.	Първо подгответе промените за комит.
 	Staged changes ({})	Подготвени промени ({})
 	Staged everything	Всичко е подготвено
+	Standard	Стандартен
 	Start	Започнете
 	Start a new thread	Започване на нова нишка
 	Start debugging	Започване на дебъгване
@@ -734,6 +741,7 @@
 	Step out	Излизане от
 	Step over	Прескачане
 	Sticky scroll	Закачено превъртане
+	Still	Неподвижно
 	Still reading the project; try again in a moment.	Проектът още се чете; опитайте отново след малко.
 	Stop	Спиране
 	Stop debugging	Спиране на дебъгването
@@ -747,7 +755,6 @@
 	Suggest completions	Предлагане на довършвания
 	Suggest the next edit	Предлагай следващата редакция
 	Suggest while typing	Предлагане при писане
-	Suggestions	Предложения
 	Switch branch	Смяна на клона
 	Switch or create a branch	Смяна или създаване на клон
 	Switch or create a branch…	Смяна или създаване на клон…
@@ -779,6 +786,7 @@
 	The branch is pushed to GitLab first.	Клонът първо се изпраща в GitLab.
 	The change could not be applied.	Промяната не можа да бъде приложена.
 	The change has no text to replace.	Промяната няма текст за замяна.
+	The colours of the editor. The sample follows every change.	Цветовете на редактора. Образецът следва всяка промяна.
 	The debugging session ended.	Сесията за дебъгване приключи.
 	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	Инструментите за разработчици тук са твърде стари, за да включват дебъгера. Обновете ги до Xcode 16 или по-нова версия, или инсталирайте LLVM с Homebrew.
 	The file already uses {}.	Файлът вече използва {}.
@@ -795,6 +803,7 @@
 	The folder and everything in it are removed from the disk for good. This cannot be undone.	Папката и всичко в нея се изтриват от диска завинаги. Това не може да се отмени.
 	The folder of {} does not exist.	Папката на {} не съществува.
 	The font {} could not be loaded.	Шрифтът {} не можа да бъде зареден.
+	The font, the cursor and what is drawn around the code.	Шрифтът, курсорът и какво се рисува около кода.
 	The key is kept in the system keyring and is sent only to the provider.	Ключът се пази в ключодържателя на системата и се изпраща само до доставчика.
 	The language of the interface.	Езикът на интерфейса.
 	The language server could not answer.	Езиковият сървър не можа да отговори.
@@ -803,7 +812,9 @@
 	The project folder cannot be read.	Папката на проекта не може да бъде прочетена.
 	The rest of this diff is on GitLab.	Остатъкът от тези разлики е в GitLab.
 	The server's changes could not be applied.	Промените от сървъра не можаха да бъдат приложени.
+	The services Código works with in your name.	Услугите, с които Código работи от ваше име.
 	The settings folder could not be found.	Папката с настройките не беше намерена.
+	The shell it starts and how it is shown.	Коя обвивка стартира и как се показва.
 	The shortcuts file could not be created.	Файлът с клавишните комбинации не можа да бъде създаден.
 	The size of the code, in points.	Размерът на кода, в пунктове.
 	The snippets file could not be created.	Файлът с фрагментите не можа да бъде създаден.
@@ -868,7 +879,6 @@
 	Unstage	Отмяна на подготовката
 	Unstage hunk	Отмяна на подготовката на блока с промени
 	Untitled	Без заглавие
-	Updates	Актуализации
 	Use	Използване
 	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	Използвайте SHA-256 или по-добър, а за пароли – хеш за пароли (argon2, bcrypt).
 	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	Използвайте версия с ограничение (snprintf, strncpy, fgets) и проверявайте размерите.
@@ -878,7 +888,6 @@
 	Use letters, digits and spaces, starting with a letter.	Използвайте букви, цифри и интервали, като започнете с буква.
 	Use the GitHub CLI session	Използване на сесията на GitHub CLI
 	Use the built-in font	Използване на вградения шрифт
-	Use the desktop's own window buttons	Използване на собствените бутони на прозореца от работния плот
 	Use yaml.safe_load, JSON or another format that cannot run code.	Използвайте yaml.safe_load, JSON или друг формат, който не може да изпълнява код.
 	Variables	Променливи
 	Version {}	Версия {}
@@ -886,16 +895,23 @@
 	Vulnerability	Уязвимост
 	Waiting for you to authorise…	Изчакване да упълномощите…
 	Website	Уебсайт
+	What Código does for you while you write.	Какво прави Código вместо вас, докато пишете.
+	What Código does while it opens.	Какво прави Código, докато се отваря.
 	What is listed above goes to {} with your question.	Изброеното по-горе се изпраща до {} заедно с въпроса ви.
 	What should the debugger start?	Какво да стартира дебъгерът?
 	Wheel speed	Скорост на колелцето
+	When Código opens	При отваряне на Código
+	When files are saved and which ones are listed.	Кога се записват файловете и кои се показват.
 	When the window loses focus	Когато прозорецът загуби фокус
 	When: {}	Когато: {}
+	Where the settings are kept, and starting over.	Къде се пазят настройките и как да започнете отначало.
 	Which model answers, and where. Keys are kept in the system's keyring.	Кой модел отговаря и къде. Ключовете се пазят в ключодържателя на системата.
 	Who last changed the line the cursor is on, at the end of the line.	Кой последно е променил реда, на който е курсорът, в края на реда.
 	Whole project	Целият проект
 	Whole word	Цяла дума
 	Width of a tab	Ширина на табулацията
+	Window	Прозорец
+	Window buttons	Бутони на прозореца
 	Window theme	Тема на прозореца
 	Word wrap	Пренасяне на думите
 	Working…	Работи…
@@ -912,7 +928,7 @@
 	Writing {}	Писане на {}
 	Writing…	Пише се…
 	You	Вие
-	Your last tabs stay open behind it. Off, Código goes straight back to them.	Последните ви раздели остават отворени зад нея. Ако е изключено, Código се връща направо към тях.
+	Your last tabs	Последните ви раздели
 	Your question goes to {}.	Въпросът ви се изпраща до {}.
 	Zoom in	Увеличаване
 	Zoom out	Намаляване
