@@ -3,8 +3,9 @@
 **Figure:** Alan Turing (1912–1954), who in 1936 defined what a program can compute with the machine
 that bears his name, and so gave programming its theory.
 
-**Style:** the figure drawn in four flat tones, head and shoulders, in straight facets
-on a graphite drafting sheet, over lines of code. Pure vector: no
+**Style:** the figure in flat colours, head and shoulders, with skin, hair and clothes each in
+their own tones and the features in a layer of ink, on a graphite drafting sheet, between two
+luminous braces. Pure vector: no
 raster, no gradients. Nodalia icon family: one historical figure per app, one treatment per suite.
 
 **Provenance:** the portrait is the passport photograph of Alan Turing at 16 (1928–1929, possibly by
