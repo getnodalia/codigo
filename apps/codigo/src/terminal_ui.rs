@@ -509,11 +509,11 @@ pub fn show(ui: &mut Ui, app: &mut App, look: &Look) {
                     vec2(16.0, 16.0),
                 );
                 if let Some(icon) = nodalia_theme::icons::get("close") {
-                    nodalia_theme::icons::paint(
+                    crate::widgets::suite_icon(
                         ui.painter(),
                         x.shrink(3.0),
                         icon,
-                        nodalia_theme::icons::Style::bold(color(p.text_tertiary)),
+                        color(p.text_tertiary),
                     );
                 }
                 let over_x = response

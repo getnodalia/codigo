@@ -577,12 +577,7 @@ fn search_button(ui: &mut Ui, look: &Look, width: f32) -> egui::Response {
     if let Some(i) = nodalia_theme::icons::get("search") {
         let glyph =
             Rect::from_center_size(pos2(rect.left() + 16.0, rect.center().y), vec2(14.0, 14.0));
-        nodalia_theme::icons::paint(
-            ui.painter(),
-            glyph,
-            i,
-            nodalia_theme::icons::Style::bold(color(p.text_secondary)),
-        );
+        crate::widgets::suite_icon(ui.painter(), glyph, i, color(p.text_secondary));
     }
     let mut job = egui::text::LayoutJob::simple_singleline(
         tr("Search").to_owned(),
@@ -1056,14 +1051,14 @@ fn explorer(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
                         "chevron-right"
                     };
                     if let Some(i) = nodalia_theme::icons::get(chevron) {
-                        nodalia_theme::icons::paint(
+                        crate::widgets::suite_icon(
                             painter,
                             Rect::from_center_size(
                                 pos2(x + 6.0, rect.center().y),
                                 vec2(12.0, 12.0),
                             ),
                             i,
-                            nodalia_theme::icons::Style::bold(color(p.text_tertiary)),
+                            color(p.text_tertiary),
                         );
                     }
                 }
@@ -1077,15 +1072,15 @@ fn explorer(ui: &mut Ui, app: &mut App, look: &Look, acts: &mut Vec<Act>) {
                 let marked = !row.entry.is_dir
                     && crate::file_icons::paint(painter, look, icon_rect, &row.entry.name);
                 if let Some(i) = nodalia_theme::icons::get(glyph).filter(|_| !marked) {
-                    nodalia_theme::icons::paint(
+                    crate::widgets::suite_icon(
                         painter,
                         Rect::from_center_size(pos2(x + 24.0, rect.center().y), vec2(14.0, 14.0)),
                         i,
-                        nodalia_theme::icons::Style::bold(if row.entry.is_dir {
+                        if row.entry.is_dir {
                             color(p.accent_default)
                         } else {
                             color(p.text_secondary)
-                        }),
+                        },
                     );
                 }
                 let room = rect.right() - 8.0 - (x + 38.0) - if row.loading { 16.0 } else { 0.0 };
@@ -1681,11 +1676,11 @@ fn breadcrumbs(ui: &mut Ui, app: &App, look: &Look) {
         x += width;
         if i != last {
             if let Some(icon) = nodalia_theme::icons::get("chevron-right") {
-                nodalia_theme::icons::paint(
+                crate::widgets::suite_icon(
                     &painter,
                     Rect::from_center_size(pos2(x + 9.0, strip.center().y), vec2(10.0, 10.0)),
                     icon,
-                    nodalia_theme::icons::Style::bold(color(p.text_tertiary)),
+                    color(p.text_tertiary),
                 );
             }
             x += 18.0;
@@ -1840,12 +1835,7 @@ fn file_tab(
                 .rect_filled(close, CornerRadius::same(6), color(p.control_bg_hover));
         }
         if let Some(i) = nodalia_theme::icons::get("close") {
-            nodalia_theme::icons::paint(
-                ui.painter(),
-                close.shrink(4.0),
-                i,
-                nodalia_theme::icons::Style::bold(color(p.text_secondary)),
-            );
+            crate::widgets::suite_icon(ui.painter(), close.shrink(4.0), i, color(p.text_secondary));
         }
     }
     if response.middle_clicked() || (response.clicked() && over_close) {
