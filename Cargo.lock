@@ -2632,7 +2632,7 @@ dependencies = [
 [[package]]
 name = "nodalia-app-icon"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=7b395c8ae218fc9fa82d0f4e0ee3bd006455fdd7#7b395c8ae218fc9fa82d0f4e0ee3bd006455fdd7"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=2b2b30e6b1f6b7330fb17d3b338e4d3593668240#2b2b30e6b1f6b7330fb17d3b338e4d3593668240"
 dependencies = [
  "egui",
  "objc2 0.6.5",

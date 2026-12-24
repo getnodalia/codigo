@@ -69,7 +69,7 @@ nodalia-caption = { git = "https://github.com/getnodalia/nodalia-design", rev = 
 nodalia-open = { git = "https://github.com/getnodalia/nodalia-design", rev = "9f6840e101ee411be1e8e2105f797dbe593b37fe" }
 nodalia-secrets = { git = "https://github.com/getnodalia/nodalia-design", rev = "6c87950ab99b50e07fd9c9aa421de8b371c54305" }
 # The loading banner and the eframe wrapper that shows it while the app gets ready.
-nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev = "78e5aad7bb3fb241d80b66b5eb6102df0c8ce9ab", features = ["egui"] }
+nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev = "2b2b30e6b1f6b7330fb17d3b338e4d3593668240", features = ["egui"] }
 nodalia-splash = { git = "https://github.com/getnodalia/nodalia-design", rev = "b015b4a21a26275705ae4d8d24bdbe20ecb3936d", features = ["glow", "jpeg"] }
 nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "011120c7b1f10d776bd5383918013b0120861979", features = ["egui", "creator", "engineering"] }
 
