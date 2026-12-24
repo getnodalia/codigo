@@ -876,7 +876,7 @@ fn about_window(ctx: &egui::Context, look: &Look) -> Shown {
     let dismissed = modal(ctx, look, "about", about::measures::WIDTH, false, |ui| {
         closed = heading(ui, look, tr("About Código"), "about");
         let page = about::page(ui, look, &info, |ui, rect| {
-            let texture = crate::icon::texture(ui.ctx());
+            let texture = crate::icon::texture(ui.ctx(), rect.width());
             ui.painter().image(
                 texture.id(),
                 rect,

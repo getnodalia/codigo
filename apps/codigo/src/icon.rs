@@ -1,80 +1,43 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! The official app icon: the face of Alan Turing, who defined what a program can compute, drawn
 //! by Nodalia in nodalia-design (`packages/app-icon`).
-//! The same PNG is the logo drawn in the app. The window shows the drawing the person picked in
-//! Preferences (`nodalia-app-icon`).
+//! It is the logo drawn in the app, at the size it is shown so it stays sharp. The window shows the
+//! drawing the person picked in Preferences (`nodalia-app-icon`).
 
 use egui::{ColorImage, TextureHandle, TextureOptions};
-
-/// 256 px, enough for the in-app logo.
-const PNG: &[u8] =
-    include_bytes!("../../../assets/icons/hicolor/256x256/apps/dev.danielmiguelt.Codigo.png");
 
 /// Whose face it is, for About.
 pub const CREDIT: &str = "Icon: Alan Turing";
 
-/// Decode the icon into RGBA pixels: `(width, height, rgba)`.
-pub fn rgba() -> Option<(u32, u32, Vec<u8>)> {
-    let mut decoder = png::Decoder::new(std::io::Cursor::new(PNG));
-    decoder.set_transformations(png::Transformations::EXPAND | png::Transformations::STRIP_16);
-    let mut reader = decoder.read_info().ok()?;
-    let mut buf = vec![0; reader.output_buffer_size()];
-    let info = reader.next_frame(&mut buf).ok()?;
-    buf.truncate(info.buffer_size());
-    let rgba = match info.color_type {
-        png::ColorType::Rgba => buf,
-        png::ColorType::Rgb => buf
-            .as_chunks::<3>()
-            .0
-            .iter()
-            .flat_map(|[r, g, b]| [*r, *g, *b, 255])
-            .collect(),
-        png::ColorType::GrayscaleAlpha => buf
-            .as_chunks::<2>()
-            .0
-            .iter()
-            .flat_map(|[g, a]| [*g, *g, *g, *a])
-            .collect(),
-        png::ColorType::Grayscale => buf.iter().flat_map(|g| [*g, *g, *g, 255]).collect(),
-        png::ColorType::Indexed => return None,
-    };
-    Some((info.width, info.height, rgba))
-}
-
-/// The icon as a texture, decoded once per context.
-pub fn texture(ctx: &egui::Context) -> TextureHandle {
-    let id = egui::Id::unique("codigo-icon-texture");
-    if let Some(texture) = ctx.data(|d| d.get_temp::<TextureHandle>(id)) {
-        return texture;
-    }
-    let image = match rgba() {
-        Some((w, h, rgba)) => ColorImage::from_rgba_unmultiplied(
-            [
-                usize::try_from(w).unwrap_or(0),
-                usize::try_from(h).unwrap_or(0),
-            ],
-            &rgba,
-        ),
-        None => ColorImage::new(
+/// The icon at `points`, made once per size and kept in the context.
+pub fn texture(ctx: &egui::Context, points: f32) -> TextureHandle {
+    nodalia_app_icon::texture(
+        ctx,
+        &nodalia_app_icon::apps::CODIGO,
+        nodalia_app_icon::Style::Face,
+        points,
+    )
+    .unwrap_or_else(|| {
+        // A drawing that does not decode shows as a tile of the accent colour.
+        let tile = ColorImage::new(
             [1, 1],
             vec![nodalia_theme::for_egui::color(
                 nodalia_theme::Mode::Dark
                     .palette_with(nodalia_theme::Accent::Codigo)
                     .accent_default,
             )],
-        ),
-    };
-    let texture = ctx.load_texture("codigo-icon", image, TextureOptions::LINEAR);
-    ctx.data_mut(|d| d.insert_temp(id, texture.clone()));
-    texture
+        );
+        ctx.load_texture("codigo-icon", tile, TextureOptions::LINEAR)
+    })
 }
 
 #[cfg(test)]
 mod tests {
     #[test]
-    fn the_embedded_icon_decodes() {
-        let (w, h, rgba) = super::rgba().unwrap();
-        assert_eq!((w, h), (256, 256));
-        assert_eq!(rgba.len(), 256 * 256 * 4);
+    fn the_icon_is_drawn_at_the_size_it_is_shown() {
+        let ctx = egui::Context::default();
+        for points in [22.0, 96.0] {
+            assert_eq!(super::texture(&ctx, points).size(), [points as usize; 2]);
+        }
     }
 }
