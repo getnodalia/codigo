@@ -145,11 +145,22 @@ service or tool, it says so.
   `git push`, `sudo`, reaching outside the project) and refuses commands that could wipe your
   files; *Ask before* in Preferences chooses Everything, Dangerous things or Nothing, and a switch
   there turns the agent off. *Stop* ends a run at any time. Its replies are drawn as Markdown.
+  The agent also uses the editor: it reads and edits the text you see, unsaved changes included
+  (a file with unsaved changes is edited in its tab, one undo step, and not saved for you), shows
+  you a place in a file, reads the problems, asks the language server for definitions, references,
+  documentation and a file's outline, renames a symbol in every file, formats a file and runs the
+  quality analysis.
   With the agent off, or with no project open, the proposals are plain text blocks the model
   writes: a block whose old lines are not in the file, or appear twice, is shown as failed and is
   not applied. Tried end to end against a local OpenAI-compatible server (writing a file, running
   a command, the approval card, in light and dark and in Spanish); the real Anthropic and OpenAI
   services and the keyring have not been tried.
+- **Agents from outside, over MCP.** Turn on *Let agents on this computer work in Nodalia apps* in Preferences,
+  *Tools and assistant*, and *Copy MCP setup* gives the entry for your MCP client. It runs `codigo --mcp`,
+  which works on the window you have open: the same tools as the Assistant, in the same project
+  folder, asking you the same things in the Assistant panel, where every step shows. *Stop* ends
+  what an agent is doing. It is off until you turn it on, listens only on your own computer and uses
+  a new secret each time Código starts.
 - **Files you can tell apart.** Every file type has its own drawn symbol in the explorer and in
   the tabs, so you find the Rust, the Python or the Dockerfile at a glance.
 - **Projects.** Open a folder to get a file explorer that respects `.gitignore` and shows git status

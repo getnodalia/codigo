@@ -32,7 +32,7 @@ what does not exist yet.
 | `crates/codigo-nodalia` | Tools for building Nodalia apps: the project template (its files are in `templates/`, pinned to the same nodalia-design and foundation commits as this repo). No UI |
 | `crates/codigo-workspace` | Folder walking with ignore rules, the tree, fuzzy matching, project search, git status |
 | `crates/codigo-engine` | Documents (buffer + syntax + file), commands, settings, session. No UI |
-| `apps/codigo` | The egui app: `app.rs` (state and frame loop), `ui.rs` (window), `editor.rs`, `explorer.rs`, `overlays.rs` (palette, quick open, preferences, About…), `menu.rs`, `linux_menu.rs`, `spanish.rs`, `i18n.rs` |
+| `apps/codigo` | The egui app: `app.rs` (state and frame loop), `ui.rs` (window), `editor.rs`, `explorer.rs`, `overlays.rs` (palette, quick open, preferences, About…), `menu.rs`, `linux_menu.rs`, `ai_ui.rs` (the assistant), `desk.rs` (its tools that need the window), `door.rs` (the same tools over MCP, `codigo --mcp`), `spanish.rs`, `i18n.rs` |
 
 Dependencies point down: text ← syntax/workspace ← engine ← app. Nothing below `apps/codigo` may
 use egui, eframe or winit. Anything a future terminal or headless client would also need belongs in

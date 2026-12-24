@@ -106,11 +106,13 @@
 	Check out the branch	Check branchen ud
 	Check the code	Kontrollér koden
 	Checked out the pull request	Pull requesten er checket ud
+	Checking the code's quality	Kontrollerer kodens kvalitet
 	Checks	Kontroller
 	Chevrons in the gutter to collapse blocks of code.	Pile i margenen til at folde kodeblokke sammen.
 	Choose	Vælg
 	Choose a file…	Vælg en fil…
 	Choose…	Vælg…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude eller en anden agent arbejder i dette vindue med assistentens værktøjer: kun i dette projekt, med de samme spørgsmål som assistenten, og du ser hvert trin.
 	Clear the conversation	Ryd samtalen
 	Click again to discard	Klik igen for at kassere
 	Click again to discard this file's changes	Klik igen for at kassere ændringerne i denne fil
@@ -155,6 +157,7 @@
 	Committed	Committet
 	Configure…	Konfigurer…
 	Conflict {} of {}	Konflikt {} af {}
+	Connect an agent	Forbind en agent
 	Connecting to GitHub…	Forbinder til GitHub…
 	Connecting to GitLab…	Forbinder til GitLab…
 	Constants	Konstanter
@@ -169,6 +172,7 @@
 	Convert line endings to LF	Konvertér linjeskift til LF
 	Copied.	Kopieret.
 	Copy	Kopiér
+	Copy MCP setup	Kopiér MCP-konfiguration
 	Copy code	Kopiér kode
 	Copy path	Kopiér sti
 	Copy relative path	Kopiér relativ sti
@@ -285,6 +289,7 @@
 	Forget the recent folders	Glem de seneste mapper
 	Format document	Formatér dokument
 	Formatted.	Formateret.
+	Formatting {}	Formaterer {}
 	From GitHub or a link	Fra GitHub eller et link
 	From your computer	Fra din computer
 	Function {} is too complex	Funktionen {} er for kompleks
@@ -378,6 +383,7 @@
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Sprogservere er slået fra. Slå dem til i Indstillinger for at se fejl her.
 	Language servers, and how far the assistant may go.	Sprogservere, og hvor langt assistenten må gå.
 	Leave a comment	Skriv en kommentar
+	Let agents on this computer work in Nodalia apps	Lad agenter på denne computer arbejde i Nodalia-apps
 	Let the assistant see the open file and the project	Lad assistenten se den åbne fil og projektet
 	Let the assistant work on its own	Lad assistenten arbejde selvstændigt
 	Letters before suggesting	Bogstaver før forslag
@@ -399,8 +405,11 @@
 	Logs: {}	Logfiler: {}
 	Long lines continue on the next row instead of scrolling sideways.	Lange linjer fortsætter på næste række i stedet for at rulle sidelæns.
 	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Led efter hårdkodede hemmeligheder, usikker kode, komplekse funktioner og kopieret kode.
+	Looking at the editor	Ser på editoren
 	Looking for a saved key…	Leder efter en gemt nøgle…
+	Looking for problems	Leder efter problemer
 	Looking for the installed fonts…	Leder efter de installerede skrifttyper…
+	Looking up {}	Slår {} op
 	Macros	Makroer
 	Main menu	Hovedmenu
 	Major	Væsentlig
@@ -492,6 +501,7 @@
 	Nothing to stash. The working tree is clean.	Intet at stashe. Arbejdstræet er rent.
 	Numbers	Tal
 	Off	Fra
+	Ollama (this computer)	Ollama (denne computer)
 	Ollama runs on this computer: nothing leaves it.	Ollama kører på denne computer: intet forlader den.
 	On Home, your last tabs stay open behind it.	På Hjem forbliver dine seneste faner åbne bagved.
 	Only the worst findings are shown.	Kun de værste fund vises.
@@ -513,6 +523,8 @@
 	Open on GitHub	Åbn på GitHub
 	Open on GitLab	Åbn på GitLab
 	Open recent folder…	Åbn seneste mappe…
+	OpenAI-compatible	OpenAI-kompatibel
+	Opening {}	Åbner {}
 	Opening {}…	Åbner {}…
 	Operators	Operatorer
 	Or log this message and keep running; {expression} prints a value:	Eller log denne besked og fortsæt kørslen; {expression} udskriver en værdi:
@@ -527,6 +539,7 @@
 	Pass the program and its arguments as a list and skip the shell.	Send programmet og dets argumenter som en liste, og undgå shellen.
 	Paste	Indsæt
 	Paste an API key	Indsæt en API-nøgle
+	Paste it into the MCP settings of Claude or another agent.	Indsæt den i MCP-indstillingerne for Claude eller en anden agent.
 	Path copied.	Stien er kopieret.
 	Paused: {}	Sat på pause: {}
 	Personal access token	Personligt adgangstoken
@@ -588,6 +601,7 @@
 	Rename symbol	Omdøb symbol
 	Rename symbol…	Omdøb symbol…
 	Rename…	Omdøb…
+	Renaming {}	Omdøber {}
 	Reopen closed tab	Genåbn lukket fane
 	Reopen with encoding…	Genåbn med kodning…
 	Reopened as {}.	Genåbnet som {}.
@@ -640,6 +654,7 @@
 	Saved as {}.	Gemt som {}.
 	Saves changed files by itself.	Gemmer ændrede filer af sig selv.
 	Saving	Gemmer
+	Saving {}	Gemmer {}
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Angiv, hvilket program der skal fejlfindes. Código husker det i projektets .codigo-mappe. En native eksekverbar fil, et Python-script eller en Go-fil virker.
 	Scroll past the end of the file	Rul forbi filens slutning
 	Scrolling	Rulning
@@ -778,6 +793,7 @@
 	That is not a server address such as gitlab.com.	Det er ikke en serveradresse som gitlab.com.
 	That name is not valid.	Det navn er ikke gyldigt.
 	That path is outside the project.	Den sti ligger uden for projektet.
+	The API key saved in another Nodalia app is used.	API-nøglen, der er gemt i en anden Nodalia-app, bruges.
 	The answer had no code to put in.	Svaret indeholdt ingen kode at sætte ind.
 	The assistant is asking before it goes on.	Assistenten spørger, før den fortsætter.
 	The assistant is still answering.	Assistenten svarer stadig.

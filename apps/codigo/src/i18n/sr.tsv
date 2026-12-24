@@ -106,11 +106,13 @@
 	Check out the branch	Пребаци на грану
 	Check the code	Провери код
 	Checked out the pull request	Пребачено на захтев за повлачење
+	Checking the code's quality	Провера квалитета кода
 	Checks	Провере
 	Chevrons in the gutter to collapse blocks of code.	Стрелице на маргини за скупљање блокова кода.
 	Choose	Изабери
 	Choose a file…	Изабери датотеку…
 	Choose…	Изабери…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude или други агент ради у овом прозору алатима помоћника: само у овом пројекту, питајући исто што и помоћник, а ви видите сваки корак.
 	Clear the conversation	Обриши разговор
 	Click again to discard	Кликните поново да одбаците
 	Click again to discard this file's changes	Кликните поново да одбаците измене ове датотеке
@@ -155,6 +157,7 @@
 	Committed	Комитовано
 	Configure…	Подеси…
 	Conflict {} of {}	Конфликт {} од {}
+	Connect an agent	Повежи агента
 	Connecting to GitHub…	Повезивање са GitHub-ом…
 	Connecting to GitLab…	Повезивање са GitLab-ом…
 	Constants	Константе
@@ -169,6 +172,7 @@
 	Convert line endings to LF	Претвори крајеве редова у LF
 	Copied.	Копирано.
 	Copy	Копирај
+	Copy MCP setup	Копирај MCP конфигурацију
 	Copy code	Копирај код
 	Copy path	Копирај путању
 	Copy relative path	Копирај релативну путању
@@ -285,6 +289,7 @@
 	Forget the recent folders	Заборави недавне фасцикле
 	Format document	Форматирај документ
 	Formatted.	Форматирано.
+	Formatting {}	Форматирање {}
 	From GitHub or a link	Са GitHub-а или линка
 	From your computer	Са вашег рачунара
 	Function {} is too complex	Функција {} је превише сложена
@@ -378,6 +383,7 @@
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Језички сервери су искључени. Укључите их у Подешавањима да овде видите грешке.
 	Language servers, and how far the assistant may go.	Језички сервери и докле асистент сме да иде.
 	Leave a comment	Оставите коментар
+	Let agents on this computer work in Nodalia apps	Дозволи агентима на овом рачунару да раде у Nodalia апликацијама
 	Let the assistant see the open file and the project	Дозволи асистенту да види отворену датотеку и пројекат
 	Let the assistant work on its own	Дозволи асистенту да ради самостално
 	Letters before suggesting	Слова пре предлога
@@ -399,8 +405,11 @@
 	Logs: {}	Логови: {}
 	Long lines continue on the next row instead of scrolling sideways.	Дугачке линије настављају у следећем реду уместо хоризонталног померања.
 	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Тражи тврдо кодиране тајне, небезбедан код, сложене функције и копиран код.
+	Looking at the editor	Преглед уређивача
 	Looking for a saved key…	Тражење сачуваног кључа…
+	Looking for problems	Тражење проблема
 	Looking for the installed fonts…	Тражење инсталираних фонтова…
+	Looking up {}	Тражење података: {}
 	Macros	Макрои
 	Main menu	Главни мени
 	Major	Велико
@@ -492,6 +501,7 @@
 	Nothing to stash. The working tree is clean.	Нема шта да се стави у stash. Радно стабло је чисто.
 	Numbers	Бројеви
 	Off	Искључено
+	Ollama (this computer)	Ollama (овај рачунар)
 	Ollama runs on this computer: nothing leaves it.	Ollama ради на овом рачунару: ништа не излази из њега.
 	On Home, your last tabs stay open behind it.	На Почетној, ваше последње картице остају отворене иза ње.
 	Only the worst findings are shown.	Приказују се само најгори налази.
@@ -513,6 +523,8 @@
 	Open on GitHub	Отвори на GitHub-у
 	Open on GitLab	Отвори на GitLab-у
 	Open recent folder…	Отвори недавну фасциклу…
+	OpenAI-compatible	Компатибилно са OpenAI
+	Opening {}	Отварање {}
 	Opening {}…	Отварање: {}…
 	Operators	Оператори
 	Or log this message and keep running; {expression} prints a value:	Или забележите ову поруку и наставите; {expression} исписује вредност:
@@ -527,6 +539,7 @@
 	Pass the program and its arguments as a list and skip the shell.	Проследите програм и његове аргументе као листу и заобиђите љуску.
 	Paste	Налепи
 	Paste an API key	Налепите API кључ
+	Paste it into the MCP settings of Claude or another agent.	Налепите је у MCP подешавања за Claude или другог агента.
 	Path copied.	Путања је копирана.
 	Paused: {}	Паузирано: {}
 	Personal access token	Лични токен за приступ
@@ -588,6 +601,7 @@
 	Rename symbol	Преименуј симбол
 	Rename symbol…	Преименуј симбол…
 	Rename…	Преименуј…
+	Renaming {}	Преименовање {}
 	Reopen closed tab	Поново отвори затворену картицу
 	Reopen with encoding…	Поново отвори са кодирањем…
 	Reopened as {}.	Поново отворено као {}.
@@ -640,6 +654,7 @@
 	Saved as {}.	Сачувано као {}.
 	Saves changed files by itself.	Само чува измењене датотеке.
 	Saving	Чување
+	Saving {}	Чување {}
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Реците који програм да се дебагује. Código га памти у фасцикли .codigo пројекта. Ради са изворним извршним фајлом, Python скриптом или Go датотеком.
 	Scroll past the end of the file	Померање иза краја датотеке
 	Scrolling	Померање
@@ -778,6 +793,7 @@
 	That is not a server address such as gitlab.com.	То није адреса сервера као што је gitlab.com.
 	That name is not valid.	То име није важеће.
 	That path is outside the project.	Та путања је ван пројекта.
+	The API key saved in another Nodalia app is used.	Користи се API кључ сачуван у другој Nodalia апликацији.
 	The answer had no code to put in.	Одговор није садржао код за уметање.
 	The assistant is asking before it goes on.	Асистент пита пре него што настави.
 	The assistant is still answering.	Асистент још одговара.

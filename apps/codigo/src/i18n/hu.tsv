@@ -106,11 +106,13 @@
 	Check out the branch	Az ág kicsekkolása
 	Check the code	A kód ellenőrzése
 	Checked out the pull request	A pull request kicsekkolva
+	Checking the code's quality	A kód minőségének ellenőrzése
 	Checks	Ellenőrzések
 	Chevrons in the gutter to collapse blocks of code.	Gyöngyszemek a margón a kódblokkok összecsukásához.
 	Choose	Kiválasztás
 	Choose a file…	Fájl kiválasztása…
 	Choose…	Kiválasztás…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	A Claude vagy egy másik ügynök ebben az ablakban dolgozik az asszisztens eszközeivel: csak ebben a projektben, ugyanazt megkérdezve, mint az asszisztens, és minden lépést lát.
 	Clear the conversation	A beszélgetés törlése
 	Click again to discard	Kattints újra az elvetéshez
 	Click again to discard this file's changes	Kattints újra a fájl módosításainak elvetéséhez
@@ -155,6 +157,7 @@
 	Committed	Commitolva
 	Configure…	Beállítás…
 	Conflict {} of {}	{}. ütközés, összesen {}
+	Connect an agent	Ügynök csatlakoztatása
 	Connecting to GitHub…	Csatlakozás a GitHubhoz…
 	Connecting to GitLab…	Csatlakozás a GitLabhoz…
 	Constants	Konstansok
@@ -169,6 +172,7 @@
 	Convert line endings to LF	Sorvégek átalakítása LF-re
 	Copied.	Másolva.
 	Copy	Másolás
+	Copy MCP setup	MCP-beállítás másolása
 	Copy code	Kód másolása
 	Copy path	Útvonal másolása
 	Copy relative path	Relatív útvonal másolása
@@ -285,6 +289,7 @@
 	Forget the recent folders	Legutóbbi mappák elfelejtése
 	Format document	Dokumentum formázása
 	Formatted.	Formázva.
+	Formatting {}	{} formázása
 	From GitHub or a link	GitHubról vagy linkről
 	From your computer	A számítógépéről
 	Function {} is too complex	A(z) {} függvény túl összetett
@@ -378,6 +383,7 @@
 	Language servers are turned off. Turn them on in Preferences to see errors here.	A nyelvi kiszolgálók ki vannak kapcsolva. Kapcsold be őket a Beállításokban, hogy itt lásd a hibákat.
 	Language servers, and how far the assistant may go.	A nyelvi kiszolgálók, és hogy meddig mehet el az asszisztens.
 	Leave a comment	Hozzászólás írása
+	Let agents on this computer work in Nodalia apps	A számítógépen lévő ügynökök dolgozhatnak a Nodalia-alkalmazásokban
 	Let the assistant see the open file and the project	Az asszisztens láthassa a megnyitott fájlt és a projektet
 	Let the assistant work on its own	Az asszisztens dolgozhasson önállóan
 	Letters before suggesting	Betűk a javaslat előtt
@@ -399,8 +405,11 @@
 	Logs: {}	Naplók: {}
 	Long lines continue on the next row instead of scrolling sideways.	A hosszú sorok a következő sorban folytatódnak, nem görgethetők oldalra.
 	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Keresd a beégetett titkokat, a nem biztonságos kódot, az összetett függvényeket és a másolt kódot.
+	Looking at the editor	A szerkesztő megtekintése
 	Looking for a saved key…	Mentett kulcs keresése…
+	Looking for problems	Problémák keresése
 	Looking for the installed fonts…	A telepített betűtípusok keresése…
+	Looking up {}	{} kikeresése
 	Macros	Makrók
 	Main menu	Főmenü
 	Major	Súlyos
@@ -492,6 +501,7 @@
 	Nothing to stash. The working tree is clean.	Nincs mit félretenni. A munkakönyvtár tiszta.
 	Numbers	Számok
 	Off	Ki
+	Ollama (this computer)	Ollama (ez a számítógép)
 	Ollama runs on this computer: nothing leaves it.	Az Ollama ezen a számítógépen fut: semmi nem hagyja el.
 	On Home, your last tabs stay open behind it.	A Kezdőlap mögött nyitva maradnak a legutóbbi lapok.
 	Only the worst findings are shown.	Csak a legrosszabb találatok jelennek meg.
@@ -513,6 +523,8 @@
 	Open on GitHub	Megnyitás a GitHubon
 	Open on GitLab	Megnyitás a GitLabon
 	Open recent folder…	Legutóbbi mappa megnyitása…
+	OpenAI-compatible	OpenAI-kompatibilis
+	Opening {}	{} megnyitása
 	Opening {}…	{} megnyitása…
 	Operators	Operátorok
 	Or log this message and keep running; {expression} prints a value:	Vagy naplózd ezt az üzenetet, és fusson tovább; az {expression} egy értéket ír ki:
@@ -527,6 +539,7 @@
 	Pass the program and its arguments as a list and skip the shell.	Add át a programot és az argumentumait listaként, és hagyd ki a shellt.
 	Paste	Beillesztés
 	Paste an API key	API-kulcs beillesztése
+	Paste it into the MCP settings of Claude or another agent.	Illessze be a Claude vagy egy másik ügynök MCP-beállításaiba.
 	Path copied.	Elérési út másolva.
 	Paused: {}	Szüneteltetve: {}
 	Personal access token	Személyes hozzáférési token
@@ -588,6 +601,7 @@
 	Rename symbol	Szimbólum átnevezése
 	Rename symbol…	Szimbólum átnevezése…
 	Rename…	Átnevezés…
+	Renaming {}	{} átnevezése
 	Reopen closed tab	Bezárt lap újranyitása
 	Reopen with encoding…	Újranyitás kódolással…
 	Reopened as {}.	Újranyitva mint {}.
@@ -640,6 +654,7 @@
 	Saved as {}.	Mentve mint {}.
 	Saves changed files by itself.	Önállóan menti a módosított fájlokat.
 	Saving	Mentés
+	Saving {}	{} mentése
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Add meg, melyik programot kell hibakeresni. A Código megjegyzi a projekt .codigo mappájában. Natív futtatható fájl, Python-szkript vagy Go-fájl is megfelel.
 	Scroll past the end of the file	Görgetés a fájl vége után
 	Scrolling	Görgetés
@@ -778,6 +793,7 @@
 	That is not a server address such as gitlab.com.	Ez nem kiszolgálócím, például gitlab.com.
 	That name is not valid.	Ez a név érvénytelen.
 	That path is outside the project.	Ez az elérési út a projekten kívül van.
+	The API key saved in another Nodalia app is used.	A másik Nodalia-alkalmazásban mentett API-kulcs van használatban.
 	The answer had no code to put in.	A válasz nem tartalmazott beillesztendő kódot.
 	The assistant is asking before it goes on.	Az asszisztens rákérdez, mielőtt folytatja.
 	The assistant is still answering.	Az asszisztens még válaszol.

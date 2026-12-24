@@ -14,6 +14,7 @@ name = "codigo"
 path = "src/main.rs"
 
 [dependencies]
+nodalia-region.workspace = true
 codigo-text.workspace = true
 unicode-width.workspace = true
 codigo-syntax.workspace = true
@@ -29,6 +30,7 @@ codigo-quality.workspace = true
 codigo-nodalia.workspace = true
 eframe.workspace = true
 egui.workspace = true
+nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "011120c7b1f10d776bd5383918013b0120861979" }
 nodalia-caption.workspace = true
 nodalia-open.workspace = true
 nodalia-splash.workspace = true
@@ -38,6 +40,7 @@ png = "0.17"
 read-fonts = "0.41"
 sys-locale = "0.3"
 serde.workspace = true
+serde_json.workspace = true
 pulldown-cmark.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true

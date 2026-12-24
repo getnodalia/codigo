@@ -22,7 +22,9 @@ mod brand;
 mod chrome;
 mod conflict_ui;
 mod debug_ui;
+mod desk;
 mod dialogs;
+mod door;
 mod drop_files;
 mod editor;
 mod explorer;
@@ -62,6 +64,16 @@ mod widgets;
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
+    // An agent's MCP program: only the pipe into the window that is open.
+    if nodalia_assistant::live::wanted() {
+        return match nodalia_assistant::live::stdio(door::APP, app::NAME) {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(e) => {
+                eprintln!("codigo: {e}");
+                ExitCode::FAILURE
+            }
+        };
+    }
     // From the Finder or a launcher the program has no terminal's PATH: `cargo` and language
     // servers would not be found. Done first, before any thread exists.
     codigo_engine::login_env::adopt();
@@ -73,7 +85,7 @@ fn main() -> ExitCode {
             }
             "--help" | "-h" => {
                 println!(
-                    "Usage: codigo [FOLDER|FILE...]\n\nCODIGO_CONFIG_DIR=<folder> keeps settings and the session in <folder>."
+                    "Usage: codigo [FOLDER|FILE...]\n       codigo --mcp   connects an agent (Claude, another editor) to the open window over MCP\n\nCODIGO_CONFIG_DIR=<folder> keeps settings and the session in <folder>."
                 );
                 return ExitCode::SUCCESS;
             }
@@ -119,6 +131,9 @@ fn main() -> ExitCode {
         app::NAME,
         options,
         Box::new(move |cc| {
+            // Number fields and sliders follow the system's decimal mark.
+            cc.egui_ctx
+                .options_mut(|o| o.decimal_separator = nodalia_region::system().decimal);
             // The window appears with this first frame, so the app itself is built behind the banner.
             let banner = splash::banner(&cc.egui_ctx, &settings);
             let boot = nodalia_splash::Boot::start(

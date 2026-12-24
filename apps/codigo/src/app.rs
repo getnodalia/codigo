@@ -261,6 +261,8 @@ pub struct App {
     /// GitLab: the account, and the lists the panel shows.
     pub gl: crate::gitlab_ui::GitlabPanel,
     pub ai: crate::ai_ui::AiPanel,
+    /// Agents outside Código that work in this window.
+    pub door: crate::door::Door,
     /// A language-server question waiting for its answer.
     pub query: Option<crate::lsp_ui::InFlight>,
     /// The hover or completion popup next to the caret.
@@ -396,6 +398,7 @@ impl App {
             gh: crate::github_ui::GithubPanel::default(),
             gl: crate::gitlab_ui::GitlabPanel::default(),
             ai: crate::ai_ui::AiPanel::default(),
+            door: crate::door::Door::new(),
             query: None,
             popup: crate::lsp_ui::Popup::None,
             snippets: crate::snippets_ui::State::new(),
@@ -2539,6 +2542,8 @@ impl eframe::App for App {
         self.open_from_file_manager(&ctx);
         self.sync_language_servers();
         crate::lsp_ui::poll(self);
+        crate::ai_ui::poll(self);
+        crate::door::poll(self);
         self.external_changes();
 
         let decorated = !self.ndl_controls();

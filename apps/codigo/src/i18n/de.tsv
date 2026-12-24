@@ -106,11 +106,13 @@
 	Check out the branch	Branch auschecken
 	Check the code	Code prüfen
 	Checked out the pull request	Pull Request ausgecheckt
+	Checking the code's quality	Die Codequalität wird geprüft
 	Checks	Prüfungen
 	Chevrons in the gutter to collapse blocks of code.	Pfeile in der Randspalte zum Ein- und Ausklappen von Codeblöcken.
 	Choose	Auswählen
 	Choose a file…	Datei auswählen…
 	Choose…	Auswählen…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude oder ein anderer Agent arbeitet in diesem Fenster mit den Werkzeugen des Assistenten: nur in diesem Projekt, mit denselben Rückfragen wie der Assistent, und du siehst jeden Schritt.
 	Clear the conversation	Unterhaltung löschen
 	Click again to discard	Nochmals klicken zum Verwerfen
 	Click again to discard this file's changes	Nochmals klicken, um die Änderungen dieser Datei zu verwerfen
@@ -155,6 +157,7 @@
 	Committed	Committet
 	Configure…	Konfigurieren…
 	Conflict {} of {}	Konflikt {} von {}
+	Connect an agent	Einen Agenten verbinden
 	Connecting to GitHub…	Verbindung zu GitHub wird hergestellt…
 	Connecting to GitLab…	Verbindung zu GitLab wird hergestellt…
 	Constants	Konstanten
@@ -169,6 +172,7 @@
 	Convert line endings to LF	Zeilenenden in LF umwandeln
 	Copied.	Kopiert.
 	Copy	Kopieren
+	Copy MCP setup	MCP-Konfiguration kopieren
 	Copy code	Code kopieren
 	Copy path	Pfad kopieren
 	Copy relative path	Relativen Pfad kopieren
@@ -285,6 +289,7 @@
 	Forget the recent folders	Zuletzt geöffnete Ordner vergessen
 	Format document	Dokument formatieren
 	Formatted.	Formatiert.
+	Formatting {}	{} wird formatiert
 	From GitHub or a link	Von GitHub oder per Link
 	From your computer	Von Ihrem Computer
 	Function {} is too complex	Funktion {} ist zu komplex
@@ -378,6 +383,7 @@
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Language Server sind ausgeschaltet. Schalten Sie sie in den Einstellungen ein, um hier Fehler zu sehen.
 	Language servers, and how far the assistant may go.	Sprachserver und wie weit der Assistent gehen darf.
 	Leave a comment	Kommentar hinterlassen
+	Let agents on this computer work in Nodalia apps	Agenten auf diesem Computer in Nodalia-Apps arbeiten lassen
 	Let the assistant see the open file and the project	Den Assistenten die geöffnete Datei und das Projekt sehen lassen
 	Let the assistant work on its own	Den Assistenten selbstständig arbeiten lassen
 	Letters before suggesting	Buchstaben bis zum Vorschlag
@@ -399,8 +405,11 @@
 	Logs: {}	Protokolle: {}
 	Long lines continue on the next row instead of scrolling sideways.	Lange Zeilen werden in der nächsten Zeile fortgesetzt, statt seitlich zu scrollen.
 	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Sucht nach fest eingebauten Geheimnissen, unsicherem Code, komplexen Funktionen und kopiertem Code.
+	Looking at the editor	Der Editor wird angesehen
 	Looking for a saved key…	Gespeicherter Schlüssel wird gesucht…
+	Looking for problems	Probleme werden gesucht
 	Looking for the installed fonts…	Installierte Schriftarten werden gesucht…
+	Looking up {}	{} wird nachgeschlagen
 	Macros	Makros
 	Main menu	Hauptmenü
 	Major	Schwerwiegend
@@ -492,6 +501,7 @@
 	Nothing to stash. The working tree is clean.	Nichts zu stashen. Das Arbeitsverzeichnis ist sauber.
 	Numbers	Zahlen
 	Off	Aus
+	Ollama (this computer)	Ollama (dieser Computer)
 	Ollama runs on this computer: nothing leaves it.	Ollama läuft auf diesem Computer: Nichts verlässt ihn.
 	On Home, your last tabs stay open behind it.	Auf der Startseite bleiben Ihre letzten Tabs dahinter geöffnet.
 	Only the worst findings are shown.	Nur die schwerwiegendsten Funde werden angezeigt.
@@ -513,6 +523,8 @@
 	Open on GitHub	Auf GitHub öffnen
 	Open on GitLab	Auf GitLab öffnen
 	Open recent folder…	Zuletzt verwendeten Ordner öffnen…
+	OpenAI-compatible	OpenAI-kompatibel
+	Opening {}	{} wird geöffnet
 	Opening {}…	{} wird geöffnet…
 	Operators	Operatoren
 	Or log this message and keep running; {expression} prints a value:	Oder diese Nachricht protokollieren und weiterlaufen; {expression} gibt einen Wert aus:
@@ -527,6 +539,7 @@
 	Pass the program and its arguments as a list and skip the shell.	Übergeben Sie das Programm und seine Argumente als Liste und verzichten Sie auf die Shell.
 	Paste	Einfügen
 	Paste an API key	API-Schlüssel einfügen
+	Paste it into the MCP settings of Claude or another agent.	Füge sie in die MCP-Einstellungen von Claude oder einem anderen Agenten ein.
 	Path copied.	Pfad kopiert.
 	Paused: {}	Angehalten: {}
 	Personal access token	Persönliches Zugriffstoken
@@ -588,6 +601,7 @@
 	Rename symbol	Symbol umbenennen
 	Rename symbol…	Symbol umbenennen…
 	Rename…	Umbenennen…
+	Renaming {}	{} wird umbenannt
 	Reopen closed tab	Geschlossenen Tab wieder öffnen
 	Reopen with encoding…	Mit Kodierung erneut öffnen…
 	Reopened as {}.	Als {} erneut geöffnet.
@@ -640,6 +654,7 @@
 	Saved as {}.	Als {} gespeichert.
 	Saves changed files by itself.	Speichert geänderte Dateien selbstständig.
 	Saving	Speichern
+	Saving {}	{} wird gespeichert
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Geben Sie an, welches Programm debuggt werden soll. Código merkt es sich im .codigo-Ordner des Projekts. Eine native ausführbare Datei, ein Python-Skript oder eine Go-Datei funktionieren.
 	Scroll past the end of the file	Über das Dateiende hinaus scrollen
 	Scrolling	Scrollen
@@ -778,6 +793,7 @@
 	That is not a server address such as gitlab.com.	Das ist keine Serveradresse wie gitlab.com.
 	That name is not valid.	Dieser Name ist ungültig.
 	That path is outside the project.	Dieser Pfad liegt außerhalb des Projekts.
+	The API key saved in another Nodalia app is used.	Der in einer anderen Nodalia-App gespeicherte API-Schlüssel wird verwendet.
 	The answer had no code to put in.	Die Antwort enthielt keinen Code zum Einfügen.
 	The assistant is asking before it goes on.	Der Assistent fragt nach, bevor er fortfährt.
 	The assistant is still answering.	Der Assistent antwortet noch.

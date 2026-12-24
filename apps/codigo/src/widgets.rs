@@ -5,12 +5,26 @@ use egui::{vec2, Color32, CornerRadius, FontId, Response, Sense, Stroke, Ui};
 use nodalia_theme::creator::Look;
 use nodalia_theme::for_egui::color;
 use nodalia_theme::icons;
+use nodalia_theme::{Accent, Mode};
+
+/// Paint an NDL icon the way the Engineering apps draw theirs: its suite drawing with each piece in
+/// the colour of what it is, all `ink` when disabled or tinted, or the bold glyph when there is no
+/// drawing.
+pub fn suite_icon(painter: &egui::Painter, rect: egui::Rect, icon: &icons::Icon, ink: Color32) {
+    let mode = if painter.ctx().global_style().visuals.dark_mode {
+        Mode::Dark
+    } else {
+        Mode::Light
+    };
+    let accent = color(nodalia_theme::engineering::palette(mode, Accent::Codigo).accent_default);
+    icons::suite::paint_color_tool(painter, rect, icon, ink, accent);
+}
 
 /// Paint an NDL icon in a square of `size` points.
 pub fn icon(ui: &mut Ui, name: &str, size: f32, ink: Color32) -> Response {
     let (rect, response) = ui.allocate_exact_size(vec2(size, size), Sense::hover());
     if let Some(i) = icons::get(name) {
-        icons::paint(ui.painter(), rect, i, icons::Style::bold(ink));
+        suite_icon(ui.painter(), rect, i, ink);
     }
     response
 }
@@ -150,7 +164,7 @@ pub fn paint_named(painter: &egui::Painter, rect: egui::Rect, name: &str, ink: C
     if let Some(g) = glyph {
         glyphs::paint(painter, rect, g, ink);
     } else if let Some(i) = icons::get(name) {
-        icons::paint(painter, rect, i, icons::Style::bold(ink));
+        suite_icon(painter, rect, i, ink);
     }
 }
 

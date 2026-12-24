@@ -1,0 +1,1012 @@
+# Georgian (ka) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(მოწყვეტილი)
+	(nothing)	(არაფერი)
+	1 day ago	1 დღის წინ
+	1 hour ago	1 საათის წინ
+	1 minute ago	1 წუთის წინ
+	1 month ago	1 თვის წინ
+	1 year ago	1 წლის წინ
+	A change takes effect when Código restarts.	ცვლილება ძალაში შედის Código-ს გადატვირთვისას.
+	A cloud or service token is in the source	წყაროში არის ღრუბლის ან სერვისის ტოკენი
+	A code editor for any language, with AI built in, native and fast.	კოდის რედაქტორი ნებისმიერი ენისთვის, ჩაშენებული AI-ით, ნატიური და სწრაფი.
+	A colour is written in the code	კოდში ფერი პირდაპირ წერია
+	A comment promises work	კომენტარი სამუშაოს ჰპირდება
+	A debugging session is already running.	გამართვის სესია უკვე მუშაობს.
+	A path or a name such as fish or zsh. Empty uses your login shell.	გზა ან სახელი, მაგალითად fish ან zsh. ცარიელი ველი იყენებს თქვენს შესვლის გარსს.
+	A private key is in the source	წყაროში არის პირადი გასაღები
+	A shell command is run from a string	გარსის ბრძანება სტრიქონიდან სრულდება
+	A weak hash function is used	გამოიყენება სუსტი ჰეშის ფუნქცია
+	A whole project	მთელი პროექტი
+	Abort the merge	შერწყმის გაუქმება
+	About Código	Código-ს შესახებ
+	Accept suggestions with Enter	შემოთავაზებების მიღება Enter-ით
+	Accounts	ანგარიშები
+	Add cursor above	კურსორის დამატება ზემოთ
+	Add cursor below	კურსორის დამატება ქვემოთ
+	Add next occurrence	შემდეგი მოვლენის დამატება
+	Add the string and its translation to the sorted SPANISH table.	დაამატეთ სტრიქონი და მისი თარგმანი დალაგებულ SPANISH ცხრილში.
+	Add your API key in the assistant settings first.	ჯერ დაამატეთ თქვენი API გასაღები ასისტენტის პარამეტრებში.
+	Address (leave empty for the usual one)	მისამართი (ჩვეულებრივისთვის ცარიელი დატოვეთ)
+	Address, or group/project on GitLab	მისამართი ან ჯგუფი/პროექტი GitLab-ზე
+	Address, or owner/name on GitHub	მისამართი ან მფლობელი/სახელი GitHub-ზე
+	Advanced	დამატებითი
+	After a delay	დაყოვნების შემდეგ
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	პაუზის შემდეგ, თუ ახლად შეტანილი ცვლილება სხვა სტრიქონზეც საჭიროდ ჩანს (გადარქმეული სახელი, რომელიც ქვემოთ ჯერ კიდევ გამოიყენება, update-ის გამოძახება), ამ სტრიქონის ახალი ტექსტი მის ბოლოში გამოჩნდება და Tab-ით გამოიყენება. ყოველი პაუზის შემდეგ ღია ფაილი პროვაიდერს იგზავნება, ამიტომ ჩართვამდე გამორთულია.
+	Allow	დაშვება
+	Allow this step?	დავუშვათ ეს ნაბიჯი?
+	Already formatted.	უკვე ფორმატირებულია.
+	An API key is saved.	API გასაღები შენახულია.
+	An empty page	ცარიელი გვერდი
+	An http:// address sends data in the clear	http:// მისამართი მონაცემებს დაუშიფრავად გზავნის
+	An overview of the whole file beside the editor.	მთელი ფაილის მიმოხილვა რედაქტორის გვერდით.
+	Analyze	ანალიზი
+	Analyze quality	ხარისხის ანალიზი
+	Analyze the code quality and security	კოდის ხარისხისა და უსაფრთხოების ანალიზი
+	Analyzing…	მიმდინარეობს ანალიზი…
+	Analyzing… {} of {} files	მიმდინარეობს ანალიზი… {} / {} ფაილი
+	Animated	ანიმაციით
+	Another program changed this file while you were editing it.	სხვა პროგრამამ ეს ფაილი შეცვალა, სანამ მას არედაქტირებდით.
+	Any font installed on this computer. Fixed-width ones are the best for code.	ამ კომპიუტერზე დაინსტალირებული ნებისმიერი შრიფტი. კოდისთვის საუკეთესოა ფიქსირებული სიგანის შრიფტები.
+	Appearance	გარეგნობა
+	Applied. Undo brings the old code back.	გამოყენებულია. გაუქმებით წინა კოდი დაბრუნდება.
+	Apply	გამოყენება
+	Apply all {} changes	ყველა {} ცვლილების გამოყენება
+	Apply the latest stash and remove it	უახლესი სტეშის გამოყენება და წაშლა
+	Apply the stash and keep it	სტეშის გამოყენება და შენახვა
+	Apply to {}	{}-ზე გამოყენება
+	Approve	დამტკიცება
+	Approved.	დამტკიცებულია.
+	Arguments	არგუმენტები
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	ჰკითხეთ თქვენს კოდზე, ან გამოიყენეთ ასისტენტის მენიუ მონიშნულ ტექსტზე. ის ხედავს ღია ფაილს და გთავაზობთ ცვლილებებს, რომლებსაც მიიღებთ ან უარყოფთ. ფაილი მოიხსენიეთ @სახელით. თქვენი მოთხოვნამდე არაფერი იგზავნება.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	ჰკითხეთ თქვენს კოდზე, ან გამოიყენეთ ასისტენტის მენიუ მონიშნულ ტექსტზე. თქვენი მოთხოვნამდე არაფერი იგზავნება.
+	Ask before	ჯერ იკითხოს
+	Ask the assistant about the selected output	ასისტენტს მონიშნულ გამოტანაზე ჰკითხეთ
+	Ask the assistant…	ჰკითხეთ ასისტენტს…
+	Assistant	ასისტენტი
+	Assistant provider and key	ასისტენტის პროვაიდერი და გასაღები
+	Assistant settings	ასისტენტის პარამეტრები
+	Assistant settings…	ასისტენტის პარამეტრები…
+	Attributes	ატრიბუტები
+	Auto save	ავტომატური შენახვა
+	Auto save delay	ავტომატური შენახვის დაყოვნება
+	Avoid eval and exec: parse the data, or call the function directly.	მოერიდეთ eval-სა და exec-ს: დაამუშავეთ მონაცემები ან ფუნქცია პირდაპირ გამოიძახეთ.
+	Back to the editor	რედაქტორში დაბრუნება
+	Background	ფონი
+	Blinking cursor	მციმციმა კურსორი
+	Block	ბლოკი
+	Blocker	ბლოკერი
+	Booleans	ლოგიკური მნიშვნელობები
+	Brackets	ფრჩხილები
+	Branch name	ბრენჩის სახელი
+	Break the branches into smaller functions or simplify the conditions.	დაყავით განშტოებები უფრო მცირე ფუნქციებად ან გაამარტივეთ პირობები.
+	Breakpoint on line {}	წყვეტის წერტილი სტრიქონზე {}
+	Breakpoints	წყვეტის წერტილები
+	Browse…	მიმოხილვა…
+	Bug	შეცდომა
+	Build command	აგების ბრძანება
+	Build the project	პროექტის აგება
+	Building and starting the debugger…	მიმდინარეობს აგება და გამართვის დაწყება…
+	Built-in	ჩაშენებული
+	Built-in types	ჩაშენებული ტიპები
+	By language	ენის მიხედვით
+	Call stack	გამოძახების სტეკი
+	Cancel	გაუქმება
+	Certificate checks are turned off	სერტიფიკატების შემოწმება გამორთულია
+	Change	შეცვლა
+	Change language mode…	ენის რეჟიმის შეცვლა…
+	Change the language of this file	ამ ფაილის ენის შეცვლა
+	Changed {} places in {} files.	{} ფაილში {} ადგილი შეიცვალა.
+	Changes ({})	ცვლილებები ({})
+	Changes requested.	ცვლილებები მოთხოვნილია.
+	Changes {} line(s) of {}. Undo brings the old code back.	იცვლება {} სტრიქონი {}-დან. გაუქმებით წინა კოდი დაბრუნდება.
+	Check for updates when Código starts	განახლებების შემოწმება Código-ს გაშვებისას
+	Check for updates…	განახლებების შემოწმება…
+	Check out the branch	ბრენჩის გადმოტანა
+	Check the code	კოდის შემოწმება
+	Checked out the pull request	პულ-რექუესტი გადმოტანილია
+	Checking the code's quality	კოდის ხარისხის შემოწმება
+	Checks	შემოწმებები
+	Chevrons in the gutter to collapse blocks of code.	ისრები სტრიქონების ზოლში კოდის ბლოკების ჩასაკეცად.
+	Choose	არჩევა
+	Choose a file…	ფაილის არჩევა…
+	Choose…	არჩევა…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude ან სხვა აგენტი ამ ფანჯარაში მუშაობს ასისტენტის ინსტრუმენტებით: მხოლოდ ამ პროექტში, ეკითხება იმას, რასაც ასისტენტი კითხულობს, და ყველა ნაბიჯს ხედავთ.
+	Clear the conversation	მიმოწერის გასუფთავება
+	Click again to discard	ხელახლა დააწკაპუნეთ გასაუქმებლად
+	Click again to discard this file's changes	ხელახლა დააწკაპუნეთ ამ ფაილის ცვლილებების გასაუქმებლად
+	Click again to drop this stash	ხელახლა დააწკაპუნეთ ამ სტეშის წასაშლელად
+	Click again to reset everything	ხელახლა დააწკაპუნეთ ყველაფრის გადასაყენებლად
+	Click one to turn it on or off	დააწკაპუნეთ ერთ-ერთზე ჩასართავად ან გასათიშად
+	Click to comment on this line	დააწკაპუნეთ ამ სტრიქონზე კომენტარისთვის
+	Click to type	დააწკაპუნეთ ასაკრეფად
+	Clone	კლონირება
+	Clone a GitLab project…	GitLab-ის პროექტის კლონირება…
+	Clone a repository	რეპოზიტორიის კლონირება
+	Clone a repository…	რეპოზიტორიის კლონირება…
+	Clone repository…	რეპოზიტორიის კლონირება…
+	Cloned. The project is open.	კლონირებულია. პროექტი გახსნილია.
+	Cloning…	მიმდინარეობს კლონირება…
+	Close	დახურვა
+	Close all tabs	ყველა ჩანართის დახურვა
+	Close brackets and quotes automatically	ფრჩხილებისა და ბრჭყალების ავტომატური დახურვა
+	Close folder	საქაღალდის დახურვა
+	Close other tabs	სხვა ჩანართების დახურვა
+	Close tab	ჩანართის დახურვა
+	Close the terminal	ტერმინალის დახურვა
+	Code colours	კოდის ფერები
+	Code folding	კოდის ჩაკეცვა
+	Code font	კოდის შრიფტი
+	Code in any language, with AI beside you.	კოდი ნებისმიერ ენაზე, AI-ით თქვენს გვერდით.
+	Code is run from a string	კოდი სტრიქონიდან სრულდება
+	Code smell	კოდის სუნი
+	Colour	ფერი
+	Colour theme	ფერთა თემა
+	Columns where a thin line is drawn, such as 80, 100.	სვეტები, სადაც თხელი ხაზი იხატება, მაგალითად 80, 100.
+	Command	ბრძანება
+	Command palette…	ბრძანებების პალიტრა…
+	Comment	კომენტარი
+	Comment on the line	კომენტარი სტრიქონზე
+	Comment on this line…	კომენტარი ამ სტრიქონზე…
+	Comment posted.	კომენტარი გამოქვეყნდა.
+	Comments	კომენტარები
+	Commit	კომიტი
+	Commit ({})	კომიტი ({})
+	Commit the staged changes	მარტივი ცვლილებების კომიტი
+	Committed	კომიტირებულია
+	Configure…	კონფიგურაცია…
+	Conflict {} of {}	კონფლიქტი {} / {}
+	Connect an agent	აგენტის დაკავშირება
+	Connecting to GitHub…	GitHub-თან დაკავშირება…
+	Connecting to GitLab…	GitLab-თან დაკავშირება…
+	Constants	მუდმივები
+	Continue	გაგრძელება
+	Contrast	კონტრასტი
+	Control flow	მართვის ნაკადი
+	Conversation	მიმოწერა
+	Conversation ({})	მიმოწერა ({})
+	Convert indentation to spaces	სვლის გადაკეთება ინტერვალებად
+	Convert indentation to tabs	სვლის გადაკეთება ტაბებად
+	Convert line endings to CRLF	სტრიქონის დასასრულის გადაყვანა CRLF-ზე
+	Convert line endings to LF	სტრიქონის დასასრულის გადაყვანა LF-ზე
+	Copied.	კოპირებულია.
+	Copy	კოპირება
+	Copy MCP setup	MCP-ის პარამეტრების კოპირება
+	Copy code	კოდის კოპირება
+	Copy path	გზის კოპირება
+	Copy relative path	ფარდობითი გზის კოპირება
+	Copy the code	კოდის კოპირება
+	Copy the command	ბრძანების კოპირება
+	Copy the file's path	ფაილის გზის კოპირება
+	Copy the file's path in the project	ფაილის გზის კოპირება პროექტში
+	Could not create the app: {}	აპლიკაციის შექმნა ვერ მოხერხდა: {}
+	Could not save the preferences.	პარამეტრების შენახვა ვერ მოხერხდა.
+	Could not start the debugger.	გამართვის დაწყება ვერ მოხერხდა.
+	Create	შექმნა
+	Create a merge request	შერწყმის მოთხოვნის შექმნა
+	Create a merge request…	შერწყმის მოთხოვნის შექმნა…
+	Create a pull request	პულ-რექუესტის შექმნა
+	Create a pull request…	პულ-რექუესტის შექმნა…
+	Create a token on the server	ტოკენის შექმნა სერვერზე
+	Create branch “{}”	ბრენჩის „{}“ შექმნა
+	Create merge request	შერწყმის მოთხოვნის შექმნა
+	Create pull request	პულ-რექუესტის შექმნა
+	Created pull request #{}.	პულ-რექუესტი #{} შეიქმნა.
+	Created the branch	ბრენჩი შეიქმნა
+	Created the merge request.	შერწყმის მოთხოვნა შეიქმნა.
+	Created {}	შეიქმნა {}
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	ქმნის egui აპლიკაციას Nodalia Design Language-ში, საერთო თემით, „Შესახებ“ ფანჯრით, ესპანური და ინგლისური ენებით, ლინტებითა და სხვა აპლიკაციების CI-ით.
+	Creating…	მიმდინარეობს შექმნა…
+	Critical	კრიტიკული
+	Current	მიმდინარე
+	Current line	მიმდინარე სტრიქონი
+	Cursor	კურსორი
+	Cursor style	კურსორის სტილი
+	Customize keyboard shortcuts…	კლავიატურის მალსახმობების მორგება…
+	Cut	ამოჭრა
+	Código can debug Rust, C, C++, Python and Go so far.	ამჟამად Código-ს შეუძლია გამართოს Rust, C, C++, Python და Go.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	Código-მ ეს პროექტი ვერ ამოიცნო. ბრძანება ერთხელ ჩაწერეთ; ის შეინახება პროექტის .codigo საქაღალდეში და ამის შემდეგ გამოყენებული იქნება.
+	Código's banner while the window gets ready.	Código-ს ბანერი ფანჯრის მომზადებისას.
+	Dangerous things	საშიში მოქმედებები
+	Dark	მუქი
+	Data is loaded in a way that can run code	მონაცემები იტვირთება იმგვარად, რომ კოდის გაშვება შესაძლებელია
+	Debug	გამართვა
+	Debug output left in the code	კოდში დარჩენილი გამართვის გამოტანა
+	Delete	წაშლა
+	Delete line	სტრიქონის წაშლა
+	Delete {}?	წავშალოთ {}?
+	Describe the change	ცვლილების აღწერა
+	Describe the change…	ცვლილების აღწერა…
+	Development	შემუშავება
+	Discard changes	ცვლილებების გაუქმება
+	Discard hunk	ნაწილის გაუქმება
+	Display	ჩვენება
+	Do it now, or track it as an issue and remove the comment.	შეასრულეთ ახლავე, ან აღრიცხეთ როგორც ამოცანა და წაშალეთ კომენტარი.
+	Document	დოკუმენტი
+	Document this code	ამ კოდის დოკუმენტირება
+	Documentation comments	დოკუმენტაციის კომენტარები
+	Don't allow	არ დაიშვას
+	Don't save	არ შეინახოს
+	Drop the stash	სტეშის წაშლა
+	Drop to copy into {}	ჩააგდეთ {}-ში კოპირებისთვის
+	Drop to open	ჩააგდეთ გასახსნელად
+	Duplicate	დუბლირება
+	Duplicate line down	სტრიქონის დუბლირება ქვემოთ
+	Duplicate line up	სტრიქონის დუბლირება ზემოთ
+	Edit	რედაქტირება
+	Edit breakpoint (condition or log message)…	წყვეტის წერტილის რედაქტირება (პირობა ან ჟურნალის შეტყობინება)…
+	Edit user snippets	მომხმარებლის სნიპეტების რედაქტირება
+	Edit with AI	AI-ით რედაქტირება
+	Edit with AI…	AI-ით რედაქტირება…
+	Editing {}	მიმდინარეობს რედაქტირება: {}
+	Editor	რედაქტორი
+	Editor colours	რედაქტორის ფერები
+	Emphasis	ხაზგასმა
+	Enter this code on github.com:	შეიყვანეთ ეს კოდი github.com-ზე:
+	Errors, completions and go to definition.	შეცდომები, შევსებები და განმარტებაზე გადასვლა.
+	Escape sequences	სპეციალური მიმდევრობები
+	Evaluate	შეფასება
+	Everything	ყველაფერი
+	Everything here is saved in this file. You can also edit it by hand.	აქ ყველაფერი ამ ფაილში ინახება. შეგიძლიათ ხელითაც შეცვალოთ.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	ყველაფერი: ყოველი ცვლილებისა და ბრძანების წინ. საშიში მოქმედებები: ფაილების წაშლის, push-ის, sudo-ს ან პროექტის გარეთ გასვლის წინ. არაფერი: არასდროს კითხულობს, თუმცა ბრძანებები, რომლებმაც შეიძლება ფაილები წაშალოს, მაინც უარყოფილია.
+	Expand selection	მონიშვნის გაფართოება
+	Explain	ახსნა
+	Explain the output of {}	{}-ის გამოტანის ახსნა
+	Explain this code	ამ კოდის ახსნა
+	Explorer	მკვლევარი
+	Expression, then Enter	გამოსახულება, შემდეგ Enter
+	Failed	ვერ შესრულდა
+	Fetch	მიღება
+	Fetched	მიღებულია
+	File	ფაილი
+	Files	ფაილები
+	Files ({})	ფაილები ({})
+	Files and saving	ფაილები და შენახვა
+	Filter commands…	ბრძანებების გაფილტვრა…
+	Find	ძებნა
+	Find all references	ყველა მითითების ძებნა
+	Find next	შემდეგის ძებნა
+	Find previous	წინას ძებნა
+	Finished	დასრულდა
+	Fix	გასწორება
+	Fix the error in the console with AI	კონსოლის შეცდომის გასწორება AI-ით
+	Fix the error in {}	შეცდომის გასწორება {}-ში
+	Fix this code	ამ კოდის გასწორება
+	Fix this error with AI	ამ შეცდომის გასწორება AI-ით
+	Fixed-width only	მხოლოდ ფიქსირებული სიგანის
+	Focus editor	ფოკუსი რედაქტორზე
+	Focus explorer	ფოკუსი მკვლევარზე
+	Fold	ჩაკეცვა
+	Fold all	ყველას ჩაკეცვა
+	Folder	საქაღალდე
+	Folders you open appear here.	თქვენს მიერ გახსნილი საქაღალდეები აქ გამოჩნდება.
+	Follow the system, or always light or dark.	სისტემის მიყოლა, ან ყოველთვის ნათელი ან მუქი.
+	Font	შრიფტი
+	Font size	შრიფტის ზომა
+	For the terminals opened from now on.	ახლიდან გახსნილი ტერმინალებისთვის.
+	Forget	დავივიწყოთ
+	Forget the recent folders	ბოლო საქაღალდეების დავიწყება
+	Format document	დოკუმენტის ფორმატირება
+	Formatted.	ფორმატირებულია.
+	Formatting {}	მიმდინარეობს ფორმატირება: {}
+	From GitHub or a link	GitHub-იდან ან ბმულით
+	From your computer	თქვენი კომპიუტერიდან
+	Function {} is too complex	ფუნქცია {} ძალიან რთულია
+	Function {} is too long	ფუნქცია {} ძალიან გრძელია
+	Function {} takes too many parameters	ფუნქცია {} ძალიან ბევრ პარამეტრს იღებს
+	Functions	ფუნქციები
+	Git	Git
+	Git is busy; wait for it to finish.	Git დაკავებულია; დაელოდეთ დასრულებას.
+	Git is working…	Git მუშაობს…
+	GitHub	GitHub
+	GitHub account	GitHub ანგარიში
+	GitHub has no diff to show for this file.	GitHub-ს ამ ფაილისთვის განსხვავებები არ აქვს საჩვენებლად.
+	GitLab	GitLab
+	GitLab account	GitLab ანგარიში
+	GitLab server	GitLab სერვერი
+	Go	Go
+	Go back	უკან
+	Go forward	წინ
+	Go to definition	განმარტებაზე გადასვლა
+	Go to file…	ფაილზე გადასვლა…
+	Go to implementations	იმპლემენტაციებზე გადასვლა
+	Go to line…	სტრიქონზე გადასვლა…
+	Go to matching bracket	შესაბამის ფრჩხილზე გადასვლა
+	Go to symbol in file…	სიმბოლოზე გადასვლა ფაილში…
+	Go to the next problem	შემდეგ პრობლემაზე გადასვლა
+	Go to the previous problem	წინა პრობლემაზე გადასვლა
+	Go to type definition	ტიპის განმარტებაზე გადასვლა
+	Goes back to how Código was when it was installed. Your recent projects are kept.	აბრუნებს Código-ს იმ მდგომარეობაში, რომელშიც ინსტალაციის დროს იყო. ბოლო პროექტები შენარჩუნდება.
+	Goes back to the colours of the theme.	აბრუნებს თემის ფერებს.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	კურსორის შემდეგ ნაცრისფერი ტექსტი, რომელსაც Tab-ით იღებთ. აკრეფის ყოველი პაუზის შემდეგ კურსორის გარშემო კოდი პროვაიდერს იგზავნება, ამიტომ ჩართვამდე გამორთულია. Ctrl+Alt+Space ერთ შემოთავაზებას ითხოვს, რაც არ უნდა ეწეროს აქ.
+	Group related parameters into a struct.	დაკავშირებული პარამეტრები ერთ სტრუქტურაში დააჯგუფეთ.
+	HTML is written from a string	HTML იწერება სტრიქონიდან
+	Has merge conflicts	აქვს შერწყმის კონფლიქტები
+	Headings	სათაურები
+	Help	დახმარება
+	Hide the terminal	ტერმინალის დამალვა
+	High contrast	მაღალი კონტრასტი
+	Highlight occurrences	მოვლენების ხაზგასმა
+	Highlight the current line	მიმდინარე სტრიქონის ხაზგასმა
+	Highlighting	ხაზგასმა
+	History	ისტორია
+	Home	მთავარი
+	How do you build this project?	როგორ აგებთ ამ პროექტს?
+	How do you check this project?	როგორ ამოწმებთ ამ პროექტს?
+	How do you run this project?	როგორ უშვებთ ამ პროექტს?
+	How do you test this project?	როგორ ტესტავთ ამ პროექტს?
+	How long after the last edit.	რამდენი ხნის შემდეგ ბოლო რედაქტირებიდან.
+	How much room each line takes, as a multiple of the font size.	რამდენ ადგილს იკავებს თითოეული სტრიქონი, შრიფტის ზომის ჯერადად.
+	How the window looks and moves.	როგორ გამოიყურება და მოძრაობს ფანჯარა.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	ხატულა: ალან ტიურინგი, მისი 16 წლის პასპორტის ფოტოდან (საჯარო დომენი).
+	Import	იმპორტი
+	Import a VS Code theme…	VS Code-ის თემის იმპორტი…
+	Imported the theme {}.	თემა {} იმპორტირებულია.
+	Include the selected code	მონიშნული კოდის ჩართვა
+	Incoming	შემომავალი
+	Indent	სვლა
+	Indent guides	სვლის მითითებები
+	Indentation	სვლა
+	Indentation of new files	ახალი ფაილების სვლა
+	Info	ინფორმაცია
+	Initialise repository	რეპოზიტორიის ინიციალიზაცია
+	Initialised	ინიციალიზებულია
+	Insert a final newline on save	შენახვისას ბოლო ახალი სტრიქონის ჩასმა
+	Insert line above	სტრიქონის ჩასმა ზემოთ
+	Insert line below	სტრიქონის ჩასმა ქვემოთ
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	დააინსტალირეთ Apple-ის დეველოპერის ინსტრუმენტები: მათში გამართვის საშუალება შედის. შემდეგ კვლავ დააჭირეთ F6.
+	Install Python, then its debugger, and press F6 again.	დააინსტალირეთ Python, შემდეგ მისი გამართვის საშუალება, და კვლავ დააჭირეთ F6.
+	Install it with: {}	დააინსტალირეთ ამ ბრძანებით: {}
+	Install the debugger from a terminal, then press F6 again.	დააინსტალირეთ გამართვის საშუალება ტერმინალიდან, შემდეგ კვლავ დააჭირეთ F6.
+	Install the developer tools	დეველოპერის ინსტრუმენტების დაინსტალირება
+	Interface	ინტერფეისი
+	Interface text does not go through tr()	ინტერფეისის ტექსტი tr()-ში არ გადის
+	Interface zoom	ინტერფეისის მასშტაბი
+	Into this folder	ამ საქაღალდეში
+	Issues	საკითხები
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	ის თავად კითხულობს ფაილებს, არედაქტირებს მათ და ასრულებს ბრძანებებს პროექტში, და ყველა ნაბიჯს ხედავთ. გამორთულად: მხოლოდ პასუხობს და გთავაზობთ ცვლილებებს, რომლებსაც თქვენ იყენებთ.
+	It will be cloned to {}	კლონირდება {}-ში
+	Join lines	სტრიქონების შერწყმა
+	Keep TLS verification on; trust a private authority instead.	დატოვეთ TLS შემოწმება ჩართული; სანაცვლოდ ენდეთ კერძო სერტიფიკაციის ორგანოს.
+	Keep both	ორივეს შენარჩუნება
+	Keep current	მიმდინარეს შენარჩუნება
+	Keep incoming	შემომავლის შენარჩუნება
+	Keep the lines that open the blocks you are inside pinned to the top.	იმ სტრიქონების ზემოთ დამაგრება, რომლებიც იმ ბლოკებს ხსნიან, რომლებშიც იმყოფებით.
+	Key removed.	გასაღები წაიშალა.
+	Key saved in the system keyring.	გასაღები შეინახა სისტემურ გასაღებების ბეჭედში.
+	Keyboard shortcuts	კლავიატურის მალსახმობები
+	Keywords	საკვანძო სიტყვები
+	Labels	ეტიკეტები
+	Language	ენა
+	Language servers	ენის სერვერები
+	Language servers are turned off. Turn them on in Preferences to see errors here.	ენის სერვერები გამორთულია. აქ შეცდომების სანახავად ჩართეთ პარამეტრებში.
+	Language servers, and how far the assistant may go.	ენის სერვერები და იმის ზღვარი, თუ რამდენად შეიძლება ასისტენტმა წასვლა.
+	Leave a comment	კომენტარის დატოვება
+	Let agents on this computer work in Nodalia apps	ამ კომპიუტერის აგენტებს Nodalia აპებში მუშაობის უფლება მიეცით
+	Let the assistant see the open file and the project	ასისტენტს მიეცით ღია ფაილისა და პროექტის ნახვის უფლება
+	Let the assistant work on its own	ასისტენტს დამოუკიდებლად მუშაობის უფლება მიეცით
+	Letters before suggesting	რამდენი ასო აკრიფოთ შემოთავაზებამდე
+	Light	ნათელი
+	Line	სტრიქონი
+	Line endings of new files	ახალი ფაილების სტრიქონის დასასრული
+	Line height	სტრიქონის სიმაღლე
+	Line number (1–{})	სტრიქონის ნომერი (1–{})
+	Line numbers	სტრიქონების ნომრები
+	Line {}	სტრიქონი {}
+	Line {} (before the change)	სტრიქონი {} (ცვლილებამდე)
+	Line {}, column {}	სტრიქონი {}, სვეტი {}
+	Lines the terminal remembers	სტრიქონები, რომლებსაც ტერმინალი იმახსოვრებს
+	Links	ბმულები
+	Listing the project	პროექტის ჩამონათვალის შედგენა
+	Listing {}	{}-ის ჩამონათვალის შედგენა
+	Loading…	იტვირთება…
+	Login shell	შესვლის გარსი
+	Logs: {}	ჟურნალები: {}
+	Long lines continue on the next row instead of scrolling sideways.	გრძელი სტრიქონები მომდევნო რიგში გრძელდება და არა გვერდულად გადაადგილდება.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	ეძებს კოდში ჩაწერილ საიდუმლოებს, არაუსაფრთხო კოდს, რთულ ფუნქციებს და კოპირებულ კოდს.
+	Looking at the editor	რედაქტორის შემოწმება
+	Looking for a saved key…	შენახული გასაღების ძებნა…
+	Looking for problems	პრობლემების ძებნა
+	Looking for the installed fonts…	დაინსტალირებული შრიფტების ძებნა…
+	Looking up {}	ძებნა: {}
+	Macros	მაკროები
+	Main menu	მთავარი მენიუ
+	Major	მაჟორი
+	Makes the whole window bigger or smaller.	მთლიან ფანჯარას დიდს ან პატარას ხდის.
+	Mark as resolved	მოგვარებულად მონიშვნა
+	Mark the bracket beside the cursor and the one it pairs with.	კურსორის გვერდით ფრჩხილისა და მისი წყვილის მონიშვნა.
+	Match brackets	ფრჩხილების შეთანხმება
+	Match case	რეგისტრის გათვალისწინება
+	Maximize	მაქსიმიზაცია
+	Merge a branch into this one	სხვა ბრენჩის ამ ბრენჩში შერწყმა
+	Merge a branch into this one…	სხვა ბრენჩის ამ ბრენჩში შერწყმა…
+	Merge requests	შერწყმის მოთხოვნები
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	შერწყმის მოთხოვნები, საკითხები და კლონირება. ტოკენი სისტემურ გასაღებების ბეჭედში ინახება.
+	Merging: all conflicts are resolved. Commit to finish.	შერწყმა: ყველა კონფლიქტი მოგვარებულია. დასასრულებლად გააკეთეთ კომიტი.
+	Merging: {} files still have conflicts.	შერწყმა: {} ფაილს ჯერ კიდევ აქვს კონფლიქტები.
+	Message	შეტყობინება
+	Methods	მეთოდები
+	Mine	ჩემი
+	Minimize	მინიმიზაცია
+	Minor	მინორი
+	Model	მოდელი
+	Model for suggestions as you type (optional)	მოდელი შემოთავაზებებისთვის აკრეფისას (არასავალდებულო)
+	More panels	მეტი პანელი
+	Move line down	სტრიქონის ქვემოთ გადატანა
+	Move line up	სტრიქონის ზემოთ გადატანა
+	Move the shared code into one function.	საერთო კოდი ერთ ფუნქციაში გადაიტანეთ.
+	My app	ჩემი აპი
+	Name	სახელი
+	Namespaces	სახელთა სივრცეები
+	New Nodalia app	ახალი Nodalia აპი
+	New Nodalia app…	ახალი Nodalia აპი…
+	New file	ახალი ფაილი
+	New file…	ახალი ფაილი…
+	New folder	ახალი საქაღალდე
+	New folder…	ახალი საქაღალდე…
+	New name	ახალი სახელი
+	New terminal	ახალი ტერმინალი
+	Next match	შემდეგი დამთხვევა
+	Next tab	შემდეგი ჩანართი
+	No API key is saved yet.	API გასაღები ჯერ არ არის შენახული.
+	No branches match.	არცერთი ბრენჩი არ ემთხვევა.
+	No changes to show.	საჩვენებელი ცვლილებები არ არის.
+	No command matches.	არცერთი ბრძანება არ ემთხვევა.
+	No conflicts are left in this file.	ამ ფაილში კონფლიქტები აღარ არის.
+	No debugger found for {}.	{}-სთვის გამართვის საშუალება ვერ მოიძებნა.
+	No definition found.	განმარტება ვერ მოიძებნა.
+	No encoding matches.	არცერთი კოდირება არ ემთხვევა.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	ფაილის ამრჩევი ვერ გაიხსნა. დააინსტალირეთ xdg-desktop-portal ან zenity, ან აქ ჩაწერეთ გზა.
+	No file chooser opened. Type the folder in the field instead.	ფაილის ამრჩევი ვერ გაიხსნა. საქაღალდე მის მაგიერ ველში ჩაწერეთ.
+	No file matches.	არცერთი ფაილი არ ემთხვევა.
+	No folder is open.	საქაღალდე არ არის გახსნილი.
+	No font matches.	არცერთი შრიფტი არ ემთხვევა.
+	No implementation found.	იმპლემენტაცია ვერ მოიძებნა.
+	No information here.	აქ ინფორმაცია არ არის.
+	No keyring is available: the key is kept until Código closes.	გასაღებების ბეჭედი არ არის ხელმისაწვდომი: გასაღები Código-ს დახურვამდე ინახება.
+	No language matches.	არცერთი ენა არ ემთხვევა.
+	No merge is in progress.	შერწყმა მიმდინარე არ არის.
+	No open issues.	ღია საკითხები არ არის.
+	No open merge requests.	ღია შერწყმის მოთხოვნები არ არის.
+	No open pull requests.	ღია პულ-რექუესტები არ არის.
+	No parameter hints here.	აქ პარამეტრების მინიშნებები არ არის.
+	No problems in the files a language server has looked at.	ენის სერვერის მიერ შემოწმებულ ფაილებში პრობლემები არ არის.
+	No problems in this file.	ამ ფაილში პრობლემები არ არის.
+	No projects.	პროექტები არ არის.
+	No quick fixes here.	აქ სწრაფი გასწორებები არ არის.
+	No recent folder matches.	ბოლო საქაღალდეებიდან არცერთი არ ემთხვევა.
+	No references found.	მითითებები ვერ მოიძებნა.
+	No repositories.	რეპოზიტორიები არ არის.
+	No results	შედეგები არ არის
+	No results.	შედეგები არ არის.
+	No settings match “{}”.	“{}”-თან შესაბამისი პარამეტრები არ არის.
+	No symbol matches.	არცერთი სიმბოლო არ ემთხვევა.
+	No symbols found.	სიმბოლოები ვერ მოიძებნა.
+	No text changes to show.	საჩვენებელი ტექსტური ცვლილებები არ არის.
+	No type definition found.	ტიპის განმარტება ვერ მოიძებნა.
+	No way to run this project was found. Use the terminal.	ამ პროექტის გაშვების გზა ვერ მოიძებნა. გამოიყენეთ ტერმინალი.
+	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	Nodalia მიჰყვება ფანჯარას. დანარჩენები ასევე ნათელზე ან მუქზე დაყენდება.
+	Nodalia rule	Nodalia წესი
+	None. Click a line number's margin, or press F9.	არცერთი. დააწკაპუნეთ სტრიქონის ნომრის ზოლზე, ან დააჭირეთ F9.
+	Not committed yet	ჯერ არ არის კომიტირებული
+	Nothing	არაფერი
+	Nothing is waiting for your review.	თქვენს განხილვას არაფერი ელოდება.
+	Nothing to change.	შესაცვლელი არაფერია.
+	Nothing to commit. The working tree is clean.	კომიტისთვის არაფერია. სამუშაო ხე სუფთაა.
+	Nothing to go back to.	უკან დასაბრუნებელი არაფერია.
+	Nothing to go forward to.	წინ წასასვლელი არაფერია.
+	Nothing to report.	მოსახსენებელი არაფერია.
+	Nothing to stash. The working tree is clean.	სტეშისთვის არაფერია. სამუშაო ხე სუფთაა.
+	Numbers	რიცხვები
+	Off	გამორთული
+	Ollama (this computer)	Ollama (ეს კომპიუტერი)
+	Ollama runs on this computer: nothing leaves it.	Ollama ამ კომპიუტერზე მუშაობს: არაფერი ტოვებს მას.
+	On Home, your last tabs stay open behind it.	მთავარ გვერდზე თქვენი ბოლო ჩანართები მის უკან ღია რჩება.
+	Only the worst findings are shown.	ნაჩვენებია მხოლოდ ყველაზე მძიმე შედეგები.
+	Only what you type is sent.	იგზავნება მხოლოდ ის, რასაც აკრეფთ.
+	Only {}	მხოლოდ {}
+	Open	გახსნა
+	Open a file and the assistant can see it.	გახსენით ფაილი, და ასისტენტს მის ნახვა შეეძლება.
+	Open a file first.	ჯერ გახსენით ფაილი.
+	Open a folder first.	ჯერ გახსენით საქაღალდე.
+	Open a folder to run its tasks.	მის ამოცანების გასაშვებად გახსენით საქაღალდე.
+	Open a folder to see its changes.	ცვლილებების სანახავად გახსენით საქაღალდე.
+	Open a recent folder…	ბოლო საქაღალდის გახსნა…
+	Open as a draft	გახსნა როგორც მონახაზი
+	Open file	ფაილის გახსნა
+	Open file…	ფაილის გახსნა…
+	Open folder	საქაღალდის გახსნა
+	Open folder…	საქაღალდის გახსნა…
+	Open github.com	github.com-ის გახსნა
+	Open on GitHub	გახსნა GitHub-ზე
+	Open on GitLab	გახსნა GitLab-ზე
+	Open recent folder…	ბოლო საქაღალდის გახსნა…
+	OpenAI-compatible	OpenAI-თან თავსებადი
+	Opening {}	იხსნება {}
+	Opening {}…	იხსნება {}…
+	Operators	ოპერატორები
+	Or log this message and keep running; {expression} prints a value:	ან ჩაწერეთ ეს შეტყობინება ჟურნალში და გააგრძელეთ მუშაობა; {expression} ბეჭდავს მნიშვნელობას:
+	Or paste a personal access token	ან ჩასვით პირადი წვდომის ტოკენი
+	Other literals	სხვა ლიტერალები
+	Outdent	სვლის შემცირება
+	Output	გამოტანა
+	Overwrite	გადაწერა
+	Own text size for the terminal	ტერმინალის საკუთარი ტექსტის ზომა
+	Parameters	პარამეტრები
+	Part of Nodalia · Engineering	Nodalia · Engineering-ის ნაწილი
+	Pass the program and its arguments as a list and skip the shell.	გადასცით პროგრამა და მისი არგუმენტები სიის სახით და გარსი გამოტოვეთ.
+	Paste	ჩასმა
+	Paste an API key	API გასაღების ჩასმა
+	Paste it into the MCP settings of Claude or another agent.	ჩასვით Claude-ის ან სხვა აგენტის MCP პარამეტრებში.
+	Path copied.	გზა კოპირებულია.
+	Paused: {}	შეჩერებულია: {}
+	Personal access token	პირადი წვდომის ტოკენი
+	Pipeline {}	კონვეიერი {}
+	Plain text	უბრალო ტექსტი
+	Possible hard-coded password or key	შესაძლოა ჩაწერილი იყოს პაროლი ან გასაღები
+	Preferences	პარამეტრები
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	დააჭირეთ F6-ს ან შეცდომის ღილაკს პროექტის გამართვის რეჟიმში გასაშვებად. წყვეტის წერტილების დასაყენებლად დააწკაპუნეთ რედაქტორის ზოლზე.
+	Previous match	წინა დამთხვევა
+	Previous tab	წინა ჩანართი
+	Problem	პრობლემა
+	Problems	პრობლემები
+	Program	პროგრამა
+	Projects	პროექტები
+	Properties	თვისებები
+	Provider	პროვაიდერი
+	Pull	გამოთხოვა
+	Pull requests	პულ-რექუესტები
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	პულ-რექუესტები, საკითხები და კლონირება. ტოკენი სისტემურ გასაღებების ბეჭედში ინახება.
+	Pulled	გამოთხოვილია
+	Punctuation	პუნქტუაცია
+	Push	გაგზავნა
+	Pushed	გაგზავნილია
+	Put the caret on a name to rename it.	სახელის გადასარქმევად კურსორი მასზე დააყენეთ.
+	Quality	ხარისხი
+	Quality gate failed	ხარისხის კარიბჭე ჩავარდა
+	Quality gate passed	ხარისხის კარიბჭე გავიდა
+	Quality gate: needs attention	ხარისხის კარიბჭე: საჭიროებს ყურადღებას
+	Quick fix	სწრაფი შესწორება
+	Quick fix…	სწრაფი შესწორება…
+	Quit	გასვლა
+	Read secrets from the environment or a secret store, never from the source.	საიდუმლოებები წაიკითხეთ გარემოდან ან საიდუმლოების საცავიდან, არასდროს წყაროდან.
+	Reading the changes…	ცვლილებების კითხვა…
+	Reading the file…	ფაილის კითხვა…
+	Reading the project…	პროექტის კითხვა…
+	Reading the repository…	რეპოზიტორიის კითხვა…
+	Reading {}	იკითხება {}
+	Reads a theme file (.json) and uses its colours for the editor.	კითხულობს თემის ფაილს (.json) და მის ფერებს იყენებს რედაქტორისთვის.
+	Reason: {}	მიზეზი: {}
+	Recent folders	ბოლო საქაღალდეები
+	Recent folders to remember	დასამახსოვრებელი ბოლო საქაღალდეები
+	Redo	ხელახლა შესრულება
+	Reduce motion	მოძრაობის შემცირება
+	Refactor	რეფაქტორინგი
+	Refactor this code	ამ კოდის რეფაქტორინგი
+	Refresh	განახლება
+	Refresh GitHub	GitHub-ის განახლება
+	Refresh GitLab	GitLab-ის განახლება
+	Regular expression	რეგულარული გამოსახულება
+	Reject	უარყოფა
+	Rejected	უარყოფილია
+	Reload from disk	დისკიდან ხელახლა ჩატვირთვა
+	Remove breakpoint	წყვეტის წერტილის წაშლა
+	Remove duplicate lines	დუბლირებული სტრიქონების წაშლა
+	Remove it, or use the project's logging.	წაშალეთ ის, ან გამოიყენეთ პროექტის ჟურნალი.
+	Remove key	გასაღების წაშლა
+	Remove the key, rotate it, and load it from a file or a secret store.	წაშალეთ გასაღები, შეცვალეთ იგი და ჩატვირთეთ ფაილიდან ან საიდუმლოების საცავიდან.
+	Rename	გადარქმევა
+	Rename symbol	სიმბოლოს გადარქმევა
+	Rename symbol…	სიმბოლოს გადარქმევა…
+	Rename…	გადარქმევა…
+	Renaming {}	მიმდინარეობს გადარქმევა: {}
+	Reopen closed tab	დახურული ჩანართის ხელახლა გახსნა
+	Reopen with encoding…	ხელახლა გახსნა კოდირებით…
+	Reopened as {}.	ხელახლა გაიხსნა როგორც {}.
+	Replace	ჩანაცვლება
+	Replace all	ყველას ჩანაცვლება
+	Replace with	ჩანაცვლება
+	Replace {} matches in {} files? Press again	ჩავანაცვლოთ {} დამთხვევა {} ფაილში? დააჭირეთ ხელახლა
+	Replaced {} matches in {} files.	ჩანაცვლებულია {} დამთხვევა {} ფაილში.
+	Replaced {} matches.	ჩანაცვლებულია {} დამთხვევა.
+	Reply	პასუხი
+	Report a problem	პრობლემის შეტყობინება
+	Repositories	რეპოზიტორიები
+	Request changes	ცვლილებების მოთხოვნა
+	Reset	გადაყენება
+	Reset all preferences	ყველა პარამეტრის გადაყენება
+	Reset colours	ფერების გადაყენება
+	Reset zoom	მასშტაბის გადაყენება
+	Resolve the conflicts	კონფლიქტების მოგვარება
+	Resolve…	მოგვარება…
+	Restore	აღდგენა
+	Return an error with ? or handle the None and Err cases.	დააბრუნეთ შეცდომა ? ოპერატორით ან დაამუშავეთ None და Err შემთხვევები.
+	Reverse lines	სტრიქონების საპირისპიროდ დალაგება
+	Review my changes	ჩემი ცვლილებების განხილვა
+	Review my changes with AI	ჩემი ცვლილებების განხილვა AI-ით
+	Review posted.	განხილვა გამოქვეყნდა.
+	Review the staged changes	მზა ცვლილებების განხილვა
+	Review with AI	განხილვა AI-ით
+	Revoke the token, create a new one and keep it out of the repository.	გააუქმეთ ტოკენი, შექმენით ახალი და არ შეიტანოთ რეპოზიტორიაში.
+	Rulers	სახაზავები
+	Run	გაშვება
+	Run the project	პროექტის გაშვება
+	Run the tests	ტესტების გაშვება
+	Running	მუშაობს
+	Running {}	მუშაობს {}
+	Running…	მუშაობს…
+	SQL built by joining strings	SQL, აგებული სტრიქონების შეერთებით
+	Same as above	ზემოთ მოცემულის მსგავსად
+	Save	შენახვა
+	Save all	ყველას შენახვა
+	Save and debug	შენახვა და გამართვა
+	Save and run	შენახვა და გაშვება
+	Save as	შენახვა როგორც
+	Save as…	შენახვა როგორც…
+	Save key	გასაღების შენახვა
+	Save the file first to choose its encoding.	კოდირების ასარჩევად ჯერ შეინახეთ ფაილი.
+	Save the file first to copy its path.	გზის კოპირებისთვის ჯერ შეინახეთ ფაილი.
+	Save the file first to set a breakpoint in it.	მასში წყვეტის წერტილის დასაყენებლად ჯერ შეინახეთ ფაილი.
+	Save the file, or close it without saving, to reopen it in another encoding.	სხვა კოდირებით ხელახლა გასახსნელად შეინახეთ ფაილი ან დახურეთ შენახვის გარეშე.
+	Save with encoding…	შენახვა კოდირებით…
+	Saved as {}.	შენახულია როგორც {}.
+	Saves changed files by itself.	ცვლილებულ ფაილებს თავად ინახავს.
+	Saving	მიმდინარეობს შენახვა
+	Saving {}	მიმდინარეობს შენახვა: {}
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	მიუთითეთ, რომელი პროგრამა გამართოთ. Código ამას პროექტის .codigo საქაღალდეში იმახსოვრებს. მუშაობს ნატიური შესრულადი ფაილი, Python სკრიპტი ან Go ფაილი.
+	Scroll past the end of the file	ფაილის ბოლოს გადაცდენა
+	Scrolling	გადახვევა
+	Search	ძებნა
+	Search files and commands	ფაილებისა და ბრძანებების ძებნა
+	Search fonts	შრიფტების ძებნა
+	Search in project	ძებნა პროექტში
+	Search in the folder	ძებნა საქაღალდეში
+	Search settings	პარამეტრების ძებნა
+	Searching for {}	იძებნება {}
+	Searching…	ძებნა…
+	Secret	საიდუმლო
+	Security hotspot	უსაფრთხოების წერტილი
+	Select a language…	ენის არჩევა…
+	Select all	ყველას მონიშვნა
+	Select all occurrences	ყველა მოვლენის მონიშვნა
+	Select less code to edit at once.	ერთდროულად ნაკლები კოდი მონიშნეთ.
+	Select line	სტრიქონის მონიშვნა
+	Selection	მონიშვნა
+	Send	გაგზავნა
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	ყოველ კითხვასთან ერთად აგზავნის რედაქტორში არსებულ ფაილს, თქვენს მონიშვნას და საქაღალდის ფაილების სიას, რათა შეძლოს თქვენს კოდზე პასუხი და ცვლილებების შემოთავაზება. გამორთულად: იგზავნება მხოლოდ ის, რასაც აკრეფთ.
+	Server	სერვერი
+	Set textContent, or sanitise the markup before it reaches the page.	დააყენეთ textContent, ან გაასუფთავეთ მარკაპი სანამ გვერდს მიაღწევს.
+	Settings file	პარამეტრების ფაილი
+	Shade the other places the word under the cursor appears.	გააფერადეთ კურსორის ქვეშ მყოფი სიტყვის სხვა ადგილები.
+	Shell	გარსი
+	Shell program	გარსის პროგრამა
+	Show GitHub pull requests and issues	GitHub-ის პულ-რექუესტებისა და საკითხების ჩვენება
+	Show GitLab merge requests and issues	GitLab-ის შერწყმის მოთხოვნებისა და საკითხების ჩვენება
+	Show hidden files	დამალული ფაილების ჩვენება
+	Show in file manager	ფაილების მმართველში ჩვენება
+	Show information about the symbol	სიმბოლოს შესახებ ინფორმაციის ჩვენება
+	Show minimap	მინიატურული რუკის ჩვენება
+	Show or hide the assistant	ასისტენტის ჩვენება ან დამალვა
+	Show or hide the sidebar	გვერდითი პანელის ჩვენება ან დამალვა
+	Show or hide the terminal	ტერმინალის ჩვენება ან დამალვა
+	Show parameter hints	პარამეტრების მინიშნებების ჩვენება
+	Show replace	ჩანაცვლების ჩვენება
+	Show source control	წყაროს კონტროლის ჩვენება
+	Show the assistant	ასისტენტის ჩვენება
+	Show the debugger	გამართვის ჩვენება
+	Show the files Git ignores	Git-ის მიერ უგულებელყოფილი ფაილების ჩვენება
+	Show the loading banner	ჩატვირთვის ბანერის ჩვენება
+	Show the minimap	მინიატურული რუკის ჩვენება
+	Show the problems	პრობლემების ჩვენება
+	Show whitespace	ცარიელი სივრცის ჩვენება
+	Show who changed each line	ყოველი სტრიქონის ცვლილების ავტორის ჩვენება
+	Show who changed the line	სტრიქონის ცვლილების ავტორის ჩვენება
+	Shrink selection	მონიშვნის შემცირება
+	Sign in	შესვლა
+	Sign in to GitHub first.	ჯერ შედით GitHub-ში.
+	Sign in to GitHub…	შესვლა GitHub-ში…
+	Sign in to GitLab first.	ჯერ შედით GitLab-ში.
+	Sign in to GitLab…	შესვლა GitLab-ში…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	შედით, რომ Código-ს დატოვების გარეშე გააკლონოთ პროექტები და ნახოთ და განიხილოთ შერწყმის მოთხოვნები და საკითხები. მუშაობს gitlab.com-თან და თქვენს საკუთარ GitLab სერვერთან.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	შედით, რომ Código-ს დატოვების გარეშე გააკლონოთ რეპოზიტორიები და ნახოთ და განიხილოთ პულ-რექუესტები და საკითხები.
+	Sign in with GitHub	შესვლა GitHub-ით
+	Sign in with the GitHub CLI	შესვლა GitHub CLI-ით
+	Sign in…	შესვლა…
+	Sign out of GitHub	GitHub-იდან გასვლა
+	Sign out of GitLab	GitLab-იდან გასვლა
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	ბრაუზერიდან შესვლას GitHub OAuth აპი სჭირდება. სანაცვლოდ გამოიყენეთ GitHub CLI ან ტოკენი.
+	Signed in as {}	შესული ხართ როგორც {}
+	Signed in as {} on {}	შესული ხართ როგორც {} {}-ზე
+	Signed in to GitHub as {}.	GitHub-ში შეხვედით როგორც {}.
+	Signed in to GitLab as {}.	GitLab-ში შეხვედით როგორც {}.
+	Signed out of GitHub.	GitHub-იდან გახვედით.
+	Signed out of GitLab.	GitLab-იდან გახვედით.
+	Single cursor	ერთი კურსორი
+	Some of what you dropped could not be opened.	ჩაგდებული ნივთების ზოგი ვერ გაიხსნა.
+	Something with that name already exists here.	ამ სახელის რამ უკვე არსებობს აქ.
+	Sort lines ascending	სტრიქონების ზრდადობით დალაგება
+	Sort lines descending	სტრიქონების კლებადობით დალაგება
+	Source code	წყაროს კოდი
+	Source control	წყაროს კონტროლი
+	Spaces	ინტერვალები
+	Spaces and tabs as dots and arrows.	ინტერვალები და ტაბები წერტილებითა და ისრებით.
+	Spaces per level	ინტერვალები დონეზე
+	Spaces: {}	ინტერვალები: {}
+	Split it into smaller functions that each do one thing.	დაყავით პატარა ფუნქციებად, რომელთაგან თითოეული ერთ რამეს აკეთებს.
+	Split the editor	რედაქტორის გაყოფა
+	Stage	დადგმა
+	Stage all	ყველას დადგმა
+	Stage all changes	ყველა ცვლილების დადგმა
+	Stage hunk	ნაწილის დადგმა
+	Stage the changes to commit first.	კომიტისთვის ჯერ დადგით ცვლილებები.
+	Staged changes ({})	დადგმული ცვლილებები ({})
+	Staged everything	ყველაფერი დაიდგა
+	Standard	სტანდარტული
+	Start	დაწყება
+	Start a new thread	ახალი თემის დაწყება
+	Start debugging	გამართვის დაწყება
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	ფაილი დაიწყეთ // SPDX-License-Identifier: MIT OR Apache-2.0 ხაზით.
+	Starting…	იწყება…
+	Startup	გაშვება
+	Stash the changes	ცვლილებების სტეშში გადატანა
+	Stashes ({})	სტეშები ({})
+	Step into	შიგნით შესვლა
+	Step out	გარეთ გასვლა
+	Step over	ზედა გადახტომა
+	Sticky scroll	მიმაგრებული გადახვევა
+	Still	ჯერ კიდევ
+	Still reading the project; try again in a moment.	პროექტს ჯერ კიდევ კითხულობს; ცოტა ხანში სცადეთ ხელახლა.
+	Stop	შეჩერება
+	Stop debugging	გამართვის შეჩერება
+	Stop only when this expression is true:	შეჩერდეს მხოლოდ მაშინ, როცა ეს გამოსახულება ჭეშმარიტია:
+	Stop the running program	გაშვებული პროგრამის შეჩერება
+	Stopped.	შეჩერებულია.
+	Strings	სტრიქონები
+	Stronger borders and text, for easier reading.	უფრო მკვეთრი საზღვრები და ტექსტი, კითხვის გასაადვილებლად.
+	Suggest code as you type	კოდის შემოთავაზება წერისას
+	Suggest code at the caret	კოდის შემოთავაზება კურსორის ადგილას
+	Suggest completions	შევსებების შემოთავაზება
+	Suggest the next edit	შემდეგი რედაქტირების შემოთავაზება
+	Suggest while typing	შემოთავაზება წერისას
+	Switch branch	ბრენჩის შეცვლა
+	Switch or create a branch	ბრენჩის შეცვლა ან შექმნა
+	Switch or create a branch…	ბრენჩის შეცვლა ან შექმნა…
+	Switch to a branch first.	ჯერ ბრენჩზე გადადით.
+	Switched branch	ბრენჩი შეიცვალა
+	System	სისტემა
+	Tabs	ტაბები
+	Tags	ტეგები
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	აიღეთ თემის ტოკენებიდან (look.palette), რათა ყველა თემა და კონტრასტის რეჟიმი მუშაობდეს.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	უთხარით ასისტენტს, რა გააკეთოს, და ის შეუდგება: კითხულობს თქვენს პროექტს, არედაქტირებს ფაილებს და ასრულებს ბრძანებებს, და ყველა ნაბიჯს ხედავთ. ნებისმიერ დროს შეგიძლიათ შეაჩეროთ. ფაილი მოიხსენიეთ @სახელით. თქვენი მოთხოვნამდე არაფერი იგზავნება.
+	Terminal	ტერმინალი
+	Terminal {}	ტერმინალი {}
+	Text	ტექსტი
+	Text without Spanish: {}	ტექსტი ესპანურის გარეშე: {}
+	That did not work: {}	ეს არ იმუშავა: {}
+	That file already exists.	ეს ფაილი უკვე არსებობს.
+	That file does not exist.	ეს ფაილი არ არსებობს.
+	That file is closed.	ეს ფაილი დახურულია.
+	That file is not a theme: {}	ეს ფაილი თემა არ არის: {}
+	That folder no longer exists.	ეს საქაღალდე აღარ არსებობს.
+	That is not a server address such as gitlab.com.	ეს არ არის სერვერის მისამართი, მაგალითად gitlab.com.
+	That name is not valid.	ეს სახელი არასწორია.
+	That path is outside the project.	ეს გზა პროექტის გარეთაა.
+	The API key saved in another Nodalia app is used.	გამოიყენება სხვა Nodalia აპში შენახული API გასაღები.
+	The answer had no code to put in.	პასუხში ჩასმული კოდი არ იყო.
+	The assistant is asking before it goes on.	ასისტენტი გაგრძელებამდე გკითხულობთ.
+	The assistant is still answering.	ასისტენტი ჯერ კიდევ პასუხობს.
+	The assistant sees: {}.	ასისტენტი ხედავს: {}.
+	The branch is pushed to GitHub first.	ჯერ ბრენჩი GitHub-ზე გააგზავნეთ.
+	The branch is pushed to GitLab first.	ჯერ ბრენჩი GitLab-ზე გააგზავნეთ.
+	The change could not be applied.	ცვლილება ვერ გამოიყენება.
+	The change has no text to replace.	ცვლილებას ჩასანაცვლებელი ტექსტი არ აქვს.
+	The colours of the editor. The sample follows every change.	რედაქტორის ფერები. ნიმუში ყველა ცვლილებას მიჰყვება.
+	The debugging session ended.	გამართვის სესია დასრულდა.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	აქაური დეველოპერის ინსტრუმენტები ძალიან ძველია გამართვის საშუალებისთვის. განაახლეთ Xcode 16-ზე ან უფრო ახალზე, ან დააინსტალირეთ LLVM Homebrew-ით.
+	The file already uses {}.	ფაილი უკვე იყენებს {}-ს.
+	The file changed on disk	ფაილი დისკზე შეიცვალა
+	The file changed on disk and was reloaded.	ფაილი დისკზე შეიცვალა და ხელახლა ჩაიტვირთა.
+	The file changed since you asked. Ask again to get an up-to-date answer.	ფაილი თქვენი კითხვის შემდეგ შეიცვალა. განახლებული პასუხისთვის ხელახლა იკითხეთ.
+	The file could not be read.	ფაილის წაკითხვა ვერ მოხერხდა.
+	The file could not be saved.	ფაილის შენახვა ვერ მოხერხდა.
+	The file has no licence header	ფაილს ლიცენზიის სათაური არ აქვს
+	The file is removed from the disk for good. This cannot be undone.	ფაილი სამუდამოდ წაიშლება დისკიდან. ამის გაუქმება შეუძლებელია.
+	The file is still opening. Try again in a moment.	ფაილი ჯერ კიდევ იხსნება. ცოტა ხანში სცადეთ ხელახლა.
+	The file is too big to be a theme.	ფაილი ძალიან დიდია თემად გამოსაყენებლად.
+	The file is too large to open (the limit is 64 MB).	ფაილი ძალიან დიდია გასახსნელად (ზღვარი 64 MB).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	საქაღალდე და მასში არსებული ყველაფერი სამუდამოდ წაიშლება დისკიდან. ამის გაუქმება შეუძლებელია.
+	The folder of {} does not exist.	{} საქაღალდე არ არსებობს.
+	The font {} could not be loaded.	შრიფტი {} ვერ ჩაიტვირთა.
+	The font, the cursor and what is drawn around the code.	შრიფტი, კურსორი და კოდის გარშემო დახატული ელემენტები.
+	The key is kept in the system keyring and is sent only to the provider.	გასაღები ინახება სისტემურ გასაღებების ბეჭედში და იგზავნება მხოლოდ პროვაიდერთან.
+	The language of the interface.	ინტერფეისის ენა.
+	The language server could not answer.	ენის სერვერმა პასუხი ვერ გასცა.
+	The language server is not ready yet.	ენის სერვერი ჯერ მზად არ არის.
+	The program exited with code {}.	პროგრამა დასრულდა კოდით {}.
+	The project folder cannot be read.	პროექტის საქაღალდის წაკითხვა შეუძლებელია.
+	The rest of this diff is on GitLab.	ამ განსხვავების დანარჩენი GitLab-ზეა.
+	The server's changes could not be applied.	სერვერის ცვლილებები ვერ გამოიყენება.
+	The services Código works with in your name.	სერვისები, რომლებთანაც Código თქვენი სახელით მუშაობს.
+	The settings folder could not be found.	პარამეტრების საქაღალდე ვერ მოიძებნა.
+	The shell it starts and how it is shown.	გარსი, რომელსაც ის იწყებს, და როგორ ჩანს.
+	The shortcuts file could not be created.	მალსახმობების ფაილი ვერ შეიქმნა.
+	The size of the code, in points.	კოდის ზომა, პუნქტებში.
+	The snippets file could not be created.	სნიპეტების ფაილი ვერ შეიქმნა.
+	The system file chooser is not available, so type the path.	სისტემური ფაილის ამრჩევი მიუწვდომელია, ამიტომ ჩაწერეთ გზა.
+	The terminal could not be started.	ტერმინალის გაშვება ვერ მოხერხდა.
+	The terminal could not be started: {}	ტერმინალის გაშვება ვერ მოხერხდა: {}
+	The text changed while the server was working. Try again.	სერვერის მუშაობისას ტექსტი შეიცვალა. სცადეთ ხელახლა.
+	The text to replace is in the file {} times, so it is not clear which one.	ჩასანაცვლებელი ტექსტი ფაილში {}-ჯერ გვხვდება, ამიტომ გაურკვეველია, რომელი.
+	The text to replace is not in the file any more. Ask again.	ჩასანაცვლებელი ტექსტი ფაილში აღარ არის. ხელახლა იკითხეთ.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	ტოკენი ინახება სისტემურ გასაღებების ბეჭედში, არასდროს ფაილში, და იგზავნება მხოლოდ ამ სერვერზე. სჭირდება api სფერო.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	ტოკენი ინახება სისტემურ გასაღებების ბეჭედში, არასდროს ფაილში. სჭირდება repo სფერო.
+	Theme	თემა
+	There are no changes to review.	განსახილველი ცვლილებები არ არის.
+	There are no recent folders yet.	ბოლო საქაღალდეები ჯერ არ არის.
+	There is no code to ask about.	კითხვისთვის კოდი არ არის.
+	There is no language server for this file.	ამ ფაილისთვის ენის სერვერი არ არის.
+	There is no output to ask about.	კითხვისთვის გამოტანა არ არის.
+	There is no suggestion here.	აქ შემოთავაზება არ არის.
+	There is nothing stashed.	სტეშში არაფერია.
+	These files have changes that are not saved.	ამ ფაილებს აქვთ შეუნახავი ცვლილებები.
+	Thin vertical lines at each level of indentation.	თხელი ვერტიკალური ხაზები სვლის თითოეულ დონეზე.
+	Thinking…	ფიქრობს…
+	This block is copied from {}	ეს ბლოკი კოპირებულია {}-დან
+	This can panic and stop the program	ამან შეიძლება პანიკა გამოიწვიოს და პროგრამა შეაჩეროს
+	This could lose work or reach outside the project. Allow it?	ამან შეიძლება სამუშაო დაკარგოს ან პროექტის გარეთ გავიდეს. დავუშვათ?
+	This document has no file yet.	ამ დოკუმენტს ჯერ ფაილი არ აქვს.
+	This encoding cannot write the character {}. Nothing was saved.	ეს კოდირება ვერ ჩაწერს სიმბოლოს {}. არაფერი შეინახა.
+	This file changed on disk while you had unsaved edits.	ეს ფაილი დისკზე შეიცვალა, მაშინ როცა შეუნახავი რედაქტირებები გქონდათ.
+	This file is not UTF-8 text.	ეს ფაილი UTF-8 ტექსტი არ არის.
+	This file is too large to suggest code in.	ეს ფაილი ძალიან დიდია კოდის შემოსათავაზებლად.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	ამ საქაღალდეს GitHub-ის დისტანციური რეპოზიტორია არ აქვს. გახსენით კლონირებული რეპოზიტორია, ან შეხედეთ თქვენს პულ-რექუესტებს.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	ამ საქაღალდეს {}-ზე დისტანციური არ აქვს. გახსენით კლონირებული პროექტი, ან შეხედეთ თქვენს შერწყმის მოთხოვნებს.
+	This folder is not a GitHub repository.	ეს საქაღალდე GitHub-ის რეპოზიტორია არ არის.
+	This folder is not a GitLab project.	ეს საქაღალდე GitLab-ის პროექტი არ არის.
+	This folder is not a git repository.	ეს საქაღალდე git-ის რეპოზიტორია არ არის.
+	This language has no line comments.	ამ ენას სტრიქონული კომენტარები არ აქვს.
+	This looks like a binary file, so it was not opened.	ეს ბინარული ფაილი ჩანს, ამიტომ არ გაიხსნა.
+	Title	სათაური
+	To review	განსახილველი
+	Toggle breakpoint	წყვეტის წერტილის გადართვა
+	Toggle line comment	სტრიქონის კომენტარის გადართვა
+	Tools and assistant	ინსტრუმენტები და ასისტენტი
+	Transform to lower case	პატარა ასოებად გარდაქმნა
+	Transform to title case	სათაურის ფორმად გარდაქმნა
+	Transform to upper case	დიდ ასოებად გარდაქმნა
+	Transpose characters	სიმბოლოების გადაადგილება
+	Trim trailing whitespace	ბოლო ცარიელი ადგილების მოშორება
+	Trim trailing whitespace on save	ბოლო ცარიელი ადგილების მოშორება შენახვისას
+	Try again	ხელახლა ცდა
+	Turns the animations off.	ანიმაციებს თიშავს.
+	Type a command…	ჩაწერეთ ბრძანება…
+	Type a path.	ჩაწერეთ გზა.
+	Types	ტიპები
+	Typing	წერა
+	Underline	ხაზგასმა
+	Undo	გაუქმება
+	Unfold	გაშლა
+	Unfold all	ყველას გაშლა
+	Unsafe C function {}	არაუსაფრთხო C ფუნქცია {}
+	Unsafe code	არაუსაფრთხო კოდი
+	Unsaved changes	შეუნახავი ცვლილებები
+	Unstage	დადგმის მოხსნა
+	Unstage hunk	ნაწილის დადგმის მოხსნა
+	Untitled	უსათაურო
+	Use	გამოყენება
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	გამოიყენეთ SHA-256 ან უკეთესი, ხოლო პაროლებისთვის — პაროლის ჰეში (argon2, bcrypt).
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	გამოიყენეთ ზომადაშვებული ვერსია (snprintf, strncpy, fgets) და შეამოწმეთ ზომები.
+	Use bound parameters so input can never become part of the query.	გამოიყენეთ შეკრული პარამეტრები, რათა შეყვანილი მონაცემი არასდროს გახდეს მოთხოვნის ნაწილი.
+	Use https:// unless this really is a local address.	გამოიყენეთ https://, თუ ეს მართლაც ლოკალური მისამართი არ არის.
+	Use language servers for diagnostics when one is installed	დიაგნოსტიკისთვის გამოიყენეთ ენის სერვერები, თუ დაინსტალირებულია
+	Use letters, digits and spaces, starting with a letter.	გამოიყენეთ ასოები, ციფრები და ინტერვალები, ასოთი დაწყებული.
+	Use the GitHub CLI session	გამოიყენეთ GitHub CLI-ის სესია
+	Use the built-in font	გამოიყენეთ ჩაშენებული შრიფტი
+	Use yaml.safe_load, JSON or another format that cannot run code.	გამოიყენეთ yaml.safe_load, JSON ან სხვა ფორმატი, რომელიც კოდს ვერ გაუშვებს.
+	Variables	ცვლადები
+	Version {}	ვერსია {}
+	View	ხედი
+	Vulnerability	მოწყვლადობა
+	Waiting for you to authorise…	თქვენი ავტორიზაციის მოლოდინში…
+	Website	ვებსაიტი
+	What Código does for you while you write.	რას აკეთებს Código თქვენთვის წერისას.
+	What Código does while it opens.	რას აკეთებს Código გახსნისას.
+	What is listed above goes to {} with your question.	ზემოთ ჩამოთვლილი იგზავნება {}-ში თქვენს კითხვასთან ერთად.
+	What should the debugger start?	რა უნდა დაიწყოს გამართვის საშუალებამ?
+	Wheel speed	თვლის სიჩქარე
+	When Código opens	როცა Código იხსნება
+	When files are saved and which ones are listed.	როდის ინახება ფაილები და რომლები ჩანს სიაში.
+	When the window loses focus	როცა ფანჯარა ფოკუსს კარგავს
+	When: {}	როდის: {}
+	Where the settings are kept, and starting over.	სად ინახება პარამეტრები და თავიდან დაწყება.
+	Which model answers, and where. Keys are kept in the system's keyring.	რომელი მოდელი და სად პასუხობს. გასაღებები ინახება სისტემურ გასაღებების ბეჭედში.
+	Who last changed the line the cursor is on, at the end of the line.	ვინ შეცვალა ბოლოს კურსორის მიმდინარე სტრიქონი, სტრიქონის ბოლოში.
+	Whole project	მთელი პროექტი
+	Whole word	მთლიანი სიტყვა
+	Width of a tab	ტაბის სიგანე
+	Window	ფანჯარა
+	Window buttons	ფანჯრის ღილაკები
+	Window theme	ფანჯრის თემა
+	Word wrap	სიტყვის გადატანა
+	Working…	მუშაობს…
+	Wrap the unsafe part in a small safe function and say why it is sound.	არაუსაფრთხო ნაწილი პატარა უსაფრთხო ფუნქციაში მოათავსეთ და ახსენით, რატომ არის სწორი.
+	Write @codebase to search the whole project.	მთელი პროექტის საძიებლად ჩაწერეთ @codebase.
+	Write a comment…	დაწერეთ კომენტარი…
+	Write a commit message first.	ჯერ დაწერეთ კომიტის შეტყობინება.
+	Write a reply…	დაწერეთ პასუხი…
+	Write tests for	დაწერეთ ტესტები
+	Write tests for this code	დაწერეთ ტესტები ამ კოდისთვის
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	ინგლისური ტექსტი ჩაწერეთ tr() ან trf()-ით და მისი ესპანური თარგმანი დაამატეთ SPANISH ცხრილში.
+	Write the commit message with AI	კომიტის შეტყობინების დაწერა AI-ით
+	Write with AI	დაწერა AI-ით
+	Writing {}	იწერება {}
+	Writing…	იწერება…
+	You	თქვენ
+	Your last tabs	თქვენი ბოლო ჩანართები
+	Your question goes to {}.	თქვენი კითხვა იგზავნება {}-ში.
+	Zoom in	გადიდება
+	Zoom out	დაპატარავება
+	approved	დამტკიცებულია
+	build/app, main.py…	build/app, main.py…
+	by {}	ავტორი: {}
+	class	კლასი
+	constant	მუდმივი
+	constructor	კონსტრუქტორი
+	detached	მოწყვეტილი
+	dismissed	უარყოფილი
+	draft	მონახაზი
+	enum	ჩამონათვალი
+	enum member	ჩამონათვალის ელემენტი
+	event	მოვლენა
+	field	ველი
+	for example i > 3	მაგალითად i > 3
+	for example i is {i}	მაგალითად i არის {i}
+	function	ფუნქცია
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com ან თქვენი საკუთარი GitLab სერვერის მისამართი. ტოკენი მუშაობს მხოლოდ იმ სერვერზე, რისთვისაც შეიქმნა.
+	interface	ინტერფეისი
+	internal	შიდა
+	just now	ახლახან
+	keybindings.json: {}	keybindings.json: {}
+	method	მეთოდი
+	module	მოდული
+	namespace	სახელთა სივრცე
+	not published yet	ჯერ არ გამოქვეყნებულა
+	npm run dev, python3 app.py, make run…	npm run dev, python3 app.py, make run…
+	optional	არასავალდებულო
+	optional, run before debugging	არასავალდებულო, გამართვამდე გაშვებული
+	private	კერძო
+	property	თვისება
+	requested changes	მოთხოვნილი ცვლილებები
+	reviewed	განხილულია
+	staged	დადგმულია
+	struct	სტრუქტურა
+	the project's file list	პროექტის ფაილების სია
+	the selection	მონიშვნა
+	type parameter	ტიპის პარამეტრი
+	variable	ცვლადი
+	{} already exists.	{} უკვე არსებობს.
+	{} cursors	{} კურსორი
+	{} days ago	{} დღის წინ
+	{} errors, {} warnings	{} შეცდომა, {} გაფრთხილება
+	{} files changed, +{} −{}	{} ფაილი შეიცვალა, +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	{} ფაილი დატოვებულია: მათ აქვთ შეუნახავი ცვლილებები ან არ არიან UTF-8.
+	{} files, {} lines	{} ფაილი, {} სტრიქონი
+	{} hours ago	{} საათის წინ
+	{} into {}	{} → {}
+	{} is a folder.	{} საქაღალდეა.
+	{} is not a file.	{} ფაილი არ არის.
+	{} is not a folder.	{} საქაღალდე არ არის.
+	{} is not installed	{} დაინსტალირებული არ არის
+	{} is starting…	{} იწყება…
+	{} matches	{} დამთხვევა
+	{} minutes ago	{} წუთის წინ
+	{} months ago	{} თვის წინ
+	{} of {}	{} / {}
+	{} references to “{}”	{} მითითება „{}“-ზე
+	{} results	{} შედეგი
+	{} stopped	{} შეჩერებულია
+	{} to pull	გამოსათხოვი {}
+	{} to push	გასაგზავნი {}
+	{} years ago	{} წლის წინ

@@ -154,7 +154,7 @@ pub fn build(
             config.provider.name()
         )));
     }
-    let specs = tools::specs();
+    let specs = tools::all_specs();
     Ok(match config.provider {
         Provider::Anthropic => {
             let mut headers = vec![("anthropic-version", "2023-06-01".to_owned())];

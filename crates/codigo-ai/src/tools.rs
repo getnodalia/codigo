@@ -26,7 +26,15 @@ pub struct Spec {
     pub schema: Value,
 }
 
-/// The tools, in the order they are offered.
+/// Everything the agent is offered: the file tools ([`Sandbox::exec`]) and the editor's, which
+/// the app answers.
+pub fn all_specs() -> Vec<Spec> {
+    let mut all = specs();
+    all.extend(editor_specs());
+    all
+}
+
+/// The file tools, in the order they are offered.
 pub fn specs() -> Vec<Spec> {
     vec![
         Spec {
@@ -104,6 +112,108 @@ input, so never start something that waits for it.",
                     "timeout_secs": { "type": "integer", "description": "Seconds before it is stopped. Default 120, at most 600." },
                 },
                 "required": ["command"],
+            }),
+        },
+    ]
+}
+
+const LOOK_UP: [&str; 6] = [
+    "definition",
+    "type_definition",
+    "implementation",
+    "references",
+    "documentation",
+    "outline",
+];
+
+/// The tools only the running editor can answer: what is open, what the language servers know
+/// and Código's own analysis.
+pub fn editor_specs() -> Vec<Spec> {
+    let path = json!({ "type": "string", "description": "A file, relative to the project." });
+    vec![
+        Spec {
+            name: "editor_state",
+            description: "What the person has in front of them: the project, the open files and \
+which of them have unsaved changes, the file being edited with the caret and the selected text, \
+the git branch and changed files, the language servers and how many problems they report.",
+            schema: json!({ "type": "object", "properties": {} }),
+        },
+        Spec {
+            name: "open_file",
+            description: "Show a file to the person in the editor, at a line, or with a range of \
+lines selected. Use it to point at something; reading a file does not need it.",
+            schema: json!({
+                "type": "object",
+                "properties": {
+                    "path": path,
+                    "line": { "type": "integer", "description": "The line to go to, from 1." },
+                    "end_line": { "type": "integer", "description": "Select from line to this one." },
+                },
+                "required": ["path"],
+            }),
+        },
+        Spec {
+            name: "save_file",
+            description: "Save a file that has unsaved changes in the editor. The person may not \
+have finished with their own changes, so do it only when the work needs them on disk.",
+            schema: json!({
+                "type": "object", "properties": { "path": path }, "required": ["path"],
+            }),
+        },
+        Spec {
+            name: "problems",
+            description: "The errors and warnings of the language servers, once they have settled \
+after the last change. With a path, checks that file, open or not; without one, everything they \
+have looked at. Faster than a build, but a build or the tests have the last word.",
+            schema: json!({ "type": "object", "properties": { "path": path } }),
+        },
+        Spec {
+            name: "look_up",
+            description: "Ask the language server about a name in the code: where it is defined \
+(definition), the definition of its type (type_definition), what implements it (implementation), \
+every use of it (references) or its signature and documentation (documentation). outline lists \
+the functions, types and other parts of a file and needs only the path. More exact than search.",
+            schema: json!({
+                "type": "object",
+                "properties": {
+                    "what": { "type": "string", "enum": LOOK_UP },
+                    "path": path,
+                    "line": { "type": "integer", "description": "The line the name is on, from 1." },
+                    "name": { "type": "string", "description": "The name, as written on that line." },
+                },
+                "required": ["what", "path"],
+            }),
+        },
+        Spec {
+            name: "rename_symbol",
+            description: "Rename a function, type, variable or other name everywhere it is used \
+in the project, through the language server. Safer than replacing text.",
+            schema: json!({
+                "type": "object",
+                "properties": {
+                    "path": path,
+                    "line": { "type": "integer", "description": "A line the name is on, from 1." },
+                    "name": { "type": "string", "description": "The name now, as written there." },
+                    "new_name": { "type": "string" },
+                },
+                "required": ["path", "line", "name", "new_name"],
+            }),
+        },
+        Spec {
+            name: "format_file",
+            description: "Format a whole file with its language server.",
+            schema: json!({
+                "type": "object", "properties": { "path": path }, "required": ["path"],
+            }),
+        },
+        Spec {
+            name: "quality",
+            description: "Analyse the project, or one file or folder of it, for bugs, security \
+holes, code that is hard to follow and duplicated code, with Código's own rules. The person sees \
+the same report in the Quality panel.",
+            schema: json!({
+                "type": "object",
+                "properties": { "path": { "type": "string", "description": "A file or folder, relative to the project. Empty for all of it." } },
             }),
         },
     ]
@@ -225,7 +335,7 @@ pub fn command_risk(command: &str) -> Risk {
 /// How much a call can change.
 pub fn risk(call: &Call) -> Risk {
     match call.name.as_str() {
-        "edit_file" | "write_file" => Risk::Edit,
+        "edit_file" | "write_file" | "save_file" | "rename_symbol" | "format_file" => Risk::Edit,
         "run_command" => command_risk(call.str("command").unwrap_or_default()),
         _ => Risk::Read,
     }
@@ -243,14 +353,14 @@ pub struct Done {
 }
 
 impl Done {
-    fn ok(text: impl Into<String>) -> Done {
+    pub fn ok(text: impl Into<String>) -> Done {
         Done {
             text: text.into(),
             ..Done::default()
         }
     }
 
-    fn err(text: impl Into<String>) -> Done {
+    pub fn err(text: impl Into<String>) -> Done {
         Done {
             text: text.into(),
             error: true,
@@ -276,6 +386,62 @@ fn clip_end(text: &str, max: usize) -> String {
     }
     let cut = crate::prompts::clip(text, max);
     format!("{cut}\n… (cut: {} more bytes)", text.len() - cut.len())
+}
+
+/// The lines `from..=to` (from 1) of a text, numbered, as `read_file` gives them.
+pub fn numbered(text: &str, from: Option<u64>, to: Option<u64>) -> String {
+    let first = from.unwrap_or(1).max(1) as usize;
+    let last = to.map_or(usize::MAX, |n| n as usize);
+    let mut out = String::new();
+    for (i, line) in text.lines().enumerate() {
+        let n = i + 1;
+        if n < first {
+            continue;
+        }
+        if n > last || out.len() > MAX_OUTPUT {
+            out.push_str(&format!("… (more lines follow from line {n})\n"));
+            break;
+        }
+        out.push_str(&format!("{n}\t{line}\n"));
+    }
+    if out.is_empty() {
+        out.push_str("(no lines there)");
+    }
+    out
+}
+
+/// Where `edit_file` changes `text`, in bytes, and what goes there, with the text's own line
+/// endings; or what to tell the model when `old` is not there exactly once.
+pub fn replacement(
+    path: &str,
+    text: &str,
+    old: &str,
+    new: &str,
+) -> Result<(std::ops::Range<usize>, String), String> {
+    let crlf = text.contains("\r\n");
+    let fit = |s: &str| {
+        if crlf {
+            s.replace("\r\n", "\n").replace('\n', "\r\n")
+        } else {
+            s.to_owned()
+        }
+    };
+    let range = edits::locate(text, &fit(old)).map_err(|e| match e {
+        Locate::Missing => {
+            format!("{path}: old_text is not in the file. Read the file again and copy it exactly.")
+        }
+        Locate::Ambiguous(n) => {
+            format!("{path}: old_text appears {n} times. Include more lines around it.")
+        }
+        Locate::Empty => "old_text is empty".to_owned(),
+    })?;
+    Ok((range, fit(new)))
+}
+
+/// What `edit_file` says it did.
+pub fn edited(path: &str, old: &str, new: &str) -> String {
+    let (removed, added) = edits::diff_lines(old, new);
+    format!("Edited {path} (−{} +{} lines)", removed.len(), added.len())
 }
 
 /// The folder the agent works in.
@@ -324,7 +490,8 @@ impl Sandbox {
         }
     }
 
-    fn relative(&self, path: &Path) -> String {
+    /// `path` as the agent names it: relative to the project, with `/`.
+    pub fn relative(&self, path: &Path) -> String {
         path.strip_prefix(&self.root)
             .unwrap_or(path)
             .to_string_lossy()
@@ -439,26 +606,7 @@ impl Sandbox {
             Ok(t) => t,
             Err(e) => return Done::err(format!("{path}: {e}")),
         };
-        let first = from.unwrap_or(1).max(1) as usize;
-        let last = to.map_or(usize::MAX, |n| n as usize);
-        let mut out = String::new();
-        let mut shown = 0usize;
-        for (i, line) in text.lines().enumerate() {
-            let n = i + 1;
-            if n < first {
-                continue;
-            }
-            if n > last || out.len() > MAX_OUTPUT {
-                out.push_str(&format!("… (more lines follow from line {n})\n"));
-                break;
-            }
-            out.push_str(&format!("{n}\t{line}\n"));
-            shown += 1;
-        }
-        if shown == 0 && out.is_empty() {
-            out.push_str("(no lines there)");
-        }
-        Done::ok(out)
+        Done::ok(numbered(&text, from, to))
     }
 
     fn search(&self, query: &str, regex: bool, case_sensitive: bool, path: &str) -> Done {
@@ -526,28 +674,9 @@ impl Sandbox {
             Ok(t) => t,
             Err(e) => return Done::err(format!("{path}: {e}")),
         };
-        let crlf = text.contains("\r\n");
-        let fit = |s: &str| {
-            if crlf {
-                s.replace("\r\n", "\n").replace('\n', "\r\n")
-            } else {
-                s.to_owned()
-            }
-        };
-        let (old, new) = (fit(old), fit(new));
-        let range = match edits::locate(&text, &old) {
+        let (range, new) = match replacement(path, &text, old, new) {
             Ok(r) => r,
-            Err(Locate::Missing) => {
-                return Done::err(format!(
-                    "{path}: old_text is not in the file. Read the file again and copy it exactly."
-                ))
-            }
-            Err(Locate::Ambiguous(n)) => {
-                return Done::err(format!(
-                    "{path}: old_text appears {n} times. Include more lines around it."
-                ))
-            }
-            Err(Locate::Empty) => return Done::err("old_text is empty"),
+            Err(e) => return Done::err(e),
         };
         let mut changed = String::with_capacity(text.len() + new.len());
         changed.push_str(text.get(..range.start).unwrap_or_default());
@@ -559,9 +688,8 @@ impl Sandbox {
         if let Err(e) = std::fs::write(&abs, changed) {
             return Done::err(format!("{path}: cannot write it: {e}"));
         }
-        let (removed, added) = edits::diff_lines(&old, &new);
         Done {
-            text: format!("Edited {path} (−{} +{} lines)", removed.len(), added.len()),
+            text: edited(path, old, &new),
             error: false,
             changed: Some(abs),
         }
@@ -749,6 +877,7 @@ pub fn summary(call: &Call) -> String {
     let text = match call.name.as_str() {
         "run_command" => arg("command"),
         "search" => arg("query"),
+        "look_up" | "rename_symbol" if !arg("name").is_empty() => arg("name"),
         _ => arg("path"),
     };
     clip_end(text.lines().next().unwrap_or_default(), 300)

@@ -1,0 +1,1012 @@
+# Arabic (ar) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	(detached)	(منفصل)
+	(nothing)	(لا شيء)
+	1 day ago	منذ يوم واحد
+	1 hour ago	منذ ساعة واحدة
+	1 minute ago	منذ دقيقة واحدة
+	1 month ago	منذ شهر واحد
+	1 year ago	منذ عام واحد
+	A change takes effect when Código restarts.	يسري التغيير عند إعادة تشغيل Código.
+	A cloud or service token is in the source	يوجد رمز سحابي أو رمز خدمة في المصدر
+	A code editor for any language, with AI built in, native and fast.	محرر أكواد لأي لغة، مع ذكاء اصطناعي مدمج، أصلي وسريع.
+	A colour is written in the code	يوجد لون مكتوب داخل الكود
+	A comment promises work	يعد التعليق بعمل لم يُنجز
+	A debugging session is already running.	جلسة تصحيح تعمل بالفعل.
+	A path or a name such as fish or zsh. Empty uses your login shell.	مسار أو اسم مثل fish أو zsh. إذا تُرك فارغاً فسيُستخدم صدفة تسجيل الدخول.
+	A private key is in the source	يوجد مفتاح خاص في المصدر
+	A shell command is run from a string	يُنفَّذ أمر صدفة من نص
+	A weak hash function is used	تُستخدم دالة تجزئة ضعيفة
+	A whole project	مشروع كامل
+	Abort the merge	إلغاء الدمج
+	About Código	حول Código
+	Accept suggestions with Enter	قبول الاقتراحات بالمفتاح Enter
+	Accounts	الحسابات
+	Add cursor above	إضافة مؤشر فوق
+	Add cursor below	إضافة مؤشر أسفل
+	Add next occurrence	إضافة التكرار التالي
+	Add the string and its translation to the sorted SPANISH table.	أضف النص وترجمته إلى جدول SPANISH المرتب.
+	Add your API key in the assistant settings first.	أضف مفتاح API في إعدادات المساعد أولاً.
+	Address (leave empty for the usual one)	العنوان (اتركه فارغاً للعنوان المعتاد)
+	Address, or group/project on GitLab	العنوان، أو المجموعة/المشروع على GitLab
+	Address, or owner/name on GitHub	العنوان، أو المالك/الاسم على GitHub
+	Advanced	متقدم
+	After a delay	بعد تأخير
+	After a pause, when the change you just made looks needed on another line (a renamed name still used below, a call to update), that line's new text appears at its end and Tab applies it. After each pause it sends the open file to the provider, so it stays off until you turn it on.	بعد توقف مؤقت، عندما يبدو التغيير الذي أجريته مطلوباً في سطر آخر (اسم أُعيدت تسميته ولا يزال مستخدماً أدناه، أو استدعاء لـ update)، يظهر النص الجديد لذلك السطر في نهايته، ويطبّقه Tab. بعد كل توقف يرسل الملف المفتوح إلى المزوّد، لذلك يبقى هذا الخيار معطلاً حتى تفعّله.
+	Allow	السماح
+	Allow this step?	هل تسمح بهذه الخطوة؟
+	Already formatted.	منسّق بالفعل.
+	An API key is saved.	تم حفظ مفتاح API.
+	An empty page	صفحة فارغة
+	An http:// address sends data in the clear	يرسل عنوان http:// البيانات دون تشفير
+	An overview of the whole file beside the editor.	نظرة عامة على الملف كاملاً بجوار المحرر.
+	Analyze	تحليل
+	Analyze quality	تحليل الجودة
+	Analyze the code quality and security	تحليل جودة الكود وأمانه
+	Analyzing…	جارٍ التحليل…
+	Analyzing… {} of {} files	جارٍ التحليل… {} من {} ملفات
+	Animated	متحرك
+	Another program changed this file while you were editing it.	عدّل برنامج آخر هذا الملف أثناء تحريرك له.
+	Any font installed on this computer. Fixed-width ones are the best for code.	أي خط مثبت على هذا الحاسوب. الخطوط ذات العرض الثابت هي الأفضل للأكواد.
+	Appearance	المظهر
+	Applied. Undo brings the old code back.	تم التطبيق. التراجع يعيد الكود القديم.
+	Apply	تطبيق
+	Apply all {} changes	تطبيق كل التغييرات البالغ عددها {}
+	Apply the latest stash and remove it	تطبيق أحدث stash وحذفه
+	Apply the stash and keep it	تطبيق الـ stash والاحتفاظ به
+	Apply to {}	تطبيق على {}
+	Approve	موافقة
+	Approved.	تمت الموافقة.
+	Arguments	الوسائط
+	Ask about your code, or use the Assistant menu on a selection. It can see the open file and propose changes you accept or reject. Mention a file with @name. Nothing is sent until you ask.	اسأل عن كودك، أو استخدم قائمة المساعد على تحديد. يمكنه رؤية الملف المفتوح واقتراح تغييرات تقبلها أو ترفضها. أشِر إلى ملف بـ @name. لا يُرسل شيء حتى تطلب ذلك.
+	Ask about your code, or use the Assistant menu on a selection. Nothing is sent until you ask.	اسأل عن كودك، أو استخدم قائمة المساعد على تحديد. لا يُرسل شيء حتى تطلب ذلك.
+	Ask before	اسأل قبل
+	Ask the assistant about the selected output	اسأل المساعد عن المخرجات المحددة
+	Ask the assistant…	اسأل المساعد…
+	Assistant	المساعد
+	Assistant provider and key	مزوّد المساعد والمفتاح
+	Assistant settings	إعدادات المساعد
+	Assistant settings…	إعدادات المساعد…
+	Attributes	الخصائص
+	Auto save	الحفظ التلقائي
+	Auto save delay	تأخير الحفظ التلقائي
+	Avoid eval and exec: parse the data, or call the function directly.	تجنب eval وexec: حلّل البيانات، أو استدعِ الدالة مباشرة.
+	Back to the editor	العودة إلى المحرر
+	Background	الخلفية
+	Blinking cursor	المؤشر الوامض
+	Block	كتلة
+	Blocker	عائق
+	Booleans	القيم المنطقية
+	Brackets	الأقواس
+	Branch name	اسم الفرع
+	Break the branches into smaller functions or simplify the conditions.	قسّم الفروع إلى دوال أصغر، أو بسّط الشروط.
+	Breakpoint on line {}	نقطة توقف في السطر {}
+	Breakpoints	نقاط التوقف
+	Browse…	استعراض…
+	Bug	خلل
+	Build command	أمر البناء
+	Build the project	بناء المشروع
+	Building and starting the debugger…	جارٍ البناء وبدء المصحِّح…
+	Built-in	مدمج
+	Built-in types	الأنواع المدمجة
+	By language	حسب اللغة
+	Call stack	مكدس الاستدعاءات
+	Cancel	إلغاء
+	Certificate checks are turned off	تم إيقاف فحص الشهادات
+	Change	تغيير
+	Change language mode…	تغيير وضع اللغة…
+	Change the language of this file	غيّر لغة هذا الملف
+	Changed {} places in {} files.	تم تغيير {} موضعاً في {} ملفات.
+	Changes ({})	التغييرات ({})
+	Changes requested.	طُلبت تغييرات.
+	Changes {} line(s) of {}. Undo brings the old code back.	تغيير {} سطر/أسطر من {}. التراجع يعيد الكود القديم.
+	Check for updates when Código starts	التحقق من التحديثات عند بدء Código
+	Check for updates…	التحقق من التحديثات…
+	Check out the branch	تبديل إلى الفرع
+	Check the code	فحص الكود
+	Checked out the pull request	تم التبديل إلى طلب السحب
+	Checking the code's quality	جارٍ فحص جودة الكود
+	Checks	الفحوصات
+	Chevrons in the gutter to collapse blocks of code.	أسهم في الهامش لطيّ كتل الكود.
+	Choose	اختيار
+	Choose a file…	اختر ملفاً…
+	Choose…	اختر…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	يعمل Claude أو وكيل آخر في هذه النافذة بأدوات المساعد: داخل هذا المشروع فقط، ويسأل عما يسأل عنه المساعد، وترى كل خطوة.
+	Clear the conversation	مسح المحادثة
+	Click again to discard	انقر مرة أخرى للتجاهل
+	Click again to discard this file's changes	انقر مرة أخرى لتجاهل تغييرات هذا الملف
+	Click again to drop this stash	انقر مرة أخرى لحذف هذا الـ stash
+	Click again to reset everything	انقر مرة أخرى لإعادة ضبط كل شيء
+	Click one to turn it on or off	انقر على أحدها لتشغيله أو إيقافه
+	Click to comment on this line	انقر للتعليق على هذا السطر
+	Click to type	انقر للكتابة
+	Clone	استنساخ
+	Clone a GitLab project…	استنساخ مشروع GitLab…
+	Clone a repository	استنساخ مستودع
+	Clone a repository…	استنساخ مستودع…
+	Clone repository…	استنساخ المستودع…
+	Cloned. The project is open.	تم الاستنساخ. المشروع مفتوح.
+	Cloning…	جارٍ الاستنساخ…
+	Close	إغلاق
+	Close all tabs	إغلاق كل التبويبات
+	Close brackets and quotes automatically	إغلاق الأقواس والاقتباسات تلقائياً
+	Close folder	إغلاق المجلد
+	Close other tabs	إغلاق التبويبات الأخرى
+	Close tab	إغلاق التبويب
+	Close the terminal	إغلاق الطرفية
+	Code colours	ألوان الكود
+	Code folding	طيّ الكود
+	Code font	خط الكود
+	Code in any language, with AI beside you.	اكتب الكود بأي لغة، والذكاء الاصطناعي بجانبك.
+	Code is run from a string	يُنفَّذ الكود من نص
+	Code smell	رائحة الكود
+	Colour	اللون
+	Colour theme	سمة الألوان
+	Columns where a thin line is drawn, such as 80, 100.	الأعمدة التي يُرسم فيها خط رفيع، مثل 80 أو 100.
+	Command	الأمر
+	Command palette…	لوحة الأوامر…
+	Comment	تعليق
+	Comment on the line	علّق على السطر
+	Comment on this line…	علّق على هذا السطر…
+	Comment posted.	تم نشر التعليق.
+	Comments	التعليقات
+	Commit	إيداع
+	Commit ({})	إيداع ({})
+	Commit the staged changes	إيداع التغييرات المرحلية
+	Committed	تم الإيداع
+	Configure…	تهيئة…
+	Conflict {} of {}	التعارض {} من {}
+	Connect an agent	ربط وكيل
+	Connecting to GitHub…	جارٍ الاتصال بـ GitHub…
+	Connecting to GitLab…	جارٍ الاتصال بـ GitLab…
+	Constants	الثوابت
+	Continue	متابعة
+	Contrast	التباين
+	Control flow	تدفق التحكم
+	Conversation	المحادثة
+	Conversation ({})	المحادثة ({})
+	Convert indentation to spaces	تحويل المسافة البادئة إلى مسافات
+	Convert indentation to tabs	تحويل المسافة البادئة إلى تبويبات
+	Convert line endings to CRLF	تحويل نهايات الأسطر إلى CRLF
+	Convert line endings to LF	تحويل نهايات الأسطر إلى LF
+	Copied.	تم النسخ.
+	Copy	نسخ
+	Copy MCP setup	نسخ إعداد MCP
+	Copy code	نسخ الكود
+	Copy path	نسخ المسار
+	Copy relative path	نسخ المسار النسبي
+	Copy the code	انسخ الكود
+	Copy the command	انسخ الأمر
+	Copy the file's path	انسخ مسار الملف
+	Copy the file's path in the project	انسخ مسار الملف داخل المشروع
+	Could not create the app: {}	تعذّر إنشاء التطبيق: {}
+	Could not save the preferences.	تعذّر حفظ التفضيلات.
+	Could not start the debugger.	تعذّر بدء المصحِّح.
+	Create	إنشاء
+	Create a merge request	إنشاء طلب دمج
+	Create a merge request…	إنشاء طلب دمج…
+	Create a pull request	إنشاء طلب سحب
+	Create a pull request…	إنشاء طلب سحب…
+	Create a token on the server	أنشئ رمزاً على الخادم
+	Create branch “{}”	إنشاء الفرع “{}”
+	Create merge request	إنشاء طلب دمج
+	Create pull request	إنشاء طلب سحب
+	Created pull request #{}.	تم إنشاء طلب السحب #{}.
+	Created the branch	تم إنشاء الفرع
+	Created the merge request.	تم إنشاء طلب الدمج.
+	Created {}	تم إنشاء {}
+	Creates an egui app in the Nodalia Design Language with the shared theme, an About window, Spanish and English, the lints and the CI of the other apps.	ينشئ تطبيق egui بلغة التصميم Nodalia مع السمة المشتركة ونافذة "حول" والإسبانية والإنجليزية، والتحققات الصارمة وCI الخاصة بالتطبيقات الأخرى.
+	Creating…	جارٍ الإنشاء…
+	Critical	حرج
+	Current	الحالي
+	Current line	السطر الحالي
+	Cursor	المؤشر
+	Cursor style	نمط المؤشر
+	Customize keyboard shortcuts…	تخصيص اختصارات لوحة المفاتيح…
+	Cut	قص
+	Código can debug Rust, C, C++, Python and Go so far.	يستطيع Código حتى الآن تصحيح Rust وC وC++ وPython وGo.
+	Código did not recognise this project. Type the command once; it is saved in the project's .codigo folder and used from now on.	لم يتعرّف Código على هذا المشروع. اكتب الأمر مرة واحدة؛ يُحفظ في مجلد .codigo الخاص بالمشروع ويُستخدم من الآن فصاعداً.
+	Código's banner while the window gets ready.	شعار Código أثناء تهيئة النافذة.
+	Dangerous things	الأمور الخطرة
+	Dark	داكن
+	Data is loaded in a way that can run code	تُحمَّل البيانات بطريقة قد تُنفّذ كوداً
+	Debug	تصحيح
+	Debug output left in the code	مخرجات تصحيح متروكة في الكود
+	Delete	حذف
+	Delete line	حذف السطر
+	Delete {}?	حذف {}؟
+	Describe the change	صف التغيير
+	Describe the change…	صف التغيير…
+	Development	التطوير
+	Discard changes	تجاهل التغييرات
+	Discard hunk	تجاهل المقطع
+	Display	العرض
+	Do it now, or track it as an issue and remove the comment.	نفّذه الآن، أو تتبّعه كمشكلة واحذف التعليق.
+	Document	مستند
+	Document this code	وثّق هذا الكود
+	Documentation comments	تعليقات التوثيق
+	Don't allow	عدم السماح
+	Don't save	عدم الحفظ
+	Drop the stash	حذف الـ stash
+	Drop to copy into {}	أفلِت لنسخه إلى {}
+	Drop to open	أفلِت للفتح
+	Duplicate	تكرار
+	Duplicate line down	تكرار السطر للأسفل
+	Duplicate line up	تكرار السطر للأعلى
+	Edit	تحرير
+	Edit breakpoint (condition or log message)…	تحرير نقطة التوقف (الشرط أو رسالة السجل)…
+	Edit user snippets	تحرير مقتطفات المستخدم
+	Edit with AI	تحرير بالذكاء الاصطناعي
+	Edit with AI…	تحرير بالذكاء الاصطناعي…
+	Editing {}	جارٍ تحرير {}
+	Editor	المحرر
+	Editor colours	ألوان المحرر
+	Emphasis	التأكيد
+	Enter this code on github.com:	أدخل هذا الرمز على github.com:
+	Errors, completions and go to definition.	الأخطاء والإكمال والانتقال إلى التعريف.
+	Escape sequences	تسلسلات الهروب
+	Evaluate	تقييم
+	Everything	الكل
+	Everything here is saved in this file. You can also edit it by hand.	كل ما هنا محفوظ في هذا الملف. يمكنك أيضاً تحريره يدوياً.
+	Everything: before each change and command. Dangerous things: before deleting files, pushing, sudo, or reaching outside the project. Nothing: never asks, although commands that could wipe your files are still refused.	الكل: قبل كل تغيير وأمر. الأمور الخطرة: قبل حذف الملفات أو الدفع أو sudo أو الوصول خارج المشروع. لا شيء: لا يسأل أبداً، مع ذلك تُرفض الأوامر التي قد تمحو ملفاتك.
+	Expand selection	توسيع التحديد
+	Explain	شرح
+	Explain the output of {}	اشرح مخرجات {}
+	Explain this code	اشرح هذا الكود
+	Explorer	المستكشف
+	Expression, then Enter	تعبير، ثم Enter
+	Failed	فشل
+	Fetch	جلب
+	Fetched	تم الجلب
+	File	ملف
+	Files	الملفات
+	Files ({})	الملفات ({})
+	Files and saving	الملفات والحفظ
+	Filter commands…	تصفية الأوامر…
+	Find	بحث
+	Find all references	البحث عن كل المراجع
+	Find next	البحث عن التالي
+	Find previous	البحث عن السابق
+	Finished	انتهى
+	Fix	إصلاح
+	Fix the error in the console with AI	إصلاح الخطأ في وحدة التحكم بالذكاء الاصطناعي
+	Fix the error in {}	إصلاح الخطأ في {}
+	Fix this code	أصلح هذا الكود
+	Fix this error with AI	أصلح هذا الخطأ بالذكاء الاصطناعي
+	Fixed-width only	العرض الثابت فقط
+	Focus editor	التركيز على المحرر
+	Focus explorer	التركيز على المستكشف
+	Fold	طيّ
+	Fold all	طيّ الكل
+	Folder	مجلد
+	Folders you open appear here.	تظهر المجلدات التي تفتحها هنا.
+	Follow the system, or always light or dark.	اتبع النظام، أو فاتح أو داكن دائماً.
+	Font	الخط
+	Font size	حجم الخط
+	For the terminals opened from now on.	للطرفيات التي تُفتح من الآن فصاعداً.
+	Forget	نسيان
+	Forget the recent folders	نسيان المجلدات الأخيرة
+	Format document	تنسيق المستند
+	Formatted.	تم التنسيق.
+	Formatting {}	جارٍ تنسيق {}
+	From GitHub or a link	من GitHub أو من رابط
+	From your computer	من حاسوبك
+	Function {} is too complex	الدالة {} معقدة جداً
+	Function {} is too long	الدالة {} طويلة جداً
+	Function {} takes too many parameters	الدالة {} تأخذ معاملات كثيرة جداً
+	Functions	الدوال
+	Git	Git
+	Git is busy; wait for it to finish.	Git مشغول؛ انتظر حتى ينتهي.
+	Git is working…	Git يعمل…
+	GitHub	GitHub
+	GitHub account	حساب GitHub
+	GitHub has no diff to show for this file.	لا يوجد فرق في GitHub يُعرض لهذا الملف.
+	GitLab	GitLab
+	GitLab account	حساب GitLab
+	GitLab server	خادم GitLab
+	Go	Go
+	Go back	رجوع
+	Go forward	تقدّم
+	Go to definition	الانتقال إلى التعريف
+	Go to file…	الانتقال إلى ملف…
+	Go to implementations	الانتقال إلى التنفيذات
+	Go to line…	الانتقال إلى السطر…
+	Go to matching bracket	الانتقال إلى القوس المقابل
+	Go to symbol in file…	الانتقال إلى رمز في الملف…
+	Go to the next problem	الانتقال إلى المشكلة التالية
+	Go to the previous problem	الانتقال إلى المشكلة السابقة
+	Go to type definition	الانتقال إلى تعريف النوع
+	Goes back to how Código was when it was installed. Your recent projects are kept.	يعود إلى حالة Código عند تثبيته. تبقى مشاريعك الأخيرة محفوظة.
+	Goes back to the colours of the theme.	يعود إلى ألوان السمة.
+	Grey text after the caret that Tab accepts. After each pause in typing it sends the code around the caret to the provider, so it stays off until you turn it on. Ctrl+Alt+Space asks for one suggestion whatever this says.	نص رمادي بعد المؤشر يقبله Tab. بعد كل توقف في الكتابة يرسل الكود حول المؤشر إلى المزوّد، لذلك يبقى معطلاً حتى تفعّله. يطلب Ctrl+Alt+Space اقتراحاً واحداً بغض النظر عن هذا الإعداد.
+	Group related parameters into a struct.	اجمع المعاملات المرتبطة في بنية واحدة.
+	HTML is written from a string	يُكتب HTML من نص
+	Has merge conflicts	به تعارضات دمج
+	Headings	العناوين
+	Help	مساعدة
+	Hide the terminal	إخفاء الطرفية
+	High contrast	تباين عالٍ
+	Highlight occurrences	تمييز التكرارات
+	Highlight the current line	تمييز السطر الحالي
+	Highlighting	التمييز
+	History	السجل
+	Home	الرئيسية
+	How do you build this project?	كيف تبني هذا المشروع؟
+	How do you check this project?	كيف تفحص هذا المشروع؟
+	How do you run this project?	كيف تشغّل هذا المشروع؟
+	How do you test this project?	كيف تختبر هذا المشروع؟
+	How long after the last edit.	المدة بعد آخر تعديل.
+	How much room each line takes, as a multiple of the font size.	المساحة التي يشغلها كل سطر، كمضاعف لحجم الخط.
+	How the window looks and moves.	شكل النافذة وطريقة تحركها.
+	Icon: Alan Turing, from his passport photograph at 16 (public domain).	الأيقونة: آلان تورينغ، من صورة جواز سفره في عمر 16 عاماً (ملك عام).
+	Import	استيراد
+	Import a VS Code theme…	استيراد سمة VS Code…
+	Imported the theme {}.	تم استيراد السمة {}.
+	Include the selected code	تضمين الكود المحدد
+	Incoming	الوارد
+	Indent	إزاحة
+	Indent guides	أدلة المسافة البادئة
+	Indentation	المسافة البادئة
+	Indentation of new files	المسافة البادئة للملفات الجديدة
+	Info	معلومات
+	Initialise repository	تهيئة المستودع
+	Initialised	تمت التهيئة
+	Insert a final newline on save	إدراج سطر جديد في نهاية الملف عند الحفظ
+	Insert line above	إدراج سطر فوق
+	Insert line below	إدراج سطر أسفل
+	Install Apple's developer tools: they bring the debugger. Then press F6 again.	ثبّت أدوات مطوري Apple: فهي تأتي بالمصحِّح. ثم اضغط F6 مرة أخرى.
+	Install Python, then its debugger, and press F6 again.	ثبّت Python، ثم مصحِّحه، واضغط F6 مرة أخرى.
+	Install it with: {}	ثبّته بالأمر: {}
+	Install the debugger from a terminal, then press F6 again.	ثبّت المصحِّح من الطرفية، ثم اضغط F6 مرة أخرى.
+	Install the developer tools	ثبّت أدوات المطورين
+	Interface	الواجهة
+	Interface text does not go through tr()	نص الواجهة لا يمر عبر tr()
+	Interface zoom	تكبير الواجهة
+	Into this folder	إلى هذا المجلد
+	Issues	المشكلات
+	It reads files, edits them and runs commands in the project by itself, and you see every step. Off: it only answers and proposes changes you apply.	يقرأ الملفات ويعدّلها ويشغّل الأوامر داخل المشروع بمفرده، وترى كل خطوة. إيقاف: يجيب فقط ويقترح تغييرات تطبّقها أنت.
+	It will be cloned to {}	سيُستنسخ إلى {}
+	Join lines	دمج الأسطر
+	Keep TLS verification on; trust a private authority instead.	أبقِ التحقق من TLS مفعّلاً؛ ووثق بجهة خاصة بدلاً من ذلك.
+	Keep both	الاحتفاظ بالاثنين
+	Keep current	الاحتفاظ بالحالي
+	Keep incoming	الاحتفاظ بالوارد
+	Keep the lines that open the blocks you are inside pinned to the top.	ثبّت في الأعلى الأسطر التي تفتح الكتل التي أنت داخلها.
+	Key removed.	تم حذف المفتاح.
+	Key saved in the system keyring.	تم حفظ المفتاح في مخزن مفاتيح النظام.
+	Keyboard shortcuts	اختصارات لوحة المفاتيح
+	Keywords	الكلمات المفتاحية
+	Labels	التسميات
+	Language	اللغة
+	Language servers	خوادم اللغة
+	Language servers are turned off. Turn them on in Preferences to see errors here.	خوادم اللغة معطلة. فعّلها في التفضيلات لرؤية الأخطاء هنا.
+	Language servers, and how far the assistant may go.	خوادم اللغة، وإلى أي مدى يمكن للمساعد أن يذهب.
+	Leave a comment	اترك تعليقاً
+	Let agents on this computer work in Nodalia apps	السماح للوكلاء على هذا الحاسوب بالعمل في تطبيقات Nodalia
+	Let the assistant see the open file and the project	السماح للمساعد برؤية الملف المفتوح والمشروع
+	Let the assistant work on its own	السماح للمساعد بالعمل بمفرده
+	Letters before suggesting	أحرف قبل الاقتراح
+	Light	فاتح
+	Line	السطر
+	Line endings of new files	نهايات الأسطر للملفات الجديدة
+	Line height	ارتفاع السطر
+	Line number (1–{})	رقم السطر (1–{})
+	Line numbers	أرقام الأسطر
+	Line {}	السطر {}
+	Line {} (before the change)	السطر {} (قبل التغيير)
+	Line {}, column {}	السطر {}، العمود {}
+	Lines the terminal remembers	عدد الأسطر التي تتذكرها الطرفية
+	Links	الروابط
+	Listing the project	جارٍ عرض قائمة المشروع
+	Listing {}	جارٍ عرض قائمة {}
+	Loading…	جارٍ التحميل…
+	Login shell	صدفة تسجيل الدخول
+	Logs: {}	السجلات: {}
+	Long lines continue on the next row instead of scrolling sideways.	تتابع الأسطر الطويلة في الصف التالي بدلاً من التمرير جانبياً.
+	Look for hard-coded secrets, unsafe code, complex functions and copied code.	ابحث عن الأسرار المكتوبة مباشرة في الكود، والكود غير الآمن، والدوال المعقدة، والكود المنسوخ.
+	Looking at the editor	النظر إلى المحرر
+	Looking for a saved key…	جارٍ البحث عن مفتاح محفوظ…
+	Looking for problems	جارٍ البحث عن المشكلات
+	Looking for the installed fonts…	جارٍ البحث عن الخطوط المثبتة…
+	Looking up {}	جارٍ البحث عن {}
+	Macros	وحدات الماكرو
+	Main menu	القائمة الرئيسية
+	Major	رئيسي
+	Makes the whole window bigger or smaller.	يجعل النافذة كلها أكبر أو أصغر.
+	Mark as resolved	وضع علامة محلول
+	Mark the bracket beside the cursor and the one it pairs with.	تمييز القوس بجانب المؤشر والقوس المقابل له.
+	Match brackets	مطابقة الأقواس
+	Match case	مطابقة حالة الأحرف
+	Maximize	تكبير
+	Merge a branch into this one	دمج فرع في هذا الفرع
+	Merge a branch into this one…	دمج فرع في هذا الفرع…
+	Merge requests	طلبات الدمج
+	Merge requests, issues and cloning. The token is kept in the system's keyring.	طلبات الدمج والمشكلات والاستنساخ. يُحفظ الرمز في مخزن مفاتيح النظام.
+	Merging: all conflicts are resolved. Commit to finish.	جارٍ الدمج: تم حل كل التعارضات. أودِع لإنهاء العملية.
+	Merging: {} files still have conflicts.	جارٍ الدمج: ما زال في {} ملفات تعارضات.
+	Message	الرسالة
+	Methods	الطرق
+	Mine	الخاص بي
+	Minimize	تصغير
+	Minor	ثانوي
+	Model	النموذج
+	Model for suggestions as you type (optional)	نموذج الاقتراحات أثناء الكتابة (اختياري)
+	More panels	لوحات أخرى
+	Move line down	نقل السطر للأسفل
+	Move line up	نقل السطر للأعلى
+	Move the shared code into one function.	انقل الكود المشترك إلى دالة واحدة.
+	My app	تطبيقي
+	Name	الاسم
+	Namespaces	مساحات الأسماء
+	New Nodalia app	تطبيق Nodalia جديد
+	New Nodalia app…	تطبيق Nodalia جديد…
+	New file	ملف جديد
+	New file…	ملف جديد…
+	New folder	مجلد جديد
+	New folder…	مجلد جديد…
+	New name	اسم جديد
+	New terminal	طرفية جديدة
+	Next match	التطابق التالي
+	Next tab	التبويب التالي
+	No API key is saved yet.	لم يُحفظ أي مفتاح API بعد.
+	No branches match.	لا توجد فروع مطابقة.
+	No changes to show.	لا توجد تغييرات لعرضها.
+	No command matches.	لا يوجد أمر مطابق.
+	No conflicts are left in this file.	لم تعد هناك تعارضات في هذا الملف.
+	No debugger found for {}.	لم يُعثر على مصحِّح لـ {}.
+	No definition found.	لم يُعثر على تعريف.
+	No encoding matches.	لا يوجد ترميز مطابق.
+	No file chooser opened. Install xdg-desktop-portal or zenity, or type the path here.	لم يُفتح منتقي الملفات. ثبّت xdg-desktop-portal أو zenity، أو اكتب المسار هنا.
+	No file chooser opened. Type the folder in the field instead.	لم يُفتح منتقي الملفات. اكتب المجلد في الحقل بدلاً من ذلك.
+	No file matches.	لا يوجد ملف مطابق.
+	No folder is open.	لا يوجد مجلد مفتوح.
+	No font matches.	لا يوجد خط مطابق.
+	No implementation found.	لم يُعثر على تنفيذ.
+	No information here.	لا توجد معلومات هنا.
+	No keyring is available: the key is kept until Código closes.	مخزن المفاتيح غير متاح: يُحتفظ بالمفتاح حتى يُغلق Código.
+	No language matches.	لا توجد لغة مطابقة.
+	No merge is in progress.	لا يوجد دمج قيد التنفيذ.
+	No open issues.	لا توجد مشكلات مفتوحة.
+	No open merge requests.	لا توجد طلبات دمج مفتوحة.
+	No open pull requests.	لا توجد طلبات سحب مفتوحة.
+	No parameter hints here.	لا توجد تلميحات للمعاملات هنا.
+	No problems in the files a language server has looked at.	لا توجد مشكلات في الملفات التي فحصها خادم اللغة.
+	No problems in this file.	لا توجد مشكلات في هذا الملف.
+	No projects.	لا توجد مشاريع.
+	No quick fixes here.	لا توجد إصلاحات سريعة هنا.
+	No recent folder matches.	لا يوجد مجلد أخير مطابق.
+	No references found.	لم يُعثر على مراجع.
+	No repositories.	لا توجد مستودعات.
+	No results	لا توجد نتائج
+	No results.	لا توجد نتائج.
+	No settings match “{}”.	لا توجد إعدادات مطابقة لـ “{}”.
+	No symbol matches.	لا يوجد رمز مطابق.
+	No symbols found.	لم يُعثر على رموز.
+	No text changes to show.	لا توجد تغييرات نصية لعرضها.
+	No type definition found.	لم يُعثر على تعريف نوع.
+	No way to run this project was found. Use the terminal.	لم يُعثر على طريقة لتشغيل هذا المشروع. استخدم الطرفية.
+	Nodalia	Nodalia
+	Nodalia follows the window. The others also set it light or dark.	تتبع Nodalia النافذة. الآخرون يضبطونها فاتحة أو داكنة أيضاً.
+	Nodalia rule	قاعدة Nodalia
+	None. Click a line number's margin, or press F9.	لا شيء. انقر على هامش رقم السطر، أو اضغط F9.
+	Not committed yet	لم يُودَع بعد
+	Nothing	لا شيء
+	Nothing is waiting for your review.	لا شيء بانتظار مراجعتك.
+	Nothing to change.	لا يوجد ما يُغيَّر.
+	Nothing to commit. The working tree is clean.	لا شيء للإيداع. مساحة العمل نظيفة.
+	Nothing to go back to.	لا يوجد ما يمكن الرجوع إليه.
+	Nothing to go forward to.	لا يوجد ما يمكن التقدم إليه.
+	Nothing to report.	لا شيء للإبلاغ عنه.
+	Nothing to stash. The working tree is clean.	لا شيء لحفظه في stash. مساحة العمل نظيفة.
+	Numbers	الأرقام
+	Off	إيقاف
+	Ollama (this computer)	Ollama (هذا الحاسوب)
+	Ollama runs on this computer: nothing leaves it.	يعمل Ollama على هذا الحاسوب: لا شيء يغادره.
+	On Home, your last tabs stay open behind it.	في الصفحة الرئيسية، تبقى آخر تبويباتك مفتوحة خلفها.
+	Only the worst findings are shown.	تُعرض أسوأ النتائج فقط.
+	Only what you type is sent.	يُرسل ما تكتبه فقط.
+	Only {}	{} فقط
+	Open	فتح
+	Open a file and the assistant can see it.	افتح ملفاً ليتمكن المساعد من رؤيته.
+	Open a file first.	افتح ملفاً أولاً.
+	Open a folder first.	افتح مجلداً أولاً.
+	Open a folder to run its tasks.	افتح مجلداً لتشغيل مهامه.
+	Open a folder to see its changes.	افتح مجلداً لرؤية تغييراته.
+	Open a recent folder…	فتح مجلد أخير…
+	Open as a draft	فتح كمسودة
+	Open file	فتح ملف
+	Open file…	فتح ملف…
+	Open folder	فتح مجلد
+	Open folder…	فتح مجلد…
+	Open github.com	فتح github.com
+	Open on GitHub	فتح على GitHub
+	Open on GitLab	فتح على GitLab
+	Open recent folder…	فتح مجلد أخير…
+	OpenAI-compatible	متوافق مع OpenAI
+	Opening {}	جارٍ فتح {}
+	Opening {}…	جارٍ فتح {}…
+	Operators	المعاملات
+	Or log this message and keep running; {expression} prints a value:	أو سجّل هذه الرسالة وتابع التشغيل؛ يطبع {expression} قيمة:
+	Or paste a personal access token	أو الصق رمز وصول شخصياً
+	Other literals	قيم حرفية أخرى
+	Outdent	إلغاء الإزاحة
+	Output	المخرجات
+	Overwrite	الكتابة فوق
+	Own text size for the terminal	حجم نص خاص بالطرفية
+	Parameters	المعاملات
+	Part of Nodalia · Engineering	جزء من Nodalia · الهندسة
+	Pass the program and its arguments as a list and skip the shell.	مرّر البرنامج ومعاملاته كقائمة، وتجاوز الصدفة.
+	Paste	لصق
+	Paste an API key	الصق مفتاح API
+	Paste it into the MCP settings of Claude or another agent.	الصقه في إعدادات MCP الخاصة بـ Claude أو بوكيل آخر.
+	Path copied.	تم نسخ المسار.
+	Paused: {}	متوقف مؤقتاً: {}
+	Personal access token	رمز وصول شخصي
+	Pipeline {}	خط الأنابيب {}
+	Plain text	نص عادي
+	Possible hard-coded password or key	قد تكون هناك كلمة مرور أو مفتاح مكتوب مباشرة في الكود
+	Preferences	التفضيلات
+	Press F6 or the bug button to run the project under the debugger. Click the margin of the editor to set breakpoints.	اضغط F6 أو زر الخلل لتشغيل المشروع تحت المصحِّح. انقر على هامش المحرر لوضع نقاط التوقف.
+	Previous match	التطابق السابق
+	Previous tab	التبويب السابق
+	Problem	مشكلة
+	Problems	المشكلات
+	Program	البرنامج
+	Projects	المشاريع
+	Properties	الخصائص
+	Provider	المزوّد
+	Pull	سحب
+	Pull requests	طلبات السحب
+	Pull requests, issues and cloning. The token is kept in the system's keyring.	طلبات السحب والمشكلات والاستنساخ. يُحفظ الرمز في مخزن مفاتيح النظام.
+	Pulled	تم السحب
+	Punctuation	علامات الترقيم
+	Push	دفع
+	Pushed	تم الدفع
+	Put the caret on a name to rename it.	ضع المؤشر على اسم لإعادة تسميته.
+	Quality	الجودة
+	Quality gate failed	فشلت بوابة الجودة
+	Quality gate passed	نجحت بوابة الجودة
+	Quality gate: needs attention	بوابة الجودة: تحتاج إلى انتباه
+	Quick fix	إصلاح سريع
+	Quick fix…	إصلاح سريع…
+	Quit	إنهاء
+	Read secrets from the environment or a secret store, never from the source.	اقرأ الأسرار من البيئة أو من مخزن أسرار، ولا تقرأها من المصدر أبداً.
+	Reading the changes…	جارٍ قراءة التغييرات…
+	Reading the file…	جارٍ قراءة الملف…
+	Reading the project…	جارٍ قراءة المشروع…
+	Reading the repository…	جارٍ قراءة المستودع…
+	Reading {}	جارٍ قراءة {}
+	Reads a theme file (.json) and uses its colours for the editor.	يقرأ ملف سمة (.json) ويستخدم ألوانه للمحرر.
+	Reason: {}	السبب: {}
+	Recent folders	المجلدات الأخيرة
+	Recent folders to remember	عدد المجلدات الأخيرة التي تُتذكَّر
+	Redo	إعادة
+	Reduce motion	تقليل الحركة
+	Refactor	إعادة الهيكلة
+	Refactor this code	أعد هيكلة هذا الكود
+	Refresh	تحديث
+	Refresh GitHub	تحديث GitHub
+	Refresh GitLab	تحديث GitLab
+	Regular expression	التعبير النمطي
+	Reject	رفض
+	Rejected	مرفوض
+	Reload from disk	إعادة التحميل من القرص
+	Remove breakpoint	إزالة نقطة التوقف
+	Remove duplicate lines	إزالة الأسطر المكررة
+	Remove it, or use the project's logging.	أزِله، أو استخدم تسجيل المشروع.
+	Remove key	إزالة المفتاح
+	Remove the key, rotate it, and load it from a file or a secret store.	أزل المفتاح، وغيّره، وحمّله من ملف أو مخزن أسرار.
+	Rename	إعادة تسمية
+	Rename symbol	إعادة تسمية الرمز
+	Rename symbol…	إعادة تسمية الرمز…
+	Rename…	إعادة تسمية…
+	Renaming {}	جارٍ إعادة تسمية {}
+	Reopen closed tab	إعادة فتح التبويب المغلق
+	Reopen with encoding…	إعادة الفتح بترميز…
+	Reopened as {}.	أُعيد فتحه كـ {}.
+	Replace	استبدال
+	Replace all	استبدال الكل
+	Replace with	استبدال بـ
+	Replace {} matches in {} files? Press again	استبدال {} تطابقاً في {} ملفات؟ اضغط مرة أخرى
+	Replaced {} matches in {} files.	تم استبدال {} تطابقاً في {} ملفات.
+	Replaced {} matches.	تم استبدال {} تطابقاً.
+	Reply	رد
+	Report a problem	الإبلاغ عن مشكلة
+	Repositories	المستودعات
+	Request changes	طلب تغييرات
+	Reset	إعادة ضبط
+	Reset all preferences	إعادة ضبط كل التفضيلات
+	Reset colours	إعادة ضبط الألوان
+	Reset zoom	إعادة ضبط التكبير
+	Resolve the conflicts	حل التعارضات
+	Resolve…	حل…
+	Restore	استعادة
+	Return an error with ? or handle the None and Err cases.	أرجِع خطأً باستخدام ? أو عالج حالتي None وErr.
+	Reverse lines	عكس الأسطر
+	Review my changes	راجع تغييراتي
+	Review my changes with AI	راجع تغييراتي بالذكاء الاصطناعي
+	Review posted.	تم نشر المراجعة.
+	Review the staged changes	راجع التغييرات المرحلية
+	Review with AI	مراجعة بالذكاء الاصطناعي
+	Revoke the token, create a new one and keep it out of the repository.	ألغِ الرمز، وأنشئ رمزاً جديداً، واحتفظ به خارج المستودع.
+	Rulers	المساطر
+	Run	تشغيل
+	Run the project	تشغيل المشروع
+	Run the tests	تشغيل الاختبارات
+	Running	قيد التشغيل
+	Running {}	قيد تشغيل {}
+	Running…	جارٍ التشغيل…
+	SQL built by joining strings	SQL مبني بدمج النصوص
+	Same as above	كما أعلاه
+	Save	حفظ
+	Save all	حفظ الكل
+	Save and debug	حفظ وتصحيح
+	Save and run	حفظ وتشغيل
+	Save as	حفظ باسم
+	Save as…	حفظ باسم…
+	Save key	حفظ المفتاح
+	Save the file first to choose its encoding.	احفظ الملف أولاً لاختيار ترميزه.
+	Save the file first to copy its path.	احفظ الملف أولاً لنسخ مساره.
+	Save the file first to set a breakpoint in it.	احفظ الملف أولاً لوضع نقطة توقف فيه.
+	Save the file, or close it without saving, to reopen it in another encoding.	احفظ الملف، أو أغلقه دون حفظ، لإعادة فتحه بترميز آخر.
+	Save with encoding…	حفظ بترميز…
+	Saved as {}.	تم الحفظ باسم {}.
+	Saves changed files by itself.	يحفظ الملفات المعدّلة تلقائياً.
+	Saving	جارٍ الحفظ
+	Saving {}	جارٍ حفظ {}
+	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	حدّد البرنامج الذي تريد تصحيحه. يتذكّره Código في مجلد .codigo الخاص بالمشروع. يعمل ملف تنفيذي أصلي، أو سكربت Python، أو ملف Go.
+	Scroll past the end of the file	التمرير إلى ما بعد نهاية الملف
+	Scrolling	التمرير
+	Search	بحث
+	Search files and commands	بحث في الملفات والأوامر
+	Search fonts	بحث في الخطوط
+	Search in project	بحث في المشروع
+	Search in the folder	بحث في المجلد
+	Search settings	بحث في الإعدادات
+	Searching for {}	جارٍ البحث عن {}
+	Searching…	جارٍ البحث…
+	Secret	سر
+	Security hotspot	نقطة أمان حساسة
+	Select a language…	اختر لغة…
+	Select all	تحديد الكل
+	Select all occurrences	تحديد كل المواضع
+	Select less code to edit at once.	حدّد كوداً أقل لتحريره دفعة واحدة.
+	Select line	تحديد السطر
+	Selection	التحديد
+	Send	إرسال
+	Sends the file in the editor, your selection and the folder's file list with each question, so it can answer about your code and propose changes. Off: only what you type is sent.	يُرسل الملف الموجود في المحرر، وتحديدك، وقائمة ملفات المجلد مع كل سؤال، ليتمكن من الإجابة عن كودك واقتراح التغييرات. إيقاف: يُرسل ما تكتبه فقط.
+	Server	الخادم
+	Set textContent, or sanitise the markup before it reaches the page.	اضبط textContent، أو عقّم الترميز قبل أن يصل إلى الصفحة.
+	Settings file	ملف الإعدادات
+	Shade the other places the word under the cursor appears.	أظلل المواضع الأخرى التي تظهر فيها الكلمة تحت المؤشر.
+	Shell	الصدفة
+	Shell program	برنامج الصدفة
+	Show GitHub pull requests and issues	إظهار طلبات السحب والمشكلات في GitHub
+	Show GitLab merge requests and issues	إظهار طلبات الدمج والمشكلات في GitLab
+	Show hidden files	إظهار الملفات المخفية
+	Show in file manager	إظهار في مدير الملفات
+	Show information about the symbol	إظهار معلومات عن الرمز
+	Show minimap	إظهار الخريطة المصغّرة
+	Show or hide the assistant	إظهار المساعد أو إخفاؤه
+	Show or hide the sidebar	إظهار الشريط الجانبي أو إخفاؤه
+	Show or hide the terminal	إظهار الطرفية أو إخفاؤها
+	Show parameter hints	إظهار تلميحات المعاملات
+	Show replace	إظهار الاستبدال
+	Show source control	إظهار التحكم بالمصدر
+	Show the assistant	إظهار المساعد
+	Show the debugger	إظهار المصحِّح
+	Show the files Git ignores	إظهار الملفات التي يتجاهلها Git
+	Show the loading banner	إظهار شعار التحميل
+	Show the minimap	إظهار الخريطة المصغّرة
+	Show the problems	إظهار المشكلات
+	Show whitespace	إظهار المسافات البيضاء
+	Show who changed each line	إظهار من غيّر كل سطر
+	Show who changed the line	إظهار من غيّر هذا السطر
+	Shrink selection	تقليص التحديد
+	Sign in	تسجيل الدخول
+	Sign in to GitHub first.	سجّل الدخول إلى GitHub أولاً.
+	Sign in to GitHub…	تسجيل الدخول إلى GitHub…
+	Sign in to GitLab first.	سجّل الدخول إلى GitLab أولاً.
+	Sign in to GitLab…	تسجيل الدخول إلى GitLab…
+	Sign in to clone projects and to see and review merge requests and issues without leaving Código. Works with gitlab.com and with your own GitLab server.	سجّل الدخول لاستنساخ المشاريع، ولرؤية طلبات الدمج والمشكلات ومراجعتها دون مغادرة Código. يعمل مع gitlab.com ومع خادم GitLab الخاص بك.
+	Sign in to clone repositories and to see and review pull requests and issues without leaving Código.	سجّل الدخول لاستنساخ المستودعات، ولرؤية طلبات السحب والمشكلات ومراجعتها دون مغادرة Código.
+	Sign in with GitHub	تسجيل الدخول بحساب GitHub
+	Sign in with the GitHub CLI	تسجيل الدخول بواجهة سطر أوامر GitHub
+	Sign in…	تسجيل الدخول…
+	Sign out of GitHub	تسجيل الخروج من GitHub
+	Sign out of GitLab	تسجيل الخروج من GitLab
+	Sign-in from the browser needs a GitHub OAuth app. Use the GitHub CLI or a token instead.	يحتاج تسجيل الدخول من المتصفح إلى تطبيق GitHub OAuth. استخدم واجهة سطر أوامر GitHub أو رمزاً بدلاً من ذلك.
+	Signed in as {}	مسجَّل الدخول بوصفه {}
+	Signed in as {} on {}	مسجَّل الدخول بوصفه {} على {}
+	Signed in to GitHub as {}.	تم تسجيل الدخول إلى GitHub بوصفك {}.
+	Signed in to GitLab as {}.	تم تسجيل الدخول إلى GitLab بوصفك {}.
+	Signed out of GitHub.	تم تسجيل الخروج من GitHub.
+	Signed out of GitLab.	تم تسجيل الخروج من GitLab.
+	Single cursor	مؤشر واحد
+	Some of what you dropped could not be opened.	تعذّر فتح بعض ما أفلتّه.
+	Something with that name already exists here.	يوجد شيء بهذا الاسم هنا بالفعل.
+	Sort lines ascending	ترتيب الأسطر تصاعدياً
+	Sort lines descending	ترتيب الأسطر تنازلياً
+	Source code	الكود المصدري
+	Source control	التحكم بالمصدر
+	Spaces	مسافات
+	Spaces and tabs as dots and arrows.	المسافات والتبويبات كنقاط وأسهم.
+	Spaces per level	عدد المسافات لكل مستوى
+	Spaces: {}	المسافات: {}
+	Split it into smaller functions that each do one thing.	قسّمه إلى دوال أصغر، كل منها يؤدي مهمة واحدة.
+	Split the editor	تقسيم المحرر
+	Stage	تجهيز
+	Stage all	تجهيز الكل
+	Stage all changes	تجهيز كل التغييرات
+	Stage hunk	تجهيز المقطع
+	Stage the changes to commit first.	جهّز التغييرات للإيداع أولاً.
+	Staged changes ({})	التغييرات المجهزة ({})
+	Staged everything	تم تجهيز كل شيء
+	Standard	قياسي
+	Start	بدء
+	Start a new thread	بدء سلسلة جديدة
+	Start debugging	بدء التصحيح
+	Start the file with // SPDX-License-Identifier: MIT OR Apache-2.0.	ابدأ الملف بـ // SPDX-License-Identifier: MIT OR Apache-2.0.
+	Starting…	جارٍ البدء…
+	Startup	بدء التشغيل
+	Stash the changes	تخزين التغييرات في stash
+	Stashes ({})	الـ stash ({})
+	Step into	الدخول إلى
+	Step out	الخروج من
+	Step over	تخطي
+	Sticky scroll	التمرير الثابت
+	Still	ما زال
+	Still reading the project; try again in a moment.	ما زال المشروع يُقرأ؛ حاول مرة أخرى بعد لحظة.
+	Stop	إيقاف
+	Stop debugging	إيقاف التصحيح
+	Stop only when this expression is true:	توقّف فقط عندما يكون هذا التعبير صحيحاً:
+	Stop the running program	إيقاف البرنامج الجاري
+	Stopped.	توقف.
+	Strings	النصوص
+	Stronger borders and text, for easier reading.	حدود ونص أقوى لتسهيل القراءة.
+	Suggest code as you type	اقتراح الكود أثناء الكتابة
+	Suggest code at the caret	اقتراح الكود عند المؤشر
+	Suggest completions	اقتراح الإكمال
+	Suggest the next edit	اقتراح التعديل التالي
+	Suggest while typing	اقتراح أثناء الكتابة
+	Switch branch	تبديل الفرع
+	Switch or create a branch	تبديل الفرع أو إنشاؤه
+	Switch or create a branch…	تبديل الفرع أو إنشاؤه…
+	Switch to a branch first.	بدّل إلى فرع أولاً.
+	Switched branch	تم تبديل الفرع
+	System	النظام
+	Tabs	التبويبات
+	Tags	الوسوم
+	Take it from the theme tokens (look.palette) so every theme and contrast mode works.	خذه من رموز السمة (look.palette) حتى تعمل كل سمة وكل وضع تباين.
+	Tell the assistant what to do and it gets on with it: it reads your project, edits files and runs commands, and you see every step. Stop it at any time. Mention a file with @name. Nothing is sent until you ask.	أخبر المساعد بما يجب فعله فيُنجزه: يقرأ مشروعك ويعدّل الملفات ويشغّل الأوامر، وترى كل خطوة. أوقفه في أي وقت. أشِر إلى ملف بـ @name. لا يُرسل شيء حتى تطلب ذلك.
+	Terminal	الطرفية
+	Terminal {}	الطرفية {}
+	Text	النص
+	Text without Spanish: {}	نص بلا ترجمة إسبانية: {}
+	That did not work: {}	لم تنجح العملية: {}
+	That file already exists.	هذا الملف موجود بالفعل.
+	That file does not exist.	هذا الملف غير موجود.
+	That file is closed.	هذا الملف مغلق.
+	That file is not a theme: {}	هذا الملف ليس سمة: {}
+	That folder no longer exists.	هذا المجلد لم يعد موجوداً.
+	That is not a server address such as gitlab.com.	هذا ليس عنوان خادم مثل gitlab.com.
+	That name is not valid.	هذا الاسم غير صالح.
+	That path is outside the project.	هذا المسار خارج المشروع.
+	The API key saved in another Nodalia app is used.	يُستخدم مفتاح API المحفوظ في تطبيق Nodalia آخر.
+	The answer had no code to put in.	لم تحتوِ الإجابة على كود لإدراجه.
+	The assistant is asking before it goes on.	المساعد يسأل قبل المتابعة.
+	The assistant is still answering.	المساعد ما زال يجيب.
+	The assistant sees: {}.	يرى المساعد: {}.
+	The branch is pushed to GitHub first.	يجب دفع الفرع إلى GitHub أولاً.
+	The branch is pushed to GitLab first.	يجب دفع الفرع إلى GitLab أولاً.
+	The change could not be applied.	تعذّر تطبيق التغيير.
+	The change has no text to replace.	التغيير ليس فيه نص لاستبداله.
+	The colours of the editor. The sample follows every change.	ألوان المحرر. تتبع العينة كل تغيير.
+	The debugging session ended.	انتهت جلسة التصحيح.
+	The developer tools here are too old to carry the debugger. Update them to Xcode 16 or newer, or install LLVM with Homebrew.	أدوات المطورين هنا قديمة جداً لتشغيل المصحِّح. حدّثها إلى Xcode 16 أو أحدث، أو ثبّت LLVM عبر Homebrew.
+	The file already uses {}.	الملف يستخدم {} بالفعل.
+	The file changed on disk	تغيّر الملف على القرص
+	The file changed on disk and was reloaded.	تغيّر الملف على القرص وأُعيد تحميله.
+	The file changed since you asked. Ask again to get an up-to-date answer.	تغيّر الملف منذ طلبك. اطلب مرة أخرى للحصول على إجابة محدّثة.
+	The file could not be read.	تعذّرت قراءة الملف.
+	The file could not be saved.	تعذّر حفظ الملف.
+	The file has no licence header	ليس للملف ترويسة ترخيص
+	The file is removed from the disk for good. This cannot be undone.	سيُحذف الملف من القرص نهائياً. لا يمكن التراجع عن ذلك.
+	The file is still opening. Try again in a moment.	ما زال الملف يُفتح. حاول مرة أخرى بعد لحظة.
+	The file is too big to be a theme.	الملف كبير جداً ليكون سمة.
+	The file is too large to open (the limit is 64 MB).	الملف كبير جداً لفتحه (الحد الأقصى 64 ميغابايت).
+	The folder and everything in it are removed from the disk for good. This cannot be undone.	سيُحذف المجلد وكل ما فيه من القرص نهائياً. لا يمكن التراجع عن ذلك.
+	The folder of {} does not exist.	مجلد {} غير موجود.
+	The font {} could not be loaded.	تعذّر تحميل الخط {}.
+	The font, the cursor and what is drawn around the code.	الخط، والمؤشر، وما يُرسم حول الكود.
+	The key is kept in the system keyring and is sent only to the provider.	يُحفظ المفتاح في مخزن مفاتيح النظام، ولا يُرسل إلا إلى المزوّد.
+	The language of the interface.	لغة الواجهة.
+	The language server could not answer.	تعذّر على خادم اللغة الرد.
+	The language server is not ready yet.	خادم اللغة غير جاهز بعد.
+	The program exited with code {}.	انتهى البرنامج برمز الخروج {}.
+	The project folder cannot be read.	تعذّرت قراءة مجلد المشروع.
+	The rest of this diff is on GitLab.	بقية هذا الفرق موجودة على GitLab.
+	The server's changes could not be applied.	تعذّر تطبيق تغييرات الخادم.
+	The services Código works with in your name.	الخدمات التي يعمل معها Código باسمك.
+	The settings folder could not be found.	تعذّر العثور على مجلد الإعدادات.
+	The shell it starts and how it is shown.	الصدفة التي تبدأ بها وطريقة عرضها.
+	The shortcuts file could not be created.	تعذّر إنشاء ملف الاختصارات.
+	The size of the code, in points.	حجم الكود، بالنقاط.
+	The snippets file could not be created.	تعذّر إنشاء ملف المقتطفات.
+	The system file chooser is not available, so type the path.	منتقي ملفات النظام غير متاح، لذا اكتب المسار.
+	The terminal could not be started.	تعذّر بدء الطرفية.
+	The terminal could not be started: {}	تعذّر بدء الطرفية: {}
+	The text changed while the server was working. Try again.	تغيّر النص أثناء عمل الخادم. حاول مرة أخرى.
+	The text to replace is in the file {} times, so it is not clear which one.	النص المراد استبداله موجود في الملف {} مرة، لذا غير واضح أيّها المقصود.
+	The text to replace is not in the file any more. Ask again.	النص المراد استبداله لم يعد موجوداً في الملف. اطلب مرة أخرى.
+	The token is kept in your system's keyring, never in a file, and is sent only to that server. It needs the api scope.	يُحفظ الرمز في مخزن مفاتيح النظام، ولا يُكتب في أي ملف، ولا يُرسل إلا إلى ذلك الخادم. يحتاج إلى نطاق api.
+	The token is kept in your system's keyring, never in a file. It needs the repo scope.	يُحفظ الرمز في مخزن مفاتيح النظام، ولا يُكتب في أي ملف. يحتاج إلى نطاق repo.
+	Theme	السمة
+	There are no changes to review.	لا توجد تغييرات لمراجعتها.
+	There are no recent folders yet.	لا توجد مجلدات أخيرة بعد.
+	There is no code to ask about.	لا يوجد كود للسؤال عنه.
+	There is no language server for this file.	لا يوجد خادم لغة لهذا الملف.
+	There is no output to ask about.	لا توجد مخرجات للسؤال عنها.
+	There is no suggestion here.	لا يوجد اقتراح هنا.
+	There is nothing stashed.	لا يوجد شيء في الـ stash.
+	These files have changes that are not saved.	لهذه الملفات تغييرات غير محفوظة.
+	Thin vertical lines at each level of indentation.	خطوط عمودية رفيعة عند كل مستوى من المسافة البادئة.
+	Thinking…	جارٍ التفكير…
+	This block is copied from {}	هذا البلوك منسوخ من {}
+	This can panic and stop the program	قد يسبب هذا ذعراً (panic) ويوقف البرنامج
+	This could lose work or reach outside the project. Allow it?	قد يؤدي هذا إلى فقدان العمل أو الوصول خارج المشروع. هل تسمح به؟
+	This document has no file yet.	لا يملك هذا المستند ملفاً بعد.
+	This encoding cannot write the character {}. Nothing was saved.	لا يستطيع هذا الترميز كتابة الحرف {}. لم يُحفظ شيء.
+	This file changed on disk while you had unsaved edits.	تغيّر هذا الملف على القرص أثناء وجود تعديلات غير محفوظة لديك.
+	This file is not UTF-8 text.	هذا الملف ليس نصاً بترميز UTF-8.
+	This file is too large to suggest code in.	هذا الملف كبير جداً لاقتراح الكود فيه.
+	This folder does not have a GitHub remote. Open a cloned repository, or look at your own pull requests.	ليس لهذا المجلد مستودع بعيد على GitHub. افتح مستودعاً مستنسخاً، أو اطّلع على طلبات السحب الخاصة بك.
+	This folder does not have a remote on {}. Open a cloned project, or look at your own merge requests.	ليس لهذا المجلد مستودع بعيد على {}. افتح مشروعاً مستنسخاً، أو اطّلع على طلبات الدمج الخاصة بك.
+	This folder is not a GitHub repository.	هذا المجلد ليس مستودع GitHub.
+	This folder is not a GitLab project.	هذا المجلد ليس مشروع GitLab.
+	This folder is not a git repository.	هذا المجلد ليس مستودع Git.
+	This language has no line comments.	ليس في هذه اللغة تعليقات أسطر.
+	This looks like a binary file, so it was not opened.	يبدو أن هذا ملف ثنائي، لذا لم يُفتح.
+	Title	العنوان
+	To review	للمراجعة
+	Toggle breakpoint	تبديل نقطة التوقف
+	Toggle line comment	تبديل تعليق السطر
+	Tools and assistant	الأدوات والمساعد
+	Transform to lower case	تحويل إلى أحرف صغيرة
+	Transform to title case	تحويل إلى حالة العنوان
+	Transform to upper case	تحويل إلى أحرف كبيرة
+	Transpose characters	تبديل الحروف
+	Trim trailing whitespace	قص المسافات البيضاء الزائدة في النهاية
+	Trim trailing whitespace on save	قص المسافات البيضاء الزائدة في النهاية عند الحفظ
+	Try again	حاول مرة أخرى
+	Turns the animations off.	يوقف الرسوم المتحركة.
+	Type a command…	اكتب أمراً…
+	Type a path.	اكتب مساراً.
+	Types	الأنواع
+	Typing	الكتابة
+	Underline	تسطير
+	Undo	تراجع
+	Unfold	فتح الطيّ
+	Unfold all	فتح كل الطيّات
+	Unsafe C function {}	دالة C غير آمنة {}
+	Unsafe code	كود غير آمن
+	Unsaved changes	تغييرات غير محفوظة
+	Unstage	إلغاء التجهيز
+	Unstage hunk	إلغاء تجهيز المقطع
+	Untitled	بلا عنوان
+	Use	استخدم
+	Use SHA-256 or better, and a password hash (argon2, bcrypt) for passwords.	استخدم SHA-256 أو أقوى، واستخدم تجزئة كلمات المرور (argon2 أو bcrypt) لكلمات المرور.
+	Use a bounded version (snprintf, strncpy, fgets) and check the sizes.	استخدم نسخة محدودة (snprintf وstrncpy وfgets) وتحقّق من الأحجام.
+	Use bound parameters so input can never become part of the query.	استخدم معاملات مرتبطة (bound parameters) حتى لا يصبح الإدخال جزءاً من الاستعلام أبداً.
+	Use https:// unless this really is a local address.	استخدم https:// ما لم يكن هذا عنواناً محلياً فعلاً.
+	Use language servers for diagnostics when one is installed	استخدم خوادم اللغة للتشخيص عند تثبيت أحدها
+	Use letters, digits and spaces, starting with a letter.	استخدم أحرفاً وأرقاماً ومسافات، تبدأ بحرف.
+	Use the GitHub CLI session	استخدم جلسة GitHub CLI
+	Use the built-in font	استخدم الخط المدمج
+	Use yaml.safe_load, JSON or another format that cannot run code.	استخدم yaml.safe_load أو JSON أو صيغة أخرى لا يمكنها تشغيل الكود.
+	Variables	المتغيرات
+	Version {}	الإصدار {}
+	View	عرض
+	Vulnerability	ثغرة أمنية
+	Waiting for you to authorise…	بانتظار تفويضك…
+	Website	الموقع الإلكتروني
+	What Código does for you while you write.	ما الذي يفعله Código لك أثناء الكتابة.
+	What Código does while it opens.	ما الذي يفعله Código أثناء فتحه.
+	What is listed above goes to {} with your question.	ما هو مذكور أعلاه يُرسل إلى {} مع سؤالك.
+	What should the debugger start?	ماذا يجب أن يبدأ المصحِّح؟
+	Wheel speed	سرعة عجلة التمرير
+	When Código opens	عند فتح Código
+	When files are saved and which ones are listed.	متى تُحفظ الملفات، وأيها يُدرج.
+	When the window loses focus	عندما تفقد النافذة التركيز
+	When: {}	متى: {}
+	Where the settings are kept, and starting over.	أين تُحفظ الإعدادات، والبدء من جديد.
+	Which model answers, and where. Keys are kept in the system's keyring.	أي نموذج يجيب، وأين. تُحفظ المفاتيح في مخزن مفاتيح النظام.
+	Who last changed the line the cursor is on, at the end of the line.	من غيّر السطر الذي فيه المؤشر آخر مرة، في نهاية السطر.
+	Whole project	المشروع كله
+	Whole word	كلمة كاملة
+	Width of a tab	عرض التبويب
+	Window	النافذة
+	Window buttons	أزرار النافذة
+	Window theme	سمة النافذة
+	Word wrap	التفاف الكلمات
+	Working…	جارٍ العمل…
+	Wrap the unsafe part in a small safe function and say why it is sound.	ضع الجزء غير الآمن في دالة صغيرة آمنة، واذكر سبب سلامته.
+	Write @codebase to search the whole project.	اكتب @codebase للبحث في المشروع كله.
+	Write a comment…	اكتب تعليقاً…
+	Write a commit message first.	اكتب رسالة الإيداع أولاً.
+	Write a reply…	اكتب رداً…
+	Write tests for	اكتب اختبارات لـ
+	Write tests for this code	اكتب اختبارات لهذا الكود
+	Write the English through tr() or trf() and add its Spanish to the SPANISH table.	اكتب النص الإنجليزي عبر tr() أو trf() وأضف ترجمته الإسبانية إلى جدول SPANISH.
+	Write the commit message with AI	اكتب رسالة الإيداع بالذكاء الاصطناعي
+	Write with AI	اكتب بالذكاء الاصطناعي
+	Writing {}	جارٍ كتابة {}
+	Writing…	جارٍ الكتابة…
+	You	أنت
+	Your last tabs	تبويباتك الأخيرة
+	Your question goes to {}.	يُرسل سؤالك إلى {}.
+	Zoom in	تكبير
+	Zoom out	تصغير
+	approved	موافَق عليه
+	build/app, main.py…	build/app وmain.py…
+	by {}	بواسطة {}
+	class	صنف
+	constant	ثابت
+	constructor	مُنشئ
+	detached	منفصل
+	dismissed	مُتجاهَل
+	draft	مسودة
+	enum	تعداد
+	enum member	عضو تعداد
+	event	حدث
+	field	حقل
+	for example i > 3	مثلاً i > 3
+	for example i is {i}	مثلاً i هو {i}
+	function	دالة
+	gitlab.com, or the address of your own GitLab server. A token only works on the server it was made for.	gitlab.com، أو عنوان خادم GitLab الخاص بك. يعمل الرمز فقط على الخادم الذي أُنشئ له.
+	interface	واجهة
+	internal	داخلي
+	just now	الآن
+	keybindings.json: {}	keybindings.json: {}
+	method	طريقة
+	module	وحدة
+	namespace	مساحة أسماء
+	not published yet	لم يُنشر بعد
+	npm run dev, python3 app.py, make run…	npm run dev وpython3 app.py وmake run…
+	optional	اختياري
+	optional, run before debugging	اختياري، يُشغَّل قبل التصحيح
+	private	خاص
+	property	خاصية
+	requested changes	طُلبت تغييرات
+	reviewed	تمت مراجعته
+	staged	مُجهَّز
+	struct	بنية
+	the project's file list	قائمة ملفات المشروع
+	the selection	التحديد
+	type parameter	معامل نوع
+	variable	متغير
+	{} already exists.	{} موجود بالفعل.
+	{} cursors	{} مؤشرات
+	{} days ago	منذ {} أيام
+	{} errors, {} warnings	{} أخطاء، {} تحذيرات
+	{} files changed, +{} −{}	تغيّرت {} ملفات، +{} −{}
+	{} files were left alone: they have unsaved changes or are not UTF-8.	تُركت {} ملفات دون تغيير: لديها تغييرات غير محفوظة أو ليست بترميز UTF-8.
+	{} files, {} lines	{} ملفات، {} أسطر
+	{} hours ago	منذ {} ساعات
+	{} into {}	{} إلى {}
+	{} is a folder.	{} مجلد.
+	{} is not a file.	{} ليس ملفاً.
+	{} is not a folder.	{} ليس مجلداً.
+	{} is not installed	{} غير مثبت
+	{} is starting…	جارٍ بدء {}…
+	{} matches	{} تطابقاً
+	{} minutes ago	منذ {} دقائق
+	{} months ago	منذ {} أشهر
+	{} of {}	{} من {}
+	{} references to “{}”	{} مراجعاً لـ “{}”
+	{} results	{} نتيجة
+	{} stopped	توقف {}
+	{} to pull	{} للسحب
+	{} to push	{} للدفع
+	{} years ago	منذ {} سنوات

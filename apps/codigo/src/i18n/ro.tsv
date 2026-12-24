@@ -106,11 +106,13 @@
 	Check out the branch	Treci pe ramură
 	Check the code	Verifică codul
 	Checked out the pull request	S-a trecut pe pull request
+	Checking the code's quality	Se verifică calitatea codului
 	Checks	Verificări
 	Chevrons in the gutter to collapse blocks of code.	Săgeți în margine pentru restrângerea blocurilor de cod.
 	Choose	Alege
 	Choose a file…	Alegeți un fișier…
 	Choose…	Alege…
+	Claude or another agent works in this window with the assistant's tools: only in this project, asking what the assistant asks, and you see every step.	Claude sau alt agent lucrează în această fereastră cu instrumentele asistentului: doar în acest proiect, întrebând ce întreabă asistentul, iar tu vezi fiecare pas.
 	Clear the conversation	Șterge conversația
 	Click again to discard	Faceți clic din nou pentru a renunța
 	Click again to discard this file's changes	Faceți clic din nou pentru a renunța la modificările acestui fișier
@@ -155,6 +157,7 @@
 	Committed	Commit efectuat
 	Configure…	Configurează…
 	Conflict {} of {}	Conflictul {} din {}
+	Connect an agent	Conectează un agent
 	Connecting to GitHub…	Se conectează la GitHub…
 	Connecting to GitLab…	Se conectează la GitLab…
 	Constants	Constante
@@ -169,6 +172,7 @@
 	Convert line endings to LF	Convertește sfârșiturile de linie în LF
 	Copied.	Copiat.
 	Copy	Copiază
+	Copy MCP setup	Copiază configurația MCP
 	Copy code	Copiază codul
 	Copy path	Copiază calea
 	Copy relative path	Copiază calea relativă
@@ -285,6 +289,7 @@
 	Forget the recent folders	Uită dosarele recente
 	Format document	Formatează documentul
 	Formatted.	Formatat.
+	Formatting {}	Se formatează {}
 	From GitHub or a link	De pe GitHub sau un link
 	From your computer	De pe computer
 	Function {} is too complex	Funcția {} este prea complexă
@@ -378,6 +383,7 @@
 	Language servers are turned off. Turn them on in Preferences to see errors here.	Serverele de limbaj sunt dezactivate. Activați-le în Preferințe pentru a vedea erorile aici.
 	Language servers, and how far the assistant may go.	Serverele de limbaj și cât de departe poate merge asistentul.
 	Leave a comment	Lăsați un comentariu
+	Let agents on this computer work in Nodalia apps	Permite agenților de pe acest computer să lucreze în aplicațiile Nodalia
 	Let the assistant see the open file and the project	Permite asistentului să vadă fișierul deschis și proiectul
 	Let the assistant work on its own	Permite asistentului să lucreze singur
 	Letters before suggesting	Litere înainte de sugestie
@@ -399,8 +405,11 @@
 	Logs: {}	Jurnale: {}
 	Long lines continue on the next row instead of scrolling sideways.	Liniile lungi continuă pe rândul următor în loc să deruleze lateral.
 	Look for hard-coded secrets, unsafe code, complex functions and copied code.	Caută secrete scrise direct în cod, cod nesigur, funcții complexe și cod copiat.
+	Looking at the editor	Se examinează editorul
 	Looking for a saved key…	Se caută o cheie salvată…
+	Looking for problems	Se caută probleme
 	Looking for the installed fonts…	Se caută fonturile instalate…
+	Looking up {}	Se caută {}
 	Macros	Macro-uri
 	Main menu	Meniu principal
 	Major	Major
@@ -492,6 +501,7 @@
 	Nothing to stash. The working tree is clean.	Nu este nimic de pus în stash. Directorul de lucru este curat.
 	Numbers	Numere
 	Off	Dezactivat
+	Ollama (this computer)	Ollama (acest computer)
 	Ollama runs on this computer: nothing leaves it.	Ollama rulează pe acest computer: nimic nu îl părăsește.
 	On Home, your last tabs stay open behind it.	Pe Acasă, ultimele file rămân deschise în spate.
 	Only the worst findings are shown.	Sunt afișate doar cele mai grave constatări.
@@ -513,6 +523,8 @@
 	Open on GitHub	Deschide pe GitHub
 	Open on GitLab	Deschide pe GitLab
 	Open recent folder…	Deschide folder recent…
+	OpenAI-compatible	Compatibil cu OpenAI
+	Opening {}	Se deschide {}
 	Opening {}…	Se deschide {}…
 	Operators	Operatori
 	Or log this message and keep running; {expression} prints a value:	Sau înregistrați acest mesaj în jurnal și continuați; {expression} afișează o valoare:
@@ -527,6 +539,7 @@
 	Pass the program and its arguments as a list and skip the shell.	Transmiteți programul și argumentele ca listă și ocoliți shellul.
 	Paste	Lipește
 	Paste an API key	Lipiți o cheie API
+	Paste it into the MCP settings of Claude or another agent.	Lipește-o în setările MCP ale lui Claude sau ale altui agent.
 	Path copied.	Calea a fost copiată.
 	Paused: {}	În pauză: {}
 	Personal access token	Token de acces personal
@@ -588,6 +601,7 @@
 	Rename symbol	Redenumește simbolul
 	Rename symbol…	Redenumește simbolul…
 	Rename…	Redenumește…
+	Renaming {}	Se redenumește {}
 	Reopen closed tab	Redeschide fila închisă
 	Reopen with encoding…	Redeschide cu codificarea…
 	Reopened as {}.	Redeschis ca {}.
@@ -640,6 +654,7 @@
 	Saved as {}.	Salvat ca {}.
 	Saves changed files by itself.	Salvează automat fișierele modificate.
 	Saving	Salvare
+	Saving {}	Se salvează {}
 	Say which program to debug. Código remembers it in the project's .codigo folder. A native executable, a Python script or a Go file work.	Spuneți ce program să fie depanat. Código îl reține în folderul .codigo al proiectului. Funcționează un executabil nativ, un script Python sau un fișier Go.
 	Scroll past the end of the file	Derulează dincolo de sfârșitul fișierului
 	Scrolling	Derulare
@@ -778,6 +793,7 @@
 	That is not a server address such as gitlab.com.	Aceasta nu este o adresă de server precum gitlab.com.
 	That name is not valid.	Numele acesta nu este valid.
 	That path is outside the project.	Acea cale se află în afara proiectului.
+	The API key saved in another Nodalia app is used.	Se folosește cheia API salvată în altă aplicație Nodalia.
 	The answer had no code to put in.	Răspunsul nu avea cod de inserat.
 	The assistant is asking before it goes on.	Asistentul vă întreabă înainte de a continua.
 	The assistant is still answering.	Asistentul încă răspunde.

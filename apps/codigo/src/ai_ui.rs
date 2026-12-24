@@ -18,7 +18,8 @@ use codigo_ai::edits::{self, Change, FileEdit, Locate};
 use codigo_ai::normalize;
 use codigo_ai::prompts::{self, Task};
 use codigo_ai::run::{self, Approval, Event, Host, Job};
-use codigo_ai::tools::{Policy, Risk, Sandbox};
+use codigo_ai::secret::Owner;
+use codigo_ai::tools::{Done, Policy, Risk, Sandbox};
 use codigo_ai::{Config, Message, Provider};
 use codigo_engine::DocId;
 use codigo_text::Edit;
@@ -28,6 +29,7 @@ use nodalia_theme::font_size;
 use nodalia_theme::for_egui::color;
 
 use crate::app::{App, Msg};
+use crate::desk::{self, Begin, Work};
 use crate::i18n::{tr, trf};
 use crate::overlays::{heading, modal, Overlay, Shown};
 
@@ -67,6 +69,8 @@ pub struct ToolRow {
     pub id: String,
     pub call: Call,
     pub state: Ran,
+    /// An agent outside Código took it (`door.rs`), so the end of a run here does not end it.
+    pub outside: bool,
 }
 
 /// A step that waits for the person's yes.
@@ -74,6 +78,24 @@ pub struct Pending {
     pub call: Call,
     pub risk: Risk,
     reply: mpsc::Sender<bool>,
+}
+
+impl Pending {
+    pub fn new(call: Call, risk: Risk) -> (Pending, mpsc::Receiver<bool>) {
+        let (reply, answer) = mpsc::channel();
+        (Pending { call, risk, reply }, answer)
+    }
+
+    pub fn answer(self, yes: bool) {
+        // Whoever asked may have given up.
+        let _ = self.reply.send(yes);
+    }
+}
+
+/// A step of the run that is being done in the editor, and who waits for it.
+struct AtDesk {
+    work: Box<Work>,
+    reply: mpsc::Sender<Option<Done>>,
 }
 
 /// Where a proposed change stands.
@@ -113,6 +135,7 @@ pub struct AiPanel {
     /// Stops the run in progress; a new one is made for each run.
     pub cancel: Arc<AtomicBool>,
     pub approval: Option<Pending>,
+    at_desk: Vec<AtDesk>,
     pub input: String,
     pub with_selection: bool,
     pub busy: bool,
@@ -135,6 +158,52 @@ impl AiPanel {
         self.next_uid += 1;
         self.next_uid
     }
+
+    fn add_step(&mut self, call: Call, outside: bool) {
+        let uid = self.fresh_uid();
+        self.scroll_down = true;
+        self.turns.push(Turn {
+            uid,
+            edits: Vec::new(),
+            role: Who::Tool,
+            shown: String::new(),
+            sent: String::new(),
+            target: None,
+            tool: Some(ToolRow {
+                id: call.id.clone(),
+                call,
+                state: Ran::Running,
+                outside,
+            }),
+        });
+    }
+
+    fn end_step(&mut self, id: &str, outside: bool, state: Ran) {
+        if let Some(row) = self
+            .turns
+            .iter_mut()
+            .rev()
+            .filter_map(|t| t.tool.as_mut())
+            .find(|r| r.outside == outside && r.id == id)
+        {
+            row.state = state;
+        }
+    }
+}
+
+/// Show a step an agent outside Código takes.
+pub fn step_began(ai: &mut AiPanel, call: &Call) {
+    ai.add_step(call.clone(), true);
+}
+
+/// Show how a step of an agent outside Código ended.
+pub fn step_ended(ai: &mut AiPanel, id: &str, done: &Done) {
+    let state = if done.error {
+        Ran::Failed(done.text.clone())
+    } else {
+        Ran::Done(done.text.clone())
+    };
+    ai.end_step(id, true, state);
 }
 
 pub enum AiMsg {
@@ -150,8 +219,8 @@ pub enum AiMsg {
         target: Option<Target>,
         result: Result<String, String>,
     },
-    /// Whether a key is saved for the provider.
-    HasKey(Provider, bool),
+    /// Whose key is saved for the provider, if there is one.
+    HasKey(Provider, Option<Owner>),
     /// A key was kept, or why not.
     KeyStored(Provider, String, Result<(), String>),
     KeyRemoved(Provider, Result<(), String>),
@@ -165,6 +234,14 @@ pub enum AiMsg {
         serial: u64,
         approval: Approval,
         reply: mpsc::Sender<bool>,
+    },
+    /// The agent wants something done in the editor. The answer is `None` when it is the
+    /// project's files on disk that answer it.
+    Editor {
+        serial: u64,
+        call: Call,
+        sandbox: Sandbox,
+        reply: mpsc::Sender<Option<Done>>,
     },
     /// The agent's run ended.
     AgentDone {
@@ -194,7 +271,7 @@ pub(crate) fn config(app: &App) -> Config {
     }
 }
 
-fn policy(app: &App) -> Policy {
+pub(crate) fn policy(app: &App) -> Policy {
     Policy::from_id(&app.settings.ai_policy)
 }
 
@@ -771,6 +848,7 @@ fn send_agent(
                         ctx: ctx.clone(),
                         serial,
                         cancel: cancel.clone(),
+                        sandbox: sandbox.clone(),
                     };
                     let job = Job {
                         config: &cfg,
@@ -801,6 +879,25 @@ struct UiHost {
     ctx: egui::Context,
     serial: u64,
     cancel: Arc<AtomicBool>,
+    sandbox: Sandbox,
+}
+
+impl UiHost {
+    /// The window's answer, or `None` when the run is stopped or the window is gone.
+    fn wait<T>(&self, answer: &mpsc::Receiver<T>) -> Option<T> {
+        self.ctx.request_repaint();
+        loop {
+            match answer.recv_timeout(Duration::from_millis(200)) {
+                Ok(it) => return Some(it),
+                Err(mpsc::RecvTimeoutError::Timeout) => {
+                    if self.cancel.load(Ordering::Relaxed) {
+                        return None;
+                    }
+                }
+                Err(mpsc::RecvTimeoutError::Disconnected) => return None,
+            }
+        }
+    }
 }
 
 impl Host for UiHost {
@@ -819,22 +916,38 @@ impl Host for UiHost {
             approval: approval.clone(),
             reply,
         }));
-        if sent.is_err() {
-            return false;
-        }
-        self.ctx.request_repaint();
-        loop {
-            match answer.recv_timeout(Duration::from_millis(200)) {
-                Ok(yes) => return yes,
-                Err(mpsc::RecvTimeoutError::Timeout) => {
-                    if self.cancel.load(Ordering::Relaxed) {
-                        return false;
-                    }
-                }
-                Err(mpsc::RecvTimeoutError::Disconnected) => return false,
-            }
+        sent.is_ok() && self.wait(&answer).unwrap_or(false)
+    }
+
+    fn editor(&mut self, call: &Call) -> Option<Done> {
+        let (reply, answer) = mpsc::channel();
+        let sent = self.tx.send(Msg::Ai(AiMsg::Editor {
+            serial: self.serial,
+            call: call.clone(),
+            sandbox: self.sandbox.clone(),
+            reply,
+        }));
+        let answer = sent.ok().and_then(|()| self.wait(&answer));
+        answer.unwrap_or_else(|| Some(Done::err("stopped")))
+    }
+}
+
+/// Go on with what the agent has under way in the editor. Called once a frame.
+pub fn poll(app: &mut App) {
+    if app.ai.at_desk.is_empty() {
+        return;
+    }
+    let stopped = app.ai.cancel.load(Ordering::Relaxed);
+    for mut step in std::mem::take(&mut app.ai.at_desk) {
+        if stopped {
+            desk::abandon(app, &step.work);
+        } else if let Some(done) = desk::step(app, &mut step.work) {
+            let _ = step.reply.send(Some(done));
+        } else {
+            app.ai.at_desk.push(step);
         }
     }
+    app.egui_ctx().request_repaint_after(desk::LOOK_AGAIN);
 }
 
 fn send_chat(
@@ -987,37 +1100,14 @@ pub fn on_msg(app: &mut App, msg: AiMsg) {
                         tool: None,
                     });
                 }
-                Event::Start(call) => {
-                    let uid = app.ai.fresh_uid();
-                    app.ai.turns.push(Turn {
-                        uid,
-                        edits: Vec::new(),
-                        role: Who::Tool,
-                        shown: String::new(),
-                        sent: String::new(),
-                        target: None,
-                        tool: Some(ToolRow {
-                            id: call.id.clone(),
-                            call,
-                            state: Ran::Running,
-                        }),
-                    });
-                }
+                Event::Start(call) => app.ai.add_step(call, false),
                 Event::Done { id, error, text } => {
-                    if let Some(row) = app
-                        .ai
-                        .turns
-                        .iter_mut()
-                        .rev()
-                        .filter_map(|t| t.tool.as_mut())
-                        .find(|r| r.id == id)
-                    {
-                        row.state = if error {
-                            Ran::Failed(text)
-                        } else {
-                            Ran::Done(text)
-                        };
-                    }
+                    let state = if error {
+                        Ran::Failed(text)
+                    } else {
+                        Ran::Done(text)
+                    };
+                    app.ai.end_step(&id, false, state);
                 }
                 Event::Changed(path) => app.file_written_by_assistant(&path),
             }
@@ -1038,6 +1128,25 @@ pub fn on_msg(app: &mut App, msg: AiMsg) {
                 reply,
             });
         }
+        AiMsg::Editor {
+            serial,
+            call,
+            sandbox,
+            reply,
+        } => {
+            if serial != app.ai.serial || app.ai.cancel.load(Ordering::Relaxed) {
+                return;
+            }
+            match desk::begin(app, &sandbox, &call) {
+                Begin::Done(done) => {
+                    let _ = reply.send(Some(done));
+                }
+                Begin::Files => {
+                    let _ = reply.send(None);
+                }
+                Begin::Wait(work) => app.ai.at_desk.push(AtDesk { work, reply }),
+            }
+        }
         AiMsg::AgentDone {
             serial,
             mut entries,
@@ -1056,7 +1165,7 @@ pub fn on_msg(app: &mut App, msg: AiMsg) {
             app.ai.transcript = entries;
             // Tools that were still running when it ended did not finish.
             for row in app.ai.turns.iter_mut().filter_map(|t| t.tool.as_mut()) {
-                if row.state == Ran::Running {
+                if row.state == Ran::Running && !row.outside {
                     row.state = Ran::Failed(String::new());
                 }
             }
@@ -1082,14 +1191,14 @@ pub fn on_msg(app: &mut App, msg: AiMsg) {
         AiMsg::HasKey(provider, has) => {
             if let Overlay::AiSettings(s) = &mut app.overlay {
                 if s.provider == provider {
-                    s.has_key = Some(has);
+                    s.key = Some(has);
                 }
             }
         }
         AiMsg::KeyStored(provider, key, result) => {
             if let Overlay::AiSettings(s) = &mut app.overlay {
                 s.key_input.clear();
-                s.has_key = Some(true);
+                s.key = Some(Some(Owner::Codigo));
             }
             match result {
                 Ok(()) => app.toast(tr("Key saved in the system keyring.")),
@@ -1127,8 +1236,10 @@ pub fn on_msg(app: &mut App, msg: AiMsg) {
         AiMsg::KeyRemoved(provider, result) => {
             app.ai.session_keys.remove(&provider);
             if let Overlay::AiSettings(s) = &mut app.overlay {
-                s.has_key = Some(false);
+                s.key = None;
             }
+            // Without it, the key of another Nodalia app may be the one in use.
+            ask_has_key(app, provider);
             match result {
                 Ok(()) => app.toast(tr("Key removed.")),
                 Err(e) => app.toast(e),
@@ -1414,8 +1525,9 @@ fn proposal_card(ui: &mut Ui, look: &Look, proposal: &Proposal) -> Option<CardAc
 fn stop_run(app: &mut App) {
     app.ai.cancel.store(true, Ordering::Relaxed);
     if let Some(pending) = app.ai.approval.take() {
-        let _ = pending.reply.send(false);
+        pending.answer(false);
     }
+    crate::door::stop(app);
 }
 
 /// The words for a step: what it does, and to what.
@@ -1429,17 +1541,40 @@ fn tool_label(call: &Call) -> String {
         "edit_file" => trf("Editing {}", &[&what]),
         "write_file" => trf("Writing {}", &[&what]),
         "run_command" => trf("Running {}", &[&what]),
+        "editor_state" => tr("Looking at the editor").to_owned(),
+        "open_file" => trf("Opening {}", &[&what]),
+        "save_file" => trf("Saving {}", &[&what]),
+        "problems" => tr("Looking for problems").to_owned(),
+        "look_up" => trf("Looking up {}", &[&what]),
+        "rename_symbol" => trf("Renaming {}", &[&what]),
+        "format_file" => trf("Formatting {}", &[&what]),
+        "quality" => tr("Checking the code's quality").to_owned(),
         _ => what,
     }
 }
 
-fn tool_icon(call: &Call) -> &'static str {
+/// What a provider is called, in the person's language.
+pub(crate) fn provider_name(provider: Provider) -> &'static str {
+    match provider {
+        Provider::Ollama => tr("Ollama (this computer)"),
+        Provider::Custom => tr("OpenAI-compatible"),
+        named => named.name(),
+    }
+}
+
+pub(crate) fn tool_icon(call: &Call) -> &'static str {
     match call.name.as_str() {
         "list_files" => "folder",
         "read_file" => "file-text",
         "search" => "search",
         "edit_file" => "pencil",
         "write_file" => "plus",
+        "open_file" => "file-text",
+        "save_file" => "save",
+        "problems" => "warning",
+        "look_up" => "search",
+        "rename_symbol" | "format_file" => "pencil",
+        "quality" => "check",
         "run_command" => "terminal",
         _ => "code",
     }
@@ -1641,7 +1776,7 @@ pub fn panel(ui: &mut Ui, app: &mut App, look: &Look) -> Outcome {
                 let model = if model.is_empty() { "—" } else { model };
                 ui.add(
                     egui::Label::new(
-                        RichText::new(format!("{} · {}", cfg.provider.name(), model))
+                        RichText::new(format!("{} · {}", provider_name(cfg.provider), model))
                             .size(font_size::SMALL)
                             .color(color(p.text_secondary)),
                     )
@@ -1737,11 +1872,12 @@ pub fn panel(ui: &mut Ui, app: &mut App, look: &Look) -> Outcome {
                     }
                 }
             }
-            if let Some(pending) = &app.ai.approval {
+            let busy = app.ai.busy || app.door.working();
+            if let Some(pending) = app.ai.approval.as_ref().or(app.door.asking.as_ref()) {
                 if let Some(yes) = approval_card(ui, look, pending, policy(app)) {
                     answer = Some(yes);
                 }
-            } else if app.ai.busy {
+            } else if busy {
                 ui.add_space(6.0);
                 ui.horizontal(|ui| {
                     ui.add(egui::Spinner::new().size(12.0));
@@ -1750,8 +1886,8 @@ pub fn panel(ui: &mut Ui, app: &mut App, look: &Look) -> Outcome {
             }
         });
     if let Some(yes) = answer {
-        if let Some(pending) = app.ai.approval.take() {
-            let _ = pending.reply.send(yes);
+        if let Some(pending) = app.ai.approval.take().or_else(|| app.door.asking.take()) {
+            pending.answer(yes);
         }
     }
     if let Some(i) = apply_turn {
@@ -1815,7 +1951,7 @@ pub fn panel(ui: &mut Ui, app: &mut App, look: &Look) -> Outcome {
     );
     ui.horizontal(|ui| {
         let ready = !app.ai.input.trim().is_empty() && !app.ai.busy;
-        if app.ai.busy {
+        if app.ai.busy || app.door.working() {
             if crate::widgets::secondary_button(ui, look, tr("Stop"), true).clicked() {
                 stop_run(app);
             }
@@ -1828,10 +1964,10 @@ pub fn panel(ui: &mut Ui, app: &mut App, look: &Look) -> Outcome {
             RichText::new(if app.settings.ai_context {
                 trf(
                     "What is listed above goes to {} with your question.",
-                    &[cfg.provider.name()],
+                    &[provider_name(cfg.provider)],
                 )
             } else {
-                trf("Your question goes to {}.", &[cfg.provider.name()])
+                trf("Your question goes to {}.", &[provider_name(cfg.provider)])
             })
             .size(font_size::SMALL)
             .color(color(p.text_tertiary)),
@@ -1852,8 +1988,8 @@ pub struct AiSettings {
     pub inline_model: String,
     pub base_url: String,
     pub key_input: String,
-    /// Whether the keyring holds a key for the provider; `None` while it is being asked.
-    pub has_key: Option<bool>,
+    /// Whose key the keyring holds for the provider; `None` while it is being asked.
+    pub key: Option<Option<Owner>>,
 }
 
 pub fn open_settings(app: &mut App) {
@@ -1864,14 +2000,17 @@ pub fn open_settings(app: &mut App) {
         inline_model: app.settings.ai_inline_model.clone(),
         base_url: app.settings.ai_base_url.clone(),
         key_input: String::new(),
-        has_key: None,
+        key: None,
     });
     ask_has_key(app, cfg.provider);
 }
 
 fn ask_has_key(app: &App, provider: Provider) {
     spawn(app, move || {
-        AiMsg::HasKey(provider, codigo_ai::secret::load(provider).is_some())
+        AiMsg::HasKey(
+            provider,
+            codigo_ai::secret::find(provider).map(|(_, owner)| owner),
+        )
     });
 }
 
@@ -1896,7 +2035,7 @@ pub fn settings_overlay(
         ui.horizontal_wrapped(|ui| {
             for provider in Provider::ALL {
                 if ui
-                    .selectable_label(state.provider == provider, provider.name())
+                    .selectable_label(state.provider == provider, provider_name(provider))
                     .clicked()
                     && state.provider != provider
                 {
@@ -1931,9 +2070,12 @@ pub fn settings_overlay(
         if state.provider.needs_key() {
             ui.add_space(8.0);
             ui.label(
-                RichText::new(match state.has_key {
-                    Some(true) => tr("An API key is saved."),
-                    Some(false) => tr("No API key is saved yet."),
+                RichText::new(match state.key {
+                    Some(Some(Owner::Codigo)) => tr("An API key is saved."),
+                    Some(Some(Owner::Suite)) => {
+                        tr("The API key saved in another Nodalia app is used.")
+                    }
+                    Some(None) => tr("No API key is saved yet."),
                     None => tr("Looking for a saved key…"),
                 })
                 .size(font_size::SMALL)
@@ -1960,7 +2102,7 @@ pub fn settings_overlay(
                     ui,
                     look,
                     tr("Remove key"),
-                    state.has_key == Some(true),
+                    state.key == Some(Some(Owner::Codigo)),
                 )
                 .clicked()
                 {
@@ -1988,7 +2130,7 @@ pub fn settings_overlay(
         state.model.clear();
         state.base_url.clear();
         state.key_input.clear();
-        state.has_key = None;
+        state.key = None;
         ask_has_key(app, provider);
     }
     if save_key {
