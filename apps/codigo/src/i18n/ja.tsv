@@ -339,7 +339,7 @@
 	How long after the last edit.	最後の編集からどれくらい後か。
 	How much room each line takes, as a multiple of the font size.	各行が占める高さ。フォントサイズの倍率で指定します。
 	How the window looks and moves.	ウィンドウの見た目と動作。
-	Icon: Alan Turing, from his passport photograph at 16 (public domain).	アイコン: アラン・チューリング、16 歳のときのパスポート写真から（パブリックドメイン）。
+	Icon: Alan Turing	アイコン: アラン・チューリング
 	Import	インポート
 	Import a VS Code theme…	VS Code のテーマをインポート…
 	Imported the theme {}.	テーマ {} をインポートしました。

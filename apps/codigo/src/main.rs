@@ -120,9 +120,12 @@ fn main() -> ExitCode {
             .with_min_inner_size([760.0, 480.0]),
         ndl_controls,
     );
-    if let Some(icon) = icon::window_icon() {
-        viewport = viewport.with_icon(icon);
-    }
+    // The drawing the person chose in Preferences; the official one until they do.
+    let icon = nodalia_app_icon::Chooser::load(
+        &nodalia_app_icon::apps::CODIGO,
+        codigo_engine::paths::config_dir(),
+    );
+    viewport = viewport.with_icon(icon.window_icon());
     let options = eframe::NativeOptions {
         viewport,
         ..Default::default()
@@ -131,6 +134,9 @@ fn main() -> ExitCode {
         app::NAME,
         options,
         Box::new(move |cc| {
+            if let Err(e) = icon.install(&cc.egui_ctx) {
+                tracing::warn!("the app icon was not shown in the system: {e}");
+            }
             // Number fields and sliders follow the system's decimal mark.
             cc.egui_ctx
                 .options_mut(|o| o.decimal_separator = nodalia_region::system().decimal);

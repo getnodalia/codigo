@@ -435,6 +435,18 @@ impl Env<'_> {
                 &mut s.high_contrast,
             );
         });
+        if nodalia_app_icon::installed(ui.ctx()) {
+            let code = crate::i18n::current().code();
+            let title = nodalia_app_icon::texts(code).title;
+            cx.block(ui, title, |ui| {
+                let ink = nodalia_theme::for_egui::color(cx.look().palette.text_primary);
+                let font = nodalia_theme::engineering::panel_title();
+                ui.add_space(18.0);
+                ui.label(egui::RichText::new(title).font(font).color(ink));
+                ui.add_space(6.0);
+                nodalia_app_icon::preferences(ui, code);
+            });
+        }
         cx.section(ui, tr("Window"), |ui| {
             changed |= zoom(ui, cx, s, &mut st.zoom);
             let (moves, still) = (pictures::motion(true), pictures::motion(false));

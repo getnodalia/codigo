@@ -595,7 +595,7 @@ fn search_button(ui: &mut Ui, look: &Look, width: f32) -> egui::Response {
 
 /// The app icon, drawn from the embedded PNG.
 pub fn logo(ui: &mut Ui, size: f32) {
-    let texture = crate::icon::texture(ui.ctx());
+    let texture = crate::icon::texture(ui.ctx(), size);
     ui.add(
         egui::Image::new(&texture)
             .fit_to_exact_size(vec2(size, size))

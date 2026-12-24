@@ -33,6 +33,7 @@ egui.workspace = true
 nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "011120c7b1f10d776bd5383918013b0120861979" }
 nodalia-caption.workspace = true
 nodalia-open.workspace = true
+nodalia-app-icon.workspace = true
 nodalia-splash.workspace = true
 nodalia-theme.workspace = true
 nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00", features = ["egui"] }

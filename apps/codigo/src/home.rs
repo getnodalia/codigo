@@ -95,7 +95,7 @@ pub fn show(ui: &mut Ui, look: &Look, recent: &[PathBuf], open: bool) -> Option<
             thumbnail: None,
         })
         .collect();
-    let icon = crate::icon::texture(ui.ctx());
+    let icon = crate::icon::texture(ui.ctx(), 52.0);
     let version = trf("Version {}", &[env!("CARGO_PKG_VERSION")]);
     let (mut card, mut folder) = (None, None);
     let entry = office::file_view(ui, &home, &nav, |ui| {

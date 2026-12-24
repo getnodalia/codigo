@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! The loading banner: Código's portrait over a portrait of Jacquard woven from punched cards while the window gets ready.
+//! The loading banner: Código's icon over a portrait of Jacquard woven from punched cards while the window gets ready.
 
 use crate::i18n::{self, tr, Lang};
 use codigo_engine::Settings;
@@ -35,10 +35,10 @@ pub fn banner(ctx: &egui::Context, settings: &Settings) -> Option<Splash> {
         .with_status(tr("Starting…"))
         .with_backdrop_jpeg(BACKDROP)
         .with_credit(CREDIT);
-    if let Some((w, h, rgba)) = crate::icon::rgba() {
-        splash = splash.with_icon_rgba(rgba, w, h);
-    }
     let folder = Settings::file().and_then(|p| Some(p.parent()?.to_path_buf()));
+    let icon = nodalia_app_icon::Chooser::load(&nodalia_app_icon::apps::CODIGO, folder.clone())
+        .picture(256);
+    splash = splash.with_icon_rgba(icon.rgba, icon.width, icon.height);
     splash = splash.with_home(folder, &["settings.json"], i18n::current().code());
     if STAYS.contains(&settings.banner_stay) && settings.banner_stay > 0 {
         splash = splash.with_min_visible(Duration::from_secs(settings.banner_stay));
