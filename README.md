@@ -154,7 +154,7 @@ cargo fmt --all -- --check && cargo clippy --workspace --all-targets --locked --
 | GitHub | Status, diffs, staging, committing, cloning and public reads tried; reviews, the keyring and browser sign-in not yet run against a real account |
 | AI assistants | Context, edit proposals, the agent (edits files, runs commands, asks before dangerous ones), suggestions as you type, Edit with AI, commit messages, change review and `@codebase` tried against a local OpenAI-compatible server; the Anthropic and OpenAI services not yet |
 | Agents over MCP | The open window driven through `codigo --mcp` on Linux by a test client, with `rust-analyzer`; other MCP clients, macOS and Windows not tried yet |
-| App icon | Done: portrait of Alan Turing |
+| App icon | Done: the face of Alan Turing, with two more drawings to choose in Preferences |
 | Nodalia interface | Done: Nodalia theme and icons, rounded islands, main menu, Nodalia window controls on Linux |
 | Global menu | Done on Linux (D-Bus), in the top bar of the shell |
 | Installable packages | Linux, macOS (DMG) and Windows (MSI and zip), with an in-app update check |

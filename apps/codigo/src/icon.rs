@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! The app icon: Alan Turing, who defined what a program can compute, from his passport photograph
-//! at 16 (Wikimedia Commons, public domain), in black and white on Código's green. The same
-//! PNG is the window icon and the logo drawn in the app.
+//! The official app icon: the face of Alan Turing, who defined what a program can compute, drawn
+//! by Nodalia in nodalia-design (`packages/app-icon`).
+//! The same PNG is the logo drawn in the app. The window shows the drawing the person picked in
+//! Preferences (`nodalia-app-icon`).
 
 use egui::{ColorImage, TextureHandle, TextureOptions};
 
-/// 256 px, the size the window and the in-app logo use.
+/// 256 px, enough for the in-app logo.
 const PNG: &[u8] =
     include_bytes!("../../../assets/icons/hicolor/256x256/apps/dev.danielmiguelt.Codigo.png");
 
-/// Who the portrait is and where it comes from, for About.
-pub const CREDIT: &str = "Icon: Alan Turing, from his passport photograph at 16 (public domain).";
+/// Whose face it is, for About.
+pub const CREDIT: &str = "Icon: Alan Turing";
 
 /// Decode the icon into RGBA pixels: `(width, height, rgba)`.
 pub fn rgba() -> Option<(u32, u32, Vec<u8>)> {
@@ -38,15 +39,6 @@ pub fn rgba() -> Option<(u32, u32, Vec<u8>)> {
         png::ColorType::Indexed => return None,
     };
     Some((info.width, info.height, rgba))
-}
-
-pub fn window_icon() -> Option<egui::IconData> {
-    let (width, height, rgba) = rgba()?;
-    Some(egui::IconData {
-        rgba,
-        width,
-        height,
-    })
 }
 
 /// The icon as a texture, decoded once per context.

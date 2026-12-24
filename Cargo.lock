@@ -753,6 +753,7 @@ dependencies = [
  "codigo-workspace",
  "eframe",
  "egui",
+ "nodalia-app-icon",
  "nodalia-assistant",
  "nodalia-caption",
  "nodalia-global-menu",
@@ -2626,6 +2627,19 @@ dependencies = [
  "cfg_aliases 0.2.2",
  "libc",
  "memoffset",
+]
+
+[[package]]
+name = "nodalia-app-icon"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=7b395c8ae218fc9fa82d0f4e0ee3bd006455fdd7#7b395c8ae218fc9fa82d0f4e0ee3bd006455fdd7"
+dependencies = [
+ "egui",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "png 0.18.1",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]

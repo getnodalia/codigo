@@ -339,7 +339,7 @@
 	How long after the last edit.	上次编辑后等待多久。
 	How much room each line takes, as a multiple of the font size.	每行占用的宽度，以字号的倍数表示。
 	How the window looks and moves.	窗口的外观与移动方式。
-	Icon: Alan Turing, from his passport photograph at 16 (public domain).	图标：艾伦·图灵 16 岁时的护照照片（公有领域）。
+	Icon: Alan Turing	图标：艾伦·图灵
 	Import	导入
 	Import a VS Code theme…	导入 VS Code 主题…
 	Imported the theme {}.	已导入主题 {}。
