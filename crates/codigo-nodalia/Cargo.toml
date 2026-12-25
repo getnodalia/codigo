@@ -11,7 +11,7 @@ publish = false
 
 [dependencies]
 # Without its `egui` feature the theme crate has no dependencies: it only names the accents.
-nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "011120c7b1f10d776bd5383918013b0120861979" }
+nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "1c522c3b3e2ba539c4cb0862f4303141004a6c69" }
 
 [dev-dependencies]
 tempfile.workspace = true

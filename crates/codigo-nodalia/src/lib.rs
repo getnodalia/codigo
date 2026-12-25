@@ -21,7 +21,7 @@ use std::path::{Path, PathBuf};
 pub use nodalia_theme::Accent;
 
 /// The `nodalia-design` commit the template depends on: the one Código itself is built with.
-pub const THEME_REV: &str = "011120c7b1f10d776bd5383918013b0120861979";
+pub const THEME_REV: &str = "1c522c3b3e2ba539c4cb0862f4303141004a6c69";
 /// The `getnodalia/foundation` commit the template's CI calls.
 pub const FOUNDATION_REV: &str = "e756876881280ba136ec527be594f616c9a65a5a";
 

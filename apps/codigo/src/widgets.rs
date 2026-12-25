@@ -11,13 +11,17 @@ use nodalia_theme::{Accent, Mode};
 /// the colour of what it is, all `ink` when disabled or tinted, or the bold glyph when there is no
 /// drawing.
 pub fn suite_icon(painter: &egui::Painter, rect: egui::Rect, icon: &icons::Icon, ink: Color32) {
+    icons::suite::paint_color_tool(painter, rect, icon, ink, accent(painter));
+}
+
+/// Código's accent in the theme `painter` draws in.
+fn accent(painter: &egui::Painter) -> Color32 {
     let mode = if painter.ctx().global_style().visuals.dark_mode {
         Mode::Dark
     } else {
         Mode::Light
     };
-    let accent = color(nodalia_theme::engineering::palette(mode, Accent::Codigo).accent_default);
-    icons::suite::paint_color_tool(painter, rect, icon, ink, accent);
+    color(nodalia_theme::engineering::palette(mode, Accent::Codigo).accent_default)
 }
 
 /// Paint an NDL icon in a square of `size` points.
@@ -145,26 +149,27 @@ fn paint_icon_button(
     }
     let ink = if active { color(p.accent_text) } else { idle };
     let inset = (rect.width() * 0.21).round();
-    paint_named(ui.painter(), rect.shrink(inset), name, ink);
+    paint_system(ui.painter(), rect.shrink(inset), name, ink);
 }
 
-/// Paint an icon by name: the Nodalia set, or one of the few drawn in `glyphs`.
+/// Paint an icon by name, a tool in the colours of what it is: the Nodalia set or a brand's mark.
 pub fn paint_named(painter: &egui::Painter, rect: egui::Rect, name: &str, ink: Color32) {
-    use crate::glyphs::{self, Glyph};
     if let Some(brand) = crate::brand::Brand::from_icon_name(name) {
         crate::brand::paint(painter, rect, brand, ink);
-        return;
-    }
-    let glyph = match name {
-        "bug" => Some(Glyph::Bug),
-        "step-over" => Some(Glyph::StepOver),
-        "step-out" => Some(Glyph::StepOut),
-        _ => None,
-    };
-    if let Some(g) = glyph {
-        glyphs::paint(painter, rect, g, ink);
     } else if let Some(i) = icons::get(name) {
         suite_icon(painter, rect, i, ink);
+    } else if let Some(drawing) = icons::suite::get(name) {
+        icons::suite::paint_color_drawing(painter, rect, drawing, ink, accent(painter));
+    }
+}
+
+/// [`paint_named`] for the system icons of a bar: in `ink`, with the app's accent on their node, as
+/// in every Nodalia app.
+fn paint_system(painter: &egui::Painter, rect: egui::Rect, name: &str, ink: Color32) {
+    if let Some(i) = icons::get(name) {
+        icons::suite::paint_tool(painter, rect, i, ink, accent(painter));
+    } else {
+        paint_named(painter, rect, name, ink);
     }
 }
 
