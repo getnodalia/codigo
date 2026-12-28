@@ -201,6 +201,7 @@ const CODE_FONT: &str = "codigo-code-font";
 /// family leaves the built-in code font. Returns whether the family was found and loaded.
 pub fn install(ctx: &egui::Context, family: &str, known: &[Family]) -> bool {
     let mut defs = nodalia_theme::engineering::font_definitions();
+    nodalia_arco::install!(egui, defs, TECHNICAL);
     let mut loaded = false;
     if !family.is_empty() {
         if let Some(found) = known.iter().find(|f| f.name == family) {
