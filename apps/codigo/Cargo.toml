@@ -14,7 +14,7 @@ name = "codigo"
 path = "src/main.rs"
 
 [dependencies]
-nodalia-arco = { git = "https://github.com/getnodalia/foundation", rev = "230b07dc968cd1d6dcfa50edc93f8310b3ea815a" }
+nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "fc16246ffac003508b4afcb09c177f171c8f169b" }
 nodalia-region.workspace = true
 codigo-text.workspace = true
 unicode-width.workspace = true

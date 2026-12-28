@@ -2646,7 +2646,7 @@ dependencies = [
 [[package]]
 name = "nodalia-arco"
 version = "1.250.0"
-source = "git+https://github.com/getnodalia/foundation?rev=230b07dc968cd1d6dcfa50edc93f8310b3ea815a#230b07dc968cd1d6dcfa50edc93f8310b3ea815a"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=fc16246ffac003508b4afcb09c177f171c8f169b#fc16246ffac003508b4afcb09c177f171c8f169b"
 
 [[package]]
 name = "nodalia-assistant"
