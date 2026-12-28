@@ -14,6 +14,7 @@ name = "codigo"
 path = "src/main.rs"
 
 [dependencies]
+nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "48b31a2c56e357e1d02616ac48fe7f03220eba20", features = ["color-emoji"] }
 nodalia-region.workspace = true
 codigo-text.workspace = true
 unicode-width.workspace = true

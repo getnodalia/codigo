@@ -754,6 +754,7 @@ dependencies = [
  "eframe",
  "egui",
  "nodalia-app-icon",
+ "nodalia-arco",
  "nodalia-assistant",
  "nodalia-caption",
  "nodalia-global-menu",
@@ -2640,6 +2641,14 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "png 0.18.1",
  "windows-sys 0.59.0",
+]
+
+[[package]]
+name = "nodalia-arco"
+version = "1.250.0"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=48b31a2c56e357e1d02616ac48fe7f03220eba20#48b31a2c56e357e1d02616ac48fe7f03220eba20"
+dependencies = [
+ "epaint",
 ]
 
 [[package]]
