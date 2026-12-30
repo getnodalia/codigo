@@ -357,7 +357,10 @@ impl App {
         i18n::set(Lang::from_setting(&settings.language));
         // The Engineering suite's type: Arco Técnica for the interface and Arco Mono for the
         // editor and every value, with egui's faces and the system's behind them.
-        nodalia_theme::engineering::install_fonts(egui_ctx);
+        let mut fonts = nodalia_theme::engineering::font_definitions();
+        nodalia_arco::install_emoji(&mut fonts);
+        egui_ctx.set_fonts(fonts);
+        nodalia_theme::engineering::apply_text_styles(egui_ctx);
         let (tx, rx) = channel();
         let wake = egui_ctx.clone();
         opener.set_wake(move || wake.request_repaint());
