@@ -14,8 +14,10 @@ Every asset in this repository, with its author, source and licence. Code is `MI
 | `assets/splash/codigo.jpg` | Loading banner background: portrait of Joseph Marie Jacquard woven in silk on a loom driven by punched cards (1839), detail, 1280 px wide, the weave's colour noise softened. SHA-256 `62c7b7908c60b588e331feade3c7f066c40bae0d096fc817b69b8592ca9acae8` | Didier, Petit et Cie | [The Metropolitan Museum of Art, object 222531](https://www.metmuseum.org/art/collection/search/222531) | CC0-1.0 (The Met Open Access; public domain) |
 
 Interface icons, colours and the window controls are drawn by `nodalia-theme`, from
-[nodalia-design](https://github.com/getnodalia/nodalia-design) (MIT). Interface text uses egui's
-default fonts (Ubuntu Light, Hack, Noto Emoji and emoji-icon-font, under their own open licences,
-inside the `epaint` crate). Characters those fonts lack are drawn with fonts already installed on
+[nodalia-design](https://github.com/getnodalia/nodalia-design) (MIT). Interface text uses
+Nodalia Arco Técnica, and the editor and the terminal Nodalia Arco Mono, both by Nodalia
+contributors ([OFL-1.1](https://openfontlicense.org), inside `nodalia-theme`), with egui's default
+fonts behind them (Ubuntu Light, Hack, Noto Emoji and emoji-icon-font, under their own open
+licences, inside the `epaint` crate). Characters those fonts lack are drawn with fonts already installed on
 the computer, read at run time and never shipped. Syntax grammars come from the `tree-sitter-*`
 crates (MIT).
