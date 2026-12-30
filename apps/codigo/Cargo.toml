@@ -30,7 +30,7 @@ codigo-quality.workspace = true
 codigo-nodalia.workspace = true
 eframe.workspace = true
 egui.workspace = true
-nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "e405e3ef87c452e58feb13b2a6eb5c54aed5a99c" }
+nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "3d989dea7be34935298499a29b784ec4d9ae8a40" }
 nodalia-caption.workspace = true
 nodalia-open.workspace = true
 nodalia-app-icon.workspace = true
