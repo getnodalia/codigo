@@ -24,6 +24,7 @@ use nodalia_theme::for_egui::color;
 use crate::layout::{self, cells_of};
 use codigo_engine::settings::CursorStyle;
 use codigo_engine::theme::{Colors, Rgb, Slot};
+use codigo_text::emoji::emoji_sequences;
 
 /// Word wrap needs a row count for every line; beyond this many lines it is not offered.
 pub const WRAP_LINE_LIMIT: usize = 50_000;
@@ -429,6 +430,8 @@ struct Laid {
     rows: Vec<(usize, usize)>,
     /// The byte offset of each character, and one more for the end.
     bytes: Vec<usize>,
+    /// Emoji made of several characters, drawn as one.
+    emoji: Vec<(usize, usize)>,
 }
 
 fn lay(buffer: &Buffer, line: usize, wrap_cols: usize) -> Laid {
@@ -440,7 +443,9 @@ fn lay(buffer: &Buffer, line: usize, wrap_cols: usize) -> Laid {
         vec![(0, cells.len().saturating_sub(1))]
     };
     let bytes = byte_of_chars(&text);
+    let emoji = emoji_sequences(&text);
     Laid {
+        emoji,
         text,
         cells,
         rows,
@@ -1749,7 +1754,9 @@ fn paint_row(
         (Some(from), Some(to)) => laid.text.get(*from..*to).unwrap_or_default(),
         _ => "",
     };
-    for (k, c) in window.chars().enumerate() {
+    let mut sequence = laid.emoji.partition_point(|s| s.1 <= first);
+    let mut letters = window.chars().enumerate().peekable();
+    while let Some((k, c)) = letters.next() {
         let i = first + k;
         let cell = laid
             .cells
@@ -1773,6 +1780,29 @@ fn paint_row(
             Some(s) if s.start <= byte => c32(opts.colors.scope(s.scope)),
             _ => plain,
         };
+        while laid.emoji.get(sequence).is_some_and(|s| s.1 <= i) {
+            sequence += 1;
+        }
+        let whole = laid.emoji.get(sequence).filter(|s| s.0 <= i);
+        let picture = match whole {
+            Some((start, _)) if *start != i => continue,
+            Some((_, end)) => bytes
+                .get(*end)
+                .and_then(|to| laid.text.get(byte..*to))
+                .unwrap_or_default(),
+            // U+FE0E asks for the plain drawing.
+            None if letters.peek().is_some_and(|(_, c)| *c == '\u{FE0E}') => "",
+            None if c.is_ascii() => "",
+            None => laid.text.get(byte..byte + c.len_utf8()).unwrap_or_default(),
+        };
+        if !picture.is_empty() {
+            let cells = (next - cell) as f32;
+            let place = Rect::from_min_size(pos2(x, y), vec2(cells * m.cw, m.row_h));
+            if crate::fonts::paint_emoji(painter, place, picture, m.font.size) {
+                flush(&mut run, run_x, run_ink);
+                continue;
+            }
+        }
         match c {
             '\t' => {
                 flush(&mut run, run_x, run_ink);

@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Where the caret goes: graphemes, words, display columns.
 
+use std::borrow::Cow;
+
 use ropey::Rope;
 use unicode_segmentation::UnicodeSegmentation;
 use unicode_width::UnicodeWidthChar;
 
 use crate::edit::line_end_char;
+use crate::emoji::{emoji_sequences, sequence_width};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CharClass {
@@ -191,9 +194,12 @@ pub fn char_width(c: char, col: usize, tab_width: usize) -> usize {
 pub fn display_col(rope: &Rope, idx: usize, tab_width: usize) -> usize {
     let idx = idx.min(rope.len_chars());
     let start = rope.line_to_char(rope.char_to_line(idx));
+    let text = Cow::<str>::from(rope.slice(start..idx));
+    let (sequences, mut next) = (emoji_sequences(&text), 0);
     let mut col = 0;
-    for c in rope.slice(start..idx).chars() {
-        col += char_width(c, col, tab_width);
+    for (i, c) in text.chars().enumerate() {
+        col += sequence_width(&sequences, &mut next, i)
+            .unwrap_or_else(|| char_width(c, col, tab_width));
     }
     col
 }
@@ -202,10 +208,13 @@ pub fn display_col(rope: &Rope, idx: usize, tab_width: usize) -> usize {
 pub fn offset_at_display_col(rope: &Rope, line: usize, col: usize, tab_width: usize) -> usize {
     let start = rope.line_to_char(line.min(rope.len_lines().saturating_sub(1)));
     let end = line_end_char(rope, line);
+    let text = Cow::<str>::from(rope.slice(start..end));
+    let (sequences, mut next) = (emoji_sequences(&text), 0);
     let mut at = 0;
     let mut idx = start;
-    for c in rope.slice(start..end).chars() {
-        let w = char_width(c, at, tab_width);
+    for (i, c) in text.chars().enumerate() {
+        let w = sequence_width(&sequences, &mut next, i)
+            .unwrap_or_else(|| char_width(c, at, tab_width));
         if at + w > col && at + w - col > col.saturating_sub(at) {
             break;
         }
@@ -235,6 +244,17 @@ mod tests {
             "e + combining accent"
         );
         assert_eq!(prev_grapheme(&rope, line2 + 2), line2);
+    }
+
+    /// Up and Down keep the column past an emoji made of several characters.
+    #[test]
+    fn an_emoji_sequence_is_two_columns() {
+        let rope = Rope::from_str("👍🏽🇪🇸ab\n0123456\n");
+        assert_eq!(display_col(&rope, 4, 4), 4);
+        assert_eq!(display_col(&rope, 5, 4), 5);
+        assert_eq!(offset_at_display_col(&rope, 0, 4, 4), 4);
+        assert_eq!(offset_at_display_col(&rope, 0, 2, 4), 2);
+        assert_eq!(offset_at_display_col(&rope, 0, 5, 4), 5);
     }
 
     #[test]

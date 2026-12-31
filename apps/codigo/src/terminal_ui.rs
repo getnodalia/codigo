@@ -9,6 +9,7 @@ use codigo_engine::{tasks, Cmd, TaskKind};
 use codigo_term::keys::{self, Key as TKey, Mods};
 use codigo_term::links::{self, FileRef};
 use codigo_term::{Color, Spec, Status, Terminal, Waker};
+use codigo_text::emoji;
 use egui::{pos2, vec2, Event, FontId, Key, Rect, Sense, Stroke, Ui};
 use nodalia_theme::creator::Look;
 use nodalia_theme::for_egui::color;
@@ -223,6 +224,21 @@ fn indexed(look: &Look, i: u8) -> egui::Color32 {
             egui::Color32::from_rgb(g, g, g)
         }
     }
+}
+
+/// A terminal keeps the two letters of a flag, and a hand and its skin tone, in cells of their own.
+/// The emoji they make together, and how many columns on its second half is.
+fn with_next<'a>(text: &str, cell: impl Fn(u16) -> &'a str) -> Option<(String, u16)> {
+    let first = text.chars().next().filter(|c| !c.is_ascii())?;
+    let by = if emoji::is_flag_letter(first) { 1 } else { 2 };
+    let next = cell(by);
+    let second = next.chars().next()?;
+    let fits = match by {
+        1 => emoji::is_flag_letter(second),
+        _ => emoji::is_skin_tone(second),
+    };
+    let both = format!("{text}{next}");
+    (fits && emoji::emoji_sequences(&both) == [(0, both.chars().count())]).then_some((both, by))
 }
 
 fn resolve(look: &Look, c: Color, default: egui::Color32) -> egui::Color32 {
@@ -679,6 +695,8 @@ pub fn show(ui: &mut Ui, app: &mut App, look: &Look) {
                     run.clear();
                 }
             };
+            // The column of an emoji's second half, already drawn with the first.
+            let mut joined = None;
             for col in 0..cols {
                 let Some(cell) = screen.cell(row, col) else {
                     continue;
@@ -734,6 +752,25 @@ pub fn show(ui: &mut Ui, app: &mut App, look: &Look) {
                 let plain = text == " ";
                 if cell.is_wide() || fg != run_ink || cell.bold() || cell.underline() {
                     flush(&mut run, run_start, run_ink);
+                }
+                if joined == Some(col) {
+                    continue;
+                }
+                let picture = with_next(text, |by| {
+                    screen.cell(row, col + by).map_or("", |c| c.contents())
+                });
+                let (picture, by) = picture
+                    .as_ref()
+                    .map_or((text, 0), |(both, by)| (both.as_str(), *by));
+                let cells = if by == 1 { 2.0 } else { width };
+                let place = Rect::from_min_size(
+                    pos2(inner.left() + f32::from(col) * cw, y),
+                    vec2(cw * cells, row_h),
+                );
+                if crate::fonts::paint_emoji(&painter, place, picture, font.size) {
+                    flush(&mut run, run_start, run_ink);
+                    joined = (by > 0).then_some(col + by);
+                    continue;
                 }
                 if cell.is_wide() || cell.bold() || cell.underline() {
                     painter.text(
@@ -800,4 +837,29 @@ fn resolve_ref(root: Option<&std::path::Path>, reference: &FileRef) -> Option<Pa
         root?.join(named)
     };
     path.is_file().then_some(path)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::with_next;
+
+    #[test]
+    fn a_flag_and_a_skin_tone_join_their_two_cells() {
+        // A flag's letters sit in neighbouring cells; a skin tone, two columns on, past the hand's
+        // second column.
+        let row = |cells: [&'static str; 3]| move |by: u16| cells[usize::from(by)];
+        assert_eq!(
+            with_next("🇪", row(["🇪", "🇸", ""])),
+            Some(("🇪🇸".to_owned(), 1))
+        );
+        assert_eq!(
+            with_next("👍", row(["👍", "", "🏽"])),
+            Some(("👍🏽".to_owned(), 2))
+        );
+        // What only stands beside it stays apart.
+        assert_eq!(with_next("👍", row(["👍", "", "👍"])), None);
+        assert_eq!(with_next("🇪", row(["🇪", "a", ""])), None);
+        assert_eq!(with_next("a", row(["a", "b", "🏽"])), None);
+        assert_eq!(with_next("é", row(["é", "", "🏽"])), None);
+    }
 }
