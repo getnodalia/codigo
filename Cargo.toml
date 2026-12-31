@@ -27,7 +27,7 @@ repository = "https://github.com/getnodalia/codigo"
 authors = ["Nodalia"]
 
 [workspace.dependencies]
-nodalia-region = { git = "https://github.com/getnodalia/nodalia-design", rev = "52cb30424ba9668129deaf54a210c6ba4ea83802" }
+nodalia-region = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
 codigo-text = { path = "crates/codigo-text" }
 codigo-syntax = { path = "crates/codigo-syntax" }
 codigo-workspace = { path = "crates/codigo-workspace" }
@@ -61,17 +61,17 @@ tempfile = "3"
 tree-sitter = "0.27"
 streaming-iterator = "0.1"
 
-eframe = { version = "0.37", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "system_fonts", "wayland", "x11"] }
-egui = "0.37"
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "system_fonts", "wayland", "x11"] }
+egui = "0.38"
 # Files and folders opened from the file manager: the command line, the macOS open-documents
 # Apple event and the hand-over to the Código already running.
-nodalia-caption = { git = "https://github.com/getnodalia/nodalia-design", rev = "e862fd8e6151bde3903a45d0f659fd0087652011" }
-nodalia-open = { git = "https://github.com/getnodalia/nodalia-design", rev = "9f6840e101ee411be1e8e2105f797dbe593b37fe" }
-nodalia-secrets = { git = "https://github.com/getnodalia/nodalia-design", rev = "6c87950ab99b50e07fd9c9aa421de8b371c54305" }
+nodalia-caption = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
+nodalia-open = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
+nodalia-secrets = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
 # The loading banner and the eframe wrapper that shows it while the app gets ready.
-nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev = "39bd314b7a2cb09b6634251e7f200e9ddbad7ec3", features = ["egui"] }
-nodalia-splash = { git = "https://github.com/getnodalia/nodalia-design", rev = "b015b4a21a26275705ae4d8d24bdbe20ecb3936d", features = ["glow", "jpeg"] }
-nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "9b0cbafc101ee15a931d1e24282c58ba44459e0b", features = ["egui", "creator", "engineering"] }
+nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2", features = ["egui"] }
+nodalia-splash = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2", features = ["glow", "jpeg"] }
+nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2", features = ["egui", "creator", "engineering"] }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
