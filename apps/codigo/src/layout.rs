@@ -4,8 +4,9 @@
 //! The editor draws on a fixed grid so that a position on screen and a character offset can be
 //! converted into each other with arithmetic, not by asking a font. A tab is as many cells as it
 //! takes to reach the next tab stop, a wide character (CJK, most emoji) takes two, a combining
-//! mark none.
+//! mark none. An emoji of several characters (a flag, a skin tone) takes two in all.
 
+use codigo_text::emoji::{emoji_sequences, sequence_width};
 use unicode_width::UnicodeWidthChar;
 
 /// Cells a character takes when it starts at cell `col`.
@@ -23,10 +24,12 @@ pub fn char_cells(c: char, col: usize, tab: usize) -> usize {
 /// The cell each character of `line` starts at, plus one more for its end: `len == chars + 1`.
 pub fn cells_of(line: &str, tab: usize) -> Vec<u32> {
     let mut out = Vec::with_capacity(line.len() + 1);
+    let (sequences, mut next) = (emoji_sequences(line), 0);
     let mut col = 0usize;
-    for c in line.chars() {
+    for (i, c) in line.chars().enumerate() {
         out.push(col as u32);
-        col = col.saturating_add(char_cells(c, col, tab));
+        let cells = sequence_width(&sequences, &mut next, i);
+        col = col.saturating_add(cells.unwrap_or_else(|| char_cells(c, col, tab)));
     }
     out.push(col as u32);
     out
@@ -37,9 +40,11 @@ pub fn width_of(line: &str, tab: usize) -> usize {
     if line.is_ascii() && !line.contains('\t') {
         return line.len();
     }
+    let (sequences, mut next) = (emoji_sequences(line), 0);
     let mut col = 0usize;
-    for c in line.chars() {
-        col = col.saturating_add(char_cells(c, col, tab));
+    for (i, c) in line.chars().enumerate() {
+        let cells = sequence_width(&sequences, &mut next, i);
+        col = col.saturating_add(cells.unwrap_or_else(|| char_cells(c, col, tab)));
     }
     col
 }
@@ -95,13 +100,14 @@ pub fn char_at_col(cells: &[u32], from: usize, to: usize, col: f32) -> usize {
     if i > to {
         return to;
     }
-    let before = cells.get(i - 1).copied().unwrap_or(0) as f32;
-    let here = cells.get(i).copied().unwrap_or(0) as f32;
-    // Nearer to the character on the left or the right of the boundary.
-    if target - before < here - target {
-        i - 1
+    let before = cells.get(i - 1).copied().unwrap_or(0);
+    let here = cells.get(i).copied().unwrap_or(0);
+    // Nearer to the character on the left or the right of the boundary. Never land behind a
+    // letter's combining mark or inside an emoji: characters that share a cell go together.
+    if target - (before as f32) < here as f32 - target {
+        from + slice.partition_point(|c| *c < before)
     } else {
-        i
+        from + slice.partition_point(|c| *c <= here) - 1
     }
 }
 
@@ -119,6 +125,20 @@ mod tests {
         assert_eq!(width_of("a\tb", 4), 5);
         assert_eq!(width_of("", 4), 0);
         assert_eq!(char_cells('\t', 3, 4), 1);
+    }
+
+    #[test]
+    fn an_emoji_of_several_characters_takes_two_cells() {
+        assert_eq!(cells_of("🇪🇸a", 4), vec![0, 2, 2, 3]);
+        assert_eq!(cells_of("❤️a", 4), vec![0, 2, 2, 3]);
+        assert_eq!(width_of("a👍🏽b👨‍👩‍👧", 4), 6);
+        // a click lands before or after the whole emoji
+        let cells = cells_of("a🇪🇸b", 4);
+        assert_eq!(char_at_col(&cells, 0, 4, 1.2), 1);
+        assert_eq!(char_at_col(&cells, 0, 4, 2.6), 3);
+        let accent = cells_of("e\u{301}x", 4);
+        assert_eq!(char_at_col(&accent, 0, 3, 0.9), 2);
+        assert_eq!(char_at_col(&accent, 0, 3, 0.2), 0);
     }
 
     #[test]

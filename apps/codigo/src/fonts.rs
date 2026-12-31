@@ -201,7 +201,7 @@ const CODE_FONT: &str = "codigo-code-font";
 /// family leaves the built-in code font. Returns whether the family was found and loaded.
 pub fn install(ctx: &egui::Context, family: &str, known: &[Family]) -> bool {
     let mut defs = nodalia_theme::engineering::font_definitions();
-    nodalia_arco::install!(egui, defs, TECHNICAL);
+    nodalia_arco::install_emoji(&mut defs);
     let mut loaded = false;
     if !family.is_empty() {
         if let Some(found) = known.iter().find(|f| f.name == family) {
@@ -220,6 +220,27 @@ pub fn install(ctx: &egui::Context, family: &str, known: &[Family]) -> bool {
     ctx.set_fonts(defs);
     nodalia_theme::engineering::apply_text_styles(ctx);
     loaded
+}
+
+/// Draws `text` as a colour emoji in the middle of `cell`, or says no when it is not one. The code
+/// font has its own ❤, ⚠ or digits, so `❤️` and `1️⃣` must be asked of the emoji font by name.
+pub fn paint_emoji(painter: &egui::Painter, cell: egui::Rect, text: &str, size: f32) -> bool {
+    if !egui::epaint::text::has_emoji_presentation(text) {
+        return false;
+    }
+    let family = FontFamily::Name(nodalia_arco::EMOJI_NAME.into());
+    if !painter.fonts(|f| f.definitions().families.contains_key(&family)) {
+        return false;
+    }
+    painter.text(
+        cell.center(),
+        egui::Align2::CENTER_CENTER,
+        text,
+        // in a single cell of the terminal, a little smaller so it does not cover its neighbours
+        egui::FontId::new(size.min(cell.width() * 1.3), family),
+        egui::Color32::WHITE,
+    );
+    true
 }
 
 #[cfg(test)]

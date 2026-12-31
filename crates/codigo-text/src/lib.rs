@@ -20,6 +20,7 @@
 
 pub mod buffer;
 pub mod edit;
+pub mod emoji;
 pub mod encoding;
 pub mod fold;
 pub mod history;

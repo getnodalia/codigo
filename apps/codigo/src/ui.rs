@@ -2319,7 +2319,7 @@ mod rail_tests {
             assert!(!label.is_empty());
             let known = nodalia_theme::icons::get(glyph).is_some()
                 || crate::brand::Brand::from_icon_name(glyph).is_some()
-                || *glyph == "bug";
+                || nodalia_theme::icons::suite::get(glyph).is_some();
             assert!(known, "{glyph}");
         }
     }

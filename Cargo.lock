@@ -22,7 +22,7 @@ dependencies = [
  "atspi-common",
  "phf",
  "serde",
- "zvariant 5.15.1",
+ "zvariant 5.15.2",
 ]
 
 [[package]]
@@ -78,7 +78,7 @@ dependencies = [
  "futures-lite",
  "futures-util",
  "serde",
- "zbus 5.19.0",
+ "zbus 5.19.2",
 ]
 
 [[package]]
@@ -392,11 +392,11 @@ dependencies = [
  "enumflags2",
  "serde",
  "static_assertions",
- "zbus 5.19.0",
+ "zbus 5.19.2",
  "zbus-lockstep",
  "zbus-lockstep-macros",
  "zbus_names 4.3.5",
- "zvariant 5.15.1",
+ "zvariant 5.15.2",
 ]
 
 [[package]]
@@ -407,7 +407,7 @@ checksum = "2230e48787ed3eb4088996eab66a32ca20c0b67bbd4fd6cdfe79f04f1f04c9fc"
 dependencies = [
  "atspi-common",
  "serde",
- "zbus 5.19.0",
+ "zbus 5.19.2",
 ]
 
 [[package]]
@@ -723,7 +723,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-ai"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-secret",
  "ignore",
@@ -737,7 +737,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-app"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-ai",
  "codigo-dap",
@@ -775,12 +775,12 @@ dependencies = [
  "tracing-subscriber",
  "unicode-width",
  "winresource",
- "zbus 5.19.0",
+ "zbus 5.19.2",
 ]
 
 [[package]]
 name = "codigo-dap"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-lsp",
  "serde",
@@ -792,7 +792,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-engine"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-lsp",
  "codigo-syntax",
@@ -808,7 +808,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-git"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "tempfile",
  "thiserror 2.0.21",
@@ -816,7 +816,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-github"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-secret",
  "serde_json",
@@ -826,7 +826,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-gitlab"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-secret",
  "serde_json",
@@ -836,7 +836,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-lsp"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -847,7 +847,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-nodalia"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "nodalia-theme",
  "tempfile",
@@ -855,7 +855,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-quality"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-syntax",
  "codigo-workspace",
@@ -867,7 +867,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-secret"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "keyring 3.6.3",
  "nodalia-secrets 0.1.0-alpha.1 (git+https://github.com/getnodalia/nodalia-design?rev=6c87950ab99b50e07fd9c9aa421de8b371c54305)",
@@ -875,7 +875,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-syntax"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-text",
  "ropey",
@@ -900,7 +900,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-term"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "portable-pty",
  "thiserror 2.0.21",
@@ -910,7 +910,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-text"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "encoding_rs",
  "regex",
@@ -921,7 +921,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-workspace"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-text",
  "ignore",
@@ -2645,8 +2645,8 @@ dependencies = [
 
 [[package]]
 name = "nodalia-arco"
-version = "1.250.0"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=48b31a2c56e357e1d02616ac48fe7f03220eba20#48b31a2c56e357e1d02616ac48fe7f03220eba20"
+version = "1.320.0"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=9b0cbafc101ee15a931d1e24282c58ba44459e0b#9b0cbafc101ee15a931d1e24282c58ba44459e0b"
 dependencies = [
  "epaint",
 ]
@@ -2654,11 +2654,11 @@ dependencies = [
 [[package]]
 name = "nodalia-assistant"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=011120c7b1f10d776bd5383918013b0120861979#011120c7b1f10d776bd5383918013b0120861979"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=9b0cbafc101ee15a931d1e24282c58ba44459e0b#9b0cbafc101ee15a931d1e24282c58ba44459e0b"
 dependencies = [
  "getrandom 0.4.3",
  "keyring 4.2.0",
- "nodalia-secrets 0.1.0-alpha.1 (git+https://github.com/getnodalia/nodalia-design?rev=011120c7b1f10d776bd5383918013b0120861979)",
+ "nodalia-secrets 0.1.0-alpha.1 (git+https://github.com/getnodalia/nodalia-design?rev=9b0cbafc101ee15a931d1e24282c58ba44459e0b)",
  "serde_json",
  "ureq",
 ]
@@ -2678,7 +2678,7 @@ version = "0.1.0-alpha.1"
 source = "git+https://github.com/getnodalia/nodalia-design?rev=fa9f561bd22930a4f75dad023234125e4f8192ae#fa9f561bd22930a4f75dad023234125e4f8192ae"
 dependencies = [
  "serde",
- "zbus 5.19.0",
+ "zbus 5.19.2",
 ]
 
 [[package]]
@@ -2705,7 +2705,7 @@ dependencies = [
 [[package]]
 name = "nodalia-secrets"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=011120c7b1f10d776bd5383918013b0120861979#011120c7b1f10d776bd5383918013b0120861979"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=6c87950ab99b50e07fd9c9aa421de8b371c54305#6c87950ab99b50e07fd9c9aa421de8b371c54305"
 dependencies = [
  "security-framework",
 ]
@@ -2713,7 +2713,7 @@ dependencies = [
 [[package]]
 name = "nodalia-secrets"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=6c87950ab99b50e07fd9c9aa421de8b371c54305#6c87950ab99b50e07fd9c9aa421de8b371c54305"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=9b0cbafc101ee15a931d1e24282c58ba44459e0b#9b0cbafc101ee15a931d1e24282c58ba44459e0b"
 dependencies = [
  "security-framework",
 ]
@@ -2731,9 +2731,10 @@ dependencies = [
 [[package]]
 name = "nodalia-theme"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=011120c7b1f10d776bd5383918013b0120861979#011120c7b1f10d776bd5383918013b0120861979"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=9b0cbafc101ee15a931d1e24282c58ba44459e0b#9b0cbafc101ee15a931d1e24282c58ba44459e0b"
 dependencies = [
  "egui",
+ "nodalia-arco",
 ]
 
 [[package]]
@@ -3986,7 +3987,7 @@ dependencies = [
  "once_cell",
  "serde",
  "sha2 0.11.3",
- "zbus 5.19.0",
+ "zbus 5.19.2",
 ]
 
 [[package]]
@@ -5958,9 +5959,9 @@ dependencies = [
 
 [[package]]
 name = "zbus"
-version = "5.19.0"
+version = "5.19.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5db4be7c075cb421e4b7ee645541604239bd243ba7c357511f4ff3a74b555907"
+checksum = "ab2f4ff70bd33dde7eeb4f4cc8d227d919fdbb45227c26ea72e4e343fb9ffd7b"
 dependencies = [
  "async-broadcast",
  "async-executor",
@@ -5986,9 +5987,9 @@ dependencies = [
  "uuid",
  "windows-sys 0.61.2",
  "winnow",
- "zbus_macros 5.19.0",
+ "zbus_macros 5.19.2",
  "zbus_names 4.3.5",
- "zvariant 5.15.1",
+ "zvariant 5.15.2",
 ]
 
 [[package]]
@@ -5998,7 +5999,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6998de05217a084b7578728a9443d04ea4cd80f2a0839b8d78770b76ccd45863"
 dependencies = [
  "zbus_xml",
- "zvariant 5.15.1",
+ "zvariant 5.15.2",
 ]
 
 [[package]]
@@ -6012,7 +6013,7 @@ dependencies = [
  "syn 2.0.119",
  "zbus-lockstep",
  "zbus_xml",
- "zvariant 5.15.1",
+ "zvariant 5.15.2",
 ]
 
 [[package]]
@@ -6023,7 +6024,7 @@ checksum = "74801d001b9e7729adb4f1825b67b398185fed424749aa3d8bacf70417137d9a"
 dependencies = [
  "keyring-core",
  "secret-service 5.2.0",
- "zbus 5.19.0",
+ "zbus 5.19.2",
 ]
 
 [[package]]
@@ -6041,17 +6042,17 @@ dependencies = [
 
 [[package]]
 name = "zbus_macros"
-version = "5.19.0"
+version = "5.19.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2990635d09ade6df1868f72f8cac69a876a90981e8bd3c40b1be413f8dc88f40"
+checksum = "c7c03dd632319a517712c52b4839b3ea69b4fe702dc4d695886db808dc5307bd"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
  "quote",
  "syn 3.0.10",
  "zbus_names 4.3.5",
- "zvariant 5.15.1",
- "zvariant_utils 4.2.0",
+ "zvariant 5.15.2",
+ "zvariant_utils 4.2.1",
 ]
 
 [[package]]
@@ -6073,7 +6074,7 @@ checksum = "812a12be4ead7a59e18ea8f047d08add0066b73bc62fc1467066a2472ae088dd"
 dependencies = [
  "serde",
  "winnow",
- "zvariant 5.15.1",
+ "zvariant 5.15.2",
 ]
 
 [[package]]
@@ -6085,7 +6086,7 @@ dependencies = [
  "serde",
  "winnow",
  "zbus_names 4.3.5",
- "zvariant 5.15.1",
+ "zvariant 5.15.2",
 ]
 
 [[package]]
@@ -6233,9 +6234,9 @@ dependencies = [
 
 [[package]]
 name = "zvariant"
-version = "5.15.1"
+version = "5.15.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "80bf6d6cd6a4b601acb64cfb8284cdc643fcfa75ef26ae3c46ec8aa4e8a1fbb7"
+checksum = "e00fd8728c81d48b67a05acc60dae50faeefd3e22affd54593d1012f6d766346"
 dependencies = [
  "endi",
  "enumflags2",
@@ -6243,7 +6244,7 @@ dependencies = [
  "winnow",
  "zcheapstr",
  "zvariant_derive 5.15.1",
- "zvariant_utils 4.2.0",
+ "zvariant_utils 4.2.1",
 ]
 
 [[package]]
@@ -6269,7 +6270,7 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
- "zvariant_utils 4.2.0",
+ "zvariant_utils 4.2.1",
 ]
 
 [[package]]
@@ -6285,9 +6286,9 @@ dependencies = [
 
 [[package]]
 name = "zvariant_utils"
-version = "4.2.0"
+version = "4.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bad0294361a320b694a328460dc73add56c306150f5cb6bfafc44446120008a3"
+checksum = "4ffb822eb6f6c1e6270fb5b36ed350e44ac6ae864ac333f9e055d72007b507da"
 dependencies = [
  "proc-macro2",
  "quote",

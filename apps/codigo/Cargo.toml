@@ -14,7 +14,7 @@ name = "codigo"
 path = "src/main.rs"
 
 [dependencies]
-nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "48b31a2c56e357e1d02616ac48fe7f03220eba20", features = ["color-emoji"] }
+nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "9b0cbafc101ee15a931d1e24282c58ba44459e0b", features = ["color-emoji"] }
 nodalia-region.workspace = true
 codigo-text.workspace = true
 unicode-width.workspace = true
@@ -31,7 +31,7 @@ codigo-quality.workspace = true
 codigo-nodalia.workspace = true
 eframe.workspace = true
 egui.workspace = true
-nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "011120c7b1f10d776bd5383918013b0120861979" }
+nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "9b0cbafc101ee15a931d1e24282c58ba44459e0b" }
 nodalia-caption.workspace = true
 nodalia-open.workspace = true
 nodalia-app-icon.workspace = true
@@ -49,7 +49,7 @@ tracing-subscriber.workspace = true
 rfd = "0.17"
 
 [target.'cfg(target_os = "linux")'.dependencies]
-zbus = "=5.19.0"
+zbus = "=5.19.2"
 # The global menu in the desktop's top bar (src/linux_menu.rs): the shared exporter from nodalia-design.
 nodalia-global-menu = { git = "https://github.com/getnodalia/nodalia-design", rev = "fa9f561bd22930a4f75dad023234125e4f8192ae" }
 

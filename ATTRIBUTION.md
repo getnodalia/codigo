@@ -14,15 +14,17 @@ Every asset in this repository, with its author, source and licence. Code is `MI
 | `assets/splash/codigo.jpg` | Loading banner background: portrait of Joseph Marie Jacquard woven in silk on a loom driven by punched cards (1839), detail, 1280 px wide, the weave's colour noise softened. SHA-256 `62c7b7908c60b588e331feade3c7f066c40bae0d096fc817b69b8592ca9acae8` | Didier, Petit et Cie | [The Metropolitan Museum of Art, object 222531](https://www.metmuseum.org/art/collection/search/222531) | CC0-1.0 (The Met Open Access; public domain) |
 
 Interface icons, colours and the window controls are drawn by `nodalia-theme`, from
-[nodalia-design](https://github.com/getnodalia/nodalia-design) (MIT). Interface text uses egui's
-default fonts (Ubuntu Light, Hack, Noto Emoji and emoji-icon-font, under their own open licences,
-inside the `epaint` crate). Characters those fonts lack are drawn with fonts already installed on
+[nodalia-design](https://github.com/getnodalia/nodalia-design) (MIT). Interface text uses
+Nodalia Arco Técnica, and the editor and the terminal Nodalia Arco Mono, both by Nodalia
+contributors ([OFL-1.1](https://openfontlicense.org), inside `nodalia-theme`), with egui's default
+fonts behind them (Ubuntu Light, Hack, Noto Emoji and emoji-icon-font, under their own open
+licences, inside the `epaint` crate). Characters those fonts lack are drawn with fonts already installed on
 the computer, read at run time and never shipped. Syntax grammars come from the `tree-sitter-*`
 crates (MIT).
 
-## Nodalia Arco 1.250
+## Nodalia Arco 1.250, Arco Mono 1.320
 
-Interface typefaces by The Nodalia Project Authors. [Foundation](https://github.com/getnodalia/foundation/tree/230b07dc968cd1d6dcfa50edc93f8310b3ea815a/fonts) supplies the static UI and monospace fonts under SIL OFL 1.1. Include the following licence with redistributed application assets.
+Interface typefaces by The Nodalia Project Authors. [Foundation](https://github.com/getnodalia/foundation/tree/0c41421d1a217f16a18f9a32880b49d112cf9420/fonts) supplies the static UI and monospace fonts under SIL OFL 1.1. Include the following licence with redistributed application assets.
 
 Copyright 2026 The Nodalia Project Authors (https://github.com/getnodalia/foundation)
 
@@ -120,7 +122,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ## Nodalia Emoji 1.0
 
-Nodalia Emoji 1.0 by The Nodalia Project Authors uses the same SIL OFL 1.1 licence as Arco. The [Nodalia Design adapter](https://github.com/getnodalia/nodalia-design/tree/48b31a2c56e357e1d02616ac48fe7f03220eba20/packages/gtk/crate/fonts/nodalia-emoji) bundles the Foundation colour font. Keep the OFL and Unicode data notices with the distributed fonts.
+Nodalia Emoji 1.0 by The Nodalia Project Authors uses the same SIL OFL 1.1 licence as Arco. The [Nodalia Design adapter](https://github.com/getnodalia/nodalia-design/tree/9b0cbafc101ee15a931d1e24282c58ba44459e0b/packages/gtk/crate/fonts/nodalia-emoji) bundles the Foundation colour font. Keep the OFL and Unicode data notices with the distributed fonts.
 
 UNICODE LICENSE V3
 
