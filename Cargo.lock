@@ -2645,8 +2645,8 @@ dependencies = [
 
 [[package]]
 name = "nodalia-arco"
-version = "1.311.0"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=e115cb22e4e54606663efa1d3e023f11930dbf6b#e115cb22e4e54606663efa1d3e023f11930dbf6b"
+version = "1.320.0"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=9b0cbafc101ee15a931d1e24282c58ba44459e0b#9b0cbafc101ee15a931d1e24282c58ba44459e0b"
 dependencies = [
  "epaint",
 ]
@@ -2654,11 +2654,11 @@ dependencies = [
 [[package]]
 name = "nodalia-assistant"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=e115cb22e4e54606663efa1d3e023f11930dbf6b#e115cb22e4e54606663efa1d3e023f11930dbf6b"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=9b0cbafc101ee15a931d1e24282c58ba44459e0b#9b0cbafc101ee15a931d1e24282c58ba44459e0b"
 dependencies = [
  "getrandom 0.4.3",
  "keyring 4.2.0",
- "nodalia-secrets 0.1.0-alpha.1 (git+https://github.com/getnodalia/nodalia-design?rev=e115cb22e4e54606663efa1d3e023f11930dbf6b)",
+ "nodalia-secrets 0.1.0-alpha.1 (git+https://github.com/getnodalia/nodalia-design?rev=9b0cbafc101ee15a931d1e24282c58ba44459e0b)",
  "serde_json",
  "ureq",
 ]
@@ -2713,7 +2713,7 @@ dependencies = [
 [[package]]
 name = "nodalia-secrets"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=e115cb22e4e54606663efa1d3e023f11930dbf6b#e115cb22e4e54606663efa1d3e023f11930dbf6b"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=9b0cbafc101ee15a931d1e24282c58ba44459e0b#9b0cbafc101ee15a931d1e24282c58ba44459e0b"
 dependencies = [
  "security-framework",
 ]
@@ -2731,7 +2731,7 @@ dependencies = [
 [[package]]
 name = "nodalia-theme"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=e115cb22e4e54606663efa1d3e023f11930dbf6b#e115cb22e4e54606663efa1d3e023f11930dbf6b"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=9b0cbafc101ee15a931d1e24282c58ba44459e0b#9b0cbafc101ee15a931d1e24282c58ba44459e0b"
 dependencies = [
  "egui",
  "nodalia-arco",

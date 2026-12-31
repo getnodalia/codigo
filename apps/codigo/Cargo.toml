@@ -14,7 +14,7 @@ name = "codigo"
 path = "src/main.rs"
 
 [dependencies]
-nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "e115cb22e4e54606663efa1d3e023f11930dbf6b", features = ["color-emoji"] }
+nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "9b0cbafc101ee15a931d1e24282c58ba44459e0b", features = ["color-emoji"] }
 nodalia-region.workspace = true
 codigo-text.workspace = true
 unicode-width.workspace = true
@@ -31,7 +31,7 @@ codigo-quality.workspace = true
 codigo-nodalia.workspace = true
 eframe.workspace = true
 egui.workspace = true
-nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "e115cb22e4e54606663efa1d3e023f11930dbf6b" }
+nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "9b0cbafc101ee15a931d1e24282c58ba44459e0b" }
 nodalia-caption.workspace = true
 nodalia-open.workspace = true
 nodalia-app-icon.workspace = true
