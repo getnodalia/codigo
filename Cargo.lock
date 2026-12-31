@@ -723,7 +723,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-ai"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-secret",
  "ignore",
@@ -737,7 +737,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-app"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-ai",
  "codigo-dap",
@@ -780,7 +780,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-dap"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-lsp",
  "serde",
@@ -792,7 +792,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-engine"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-lsp",
  "codigo-syntax",
@@ -808,7 +808,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-git"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "tempfile",
  "thiserror 2.0.21",
@@ -816,7 +816,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-github"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-secret",
  "serde_json",
@@ -826,7 +826,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-gitlab"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-secret",
  "serde_json",
@@ -836,7 +836,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-lsp"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -847,7 +847,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-nodalia"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "nodalia-theme",
  "tempfile",
@@ -855,7 +855,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-quality"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-syntax",
  "codigo-workspace",
@@ -867,7 +867,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-secret"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "keyring 3.6.3",
  "nodalia-secrets 0.1.0-alpha.1 (git+https://github.com/getnodalia/nodalia-design?rev=6c87950ab99b50e07fd9c9aa421de8b371c54305)",
@@ -875,7 +875,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-syntax"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-text",
  "ropey",
@@ -900,7 +900,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-term"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "portable-pty",
  "thiserror 2.0.21",
@@ -910,7 +910,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-text"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "encoding_rs",
  "regex",
@@ -921,7 +921,7 @@ dependencies = [
 
 [[package]]
 name = "codigo-workspace"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "codigo-text",
  "ignore",
