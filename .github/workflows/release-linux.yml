@@ -36,7 +36,7 @@ concurrency:
 jobs:
   build:
     # The oldest glibc we build on is the oldest one the packages run on.
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 60
     outputs:
       version: ${{ steps.ver.outputs.version }}
@@ -106,7 +106,7 @@ jobs:
     # Bare distribution images: the AppImage and the tarball's binary must start with nothing
     # installed but glibc, and the .deb and .rpm must install.
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -160,7 +160,7 @@ jobs:
     # Nothing reaches a release unless every check above passed.
     needs: [build, smoke]
     if: inputs.tag != ''
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
       contents: write
